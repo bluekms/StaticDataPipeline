@@ -26,6 +26,7 @@ internal static class SdpAttributeNames
     public const string GreaterThanOrEqual = "GreaterThanOrEqualAttribute";
     public const string LessThan = "LessThanAttribute";
     public const string LessThanOrEqual = "LessThanOrEqualAttribute";
+    public const string Interval = "IntervalAttribute";
 
     public static bool IsSdpAttribute(AttributeData attr)
         => attr.AttributeClass?.ContainingNamespace?.ToDisplayString() == Namespace;

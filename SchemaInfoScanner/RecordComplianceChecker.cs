@@ -129,6 +129,7 @@ public static class RecordComplianceChecker
     private static void CheckColumnComparisons(RecordSchema recordSchema, ILogger logger)
     {
         var defects = ColumnComparisonChecker.FindDeclarationDefects(recordSchema.PropertySchemata);
+        defects.AddRange(IntervalChecker.FindDeclarationDefects(recordSchema));
         if (defects.Count == 0)
         {
             return;

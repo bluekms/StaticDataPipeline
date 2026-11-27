@@ -332,7 +332,7 @@ public static class ColumnComparisonChecker
         };
     }
 
-    private static bool IsComparable(PropertySchemaBase member)
+    internal static bool IsComparable(PropertySchemaBase member)
     {
         return member
             is BytePropertySchema or NullableBytePropertySchema
@@ -355,7 +355,7 @@ public static class ColumnComparisonChecker
             or EnumPropertySchema or NullableEnumPropertySchema;
     }
 
-    private static ITypeSymbol UnwrapNullable(INamedTypeSymbol type)
+    internal static ITypeSymbol UnwrapNullable(INamedTypeSymbol type)
     {
         if (type.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T)
         {

@@ -357,4 +357,34 @@
   <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
     <value>[{0}] on '{1}' is the same comparison as [{2}] on '{3}'. Declaring it on one column is enough.</value>
   </data>
+  <data name="IntervalStartAfterEnd" xml:space="preserve">
+    <value>'{0}' ({1}, cell {2}) is after '{3}' ({4}, cell {5}).</value>
+  </data>
+  <data name="IntervalOverlap" xml:space="preserve">
+    <value>Intervals overlap: '{0}' ({1}, cell {2}) and '{3}' ({4}, cell {5}).</value>
+  </data>
+  <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
+    <value>Intervals overlap: '{0}' is empty in cell {1}, so no interval can start after it, but '{2}' is {3} in cell {4}.</value>
+  </data>
+  <data name="IntervalGap" xml:space="preserve">
+    <value>Intervals have a gap: '{0}' ({1}, cell {2}) and '{3}' ({4}, cell {5}).</value>
+  </data>
+  <data name="IntervalColumnNotFound" xml:space="preserve">
+    <value>[Interval] on '{0}' refers to '{1}', which is not a column of the record.</value>
+  </data>
+  <data name="IntervalColumnsMustDiffer" xml:space="preserve">
+    <value>[Interval] on '{0}' uses '{1}' as both the start and the end column.</value>
+  </data>
+  <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
+    <value>[Interval] on '{0}': '{1}' and '{2}' must be numeric, char, date or time columns of the same type, and '{1}' must not be nullable.</value>
+  </data>
+  <data name="IntervalGroupByNotSupported" xml:space="preserve">
+    <value>[Interval] on '{0}': GroupBy column '{1}' must be a non-nullable single-value column.</value>
+  </data>
+  <data name="IntervalInclusiveGapRequiresInteger" xml:space="preserve">
+    <value>[Interval] on '{0}': EndInclusive = true with AllowGap = false is supported on integer columns only.</value>
+  </data>
+  <data name="IntervalCellNotFound" xml:space="preserve">
+    <value>No cell was read for column '{0}', so [Interval] cannot be checked.</value>
+  </data>
 </root>

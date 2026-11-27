@@ -114,6 +114,12 @@ internal static class TableFactoryEmitter
         sb.Append(indent).AppendLine("    }");
         sb.AppendLine();
         sb.Append(indent).Append("    var __table = new ").Append(analysis.FullyQualifiedTypeName).AppendLine("(records);");
+        if (IntervalAnalyzer.HasIntervalAttribute(analysis.RecordSymbol))
+        {
+            sb.Append(indent).Append("    ").Append(analysis.FullyQualifiedRecordName).Append('.')
+                .Append(CsvMapperEmitter.ValidateIntervalsMethod).Append("(__table.Records, ").Append(fileNameLit).AppendLine(");");
+        }
+
         sb.Append(indent).AppendLine("    __table.Validate();");
         sb.Append(indent).AppendLine("    return __table;");
         sb.Append(indent).AppendLine("}");

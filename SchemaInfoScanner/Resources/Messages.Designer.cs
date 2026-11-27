@@ -372,6 +372,36 @@ internal static class Messages
     internal static string ComparisonDeclaredOnBothColumns
         => ResourceManager.GetString("ComparisonDeclaredOnBothColumns", Culture)!;
 
+    internal static string IntervalStartAfterEnd
+        => ResourceManager.GetString("IntervalStartAfterEnd", Culture)!;
+
+    internal static string IntervalOverlap
+        => ResourceManager.GetString("IntervalOverlap", Culture)!;
+
+    internal static string IntervalOverlapAfterOpenEnd
+        => ResourceManager.GetString("IntervalOverlapAfterOpenEnd", Culture)!;
+
+    internal static string IntervalGap
+        => ResourceManager.GetString("IntervalGap", Culture)!;
+
+    internal static string IntervalColumnNotFound
+        => ResourceManager.GetString("IntervalColumnNotFound", Culture)!;
+
+    internal static string IntervalColumnsMustDiffer
+        => ResourceManager.GetString("IntervalColumnsMustDiffer", Culture)!;
+
+    internal static string IntervalColumnTypeNotSupported
+        => ResourceManager.GetString("IntervalColumnTypeNotSupported", Culture)!;
+
+    internal static string IntervalGroupByNotSupported
+        => ResourceManager.GetString("IntervalGroupByNotSupported", Culture)!;
+
+    internal static string IntervalInclusiveGapRequiresInteger
+        => ResourceManager.GetString("IntervalInclusiveGapRequiresInteger", Culture)!;
+
+    internal static string IntervalCellNotFound
+        => ResourceManager.GetString("IntervalCellNotFound", Culture)!;
+
     internal static class Composite
     {
         internal static CompositeFormat AlreadyVisited => CompositeFormat.Parse(Messages.AlreadyVisited);
@@ -477,5 +507,15 @@ internal static class Messages
         internal static CompositeFormat ComparisonColumnIsSelf => CompositeFormat.Parse(Messages.ComparisonColumnIsSelf);
         internal static CompositeFormat ComparisonCellNotFound => CompositeFormat.Parse(Messages.ComparisonCellNotFound);
         internal static CompositeFormat ComparisonDeclaredOnBothColumns => CompositeFormat.Parse(Messages.ComparisonDeclaredOnBothColumns);
+        internal static CompositeFormat IntervalStartAfterEnd => CompositeFormat.Parse(Messages.IntervalStartAfterEnd);
+        internal static CompositeFormat IntervalOverlap => CompositeFormat.Parse(Messages.IntervalOverlap);
+        internal static CompositeFormat IntervalOverlapAfterOpenEnd => CompositeFormat.Parse(Messages.IntervalOverlapAfterOpenEnd);
+        internal static CompositeFormat IntervalGap => CompositeFormat.Parse(Messages.IntervalGap);
+        internal static CompositeFormat IntervalColumnNotFound => CompositeFormat.Parse(Messages.IntervalColumnNotFound);
+        internal static CompositeFormat IntervalColumnsMustDiffer => CompositeFormat.Parse(Messages.IntervalColumnsMustDiffer);
+        internal static CompositeFormat IntervalColumnTypeNotSupported => CompositeFormat.Parse(Messages.IntervalColumnTypeNotSupported);
+        internal static CompositeFormat IntervalGroupByNotSupported => CompositeFormat.Parse(Messages.IntervalGroupByNotSupported);
+        internal static CompositeFormat IntervalInclusiveGapRequiresInteger => CompositeFormat.Parse(Messages.IntervalInclusiveGapRequiresInteger);
+        internal static CompositeFormat IntervalCellNotFound => CompositeFormat.Parse(Messages.IntervalCellNotFound);
     }
 }

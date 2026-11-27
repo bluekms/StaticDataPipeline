@@ -222,6 +222,46 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Warning,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor IntervalColumnNotFound = new(
+        id: "SDP0028",
+        title: "Interval column must be a parameter of the record",
+        messageFormat: "record '{0}'의 [Interval]이 가리키는 '{1}'은(는) 그 record 의 파라미터가 아니거나 [Ignore]가 붙어 있습니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor IntervalColumnTypeNotSupported = new(
+        id: "SDP0029",
+        title: "Interval start and end must be ordered columns of the same type",
+        messageFormat: "record '{0}'의 [Interval]: '{1}' (타입 '{2}')와(과) '{3}' (타입 '{4}')은(는) 타입이 같은 숫자, char, 날짜, 시간 파라미터여야 하고 '{1}'은(는) nullable 일 수 없습니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor IntervalGroupByNotSupported = new(
+        id: "SDP0030",
+        title: "Interval GroupBy must be a non-nullable single-value column",
+        messageFormat: "record '{0}'의 [Interval]: GroupBy 파라미터 '{1}'은(는) nullable 이 아닌 값 하나짜리 파라미터여야 합니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor IntervalInclusiveGapRequiresInteger = new(
+        id: "SDP0031",
+        title: "EndInclusive with AllowGap = false requires an integer column",
+        messageFormat: "record '{0}'의 [Interval]: EndInclusive = true 와 AllowGap = false 를 함께 쓰는 것은 정수 타입에서만 됩니다 (현재 '{1}')",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor IntervalColumnsMustDiffer = new(
+        id: "SDP0032",
+        title: "Interval start and end must be different columns",
+        messageFormat: "record '{0}'의 [Interval]이 시작과 끝에 같은 파라미터 '{1}'을(를) 씁니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor TableSetRecordMustBePartial = new(
         id: "SDP0202",
         title: "TableSet record must be partial",

@@ -43,6 +43,8 @@ public static class DataBodyChecker
         RecordSchema recordSchema,
         BodyColumnAggregator.ExtractedTable table)
     {
+        var intervalRows = IntervalChecker.CreateRows(recordSchema);
+
         foreach (var row in table.Rows)
         {
             var context = CompatibilityContext.CreateNoCollect(metadataCatalogs, row.Data);
@@ -53,7 +55,10 @@ public static class DataBodyChecker
             }
 
             ColumnComparisonChecker.Check(recordSchema.PropertySchemata, context);
+            intervalRows?.Add(context);
         }
+
+        intervalRows?.Check();
     }
 
     private static readonly Action<ILogger, RecordSchema, string, Exception?> LogError =

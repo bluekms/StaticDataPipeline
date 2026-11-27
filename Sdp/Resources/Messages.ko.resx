@@ -150,4 +150,13 @@
   <data name="MappedNotLessThanOrEqual" xml:space="preserve">
     <value>'{0}'의 값 {1}은(는) '{2}'의 값 {3}보다 작거나 같아야 합니다.</value>
   </data>
+  <data name="IntervalStartAfterEnd" xml:space="preserve">
+    <value>[{0}] {1}: {2} 이(가) {3} 보다 뒤입니다.</value>
+  </data>
+  <data name="IntervalOverlap" xml:space="preserve">
+    <value>[{0}] 구간이 겹칩니다: {1} ({2}), {3} ({4}).</value>
+  </data>
+  <data name="IntervalGap" xml:space="preserve">
+    <value>[{0}] 구간 사이가 비어 있습니다: {1} ({2}), {3} ({4}).</value>
+  </data>
 </root>
