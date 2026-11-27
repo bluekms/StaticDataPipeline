@@ -119,6 +119,18 @@ public partial class ColumnComparisonMappingTests(ITestOutputHelper testOutputHe
         Assert.Empty(logger.Logs);
     }
 
+    [StaticDataRecord("Compare", "Float")]
+    public sealed partial record FloatBoundsRecord(int Id, float Min, [GreaterThan(nameof(Min))] float Max);
+
+    [Fact]
+    public void NaN_IsNotAViolation()
+    {
+        var logger = CreateLogger();
+
+        AssertMaps("Id,Min,Max\n1,1,NaN", FloatBoundsRecord.MapFromCsvRow, isValid: true);
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void NullValue_SkipsComparison()
     {

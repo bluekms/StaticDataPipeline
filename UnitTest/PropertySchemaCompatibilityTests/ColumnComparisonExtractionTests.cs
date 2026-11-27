@@ -65,6 +65,36 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
+    public void NaN_IsNotAViolation_LikeTheLoader()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string code = """
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord(float Min, [GreaterThan(nameof(Min))] float Max);
+            """;
+
+        CheckRow(code, logger, new CellData("A2", "1", "Min"), new CellData("B2", "NaN", "Max"));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void RowWithoutHeaders_FailsInsteadOfSkippingTheComparison()
+    {
+        var logger = CreateLogger();
+
+        Assert.Throws<InvalidOperationException>(() => CheckRow(
+            ScheduleCode,
+            logger,
+            new CellData("A2", "2026-01-01"),
+            new CellData("B2", "2026-01-02")));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
     public void NestedRecordArray_ComparesEachElement()
     {
         var logger = CreateLogger();
@@ -88,6 +118,7 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
     [InlineData("int Min, [GreaterThan(nameof(Min))] long Max", "Min")]
     [InlineData("[Length(2)] ImmutableArray<int> Min, [GreaterThan(nameof(Min))] int Max", "Min")]
     [InlineData("string Min, [GreaterThan(nameof(Min))] string Max", "GreaterThan")]
+    [InlineData("int Min, [GreaterThan(null!)] int Max", "GreaterThan")]
     public void InvalidDeclaration_IsRejectedLikeTheGenerator(string parameters, string messagePart)
     {
         var logger = CreateLogger();

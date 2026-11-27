@@ -92,6 +92,17 @@ public class ColumnComparisonDiagnosticsTests(ITestOutputHelper testOutputHelper
     }
 
     [Fact]
+    public void Reports_SDP0020_when_argument_is_null()
+    {
+        var logger = CreateLogger();
+
+        var diagnostics = RunWithParameters("int Min, [GreaterThan(null!)] int Max");
+
+        AssertSingle(diagnostics, SdpDiagnostics.AttributeArgumentMustNotBeNull, "Test.Foo", "Max", "GreaterThan");
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
     public void NestedRecord_CannotReferToOuterColumn()
     {
         var logger = CreateLogger();
