@@ -1,0 +1,206 @@
+using System.Collections.Immutable;
+using Microsoft.Extensions.Logging;
+using Sdp.Attributes;
+using Sdp.Csv;
+using UnitTest.Utility;
+using Xunit.Abstractions;
+
+namespace UnitTest.CsvMappingBehaviorTests;
+
+public partial class ColumnComparisonMappingTests(ITestOutputHelper testOutputHelper)
+{
+    [StaticDataRecord("Compare", "GreaterThan")]
+    public sealed partial record ScheduleRecord(
+        int Id,
+        [DateTimeFormat("yyyy-MM-dd")] DateTime StartAt,
+        [DateTimeFormat("yyyy-MM-dd")] [GreaterThan(nameof(StartAt))] DateTime EndAt);
+
+    [StaticDataRecord("Compare", "GreaterThanOrEqual")]
+    public sealed partial record BoundsRecord(
+        int Id,
+        int Min,
+        [GreaterThanOrEqual(nameof(Min))] int Max);
+
+    [StaticDataRecord("Compare", "LessThan")]
+    public sealed partial record ForwardReferenceRecord(
+        int Id,
+        [LessThan(nameof(Max))] long Min,
+        long Max);
+
+    [StaticDataRecord("Compare", "LessThanOrEqual")]
+    public sealed partial record RatioRecord(
+        int Id,
+        [LessThanOrEqual(nameof(Max))] decimal Min,
+        decimal Max);
+
+    [StaticDataRecord("Compare", "Nullable")]
+    public sealed partial record OpenEndedRecord(
+        int Id,
+        int Min,
+        [NullString("")] [GreaterThan(nameof(Min))] int? Max);
+
+    [StaticDataRecord("Compare", "ColumnName")]
+    public sealed partial record RenamedColumnRecord(
+        int Id,
+        [ColumnName("Begin")] int Start,
+        [ColumnName("Finish")] [GreaterThan(nameof(Start))] int End);
+
+    public sealed partial record Span(int From, [GreaterThan(nameof(From))] int To);
+
+    [StaticDataRecord("Compare", "Nested")]
+    public sealed partial record NestedSpanRecord(int Id, Span Span);
+
+    [StaticDataRecord("Compare", "NestedArray")]
+    public sealed partial record SpanArrayRecord(int Id, [Length(2)] ImmutableArray<Span> Spans);
+
+    [Fact]
+    public void GreaterThan_EndAfterStart_Maps()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,StartAt,EndAt\n1,2026-01-01,2026-01-02";
+        var record = Assert.Single(CsvLoader.Parse(csv, ScheduleRecord.MapFromCsvRow));
+
+        Assert.Equal(new DateTime(2026, 1, 2), record.EndAt);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("2026-01-01", "2026-01-01")]
+    [InlineData("2026-01-02", "2026-01-01")]
+    public void GreaterThan_EndNotAfterStart_Throws(string start, string end)
+    {
+        var logger = CreateLogger();
+
+        var csv = $"Id,StartAt,EndAt\n1,{start},{end}";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, ScheduleRecord.MapFromCsvRow));
+
+        var inner = Assert.IsType<ArgumentException>(exception.InnerException);
+        Assert.Contains("'EndAt'", inner.Message, StringComparison.Ordinal);
+        Assert.Contains(end, inner.Message, StringComparison.Ordinal);
+        Assert.Contains("'StartAt'", inner.Message, StringComparison.Ordinal);
+        Assert.Contains(start, inner.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("1", "1", true)]
+    [InlineData("1", "2", true)]
+    [InlineData("2", "1", false)]
+    public void GreaterThanOrEqual_AcceptsEqual(string min, string max, bool isValid)
+    {
+        var logger = CreateLogger();
+
+        AssertMaps($"Id,Min,Max\n1,{min},{max}", BoundsRecord.MapFromCsvRow, isValid);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("1", "2", true)]
+    [InlineData("2", "2", false)]
+    [InlineData("3", "2", false)]
+    public void LessThan_OnEarlierParameter_ComparesWithLaterParameter(string min, string max, bool isValid)
+    {
+        var logger = CreateLogger();
+
+        AssertMaps($"Id,Min,Max\n1,{min},{max}", ForwardReferenceRecord.MapFromCsvRow, isValid);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("0.5", "0.5", true)]
+    [InlineData("0.4", "0.5", true)]
+    [InlineData("0.6", "0.5", false)]
+    public void LessThanOrEqual_AcceptsEqual(string min, string max, bool isValid)
+    {
+        var logger = CreateLogger();
+
+        AssertMaps($"Id,Min,Max\n1,{min},{max}", RatioRecord.MapFromCsvRow, isValid);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void NullValue_SkipsComparison()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Min,Max\n1,10,";
+        var record = Assert.Single(CsvLoader.Parse(csv, OpenEndedRecord.MapFromCsvRow));
+
+        Assert.Null(record.Max);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void NullableValue_WhenPresent_IsCompared()
+    {
+        var logger = CreateLogger();
+
+        AssertMaps("Id,Min,Max\n1,10,10", OpenEndedRecord.MapFromCsvRow, isValid: false);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Message_UsesColumnNames()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Begin,Finish\n1,5,5";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, RenamedColumnRecord.MapFromCsvRow));
+
+        Assert.Contains("'Finish'", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Contains("'Begin'", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void NestedRecord_ComparesItsOwnColumns()
+    {
+        var logger = CreateLogger();
+
+        AssertMaps("Id,Span.From,Span.To\n1,1,2", NestedSpanRecord.MapFromCsvRow, isValid: true);
+
+        var csv = "Id,Span.From,Span.To\n1,2,2";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, NestedSpanRecord.MapFromCsvRow));
+
+        Assert.Contains("'Span.To'", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Contains("'Span.From'", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void NestedRecordArray_ComparesEachElement()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Spans[0].From,Spans[0].To,Spans[1].From,Spans[1].To\n1,1,2,9,3";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, SpanArrayRecord.MapFromCsvRow));
+
+        Assert.Contains("'Spans[1].To'", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    private static void AssertMaps<T>(string csv, Func<CsvHeaderIndex, string[], T> mapper, bool isValid)
+    {
+        if (isValid)
+        {
+            Assert.Single(CsvLoader.Parse(csv, mapper));
+
+            return;
+        }
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, mapper));
+        Assert.IsType<ArgumentException>(exception.InnerException);
+    }
+
+    private TestOutputLogger<ColumnComparisonMappingTests> CreateLogger()
+    {
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
+        if (factory.CreateLogger<ColumnComparisonMappingTests>() is not TestOutputLogger<ColumnComparisonMappingTests> logger)
+        {
+            throw new InvalidOperationException("Logger creation failed.");
+        }
+
+        return logger;
+    }
+}

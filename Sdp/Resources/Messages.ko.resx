@@ -138,4 +138,16 @@
   <data name="SwitchFkValueNotFound" xml:space="preserve">
     <value>{0}.{1}({2})이(가) {3} 에 존재하지 않습니다({4}={5}일 때).</value>
   </data>
+  <data name="MappedNotGreaterThan" xml:space="preserve">
+    <value>'{0}'의 값 {1}은(는) '{2}'의 값 {3}보다 커야 합니다.</value>
+  </data>
+  <data name="MappedNotGreaterThanOrEqual" xml:space="preserve">
+    <value>'{0}'의 값 {1}은(는) '{2}'의 값 {3}보다 크거나 같아야 합니다.</value>
+  </data>
+  <data name="MappedNotLessThan" xml:space="preserve">
+    <value>'{0}'의 값 {1}은(는) '{2}'의 값 {3}보다 작아야 합니다.</value>
+  </data>
+  <data name="MappedNotLessThanOrEqual" xml:space="preserve">
+    <value>'{0}'의 값 {1}은(는) '{2}'의 값 {3}보다 작거나 같아야 합니다.</value>
+  </data>
 </root>

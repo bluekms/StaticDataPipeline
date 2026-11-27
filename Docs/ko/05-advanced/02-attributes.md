@@ -10,9 +10,11 @@ Sdp 가 제공하는 Attribute 를 사전순으로 정리합니다.
 - [`[CountRange]`](#attr-countrange)
 - [`[DateTimeFormat]`](#attr-datetimeformat)
 - [`[ForeignKey]`](#attr-foreignkey)
+- [`[GreaterThan]` / `[GreaterThanOrEqual]`](#attr-comparison)
 - [`[Ignore]`](#attr-ignore)
 - [`[Key]`](#attr-key)
 - [`[Length]`](#attr-length)
+- [`[LessThan]` / `[LessThanOrEqual]`](#attr-comparison)
 - [`[NoKeyIndex]`](#attr-nokeyindex)
 - [`[NullString]`](#attr-nullstring)
 - [`[Range]`](#attr-range)
@@ -144,6 +146,46 @@ public sealed partial record ItemRecord(
     int Id,
     string Name,
     [ForeignKey("CategoryTable", "Id")] int CategoryId);
+```
+
+---
+
+<a id="attr-comparison"></a>
+</br></br></br>
+
+## `[GreaterThan(otherColumnName)]` / `[GreaterThanOrEqual]` / `[LessThan]` / `[LessThanOrEqual]`
+
+같은 행의 다른 컬럼과 값의 크기를 비교합니다. 네 Attribute 는 비교 방향만 다릅니다.
+
+|항목|내용|
+|-|-|
+|대상|Record 파라미터. 중첩된 record 의 파라미터 포함|
+|인자|`otherColumnName` — 같은 Record 의 다른 파라미터 이름. `nameof(...)` 로 적습니다.|
+|다중 허용|X (종류가 다른 것은 함께 붙일 수 있습니다. 예: `[GreaterThan(nameof(Min))] [LessThan(nameof(Max))]`)|
+|대상 타입|정수와 실수 타입, `decimal`, `char`, `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly`, `TimeSpan` 과 그 nullable. 두 파라미터의 타입이 같아야 합니다 (한쪽만 nullable 인 것은 허용)|
+|검증 시점|스캐너와 빌드 (선언), 추출과 로드 (값)|
+|대상 타입이 아닌 파라미터에 붙임|스캐너는 `ComparisonNotApplicable`, 빌드는 `SDP0016`|
+|가리킨 이름이 같은 Record 에 없음|스캐너는 `ComparisonColumnNotFound`, 빌드는 `SDP0023`|
+|두 파라미터의 타입이 다름|스캐너는 `ComparisonColumnTypeMismatch`, 빌드는 `SDP0024`|
+|가리킨 파라미터가 컬렉션이거나 `[Ignore]`|빌드는 `SDP0025`. 스캐너는 컬렉션이면 `ComparisonColumnNotComparable`, `[Ignore]` 이면 스키마에 없는 파라미터라 `ComparisonColumnNotFound`|
+|자기 자신을 가리킴|스캐너는 `ComparisonColumnIsSelf`, 빌드는 `SDP0026`|
+
+- 둘 중 하나라도 값이 null 이면 그 행은 검사하지 않습니다.
+- 중첩 record 안에 붙이면 그 record 안의 파라미터만 가리킬 수 있습니다. record 원소 컬렉션이면 원소마다 검사합니다.
+- 추출 오류에는 두 셀의 주소가, 로드 오류에는 CSV 파일과 행 번호가 함께 나옵니다.
+- 세 컬럼 이상이 얽힌 조건이나 다른 컬럼 값에 따라 달라지는 비교는 Table 의 `Validate` 에 씁니다.
+
+```csharp
+[StaticDataRecord("Events", "Schedules")]
+public sealed partial record ScheduleRecord(
+    [Key] int Id,
+
+    [DateTimeFormat("yyyy-MM-dd HH:mm")]
+    DateTime StartAt,
+
+    [DateTimeFormat("yyyy-MM-dd HH:mm")]
+    [GreaterThan(nameof(StartAt))]
+    DateTime EndAt);
 ```
 
 ---

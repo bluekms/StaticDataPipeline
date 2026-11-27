@@ -27,6 +27,10 @@ SDP0019 | Sdp.SourceGenerator | Error | CountRange bounds must be non-negative
 SDP0020 | Sdp.SourceGenerator | Error | Attribute argument must not be null
 SDP0021 | Sdp.SourceGenerator | Error | Single-value record must wrap a non-nullable value
 SDP0022 | Sdp.SourceGenerator | Error | [Key] parameter must be non-nullable
+SDP0023 | Sdp.SourceGenerator | Error | Compared column must be a parameter of the same record
+SDP0024 | Sdp.SourceGenerator | Error | Compared columns must have the same type
+SDP0025 | Sdp.SourceGenerator | Error | Compared column must not be a collection or an ignored parameter
+SDP0026 | Sdp.SourceGenerator | Error | Column cannot be compared with itself
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial
 SDP0203 | Sdp.SourceGenerator | Error | StaticDataTable subclass must be partial
 SDP0204 | Sdp.SourceGenerator | Error | [ForeignKey] and [SwitchForeignKey] cannot coexist

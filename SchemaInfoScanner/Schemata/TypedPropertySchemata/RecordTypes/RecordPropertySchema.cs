@@ -48,5 +48,7 @@ public sealed record RecordPropertySchema(
         {
             schema.CheckCompatibility(context);
         }
+
+        ColumnComparisonChecker.Check(MemberSchemata, context);
     }
 }

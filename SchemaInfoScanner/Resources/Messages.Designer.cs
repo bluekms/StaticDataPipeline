@@ -339,6 +339,33 @@ internal static class Messages
     internal static string TypeNotDeclaredInRecordSources
         => ResourceManager.GetString("TypeNotDeclaredInRecordSources", Culture)!;
 
+    internal static string ColumnNotGreaterThan
+        => ResourceManager.GetString("ColumnNotGreaterThan", Culture)!;
+
+    internal static string ColumnNotGreaterThanOrEqual
+        => ResourceManager.GetString("ColumnNotGreaterThanOrEqual", Culture)!;
+
+    internal static string ColumnNotLessThan
+        => ResourceManager.GetString("ColumnNotLessThan", Culture)!;
+
+    internal static string ColumnNotLessThanOrEqual
+        => ResourceManager.GetString("ColumnNotLessThanOrEqual", Culture)!;
+
+    internal static string ComparisonNotApplicable
+        => ResourceManager.GetString("ComparisonNotApplicable", Culture)!;
+
+    internal static string ComparisonColumnNotFound
+        => ResourceManager.GetString("ComparisonColumnNotFound", Culture)!;
+
+    internal static string ComparisonColumnTypeMismatch
+        => ResourceManager.GetString("ComparisonColumnTypeMismatch", Culture)!;
+
+    internal static string ComparisonColumnNotComparable
+        => ResourceManager.GetString("ComparisonColumnNotComparable", Culture)!;
+
+    internal static string ComparisonColumnIsSelf
+        => ResourceManager.GetString("ComparisonColumnIsSelf", Culture)!;
+
     internal static class Composite
     {
         internal static CompositeFormat AlreadyVisited => CompositeFormat.Parse(Messages.AlreadyVisited);
@@ -433,5 +460,14 @@ internal static class Messages
         internal static CompositeFormat DictionaryValueMustBeNonNullable => CompositeFormat.Parse(Messages.DictionaryValueMustBeNonNullable);
         internal static CompositeFormat AttributeArgumentMustNotBeNull => CompositeFormat.Parse(Messages.AttributeArgumentMustNotBeNull);
         internal static CompositeFormat TypeNotDeclaredInRecordSources => CompositeFormat.Parse(Messages.TypeNotDeclaredInRecordSources);
+        internal static CompositeFormat ColumnNotGreaterThan => CompositeFormat.Parse(Messages.ColumnNotGreaterThan);
+        internal static CompositeFormat ColumnNotGreaterThanOrEqual => CompositeFormat.Parse(Messages.ColumnNotGreaterThanOrEqual);
+        internal static CompositeFormat ColumnNotLessThan => CompositeFormat.Parse(Messages.ColumnNotLessThan);
+        internal static CompositeFormat ColumnNotLessThanOrEqual => CompositeFormat.Parse(Messages.ColumnNotLessThanOrEqual);
+        internal static CompositeFormat ComparisonNotApplicable => CompositeFormat.Parse(Messages.ComparisonNotApplicable);
+        internal static CompositeFormat ComparisonColumnNotFound => CompositeFormat.Parse(Messages.ComparisonColumnNotFound);
+        internal static CompositeFormat ComparisonColumnTypeMismatch => CompositeFormat.Parse(Messages.ComparisonColumnTypeMismatch);
+        internal static CompositeFormat ComparisonColumnNotComparable => CompositeFormat.Parse(Messages.ComparisonColumnNotComparable);
+        internal static CompositeFormat ComparisonColumnIsSelf => CompositeFormat.Parse(Messages.ComparisonColumnIsSelf);
     }
 }

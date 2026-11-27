@@ -22,6 +22,7 @@ internal sealed record ParameterAnalysis(
     bool HasLengthAttribute,
     bool HasSingleColumnCollectionAttribute,
     bool IsIgnored,
+    ImmutableArray<ColumnComparisonInfo> Comparisons,
     string? NullArgumentAttribute = null)
 {
     public bool IsCollection => Collection is not null;
@@ -52,7 +53,8 @@ internal sealed record ParameterAnalysis(
             HasCountRangeAttribute: false,
             HasLengthAttribute: false,
             HasSingleColumnCollectionAttribute: false,
-            IsIgnored: true);
+            IsIgnored: true,
+            Comparisons: ImmutableArray<ColumnComparisonInfo>.Empty);
     }
 }
 
@@ -100,4 +102,14 @@ internal enum RangeArgKind
 {
     Numeric,
     Typed,
+}
+
+internal sealed record ColumnComparisonInfo(ColumnComparisonKind Kind, string OtherParameterName);
+
+internal enum ColumnComparisonKind
+{
+    GreaterThan,
+    GreaterThanOrEqual,
+    LessThan,
+    LessThanOrEqual,
 }

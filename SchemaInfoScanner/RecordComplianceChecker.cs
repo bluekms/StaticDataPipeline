@@ -6,6 +6,7 @@ using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata;
+using SchemaInfoScanner.Schemata.AttributeCheckers;
 using SchemaInfoScanner.TypeCheckers;
 using Sdp.Attributes;
 
@@ -35,6 +36,7 @@ public static class RecordComplianceChecker
             }
 
             CheckKeyAttributeCount(recordSchema, logger);
+            CheckColumnComparisons(recordSchema, logger);
 
             foreach (var propertySchema in recordSchema.PropertySchemata)
             {
@@ -81,6 +83,15 @@ public static class RecordComplianceChecker
                 exceptionCount += 1;
             }
 
+            try
+            {
+                CheckColumnComparisons(recordSchema, logger);
+            }
+            catch (InvalidAttributeUsageException)
+            {
+                exceptionCount += 1;
+            }
+
             foreach (var recordParameter in recordSchema.PropertySchemata)
             {
                 try
@@ -110,6 +121,19 @@ public static class RecordComplianceChecker
             CultureInfo.CurrentCulture,
             Messages.Composite.StaticDataRecordMustHaveAtMostOneKey,
             recordSchema.RecordName.FullName);
+        LogException(logger, message, null);
+        throw new InvalidAttributeUsageException(message);
+    }
+
+    private static void CheckColumnComparisons(RecordSchema recordSchema, ILogger logger)
+    {
+        var defects = ColumnComparisonChecker.FindDeclarationDefects(recordSchema.PropertySchemata);
+        if (defects.Count == 0)
+        {
+            return;
+        }
+
+        var message = string.Join(Environment.NewLine, defects);
         LogException(logger, message, null);
         throw new InvalidAttributeUsageException(message);
     }

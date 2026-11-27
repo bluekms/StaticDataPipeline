@@ -1,0 +1,120 @@
+using System.Collections.Immutable;
+using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
+
+namespace Sdp.SourceGenerator.Generators;
+
+internal sealed class ColumnComparisonValidator(
+    INamedTypeSymbol symbol,
+    RecordDeclarationSyntax syntax,
+    ImmutableArray<ParameterAnalysis> parameters,
+    List<Diagnostic> diagnostics)
+{
+    private readonly HashSet<string> rejected = new();
+    private readonly HashSet<INamedTypeSymbol> visitedNestedRecords = new(SymbolEqualityComparer.Default);
+
+    public HashSet<string> Validate()
+    {
+        ValidateSiblings(parameters, pathPrefix: string.Empty);
+
+        return rejected;
+    }
+
+    private void ValidateSiblings(ImmutableArray<ParameterAnalysis> siblings, string pathPrefix)
+    {
+        foreach (var param in siblings)
+        {
+            if (param.IsIgnored)
+            {
+                continue;
+            }
+
+            var path = pathPrefix.Length == 0 ? param.Name : pathPrefix + "." + param.Name;
+
+            foreach (var comparison in param.Comparisons)
+            {
+                ValidateComparison(param, comparison, siblings, path);
+            }
+
+            ValidateNested(param.Nested, path);
+            ValidateNested(param.Collection?.ElementNested, path);
+            ValidateNested(param.Collection?.ValueNested, path);
+        }
+    }
+
+    private void ValidateNested(NestedRecordInfo? nested, string path)
+    {
+        if (nested is null)
+        {
+            return;
+        }
+
+        if (!visitedNestedRecords.Add(nested.Symbol))
+        {
+            return;
+        }
+
+        ValidateSiblings(nested.Parameters, path);
+    }
+
+    private void ValidateComparison(
+        ParameterAnalysis param,
+        ColumnComparisonInfo comparison,
+        ImmutableArray<ParameterAnalysis> siblings,
+        string path)
+    {
+        var attributeName = comparison.Kind.ToString();
+
+        var isApplicable = param.Collection is null && param.Nested is null && ColumnComparisonNames.IsComparableKind(param.Kind);
+        if (!isApplicable)
+        {
+            Report(SdpDiagnostics.AttributeNotApplicable, path, attributeName);
+
+            return;
+        }
+
+        if (comparison.OtherParameterName == param.Name)
+        {
+            Report(SdpDiagnostics.ComparisonColumnIsSelf, path, attributeName);
+
+            return;
+        }
+
+        var other = siblings.FirstOrDefault(x => x.Name == comparison.OtherParameterName);
+        if (other is null)
+        {
+            Report(SdpDiagnostics.ComparisonColumnNotFound, path, attributeName, comparison.OtherParameterName);
+
+            return;
+        }
+
+        if (other.IsIgnored || other.Collection is not null)
+        {
+            Report(SdpDiagnostics.ComparisonColumnNotComparable, path, attributeName, other.Name);
+
+            return;
+        }
+
+        var paramType = TypeClassifier.UnwrapNullable(param.Type);
+        var otherType = TypeClassifier.UnwrapNullable(other.Type);
+        if (!SymbolEqualityComparer.Default.Equals(paramType, otherType))
+        {
+            Report(
+                SdpDiagnostics.ComparisonColumnTypeMismatch,
+                path,
+                attributeName,
+                other.Name,
+                otherType.ToDisplayString(),
+                paramType.ToDisplayString());
+        }
+    }
+
+    private void Report(DiagnosticDescriptor descriptor, string path, params object[] arguments)
+    {
+        var messageArguments = new List<object> { symbol.ToDisplayString(), path };
+        messageArguments.AddRange(arguments);
+
+        diagnostics.Add(Diagnostic.Create(descriptor, syntax.Identifier.GetLocation(), messageArguments.ToArray()));
+        rejected.Add(path);
+    }
+}

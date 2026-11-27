@@ -29,7 +29,8 @@ internal static partial class CsvMapperEmitter
             return;
         }
 
-        sb.Append(indent).Append("    return new ").Append(typeFullName).AppendLine("(");
+        var hasComparisons = HasColumnComparisons(info.Parameters);
+        sb.Append(indent).Append(hasComparisons ? "    var __record = new " : "    return new ").Append(typeFullName).AppendLine("(");
 
         for (var i = 0; i < info.Parameters.Length; i++)
         {
@@ -47,6 +48,11 @@ internal static partial class CsvMapperEmitter
         }
 
         sb.Append(indent).AppendLine("    );");
+        if (hasComparisons)
+        {
+            EmitColumnComparisonChecks(sb, info.Parameters, indent, basePathVar: "basePath");
+        }
+
         sb.Append(indent).AppendLine("}");
     }
 

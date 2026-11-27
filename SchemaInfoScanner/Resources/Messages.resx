@@ -324,4 +324,31 @@
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
     <value>[{0}] on '{1}' must not have a null argument.</value>
   </data>
+  <data name="ColumnNotGreaterThan" xml:space="preserve">
+    <value>'{0}' ({1}, cell {2}) must be greater than '{3}' ({4}, cell {5}).</value>
+  </data>
+  <data name="ColumnNotGreaterThanOrEqual" xml:space="preserve">
+    <value>'{0}' ({1}, cell {2}) must be greater than or equal to '{3}' ({4}, cell {5}).</value>
+  </data>
+  <data name="ColumnNotLessThan" xml:space="preserve">
+    <value>'{0}' ({1}, cell {2}) must be less than '{3}' ({4}, cell {5}).</value>
+  </data>
+  <data name="ColumnNotLessThanOrEqual" xml:space="preserve">
+    <value>'{0}' ({1}, cell {2}) must be less than or equal to '{3}' ({4}, cell {5}).</value>
+  </data>
+  <data name="ComparisonNotApplicable" xml:space="preserve">
+    <value>[{0}] on '{1}' is not supported. It can be used on numeric, char, date and time columns only.</value>
+  </data>
+  <data name="ComparisonColumnNotFound" xml:space="preserve">
+    <value>[{0}] on '{1}' refers to '{2}', which is not a column of the same record.</value>
+  </data>
+  <data name="ComparisonColumnTypeMismatch" xml:space="preserve">
+    <value>[{0}] on '{1}' compares with '{2}', but their types differ.</value>
+  </data>
+  <data name="ComparisonColumnNotComparable" xml:space="preserve">
+    <value>[{0}] on '{1}' refers to '{2}', which is a collection or an [Ignore] column.</value>
+  </data>
+  <data name="ComparisonColumnIsSelf" xml:space="preserve">
+    <value>[{0}] on '{1}' refers to itself.</value>
+  </data>
 </root>

@@ -32,6 +32,10 @@ public class SdpAttributeNamesGuardTests(ITestOutputHelper testOutputHelper)
         Assert.Equal(nameof(ForeignKeyAttribute), SdpAttributeNames.ForeignKey);
         Assert.Equal(nameof(SwitchForeignKeyAttribute), SdpAttributeNames.SwitchForeignKey);
         Assert.Equal(nameof(IgnoreAttribute), SdpAttributeNames.Ignore);
+        Assert.Equal(nameof(GreaterThanAttribute), SdpAttributeNames.GreaterThan);
+        Assert.Equal(nameof(GreaterThanOrEqualAttribute), SdpAttributeNames.GreaterThanOrEqual);
+        Assert.Equal(nameof(LessThanAttribute), SdpAttributeNames.LessThan);
+        Assert.Equal(nameof(LessThanOrEqualAttribute), SdpAttributeNames.LessThanOrEqual);
 
         Assert.Equal(SdpAttributeNames.Namespace, typeof(SingleColumnCollectionAttribute).Namespace);
 

@@ -237,6 +237,26 @@ public static class CsvMapperHelper
         return new ArgumentException(message, nameof(value));
     }
 
+    public static Exception ColumnComparisonFailed(
+        string comparison,
+        string column,
+        string value,
+        string otherColumn,
+        string otherValue)
+    {
+        var format = comparison switch
+        {
+            "GreaterThan" => Messages.Composite.MappedNotGreaterThan,
+            "GreaterThanOrEqual" => Messages.Composite.MappedNotGreaterThanOrEqual,
+            "LessThan" => Messages.Composite.MappedNotLessThan,
+            "LessThanOrEqual" => Messages.Composite.MappedNotLessThanOrEqual,
+            _ => throw new ArgumentOutOfRangeException(nameof(comparison), comparison, null),
+        };
+        var message = string.Format(CultureInfo.CurrentCulture, format, column, value, otherColumn, otherValue);
+
+        return new ArgumentException(message);
+    }
+
     public static Exception CountOutOfRange(string name, int min, int max, int actualCount)
     {
         var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedCountOutOfRange, name, min, max, actualCount);
