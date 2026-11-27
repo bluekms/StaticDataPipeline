@@ -55,6 +55,7 @@ public class IntervalDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
     [Theory]
     [InlineData("[NullString(\"\")] int? Kind, int Start, int End")]
+    [InlineData("[NullString(\"-\")] string? Kind, int Start, int End")]
     [InlineData("[Length(2)] System.Collections.Immutable.ImmutableArray<int> Kind, int Start, int End")]
     public void Reports_SDP0030_when_GroupBy_is_nullable_or_collection(string parameters)
     {

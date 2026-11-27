@@ -119,6 +119,7 @@ public class IntervalExtractionTests(ITestOutputHelper testOutputHelper)
     [InlineData("[Interval(nameof(Start), nameof(End))]", "int Start, long End", "End")]
     [InlineData("[Interval(nameof(Start), nameof(End))]", "[NullString(\"\")] int? Start, int End", "Start")]
     [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "[NullString(\"\")] int? Kind, int Start, int End", "Kind")]
+    [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "[NullString(\"-\")] string? Kind, int Start, int End", "Kind")]
     [InlineData("[Interval(nameof(Start), nameof(End), EndInclusive = true, AllowGap = false)]", "decimal Start, decimal End", "EndInclusive")]
     public void InvalidDeclaration_IsRejectedLikeTheGenerator(string attribute, string parameters, string messagePart)
     {
