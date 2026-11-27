@@ -237,22 +237,30 @@ public static class CsvMapperHelper
         return new ArgumentException(message, nameof(value));
     }
 
-    public static Exception ColumnComparisonFailed(
-        string comparison,
-        string column,
-        string value,
-        string otherColumn,
-        string otherValue)
+    public static Exception NotGreaterThan(string column, string value, string otherColumn, string otherValue)
     {
-        var format = comparison switch
-        {
-            "GreaterThan" => Messages.Composite.MappedNotGreaterThan,
-            "GreaterThanOrEqual" => Messages.Composite.MappedNotGreaterThanOrEqual,
-            "LessThan" => Messages.Composite.MappedNotLessThan,
-            "LessThanOrEqual" => Messages.Composite.MappedNotLessThanOrEqual,
-            _ => throw new ArgumentOutOfRangeException(nameof(comparison), comparison, null),
-        };
-        var message = string.Format(CultureInfo.CurrentCulture, format, column, value, otherColumn, otherValue);
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNotGreaterThan, column, value, otherColumn, otherValue);
+
+        return new ArgumentException(message);
+    }
+
+    public static Exception NotGreaterThanOrEqual(string column, string value, string otherColumn, string otherValue)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNotGreaterThanOrEqual, column, value, otherColumn, otherValue);
+
+        return new ArgumentException(message);
+    }
+
+    public static Exception NotLessThan(string column, string value, string otherColumn, string otherValue)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNotLessThan, column, value, otherColumn, otherValue);
+
+        return new ArgumentException(message);
+    }
+
+    public static Exception NotLessThanOrEqual(string column, string value, string otherColumn, string otherValue)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNotLessThanOrEqual, column, value, otherColumn, otherValue);
 
         return new ArgumentException(message);
     }

@@ -30,9 +30,7 @@ internal static partial class CsvMapperEmitter
                     .Append(' ').Append(ColumnComparisonNames.ViolationOperator(comparison.Kind)).Append(' ')
                     .Append("__record.").Append(EmitHelper.EscapeIdentifier(other.Name)).AppendLine(")");
                 sb.Append(indent).AppendLine("    {");
-                sb.Append(indent).AppendLine("        throw global::Sdp.Csv.CsvMapperHelper.ColumnComparisonFailed(");
-                sb.Append(indent).Append("            ")
-                    .Append(SymbolDisplay.FormatLiteral(comparison.Kind.ToString(), quote: true)).AppendLine(",");
+                sb.Append(indent).Append("        throw global::Sdp.Csv.CsvMapperHelper.Not").Append(comparison.Kind.ToString()).AppendLine("(");
                 sb.Append(indent).Append("            ").Append(columnExpr).AppendLine(",");
                 sb.Append(indent).Append("            values[headers[").Append(columnExpr).AppendLine("]],");
                 sb.Append(indent).Append("            ").Append(otherColumnExpr).AppendLine(",");
@@ -43,16 +41,5 @@ internal static partial class CsvMapperEmitter
 
         sb.AppendLine();
         sb.Append(indent).AppendLine("    return __record;");
-    }
-
-    private static string ColumnKeyExpression(ParameterAnalysis param, string? basePathVar)
-    {
-        var keyLiteral = SymbolDisplay.FormatLiteral(param.ColumnName, quote: true);
-        if (basePathVar is null)
-        {
-            return keyLiteral;
-        }
-
-        return basePathVar + " + \".\" + " + keyLiteral;
     }
 }

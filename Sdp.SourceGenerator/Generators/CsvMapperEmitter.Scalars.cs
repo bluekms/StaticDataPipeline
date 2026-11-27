@@ -17,10 +17,7 @@ internal static partial class CsvMapperEmitter
             return "default!";
         }
 
-        var keyLiteral = SymbolDisplay.FormatLiteral(param.ColumnName, quote: true);
-        var keyExpr = basePathVar is null
-            ? keyLiteral
-            : $"{basePathVar} + \".\" + {keyLiteral}";
+        var keyExpr = ColumnKeyExpression(param, basePathVar);
         var valueExpr = $"values[headers[{keyExpr}]]";
 
         if (param.Collection is not null)
@@ -51,6 +48,17 @@ internal static partial class CsvMapperEmitter
         }
 
         return EmitScalarConversion(param, valueExpr, keyExpr, ownerToken);
+    }
+
+    private static string ColumnKeyExpression(ParameterAnalysis param, string? basePathVar)
+    {
+        var keyLiteral = SymbolDisplay.FormatLiteral(param.ColumnName, quote: true);
+        if (basePathVar is null)
+        {
+            return keyLiteral;
+        }
+
+        return basePathVar + " + \".\" + " + keyLiteral;
     }
 
     // 스칼라 셀 값 하나의 변환식. [NullString] nullable 은 같은 셀을 두 번 읽지 않도록 __MapNullable_ 헬퍼를 경유하고,
