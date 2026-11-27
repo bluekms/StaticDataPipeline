@@ -68,7 +68,7 @@ public abstract record PropertySchemaBase(
         return indices.Count;
     }
 
-    protected string ColumnName
+    public string ColumnName
     {
         get
         {

@@ -366,6 +366,9 @@ internal static class Messages
     internal static string ComparisonColumnIsSelf
         => ResourceManager.GetString("ComparisonColumnIsSelf", Culture)!;
 
+    internal static string ComparisonCellNotFound
+        => ResourceManager.GetString("ComparisonCellNotFound", Culture)!;
+
     internal static class Composite
     {
         internal static CompositeFormat AlreadyVisited => CompositeFormat.Parse(Messages.AlreadyVisited);
@@ -469,5 +472,6 @@ internal static class Messages
         internal static CompositeFormat ComparisonColumnTypeMismatch => CompositeFormat.Parse(Messages.ComparisonColumnTypeMismatch);
         internal static CompositeFormat ComparisonColumnNotComparable => CompositeFormat.Parse(Messages.ComparisonColumnNotComparable);
         internal static CompositeFormat ComparisonColumnIsSelf => CompositeFormat.Parse(Messages.ComparisonColumnIsSelf);
+        internal static CompositeFormat ComparisonCellNotFound => CompositeFormat.Parse(Messages.ComparisonCellNotFound);
     }
 }

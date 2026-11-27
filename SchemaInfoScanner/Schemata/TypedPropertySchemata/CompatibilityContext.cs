@@ -73,9 +73,11 @@ public sealed class CompatibilityContext
 
     public CellData Current => Cells[Position];
 
-    public bool TryGetParsedCell(string header, out ParsedCell? parsedCell)
+    public ParsedCell? FindParsedCell(string header)
     {
-        return parsedCellsByHeader.TryGetValue(header, out parsedCell);
+        parsedCellsByHeader.TryGetValue(header, out var parsedCell);
+
+        return parsedCell;
     }
 
     public string? PeekHeader(int offset = 0)
@@ -102,11 +104,20 @@ public sealed class CompatibilityContext
 
     public void Collect(object? key)
     {
+        RememberParsedCell(key);
+        CollectKeyComponent(key);
+    }
+
+    private void RememberParsedCell(object? value)
+    {
         if (lastConsumedCell?.Header is { } header)
         {
-            parsedCellsByHeader[header] = new ParsedCell(lastConsumedCell, key);
+            parsedCellsByHeader[header] = new ParsedCell(lastConsumedCell, value);
         }
+    }
 
+    private void CollectKeyComponent(object? key)
+    {
         if (collectMode is CollectMode.None)
         {
             return;

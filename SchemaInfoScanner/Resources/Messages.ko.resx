@@ -351,4 +351,7 @@
   <data name="ComparisonColumnIsSelf" xml:space="preserve">
     <value>'{1}'의 [{0}]이(가) 자기 자신을 가리킵니다.</value>
   </data>
+  <data name="ComparisonCellNotFound" xml:space="preserve">
+    <value>'{0}' 컬럼의 셀을 읽지 못해 [{1}]을(를) 검사할 수 없습니다.</value>
+  </data>
 </root>

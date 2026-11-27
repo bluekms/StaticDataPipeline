@@ -351,4 +351,7 @@
   <data name="ComparisonColumnIsSelf" xml:space="preserve">
     <value>[{0}] on '{1}' refers to itself.</value>
   </data>
+  <data name="ComparisonCellNotFound" xml:space="preserve">
+    <value>No cell was read for column '{0}', so [{1}] cannot be checked.</value>
+  </data>
 </root>

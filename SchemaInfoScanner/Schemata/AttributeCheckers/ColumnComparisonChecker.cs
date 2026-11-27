@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Text;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Resources;
@@ -7,7 +8,7 @@ using SchemaInfoScanner.Schemata.TypedPropertySchemata;
 using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes;
 using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes.NullableTypes;
 using SchemaInfoScanner.Schemata.TypedPropertySchemata.RecordTypes;
-using Sdp.Attributes;
+using SchemaInfoScanner.TypeCheckers;
 
 namespace SchemaInfoScanner.Schemata.AttributeCheckers;
 
@@ -21,55 +22,93 @@ public static class ColumnComparisonChecker
         LessThanOrEqual,
     }
 
-    private sealed record Comparison(Kind Kind, string OtherPropertyName);
+    private sealed record Comparison(PropertySchemaBase Member, Kind Kind, string? OtherPropertyName, PropertySchemaBase? Other);
+
+    // 행마다 불리므로 같은 멤버 목록의 비교 선언은 한 번만 푼다.
+    private static readonly ConditionalWeakTable<IReadOnlyList<PropertySchemaBase>, List<Comparison>> ComparisonsByMembers = new();
 
     public static void Check(IReadOnlyList<PropertySchemaBase> members, CompatibilityContext context)
     {
-        foreach (var member in members)
+        foreach (var comparison in ComparisonsOf(members))
         {
-            foreach (var comparison in FindComparisons(member))
+            if (comparison.Other is null)
             {
-                var other = members.FirstOrDefault(x => x.PropertyName.Name == comparison.OtherPropertyName);
-                if (other is null)
-                {
-                    continue;
-                }
-
-                CheckRow(member, other, comparison.Kind, context);
+                continue;
             }
+
+            CheckRow(comparison.Member, comparison.Other, comparison.Kind, context);
         }
     }
 
     public static List<string> FindDeclarationDefects(IReadOnlyList<PropertySchemaBase> members)
     {
         var defects = new List<string>();
-        AddDeclarationDefects(members, defects);
+        var visitedNestedRecords = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
+        AddDeclarationDefects(members, visitedNestedRecords, defects);
 
         return defects;
     }
 
-    private static void AddDeclarationDefects(IReadOnlyList<PropertySchemaBase> members, List<string> defects)
+    private static List<Comparison> ComparisonsOf(IReadOnlyList<PropertySchemaBase> members)
     {
+        return ComparisonsByMembers.GetValue(members, static x => ResolveComparisons(x));
+    }
+
+    private static List<Comparison> ResolveComparisons(IReadOnlyList<PropertySchemaBase> members)
+    {
+        var comparisons = new List<Comparison>();
+
         foreach (var member in members)
         {
-            foreach (var comparison in FindComparisons(member))
+            foreach (var attribute in member.AttributeList)
             {
-                var defect = FindDeclarationDefect(member, comparison, members);
-                if (defect is not null)
+                var isComparison = Enum.TryParse<Kind>(attribute.Name, out var kind);
+                if (!isComparison)
                 {
-                    defects.Add(defect);
+                    continue;
                 }
+
+                var otherPropertyName = attribute.Arguments.Count > 0 ? attribute.Arguments[0].Value as string : null;
+                var other = members.FirstOrDefault(x => x.PropertyName.Name == otherPropertyName);
+                comparisons.Add(new Comparison(member, kind, otherPropertyName, other));
+            }
+        }
+
+        return comparisons;
+    }
+
+    private static void AddDeclarationDefects(
+        IReadOnlyList<PropertySchemaBase> members,
+        HashSet<INamedTypeSymbol> visitedNestedRecords,
+        List<string> defects)
+    {
+        foreach (var comparison in ComparisonsOf(members))
+        {
+            var defect = FindDeclarationDefect(comparison);
+            if (defect is not null)
+            {
+                defects.Add(defect);
+            }
+        }
+
+        foreach (var member in members)
+        {
+            var nestedRecord = NestedRecordOf(member);
+            if (nestedRecord is null)
+            {
+                continue;
             }
 
-            var nestedMembers = NestedMembersOf(member);
-            if (nestedMembers is not null)
+            if (!visitedNestedRecords.Add(nestedRecord.NamedTypeSymbol))
             {
-                AddDeclarationDefects(nestedMembers, defects);
+                continue;
             }
+
+            AddDeclarationDefects(nestedRecord.MemberSchemata, visitedNestedRecords, defects);
         }
     }
 
-    private static IReadOnlyList<PropertySchemaBase>? NestedMembersOf(PropertySchemaBase member)
+    private static RecordPropertySchema? NestedRecordOf(PropertySchemaBase member)
     {
         var nested = member switch
         {
@@ -81,16 +120,19 @@ public static class ColumnComparisonChecker
             _ => null,
         };
 
-        return (nested as RecordPropertySchema)?.MemberSchemata;
+        return nested as RecordPropertySchema;
     }
 
-    private static string? FindDeclarationDefect(
-        PropertySchemaBase member,
-        Comparison comparison,
-        IReadOnlyList<PropertySchemaBase> members)
+    private static string? FindDeclarationDefect(Comparison comparison)
     {
+        var member = comparison.Member;
         var attributeName = comparison.Kind.ToString();
         var memberName = member.PropertyName.FullName;
+
+        if (comparison.OtherPropertyName is null)
+        {
+            return Format(Messages.Composite.AttributeArgumentMustNotBeNull, attributeName, memberName);
+        }
 
         if (!IsComparable(member))
         {
@@ -102,13 +144,13 @@ public static class ColumnComparisonChecker
             return Format(Messages.Composite.ComparisonColumnIsSelf, attributeName, memberName);
         }
 
-        var other = members.FirstOrDefault(x => x.PropertyName.Name == comparison.OtherPropertyName);
+        var other = comparison.Other;
         if (other is null)
         {
             return Format(Messages.Composite.ComparisonColumnNotFound, attributeName, memberName, comparison.OtherPropertyName);
         }
 
-        if (IsCollection(other))
+        if (CollectionTypeChecker.IsSupportedCollectionType(other.NamedTypeSymbol))
         {
             return Format(Messages.Composite.ComparisonColumnNotComparable, attributeName, memberName, other.PropertyName.Name);
         }
@@ -129,17 +171,18 @@ public static class ColumnComparisonChecker
         Kind kind,
         CompatibilityContext context)
     {
-        var header = context.PathPrefix + ColumnNameOf(member);
-        var otherHeader = context.PathPrefix + ColumnNameOf(other);
+        var header = context.PathPrefix + member.ColumnName;
+        var otherHeader = context.PathPrefix + other.ColumnName;
+        var parsed = FindParsedCell(context, header, kind);
+        var otherParsed = FindParsedCell(context, otherHeader, kind);
 
-        var hasValue = context.TryGetParsedCell(header, out var parsed);
-        var hasOtherValue = context.TryGetParsedCell(otherHeader, out var otherParsed);
-        if (!hasValue || !hasOtherValue)
+        if (parsed.Value is null || otherParsed.Value is null)
         {
             return;
         }
 
-        if (parsed!.Value is null || otherParsed!.Value is null)
+        // 로드가 쓰는 C# 비교 연산자는 NaN 이 끼면 항상 false 라 위반으로 보지 않는다.
+        if (IsNaN(parsed.Value) || IsNaN(otherParsed.Value))
         {
             return;
         }
@@ -166,8 +209,7 @@ public static class ColumnComparisonChecker
             _ => Messages.Composite.ColumnNotLessThanOrEqual,
         };
 
-        throw new InvalidOperationException(string.Format(
-            CultureInfo.CurrentCulture,
+        throw new InvalidOperationException(Format(
             format,
             header,
             parsed.Cell.Value,
@@ -177,34 +219,25 @@ public static class ColumnComparisonChecker
             otherParsed.Cell.Address));
     }
 
-    private static List<Comparison> FindComparisons(PropertySchemaBase member)
+    private static CompatibilityContext.ParsedCell FindParsedCell(CompatibilityContext context, string header, Kind kind)
     {
-        var comparisons = new List<Comparison>();
-
-        foreach (var attribute in member.AttributeList)
+        var parsed = context.FindParsedCell(header);
+        if (parsed is null)
         {
-            var isComparison = Enum.TryParse<Kind>(attribute.Name, out var kind);
-            if (!isComparison)
-            {
-                continue;
-            }
-
-            if (attribute.Arguments.Count == 0 || attribute.Arguments[0].Value is not string otherPropertyName)
-            {
-                continue;
-            }
-
-            comparisons.Add(new Comparison(kind, otherPropertyName));
+            throw new InvalidOperationException(Format(Messages.Composite.ComparisonCellNotFound, header, kind.ToString()));
         }
 
-        return comparisons;
+        return parsed;
     }
 
-    private static string ColumnNameOf(PropertySchemaBase member)
+    private static bool IsNaN(object value)
     {
-        var hasColumnName = member.TryGetAttributeValue<ColumnNameAttribute, string>(out var columnName);
-
-        return hasColumnName ? columnName! : member.PropertyName.Name;
+        return value switch
+        {
+            float single => float.IsNaN(single),
+            double number => double.IsNaN(number),
+            _ => false,
+        };
     }
 
     private static bool IsComparable(PropertySchemaBase member)
@@ -227,21 +260,6 @@ public static class ColumnComparisonChecker
             or DateOnlyPropertySchema or NullableDateOnlyPropertySchema
             or TimeOnlyPropertySchema or NullableTimeOnlyPropertySchema
             or TimeSpanPropertySchema or NullableTimeSpanPropertySchema;
-    }
-
-    private static bool IsCollection(PropertySchemaBase member)
-    {
-        var schemaNamespace = member.GetType().Namespace ?? string.Empty;
-        if (schemaNamespace.Contains(".CollectionTypes", StringComparison.Ordinal))
-        {
-            return true;
-        }
-
-        return member
-            is RecordArrayPropertySchema
-            or RecordSetPropertySchema
-            or PrimitiveKeyRecordValueMapSchema
-            or RecordKeyRecordValueMapSchema;
     }
 
     private static ITypeSymbol UnwrapNullable(INamedTypeSymbol type)
