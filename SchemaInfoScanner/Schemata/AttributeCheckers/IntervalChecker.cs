@@ -181,7 +181,7 @@ public static class IntervalChecker
             return false;
         }
 
-        return !groupBy.IsNullable();
+        return !groupBy.IsNullable() && !groupBy.PropertyName.IsNullableTypeSyntax;
     }
 
     private static bool IsInteger(PropertySchemaBase member)
@@ -251,7 +251,7 @@ public static class IntervalChecker
         {
             foreach (var row in rows)
             {
-                if (row.End.Value is not null && Compare(row.Start.Value, row.End.Value) > 0)
+                if (IsOrdered(row.Start, row.End) && Compare(row.Start.Value, row.End.Value) > 0)
                 {
                     throw Error(Messages.Composite.IntervalStartAfterEnd, startHeader, row.Start, endHeader, row.End);
                 }
@@ -275,6 +275,11 @@ public static class IntervalChecker
                         next.Start.Cell.Address));
                 }
 
+                if (!IsOrdered(previous.End, next.Start))
+                {
+                    continue;
+                }
+
                 var order = Compare(next.Start.Value, previous.End.Value);
                 var isOverlapping = endInclusive ? order <= 0 : order < 0;
                 if (isOverlapping)
@@ -282,7 +287,7 @@ public static class IntervalChecker
                     throw Error(Messages.Composite.IntervalOverlap, endHeader, previous.End, startHeader, next.Start);
                 }
 
-                if (!allowGap && HasGap(previous.End.Value, next.Start.Value!, order))
+                if (!allowGap && HasGap(previous.End.Value!, next.Start.Value!, order))
                 {
                     throw Error(Messages.Composite.IntervalGap, endHeader, previous.End, startHeader, next.Start);
                 }
@@ -322,6 +327,17 @@ public static class IntervalChecker
             }
 
             return Compare(a.End.Value, b.End.Value);
+        }
+
+        // 로드가 쓰는 C# 비교 연산자는 null 이나 NaN 이 끼면 항상 false 라 위반으로 보지 않는다.
+        private static bool IsOrdered(CompatibilityContext.ParsedCell a, CompatibilityContext.ParsedCell b)
+        {
+            if (a.Value is null || b.Value is null)
+            {
+                return false;
+            }
+
+            return !ColumnComparisonChecker.IsNaN(a.Value) && !ColumnComparisonChecker.IsNaN(b.Value);
         }
 
         private static int Compare(object? a, object? b)

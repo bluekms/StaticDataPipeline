@@ -36,7 +36,7 @@ public static class RecordComplianceChecker
             }
 
             CheckKeyAttributeCount(recordSchema, logger);
-            CheckColumnComparisons(recordSchema, logger);
+            CheckColumnRelationDeclarations(recordSchema, logger);
             WarnColumnComparisons(recordSchema, logger);
 
             foreach (var propertySchema in recordSchema.PropertySchemata)
@@ -86,7 +86,7 @@ public static class RecordComplianceChecker
 
             try
             {
-                CheckColumnComparisons(recordSchema, logger);
+                CheckColumnRelationDeclarations(recordSchema, logger);
             }
             catch (InvalidAttributeUsageException)
             {
@@ -126,7 +126,7 @@ public static class RecordComplianceChecker
         throw new InvalidAttributeUsageException(message);
     }
 
-    private static void CheckColumnComparisons(RecordSchema recordSchema, ILogger logger)
+    private static void CheckColumnRelationDeclarations(RecordSchema recordSchema, ILogger logger)
     {
         var defects = ColumnComparisonChecker.FindDeclarationDefects(recordSchema.PropertySchemata);
         defects.AddRange(IntervalChecker.FindDeclarationDefects(recordSchema));

@@ -322,7 +322,7 @@ public static class ColumnComparisonChecker
         return parsed;
     }
 
-    private static bool IsNaN(object value)
+    internal static bool IsNaN(object? value)
     {
         return value switch
         {
