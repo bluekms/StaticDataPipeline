@@ -125,7 +125,7 @@ internal static partial class CsvMapperEmitter
         if (!interval.AllowGap)
         {
             var gapCondition = interval.EndInclusive
-                ? nextStart + " - " + previousEnd + " != 1"
+                ? nextStart + " != " + previousEnd + " + 1"
                 : nextStart + " > " + previousEnd;
 
             sb.AppendLine();
