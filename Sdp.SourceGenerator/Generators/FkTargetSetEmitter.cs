@@ -25,42 +25,28 @@ internal static class FkTargetSetEmitter
 
                 var setVariable = targetSets.Add(branch, propertyTypeFullyQualifiedName);
 
-                if (branch.TableSetMember == tableSetMember)
-                {
-                    EmitSelfReferenceFkTargetSet(sb, branch, propertyTypeFullyQualifiedName, setVariable, indent);
-                    continue;
-                }
-
-                var targetMemberAccess = EmitHelper.EscapeIdentifier(branch.TableSetMember);
-                sb.Append(indent).Append("global::System.Collections.Generic.HashSet<").Append(propertyTypeFullyQualifiedName)
-                    .Append(">? ").Append(setVariable).AppendLine(" = null;");
-                sb.Append(indent).Append("if (tableSet.").Append(targetMemberAccess).AppendLine(" is not null)");
-                sb.Append(indent).AppendLine("{");
-                sb.Append(indent).Append("    ").Append(setVariable)
-                    .Append(" = new global::System.Collections.Generic.HashSet<").Append(propertyTypeFullyQualifiedName).AppendLine(">();");
-                sb.Append(indent).Append("    foreach (var __t in tableSet.").Append(targetMemberAccess).AppendLine(".Records)");
-                sb.Append(indent).AppendLine("    {");
-                sb.Append(indent).Append("        ").Append(setVariable).Append(".Add(")
-                    .Append(BuildTargetValueAccess(branch)).AppendLine(");");
-                sb.Append(indent).AppendLine("    }");
-                sb.Append(indent).AppendLine("}");
-                sb.AppendLine();
+                var isSelfReference = branch.TableSetMember == tableSetMember;
+                var targetRecords = isSelfReference
+                    ? "__records"
+                    : "tableSet." + EmitHelper.EscapeIdentifier(branch.TableSetMember) + ".Records";
+                EmitFkTargetSet(sb, branch, propertyTypeFullyQualifiedName, setVariable, targetRecords, indent);
             }
         }
 
         return targetSets;
     }
 
-    private static void EmitSelfReferenceFkTargetSet(
+    private static void EmitFkTargetSet(
         StringBuilder sb,
         FkBranch branch,
         string propertyTypeFullyQualifiedName,
         string setVariable,
+        string targetRecords,
         string indent)
     {
         sb.Append(indent).Append("var ").Append(setVariable)
             .Append(" = new global::System.Collections.Generic.HashSet<").Append(propertyTypeFullyQualifiedName).AppendLine(">();");
-        sb.Append(indent).AppendLine("foreach (var __t in __records)");
+        sb.Append(indent).Append("foreach (var __t in ").Append(targetRecords).AppendLine(")");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    ").Append(setVariable).Append(".Add(")
             .Append(BuildTargetValueAccess(branch)).AppendLine(");");

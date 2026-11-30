@@ -80,7 +80,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -107,7 +107,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -134,7 +134,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -161,7 +161,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -191,7 +191,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -218,7 +218,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -249,7 +249,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -276,7 +276,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -307,7 +307,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -336,7 +336,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -366,7 +366,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -399,7 +399,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -427,7 +427,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -457,7 +457,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -486,7 +486,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+                public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
             }
             """;
 
@@ -540,10 +540,10 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
                 public sealed partial record TableSet(
-                    TargetTable? Target,
-                    ItemTable? Item,
-                    CurrencyTable? Currency,
-                    ConsumerTable? Consumer);
+                    TargetTable Target,
+                    ItemTable Item,
+                    CurrencyTable Currency,
+                    ConsumerTable Consumer);
             }
             """;
 
@@ -743,10 +743,10 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
                 public sealed partial record TableSet(
-                    TargetTable? Target,
-                    ItemTable? Item,
-                    Season1ItemTable? Season1Item,
-                    ConsumerTable? Consumer);
+                    TargetTable Target,
+                    ItemTable Item,
+                    Season1ItemTable Season1Item,
+                    ConsumerTable Consumer);
             }
             """;
 

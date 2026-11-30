@@ -20,7 +20,6 @@ internal static class ForeignKeyValidationEmitter
         {
             var memberAccess = EmitHelper.EscapeIdentifier(recordFkInfo.TableSetMember);
             sb.AppendLine();
-            sb.Append(indent).Append("    if (tableSet.").Append(memberAccess).AppendLine(" is not null)");
             sb.Append(indent).AppendLine("    {");
             sb.Append(indent).Append("        var __records = tableSet.").Append(memberAccess).AppendLine(".Records;");
 
@@ -28,21 +27,6 @@ internal static class ForeignKeyValidationEmitter
             CollectFkParameters(recordFkInfo.Scope, fkParameters);
 
             var targetSets = FkTargetSetEmitter.Emit(sb, recordFkInfo.TableSetMember, fkParameters, indent + "        ");
-
-            foreach (var fkParameter in fkParameters)
-            {
-                // 읽지 않는 지역 변수는 생성 코드에 CS0219 를 내므로, 쓰는 분기가 있을 때만 선언한다.
-                if (fkParameter.ForeignKey is not null)
-                {
-                    sb.Append(indent).Append("        var __fkMissingReported").Append(fkParameter.Index).AppendLine(" = false;");
-                }
-
-                foreach (var switchTargetMember in FkSwitchCondition.TargetMembers(fkParameter))
-                {
-                    var switchMissingReported = FkSwitchCondition.MissingReportedVariable(fkParameter, switchTargetMember);
-                    sb.Append(indent).Append("        var ").Append(switchMissingReported).AppendLine(" = false;");
-                }
-            }
 
             foreach (var fkParameter in fkParameters)
             {

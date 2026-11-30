@@ -71,11 +71,11 @@ public partial class SwitchForeignKeyNonKeyValidationTests(ITestOutputHelper tes
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            StaffTable? Staff,
-            EngineerTable? Engineer,
-            DesignerTable? Designer);
+            StaffTable Staff,
+            EngineerTable Engineer,
+            DesignerTable Designer);
 
-        public StaffTable StaffTable => Current.Staff!;
+        public StaffTable StaffTable => Current.Staff;
     }
 
     [Fact]

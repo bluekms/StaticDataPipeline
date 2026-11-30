@@ -98,11 +98,11 @@ public class UnityCompatibilityTests(ITestOutputHelper testOutputHelper)
                     }
 
                     public sealed partial record TableSet(
-                        EventTable? Events,
-                        ItemTable? Items,
-                        PeriodTable? Periods,
-                        BandTable? Bands,
-                        ExpTable? Exp);
+                        EventTable Events,
+                        ItemTable Items,
+                        PeriodTable Periods,
+                        BandTable Bands,
+                        ExpTable Exp);
 
                     public sealed partial record ViewSet(EventView Event);
                 }

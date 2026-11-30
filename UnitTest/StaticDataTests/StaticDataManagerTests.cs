@@ -19,7 +19,7 @@ public partial class StaticDataManagerTests(ITestOutputHelper testOutputHelper)
     private sealed partial class FakeManager(ILogger logger)
         : StaticDataManager<FakeManager.TableSet>(logger)
     {
-        public sealed partial record TableSet(FakeTable? Items);
+        public sealed partial record TableSet(FakeTable Items);
     }
 
     private sealed partial class BlockingFakeStaticData(

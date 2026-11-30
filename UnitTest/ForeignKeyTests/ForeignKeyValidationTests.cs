@@ -117,13 +117,13 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            SchoolTable? School,
-            TeacherTable? Teacher,
-            StudentTable? Student);
+            SchoolTable School,
+            TeacherTable Teacher,
+            StudentTable Student);
 
-        public SchoolTable SchoolTable => Current.School!;
-        public TeacherTable TeacherTable => Current.Teacher!;
-        public StudentTable StudentTable => Current.Student!;
+        public SchoolTable SchoolTable => Current.School;
+        public TeacherTable TeacherTable => Current.Teacher;
+        public StudentTable StudentTable => Current.Student;
     }
 
     [Fact]

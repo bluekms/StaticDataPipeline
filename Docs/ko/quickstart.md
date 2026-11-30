@@ -137,14 +137,14 @@ public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
     : StaticDataManager<GameStaticData.TableSet>(logger)
 {
     public sealed partial record TableSet(
-        ItemTable? ItemTable,
-        HeroTable? HeroTable,
-        QuestTable? QuestTable);
+        ItemTable ItemTable,
+        HeroTable HeroTable,
+        QuestTable QuestTable);
 }
 ```
 
-- TableSet 의 각 테이블을 nullable 로 선언할지는 선택입니다. nullable 로 선언한 테이블은 로드 옵션 `disabledTables` 로 건너뛸 수 있고, non-nullable 로 선언한 테이블을 `disabledTables` 로 끄면 로드가 실패합니다 ([3.5](./03-usage/05-static-data-manager.md)).
-- **외부 노출은 `Current` 한 곳만 한다.** 호출부에서는 `staticData.Current` 로 한 번 받아 두고 그 안에서 각 테이블을 꺼내 씁니다. StaticDataManager 에서 `ItemTable => Current.ItemTable!` 처럼 테이블을 풀어 두지 않는 이유는, 같은 작업 안에서 두 번의 `Current.X` 가 서로 다른 스냅샷을 보게 될 수 있기 때문입니다. 한 번에 받아 두면 그 스냅샷이 작업 끝까지 고정됩니다.
+- TableSet 의 테이블은 모두 non-nullable 로 선언합니다. 적은 테이블은 항상 전부 로드되며, nullable 로 선언하면 빌드 시 `SDP0231` 오류가 납니다 ([3.5](./03-usage/05-static-data-manager.md)).
+- **외부 노출은 `Current` 한 곳만 한다.** 호출부에서는 `staticData.Current` 로 한 번 받아 두고 그 안에서 각 테이블을 꺼내 씁니다. StaticDataManager 에서 `ItemTable => Current.ItemTable` 처럼 테이블을 풀어 두지 않는 이유는, 같은 작업 안에서 두 번의 `Current.X` 가 서로 다른 스냅샷을 보게 될 수 있기 때문입니다. 한 번에 받아 두면 그 스냅샷이 작업 끝까지 고정됩니다.
 
 </br></br></br>
 
@@ -242,7 +242,7 @@ var staticData = new GameStaticData(logger);
 await staticData.LoadAsync("./csv");
 
 var tables = staticData.Current;
-var sword = tables.ItemTable!.Get(2);
+var sword = tables.ItemTable.Get(2);
 Console.WriteLine($"{sword.Name}: {sword.Price}");
 ```
 
@@ -251,7 +251,7 @@ Console.WriteLine($"{sword.Name}: {sword.Price}");
 ```csharp
 // LoadAsync 가 백그라운드에서 실행될 수 있는 환경이라면 Current 를 변수에 받아 두고 사용한다
 var tables = staticData.Current;
-foreach (var quest in tables.QuestTable!.Records)
+foreach (var quest in tables.QuestTable.Records)
 {
     Console.WriteLine($"{quest.Id} {quest.Title}");
 }
@@ -263,7 +263,7 @@ foreach (var quest in tables.QuestTable!.Records)
 
 - [ ] `dotnet build` 가 `SDPxxxx` 오류 없이 통과한다 (4단계)
 - [ ] `ExcelColumnExtractor` 가 종료 코드 0 으로 끝나고 `./csv` 에 CSV 세 개가 있다 (6단계)
-- [ ] `LoadAsync` 가 예외 없이 끝나고 `tables.ItemTable!.Get(2)` 가 `Sword` 를 돌려준다 (7단계)
+- [ ] `LoadAsync` 가 예외 없이 끝나고 `tables.ItemTable.Get(2)` 가 `Sword` 를 돌려준다 (7단계)
 
 세 가지가 모두 통과하면 Sdp 의 골격이 완성된 것입니다. 시트가 늘어나면 Record 하나, Table 하나, TableSet 파라미터 하나를 추가하고 같은 흐름을 반복합니다.
 

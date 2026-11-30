@@ -85,10 +85,10 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            SeasonRewardTable? SeasonReward,
-            ShiftRewardTable? ShiftReward,
-            Season1ItemTable? Season1Item,
-            ItemTable? Item);
+            SeasonRewardTable SeasonReward,
+            ShiftRewardTable ShiftReward,
+            Season1ItemTable Season1Item,
+            ItemTable Item);
     }
 
     [Fact]

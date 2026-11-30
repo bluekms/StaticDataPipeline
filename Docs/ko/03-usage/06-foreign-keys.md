@@ -66,11 +66,10 @@ ForeignKey 검증은 두 단계로 나뉩니다.
 
    위 검사는 테이블 Record 의 파라미터뿐 아니라 그 안에 중첩된 record 의 파라미터에도 똑같이 적용된다 ([중첩 record 안의 외래 키](#nested-foreign-keys)).
 2. **로드 시점 — `LoadAsync` 가 실제 값을 확인**
-   - 대상 테이블이 `disabledTables` 로 빠지지 않았는가? (검사할 값이 있는데 대상이 하나도 로드되지 않았으면 `FkTargetNotFound`, 파라미터당 한 번만 보고. `[SwitchForeignKey]` 는 조건에 맞은 분기의 대상이 빠졌으면 대상 테이블마다 한 번 보고)
    - 실제 CSV 값이 대상 테이블의 해당 컬럼 값 집합 안에 있는가? (`FkValueNotFound`)
    - `[SwitchForeignKey]` 의 조건 컬럼 값이 분기 조건 중 하나에 매칭되는가? (`SwitchFkConditionValueNotMatched`)
 
-로드 시점 검사가 생략되는 경우가 있습니다. 참조 컬럼을 가진 테이블 자체가 `disabledTables` 로 빠지면 그 테이블의 FK 검사는 전부 생략되고, nullable 참조 컬럼이 `null` 인 행은 검사하지 않습니다. 대상 테이블이 빠진 경우에는 검사할 값이 하나라도 있으면 `FkTargetNotFound` 를 파라미터당 한 번 보고합니다. `[SwitchForeignKey]` 는 조건에 맞은 분기의 대상만 보므로, 그 대상이 빠졌으면 다른 대상이 로드되어 있어도 `FkTargetNotFound` 를 대상 테이블마다 한 번 보고합니다. 참조할 값이 하나도 없으면 (행이 없거나 전부 `null`) 대상이 빠져 있어도 통과합니다.
+nullable 참조 컬럼이 `null` 인 행은 검사하지 않습니다. 참조할 값이 하나도 없으면 (행이 없거나 전부 `null`) 검사할 것이 없어 통과합니다.
 
 빌드 시점 진단은 모두 오류라 그 자리에서 빌드가 멈춥니다. 로드 시점 실패는 모든 테이블의 실패를 모아 `AggregateException(Messages.FkValidationFailed, ...)` 로 한 번에 던집니다.
 
@@ -229,9 +228,9 @@ public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
     : StaticDataManager<GameStaticData.TableSet>(logger)
 {
     public sealed partial record TableSet(
-        ItemTable? ItemTable,
-        CurrencyTable? CurrencyTable,
-        RewardTable? RewardTable);
+        ItemTable ItemTable,
+        CurrencyTable CurrencyTable,
+        RewardTable RewardTable);
 }
 ```
 
@@ -297,8 +296,6 @@ AggregateException: FK 검증에 실패했습니다.
 |`FrozenSet<record>`|`FrozenSet<Objective> Objectives`|`MonsterRecord[Id=1001].Objectives.TargetId(9999)` — 집합은 순서가 없어 번호를 적지 않는다|
 |Map 의 Value record|`FrozenDictionary<int, LootSlot> Lootbox`|`MonsterRecord[Id=1001].Lootbox[Slot=5].ItemId(9999)` — Value record 의 `[Key]` 파라미터 이름과 값|
 
-대상 테이블이 `disabledTables` 로 빠졌을 때의 `FkTargetNotFound` 는 원소를 가리키지 않으므로 `MonsterRecord.Drops.ItemId` 처럼 번호 없이 파라미터당 한 번 보고합니다. `[SwitchForeignKey]` 는 조건에 맞은 분기의 대상 테이블만 적고, 대상 테이블마다 한 번 보고합니다.
-
 지켜야 할 규칙은 두 가지입니다.
 
 - **`[SwitchForeignKey]` 의 조건 컬럼은 그 Attribute 가 붙은 record 안에 있어야 합니다.** 중첩 record `Drop` 안에 붙였다면 조건 컬럼도 `Drop` 의 파라미터여야 하고, 바깥 `MonsterRecord` 의 컬럼은 가리킬 수 없습니다 (`SDP0209`).
@@ -322,7 +319,6 @@ nullable 중첩 record (`Drop?`) 는 Sdp 가 지원하지 않는 선언이라 �
 - `[SwitchForeignKey(conditionColumn, conditionValue, tableSet, column)]` — 분기 대상. 같은 파라미터에 여러 번 붙여 분기 표를 만든다.
 - 두 Attribute 모두 중첩 record 의 파라미터에도 붙일 수 있고, 어긋난 자리는 `Drops[2].ItemId` 같은 경로로 보고된다. `[SwitchForeignKey]` 의 조건 컬럼은 같은 record 안에서만 찾는다.
 - 선언의 구조 (타겟 테이블·컬럼 존재, 타입 일치 — nullable 은 참조 컬럼 쪽에만 허용되고 컬렉션 참조는 원소 타입 기준, 조건 중복) 는 빌드 시점 진단으로, 실제 참조 값은 `LoadAsync` 에서 검증되며 (컬렉션 참조는 원소마다), 로드 시점 실패는 `AggregateException` 으로 한 번에 통보된다.
-- `disabledTables` 로 대상 테이블을 건너뛰면 그 테이블을 참조하는 값은 검증할 수 없으므로, 그 테이블을 가리키는 값이 하나라도 있으면 `FkTargetNotFound` 로 실패한다 (참조 값이 없으면 통과하고, 참조하는 쪽 테이블도 함께 빠지면 검사 자체가 생략된다) — 독립된 그룹만 disable 하는 것이 안전하다.
 
 `[ForeignKey]` 와 `[SwitchForeignKey]` 자체의 Attribute 명세 (오사용 진단 등) 는 [5.2 Attribute 카탈로그](../05-advanced/02-attributes.md) 에 정리되어 있습니다.
 

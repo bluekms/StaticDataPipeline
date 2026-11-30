@@ -63,17 +63,8 @@ internal static class TableSetLoaderEmitter
         sb.Append(indent).Append("internal static async global::System.Threading.Tasks.Task<")
             .Append(tableSetFullyQualifiedName).AppendLine("> LoadAsync(");
         sb.Append(indent).AppendLine("    string csvDir,");
-        sb.Append(indent).AppendLine("    global::System.Collections.Generic.List<string>? disabledTables,");
         sb.Append(indent).AppendLine("    global::Microsoft.Extensions.Logging.ILogger logger)");
         sb.Append(indent).AppendLine("{");
-
-        var tableNameLiterals = analysis.Tables
-            .Select(static x => SymbolDisplay.FormatLiteral(x.ParameterName, quote: true));
-        var tableNameList = string.Join(", ", tableNameLiterals);
-        sb.Append(indent).AppendLine("    global::Sdp.Manager.TableSetLoaderHelper.ThrowIfUnknownDisabledTables(");
-        sb.Append(indent).AppendLine("        disabledTables,");
-        sb.Append(indent).Append("        new string[] { ").Append(tableNameList).AppendLine(" });");
-        sb.AppendLine();
 
         for (var i = 0; i < analysis.Tables.Length; i++)
         {
@@ -81,9 +72,9 @@ internal static class TableSetLoaderEmitter
             var fullyQualifiedName = table.TableSymbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
             var nameLiteral = SymbolDisplay.FormatLiteral(table.ParameterName, quote: true);
             sb.Append(indent).Append("    var __t").Append(i)
-                .Append(" = global::Sdp.Manager.TableSetLoaderHelper.LoadTableOrSkipAsync<")
+                .Append(" = global::Sdp.Manager.TableSetLoaderHelper.LoadTableAsync<")
                 .Append(fullyQualifiedName).Append(">(csvDir, ")
-                .Append(nameLiteral).Append(", disabledTables, ")
+                .Append(nameLiteral).Append(", ")
                 .Append(fullyQualifiedName).AppendLine(".LoadAsync, logger);");
         }
 
@@ -128,12 +119,6 @@ internal static class TableSetLoaderEmitter
             }
 
             sb.Append(indent).Append("    else if (__t").Append(i).Append(".IsCanceled) __errors.Add(new global::System.Threading.Tasks.TaskCanceledException(__t").Append(i).AppendLine("));");
-            if (!analysis.Tables[i].IsNullable)
-            {
-                sb.Append(indent).Append("    else if (__t").Append(i)
-                    .Append(".Result is null) __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.NonNullableTableDisabledError(")
-                    .Append(SymbolDisplay.FormatLiteral(analysis.Tables[i].ParameterName, quote: true)).AppendLine("));");
-            }
         }
 
         sb.Append(indent).AppendLine("    if (__errors.Count > 0)");
@@ -149,7 +134,7 @@ internal static class TableSetLoaderEmitter
                 sb.Append(", ");
             }
 
-            sb.Append("__t").Append(i).Append(".Result!");
+            sb.Append("__t").Append(i).Append(".Result");
         }
 
         sb.AppendLine(");");

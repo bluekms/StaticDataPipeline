@@ -5,21 +5,6 @@ namespace Sdp.SourceGenerator.Generators;
 
 internal static class FkSwitchCondition
 {
-    public static List<string> TargetMembers(FkParameter fkParameter)
-    {
-        return fkParameter.SwitchBranches
-            .Select(static branch => branch.TableSetMember)
-            .Distinct()
-            .ToList();
-    }
-
-    public static string MissingReportedVariable(FkParameter fkParameter, string tableSetMember)
-    {
-        var targetIndex = TargetMembers(fkParameter).IndexOf(tableSetMember);
-        return "__fkMissingReported" + fkParameter.Index.ToString(CultureInfo.InvariantCulture)
-            + "_" + targetIndex.ToString(CultureInfo.InvariantCulture);
-    }
-
     public static void EmitRuntimeParsedConditions(
         StringBuilder sb,
         FkParameter fkParameter,

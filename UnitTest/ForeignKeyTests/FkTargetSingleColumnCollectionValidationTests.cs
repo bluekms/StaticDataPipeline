@@ -64,20 +64,20 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
         : StaticDataManager<FkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            TagBundleTable? TagBundle,
-            FkConsumerTable? FkConsumer);
+            TagBundleTable TagBundle,
+            FkConsumerTable FkConsumer);
 
-        public FkConsumerTable FkConsumerTable => Current.FkConsumer!;
+        public FkConsumerTable FkConsumerTable => Current.FkConsumer;
     }
 
     private sealed partial class SwitchFkStaticData(ILogger logger)
         : StaticDataManager<SwitchFkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            TagBundleTable? TagBundle,
-            SwitchFkConsumerTable? SwitchFkConsumer);
+            TagBundleTable TagBundle,
+            SwitchFkConsumerTable SwitchFkConsumer);
 
-        public SwitchFkConsumerTable SwitchFkConsumerTable => Current.SwitchFkConsumer!;
+        public SwitchFkConsumerTable SwitchFkConsumerTable => Current.SwitchFkConsumer;
     }
 
     // FK target 이 [SingleColumnCollection] 인 구조의 거부는 SG 컴파일타임 진단(SDP0207)으로 검증된다.

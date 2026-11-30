@@ -65,6 +65,7 @@ SDP0227 | Sdp.SourceGenerator | Error | SwitchForeignKey condition column must b
 SDP0228 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value cannot be parsed as the condition column type
 SDP0229 | Sdp.SourceGenerator | Error | ForeignKey cannot be applied inside a type branding record
 SDP0230 | Sdp.SourceGenerator | Error | ForeignKey cannot be applied to an ignored parameter
+SDP0231 | Sdp.SourceGenerator | Error | TableSet member must be non-nullable
 SDP0301 | Sdp.SourceGenerator | Error | ViewSet record must be partial
 SDP0302 | Sdp.SourceGenerator | Error | ViewSet member must be non-nullable
 SDP0303 | Sdp.SourceGenerator | Error | StaticDataView subclass must be partial

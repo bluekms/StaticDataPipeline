@@ -46,7 +46,7 @@ public class NestedRecordForeignKeyGeneratorTests(ITestOutputHelper testOutputHe
         public partial class GenManager(ILogger logger)
             : StaticDataManager<GenManager.TableSet>(logger)
         {
-            public sealed partial record TableSet(ItemTable? Item, CurrencyTable? Currency, MonsterTable? Monster);
+            public sealed partial record TableSet(ItemTable Item, CurrencyTable Currency, MonsterTable Monster);
         }
         """;
 
@@ -263,7 +263,7 @@ public class NestedRecordForeignKeyGeneratorTests(ITestOutputHelper testOutputHe
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(ItemTable? Item, PickupTable? Pickup);
+                public sealed partial record TableSet(ItemTable Item, PickupTable Pickup);
             }
             """;
 

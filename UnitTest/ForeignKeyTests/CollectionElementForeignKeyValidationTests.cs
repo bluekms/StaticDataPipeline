@@ -68,7 +68,7 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
     private sealed partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(SkillTable? Skill, HeroTable? Hero, PartyTable? Party);
+        public sealed partial record TableSet(SkillTable Skill, HeroTable Hero, PartyTable Party);
     }
 
     [Fact]
@@ -84,8 +84,8 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
         var staticData = new StaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        Assert.Equal(2, staticData.Current.Hero!.Records.Length);
-        Assert.Equal(2, staticData.Current.Party!.Records.Length);
+        Assert.Equal(2, staticData.Current.Hero.Records.Length);
+        Assert.Equal(2, staticData.Current.Party.Records.Length);
         Assert.Empty(logger.Logs);
     }
 

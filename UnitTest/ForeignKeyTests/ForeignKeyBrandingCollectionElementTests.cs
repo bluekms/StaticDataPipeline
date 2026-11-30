@@ -44,9 +44,9 @@ public partial class ForeignKeyBrandingCollectionElementTests(ITestOutputHelper 
     private sealed partial class BrandingCollectionElementStaticData(ILogger logger)
         : StaticDataManager<BrandingCollectionElementStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(ItemTable? Item, GachaTable? Gacha);
+        public sealed partial record TableSet(ItemTable Item, GachaTable Gacha);
 
-        public GachaTable GachaTable => Current.Gacha!;
+        public GachaTable GachaTable => Current.Gacha;
     }
 
     private const string ItemCsv =

@@ -90,7 +90,7 @@ FK 값, 사용자 `Validate`, 뷰 빌드는 **로드에서만** 검사됩니다.
 |-|-|-|-|-|
 |`[ForeignKey]`·`[SwitchForeignKey]` 동시 부착 금지|O|O|—|빌드는 `SDP0204`|
 |`[SwitchForeignKey]` 중복 조건 금지|O|O|—|빌드는 `SDP0208` / `SDP0225`|
-|FK 타겟 TableSet 존재|—|O|O|이름 오타는 빌드 시 `SDP0205`, `disabledTables` 로 빠진 테이블 참조는 검증할 값이 있을 때 로드 시 `FkTargetNotFound`|
+|FK 타겟 TableSet 존재|—|O|—|이름 오타는 빌드 시 `SDP0205`|
 |FK 타겟이 `[SingleColumnCollection]` 아님|—|O|—|`SDP0207`|
 |FK 타겟 컬럼 존재|—|O|—|`SDP0206`|
 |FK 참조 컬럼과 타겟 컬럼 타입 일치|—|O|—|`SDP0211`|
@@ -105,14 +105,12 @@ FK 값, 사용자 `Validate`, 뷰 빌드는 **로드에서만** 검사됩니다.
 |-|-|-|-|-|
 |Record·Table·Manager·TableSet·ViewSet·View 의 `partial`|—|O|—|`SDP0001`, `SDP0203`, `SDP0219`, `SDP0202`, `SDP0301`, `SDP0303`|
 |TableSet 단일 주 생성자|—|O|—|`SDP0006`|
-|테이블 파라미터 타입|—|O|—|`StaticDataTable<>` 여부, `SDP0213`|
+|테이블 파라미터 타입·non-nullable|—|O|—|`StaticDataTable<>` 여부, `SDP0213`. nullable 선언은 `SDP0231`|
 |테이블 생성자(`ImmutableArray`) 존재|—|O|—|테이블에 생성자를 직접 선언하지 않으면 소스 제너레이터가 `ImmutableArray<TRecord>` 하나를 받는 생성자를 만들어 준다. 생성자를 직접 쓸 때는 `ImmutableArray<TRecord>` 하나를 받는 생성자가 있어야 하며, 없으면 생성 코드에서 컴파일 오류|
 |ViewSet 단일 주 생성자|—|O|—|`SDP0006`|
 |View 파라미터 타입·non-nullable|—|O|—|`SDP0305`, `SDP0302`|
 |View 생성자(`TableSet`) 존재|—|O|—|`SDP0304`|
 |View 의 TableSet 이 매니저의 TableSet 과 일치|—|O|—|`SDP0308`|
-|non-nullable 테이블의 disable 금지|—|—|O|`NonNullableTableDisabled`|
-|`disabledTables` 의 이름이 TableSet 멤버인지|—|—|O|멤버가 아닌 이름이 있으면 테이블을 읽기 전에 `ArgumentException`. 대소문자만 다른 멤버가 있으면 그 이름을 알려 준다|
 |`LoadAsync` 동시 진입 금지|—|—|O||
 |`UniqueIndex` 키 중복|—|—|O|테이블/뷰 생성 시, opt-in. `[Key]` 가 아닌 열로 만든 인덱스의 중복이 여기서 잡힌다|
 

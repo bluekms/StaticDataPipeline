@@ -47,7 +47,7 @@ public sealed partial class ItemTable : StaticDataTable<ItemRecord>
 public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
     : StaticDataManager<GameStaticData.TableSet>(logger)
 {
-    public sealed partial record TableSet(ItemTable? ItemTable);
+    public sealed partial record TableSet(ItemTable ItemTable);
 }
 ```
 
@@ -63,7 +63,7 @@ what is generated and how to reference it.
 var staticData = new GameStaticData(logger);
 await staticData.LoadAsync("./csv");
 
-var potion = staticData.Current.ItemTable!.Get(1);
+var potion = staticData.Current.ItemTable.Get(1);
 Console.WriteLine($"{potion.Name}: {potion.Price}");
 ```
 

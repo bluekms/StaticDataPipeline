@@ -77,17 +77,17 @@ public partial class ForeignKeyPrimitiveColumnToBrandingKeyTests(ITestOutputHelp
         : StaticDataManager<PrimitiveToBrandingStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            ItemTable? Item,
-            CurrencyTable? Currency,
-            AttendanceTable? Attendance,
-            RewardTable? Reward,
-            ShopTable? Shop);
+            ItemTable Item,
+            CurrencyTable Currency,
+            AttendanceTable Attendance,
+            RewardTable Reward,
+            ShopTable Shop);
 
-        public AttendanceTable AttendanceTable => Current.Attendance!;
+        public AttendanceTable AttendanceTable => Current.Attendance;
 
-        public RewardTable RewardTable => Current.Reward!;
+        public RewardTable RewardTable => Current.Reward;
 
-        public ShopTable ShopTable => Current.Shop!;
+        public ShopTable ShopTable => Current.Shop;
     }
 
     private const string ItemCsv =

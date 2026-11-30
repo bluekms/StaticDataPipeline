@@ -94,10 +94,10 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         : StaticDataManager<NestedStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            ItemTable? Item,
-            CurrencyTable? Currency,
-            MonsterTable? Monster,
-            NodeTable? Node);
+            ItemTable Item,
+            CurrencyTable Currency,
+            MonsterTable Monster,
+            NodeTable Node);
     }
 
     private sealed record MonsterRow(
@@ -126,7 +126,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         var staticData = new NestedStaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        var monster = Assert.Single(staticData.Current.Monster!.Records);
+        var monster = Assert.Single(staticData.Current.Monster.Records);
         Assert.Equal(102, monster.Drops[1].ItemId);
         Assert.Equal(102, monster.Lootbox[7].ItemId);
         Assert.Equal(0, monster.LegacyItemId);
@@ -219,39 +219,6 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
 
         Assert.Contains("NodeRecord[Id=2].Links[0].TargetId(9)", inner.Message, StringComparison.Ordinal);
         Assert.Contains("Node.Id", inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
-    }
-
-    [Fact]
-    public async Task Load_TargetDisabled_ReportsEachNestedParameterOnce()
-    {
-        var logger = CreateLogger();
-
-        using var dir = CreateDirectory([new MonsterRow(1), new MonsterRow(2)], ValidNodeCsv);
-
-        var staticData = new NestedStaticData(logger);
-
-        var ex = await Assert.ThrowsAsync<AggregateException>(
-            () => staticData.LoadAsync(dir.Path, new List<string> { "Item" }));
-
-        var messages = ex.InnerExceptions
-            .Select(inner => inner.Message)
-            .ToList();
-        string[] expectedSources =
-        [
-            "MonsterRecord.FirstKill.ItemId",
-            "MonsterRecord.Bonus.First.ItemId",
-            "MonsterRecord.Bonus.Second.ItemId",
-            "MonsterRecord.Drops.ItemId",
-            "MonsterRecord.Objectives.TargetId",
-            "MonsterRecord.Lootbox.ItemId",
-        ];
-        Assert.Equal(expectedSources.Length, messages.Count);
-        foreach (var expectedSource in expectedSources)
-        {
-            Assert.Single(messages, message => message.Contains(expectedSource, StringComparison.Ordinal));
-        }
-
         Assert.Empty(logger.Logs);
     }
 

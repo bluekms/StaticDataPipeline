@@ -40,7 +40,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
                 public sealed partial record ViewSet(SomeView? V);
             }
             """;
@@ -62,7 +62,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
                 public sealed partial record ViewSet(int V);
             }
             """;
@@ -88,7 +88,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
                 public sealed partial record ViewSet(SomeView V);
             }
             """;
@@ -112,7 +112,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
                 public sealed partial record ViewSet(SomeView V);
             }
             """;
@@ -134,7 +134,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
                 public sealed partial record ViewSet { }
             }
             """;
@@ -159,7 +159,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
             public partial class OtherManager(ILogger logger)
                 : StaticDataManager<OtherManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
             }
 
             public sealed partial class SomeView(OtherManager.TableSet tables)
@@ -168,7 +168,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
                 public sealed partial record ViewSet(SomeView V);
             }
             """;

@@ -51,11 +51,11 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
     private sealed partial class EnumBrandedStaticData(ILogger logger)
         : StaticDataManager<EnumBrandedStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(HeroTable? Hero, HeroQuestTable? HeroQuest);
+        public sealed partial record TableSet(HeroTable Hero, HeroQuestTable HeroQuest);
 
-        public HeroTable HeroTable => Current.Hero!;
+        public HeroTable HeroTable => Current.Hero;
 
-        public HeroQuestTable HeroQuestTable => Current.HeroQuest!;
+        public HeroQuestTable HeroQuestTable => Current.HeroQuest;
     }
 
     private const string HeroCsv =
@@ -140,11 +140,11 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
     private sealed partial class RecordBrandedStaticData(ILogger logger)
         : StaticDataManager<RecordBrandedStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(CharacterTable? Character, CharacterQuestTable? CharacterQuest);
+        public sealed partial record TableSet(CharacterTable Character, CharacterQuestTable CharacterQuest);
 
-        public CharacterTable CharacterTable => Current.Character!;
+        public CharacterTable CharacterTable => Current.Character;
 
-        public CharacterQuestTable CharacterQuestTable => Current.CharacterQuest!;
+        public CharacterQuestTable CharacterQuestTable => Current.CharacterQuest;
     }
 
     private const string CharacterCsv =
@@ -251,11 +251,11 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         : StaticDataManager<EnumBrandedSfkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            NpcFaceTable? NpcFace,
-            PcFaceTable? PcFace,
-            FaceLookupTable? FaceLookup);
+            NpcFaceTable NpcFace,
+            PcFaceTable PcFace,
+            FaceLookupTable FaceLookup);
 
-        public FaceLookupTable FaceLookupTable => Current.FaceLookup!;
+        public FaceLookupTable FaceLookupTable => Current.FaceLookup;
     }
 
     private const string NpcFaceCsv =
@@ -365,11 +365,11 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         : StaticDataManager<RecordBrandedSfkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            MetalPartTable? MetalPart,
-            WoodPartTable? WoodPart,
-            PartLookupTable? PartLookup);
+            MetalPartTable MetalPart,
+            WoodPartTable WoodPart,
+            PartLookupTable PartLookup);
 
-        public PartLookupTable PartLookupTable => Current.PartLookup!;
+        public PartLookupTable PartLookupTable => Current.PartLookup;
     }
 
     private const string MetalPartCsv =

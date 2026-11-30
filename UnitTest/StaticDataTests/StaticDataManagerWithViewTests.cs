@@ -66,11 +66,11 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
 
         private static UniqueIndex<EventBundle, int> Build(GameStaticData.TableSet t)
         {
-            var weaponsByEvent = new MultiIndex<WeaponRecord, int>(t.Weapons!.Records, x => x.EventId);
-            var armorsByEvent = new MultiIndex<ArmorRecord, int>(t.Armors!.Records, x => x.EventId);
+            var weaponsByEvent = new MultiIndex<WeaponRecord, int>(t.Weapons.Records, x => x.EventId);
+            var armorsByEvent = new MultiIndex<ArmorRecord, int>(t.Armors.Records, x => x.EventId);
 
             var bundles = new List<EventBundle>();
-            foreach (var ev in t.Events!.Records)
+            foreach (var ev in t.Events.Records)
             {
                 var equipment = new List<Equipment>();
 
@@ -113,10 +113,10 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
 
         private static UniqueIndex<EventAttackTotal, int> Build(GameStaticData.TableSet t)
         {
-            var weaponsByEvent = new MultiIndex<WeaponRecord, int>(t.Weapons!.Records, w => w.EventId);
+            var weaponsByEvent = new MultiIndex<WeaponRecord, int>(t.Weapons.Records, w => w.EventId);
 
             var totals = new List<EventAttackTotal>();
-            foreach (var ev in t.Events!.Records)
+            foreach (var ev in t.Events.Records)
             {
                 var total = 0;
                 foreach (var weapon in weaponsByEvent.Get(ev.Id))
@@ -135,9 +135,9 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         : StaticDataManager<GameStaticData.TableSet, GameStaticData.ViewSet>(logger)
     {
         public sealed partial record TableSet(
-            EventTable? Events,
-            WeaponTable? Weapons,
-            ArmorTable? Armors);
+            EventTable Events,
+            WeaponTable Weapons,
+            ArmorTable Armors);
 
         public sealed partial record ViewSet(
             EventBundleView EventBundles,
@@ -179,9 +179,9 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         : StaticDataManager<FailingViewManager.TableSet, FailingViewManager.ViewSet>(logger)
     {
         public sealed partial record TableSet(
-            EventTable? Events,
-            WeaponTable? Weapons,
-            ArmorTable? Armors);
+            EventTable Events,
+            WeaponTable Weapons,
+            ArmorTable Armors);
 
         public sealed partial record ViewSet(
             FailingViewA A,
@@ -210,9 +210,9 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         : StaticDataManager<ValidateThrowingViewManager.TableSet, ValidateThrowingViewManager.ViewSet>(logger)
     {
         public sealed partial record TableSet(
-            EventTable? Events,
-            WeaponTable? Weapons,
-            ArmorTable? Armors);
+            EventTable Events,
+            WeaponTable Weapons,
+            ArmorTable Armors);
 
         public sealed partial record ViewSet(
             ValidateThrowingViewA A,

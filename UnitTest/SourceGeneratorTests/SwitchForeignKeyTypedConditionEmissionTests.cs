@@ -40,7 +40,7 @@ public class SwitchForeignKeyTypedConditionEmissionTests(ITestOutputHelper testO
         public partial class GenManager(ILogger logger)
             : StaticDataManager<GenManager.TableSet>(logger)
         {
-            public sealed partial record TableSet(TargetTable? Target, ConsumerTable? Consumer);
+            public sealed partial record TableSet(TargetTable Target, ConsumerTable Consumer);
         }
         """;
 
