@@ -265,6 +265,12 @@ public static class CsvMapperHelper
         return new ArgumentException(message);
     }
 
+    // enum 의 순서는 선언에 있고 셀의 멤버 이름에는 보이지 않아, 두 컬럼 비교의 오류에 견준 정수를 함께 적는다. 추출기도 이 문구를 쓴다.
+    public static string EnumCellText(string cell, string underlyingValue)
+    {
+        return cell == underlyingValue ? cell : cell + "=" + underlyingValue;
+    }
+
     public static Exception CountOutOfRange(string name, int min, int max, int actualCount)
     {
         var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedCountOutOfRange, name, min, max, actualCount);

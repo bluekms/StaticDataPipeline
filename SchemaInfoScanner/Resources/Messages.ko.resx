@@ -337,7 +337,7 @@
     <value>'{0}'의 값 {1}(셀 {2})은(는) '{3}'의 값 {4}(셀 {5})보다 작거나 같아야 합니다.</value>
   </data>
   <data name="ComparisonNotApplicable" xml:space="preserve">
-    <value>'{1}'에는 [{0}]을(를) 쓸 수 없습니다. 숫자, char, 날짜와 시간 컬럼에만 쓸 수 있습니다.</value>
+    <value>'{1}'에는 [{0}]을(를) 쓸 수 없습니다. 숫자, char, 날짜와 시간, enum 컬럼에만 쓸 수 있습니다.</value>
   </data>
   <data name="ComparisonColumnNotFound" xml:space="preserve">
     <value>'{1}'의 [{0}]이(가) 가리키는 '{2}'은(는) 같은 record 의 컬럼이 아닙니다.</value>

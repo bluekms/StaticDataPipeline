@@ -337,7 +337,7 @@
     <value>'{0}' ({1}, cell {2}) must be less than or equal to '{3}' ({4}, cell {5}).</value>
   </data>
   <data name="ComparisonNotApplicable" xml:space="preserve">
-    <value>[{0}] on '{1}' is not supported. It can be used on numeric, char, date and time columns only.</value>
+    <value>[{0}] on '{1}' is not supported. It can be used on numeric, char, date, time and enum columns only.</value>
   </data>
   <data name="ComparisonColumnNotFound" xml:space="preserve">
     <value>[{0}] on '{1}' refers to '{2}', which is not a column of the same record.</value>

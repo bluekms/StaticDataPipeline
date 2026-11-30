@@ -9,6 +9,7 @@ using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes;
 using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes.NullableTypes;
 using SchemaInfoScanner.Schemata.TypedPropertySchemata.RecordTypes;
 using SchemaInfoScanner.TypeCheckers;
+using Sdp.Csv;
 
 namespace SchemaInfoScanner.Schemata.AttributeCheckers;
 
@@ -240,7 +241,9 @@ public static class ColumnComparisonChecker
             return;
         }
 
-        var order = Comparer.DefaultInvariant.Compare(parsed.Value, otherParsed.Value);
+        var value = ComparableValueOf(member, parsed.Value);
+        var otherValue = ComparableValueOf(other, otherParsed.Value);
+        var order = Comparer.DefaultInvariant.Compare(value, otherValue);
         var isSatisfied = kind switch
         {
             Kind.GreaterThan => order > 0,
@@ -266,11 +269,42 @@ public static class ColumnComparisonChecker
         throw new InvalidOperationException(Format(
             format,
             header,
-            parsed.Cell.Value,
+            CellTextOf(member, parsed.Cell, value),
             parsed.Cell.Address,
             otherHeader,
-            otherParsed.Cell.Value,
+            CellTextOf(other, otherParsed.Cell, otherValue),
             otherParsed.Cell.Address));
+    }
+
+    // EnumPropertySchema 는 셀의 글자(멤버 이름이나 숫자)를 그대로 기억한다. 그대로 견주면 글자 순서가 되어 로드의 enum 비교와 어긋난다.
+    private static object ComparableValueOf(PropertySchemaBase member, object parsedValue)
+    {
+        if (!IsEnum(member))
+        {
+            return parsedValue;
+        }
+
+        var enumType = (INamedTypeSymbol)UnwrapNullable(member.NamedTypeSymbol);
+        var raw = (string)parsedValue;
+
+        return RangeAttributeChecker.ParseEnumValueOrName(enumType, raw);
+    }
+
+    private static string CellTextOf(PropertySchemaBase member, CellData cell, object comparedValue)
+    {
+        if (!IsEnum(member))
+        {
+            return cell.Value;
+        }
+
+        var underlyingValue = ((long)comparedValue).ToString(CultureInfo.InvariantCulture);
+
+        return CsvMapperHelper.EnumCellText(cell.Value, underlyingValue);
+    }
+
+    private static bool IsEnum(PropertySchemaBase member)
+    {
+        return member is EnumPropertySchema or NullableEnumPropertySchema;
     }
 
     private static CompatibilityContext.ParsedCell FindParsedCell(
@@ -317,7 +351,8 @@ public static class ColumnComparisonChecker
             or DateTimeOffsetPropertySchema or NullableDateTimeOffsetPropertySchema
             or DateOnlyPropertySchema or NullableDateOnlyPropertySchema
             or TimeOnlyPropertySchema or NullableTimeOnlyPropertySchema
-            or TimeSpanPropertySchema or NullableTimeSpanPropertySchema;
+            or TimeSpanPropertySchema or NullableTimeSpanPropertySchema
+            or EnumPropertySchema or NullableEnumPropertySchema;
     }
 
     private static ITypeSymbol UnwrapNullable(INamedTypeSymbol type)

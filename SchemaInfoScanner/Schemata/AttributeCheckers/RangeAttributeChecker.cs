@@ -129,7 +129,7 @@ public static class RangeAttributeChecker
         return (T)Convert.ChangeType(raw, typeof(T), CultureInfo.InvariantCulture);
     }
 
-    private static long ParseEnumValueOrName(INamedTypeSymbol enumType, string raw)
+    internal static long ParseEnumValueOrName(INamedTypeSymbol enumType, string raw)
     {
         if (IntegerCell.TryParse<long>(raw, out var asLong))
         {

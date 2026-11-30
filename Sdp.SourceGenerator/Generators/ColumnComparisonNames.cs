@@ -67,6 +67,7 @@ internal static class ColumnComparisonNames
             or ScalarKind.DateTimeOffset
             or ScalarKind.DateOnly
             or ScalarKind.TimeOnly
-            or ScalarKind.TimeSpan;
+            or ScalarKind.TimeSpan
+            or ScalarKind.Enum;
     }
 }
