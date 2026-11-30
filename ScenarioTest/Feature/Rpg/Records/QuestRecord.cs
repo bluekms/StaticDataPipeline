@@ -3,6 +3,18 @@ using Sdp.Attributes;
 
 namespace ScenarioTest.Records.Rpg;
 
+public sealed record KillGoal(
+    [ForeignKey("MonsterTable", "Id")] MonsterId Monster,
+    [Range(1, 999)] int Count);
+
+public sealed record CollectGoal(
+    [ForeignKey("ItemTable", "Id")] ItemRecord.ItemId Item,
+    [Range(1, 999)] int Count);
+
+public sealed record QuestReward(
+    [ForeignKey("ItemTable", "Id")] ItemRecord.ItemId Item,
+    [Range(1, 999)] int Count);
+
 // 퀘스트. PrevQuestId 는 자기 테이블을 가리킨다.
 [StaticDataRecord("Rpg", "Quests")]
 public sealed partial record QuestRecord(
