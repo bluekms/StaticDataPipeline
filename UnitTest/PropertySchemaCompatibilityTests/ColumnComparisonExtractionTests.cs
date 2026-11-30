@@ -119,6 +119,117 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    // language=C#
+    private const string KeyMaskCode = """
+        public enum Mask : ulong
+        {
+            Low = 1,
+            All = ulong.MaxValue,
+        }
+
+        [StaticDataRecord("Test", "TestSheet")]
+        public sealed partial record MyRecord(
+            [Key] Mask Min,
+            [GreaterThanOrEqual(nameof(Min))] Mask Max);
+        """;
+
+    [Fact]
+    public void UlongKeyEnum_IntegerCellBeyondLongRange_Passes_LikeTheLoader()
+    {
+        var logger = CreateLogger();
+
+        CheckRow(KeyMaskCode, logger, new CellData("A2", "9223372036854775808", "Min"), new CellData("B2", "All", "Max"));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void UlongKeyEnum_IntegerCellViolation_MessageShowsTheCellOnce_LikeTheLoader()
+    {
+        var logger = CreateLogger();
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CheckRow(
+            KeyMaskCode,
+            logger,
+            new CellData("A2", "9223372036854775808", "Min"),
+            new CellData("B2", "Low", "Max")));
+
+        Assert.Contains("9223372036854775808", exception.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("9223372036854775808=", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("Low=1", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void EnumMemberWithoutConstantValue_MessageNamesTheComparison()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string code = """
+            public enum Broken
+            {
+                A = 1,
+                B = Missing,
+            }
+
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord(
+                Broken Min,
+                [GreaterThanOrEqual(nameof(Min))] Broken Max);
+            """;
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CheckRow(
+            code,
+            logger,
+            new CellData("A2", "A", "Min"),
+            new CellData("B2", "B", "Max")));
+
+        Assert.Contains("'B'", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("[GreaterThanOrEqual]", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    // language=C#
+    private const string DeltaCode = """
+        public enum Delta : sbyte
+        {
+            Down = -5,
+            Zero = 0,
+        }
+
+        [StaticDataRecord("Test", "TestSheet")]
+        public sealed partial record MyRecord(
+            Delta Min,
+            [GreaterThanOrEqual(nameof(Min))] Delta Max);
+        """;
+
+    [Fact]
+    public void SignedEnum_NegativeMember_Passes_LikeTheLoader()
+    {
+        var logger = CreateLogger();
+
+        CheckRow(DeltaCode, logger, new CellData("A2", "Down", "Min"), new CellData("B2", "Zero", "Max"));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void SignedEnum_Violation_MessageShowsNegativeValue_LikeTheLoader()
+    {
+        var logger = CreateLogger();
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CheckRow(
+            DeltaCode,
+            logger,
+            new CellData("A2", "Zero", "Min"),
+            new CellData("B2", "Down", "Max")));
+
+        Assert.Contains("Down=-5", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("Zero=0", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
     [Theory]
     [InlineData("char", "", "A", "B", true)]
     [InlineData("char", "", "a", "B", false)]
