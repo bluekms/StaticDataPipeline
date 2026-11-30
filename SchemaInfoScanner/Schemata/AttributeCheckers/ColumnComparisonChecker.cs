@@ -277,7 +277,7 @@ public static class ColumnComparisonChecker
     }
 
     // EnumPropertySchema 는 셀의 글자(멤버 이름이나 숫자)를 그대로 기억한다. 그대로 견주면 글자 순서가 되어 로드의 enum 비교와 어긋난다.
-    private static object ComparableValueOf(PropertySchemaBase member, object parsedValue)
+    internal static object ComparableValueOf(PropertySchemaBase member, object parsedValue)
     {
         if (!IsEnum(member))
         {
@@ -290,7 +290,7 @@ public static class ColumnComparisonChecker
         return RangeAttributeChecker.ParseEnumValueOrName(enumType, raw);
     }
 
-    private static string CellTextOf(PropertySchemaBase member, CellData cell, object comparedValue)
+    internal static string CellTextOf(PropertySchemaBase member, CellData cell, object comparedValue)
     {
         if (!IsEnum(member))
         {

@@ -104,11 +104,27 @@ public static class IntervalChecker
         }
 
         return new IntervalRows(
-            declaration.Start.ColumnName,
-            declaration.End.ColumnName,
-            declaration.GroupBy?.ColumnName,
+            declaration.Start,
+            declaration.End,
+            GroupByHeaders(declaration.GroupBy),
             declaration.EndInclusive,
             declaration.AllowGap);
+    }
+
+    // 타입 브랜딩 컬럼의 시트 헤더는 EventId 와 EventId.Value 두 꼴이 모두 된다.
+    private static List<string> GroupByHeaders(PropertySchemaBase? groupBy)
+    {
+        if (groupBy is null)
+        {
+            return [];
+        }
+
+        if (groupBy is not RecordPropertySchema record)
+        {
+            return [groupBy.ColumnName];
+        }
+
+        return [record.ColumnName, record.ColumnName + "." + record.MemberSchemata[0].ColumnName];
     }
 
     private static Declaration? FindDeclaration(RecordSchema recordSchema)
@@ -171,9 +187,9 @@ public static class IntervalChecker
 
     private static bool IsGroupBySupported(PropertySchemaBase groupBy)
     {
-        if (groupBy is RecordPropertySchema)
+        if (groupBy is RecordPropertySchema record)
         {
-            return false;
+            return record.IsSingleValueRecord() && !record.IsNullable();
         }
 
         if (CollectionTypeChecker.IsSupportedCollectionType(groupBy.NamedTypeSymbol))
@@ -206,27 +222,36 @@ public static class IntervalChecker
     {
         private sealed record Row(CompatibilityContext.ParsedCell Start, CompatibilityContext.ParsedCell End);
 
+        private readonly PropertySchemaBase start;
+        private readonly PropertySchemaBase end;
         private readonly string startHeader;
         private readonly string endHeader;
-        private readonly string? groupByHeader;
+        private readonly List<string> groupByHeaders;
         private readonly bool endInclusive;
         private readonly bool allowGap;
         private readonly Dictionary<object, List<Row>> rowsByGroup = new();
         private readonly List<List<Row>> groupsInOrder = new();
 
-        internal IntervalRows(string startHeader, string endHeader, string? groupByHeader, bool endInclusive, bool allowGap)
+        internal IntervalRows(
+            PropertySchemaBase start,
+            PropertySchemaBase end,
+            List<string> groupByHeaders,
+            bool endInclusive,
+            bool allowGap)
         {
-            this.startHeader = startHeader;
-            this.endHeader = endHeader;
-            this.groupByHeader = groupByHeader;
+            this.start = start;
+            this.end = end;
+            startHeader = start.ColumnName;
+            endHeader = end.ColumnName;
+            this.groupByHeaders = groupByHeaders;
             this.endInclusive = endInclusive;
             this.allowGap = allowGap;
         }
 
         public void Add(CompatibilityContext context)
         {
-            var row = new Row(FindCell(context, startHeader), FindCell(context, endHeader));
-            var groupKey = groupByHeader is null ? string.Empty : FindCell(context, groupByHeader).Value ?? string.Empty;
+            var row = new Row(FindBound(context, start), FindBound(context, end));
+            var groupKey = groupByHeaders.Count == 0 ? string.Empty : FindGroupCell(context).Value ?? string.Empty;
 
             var hasGroup = rowsByGroup.TryGetValue(groupKey, out var rows);
             if (!hasGroup)
@@ -253,7 +278,14 @@ public static class IntervalChecker
             {
                 if (IsOrdered(row.Start, row.End) && Compare(row.Start.Value, row.End.Value) > 0)
                 {
-                    throw Error(Messages.Composite.IntervalStartAfterEnd, startHeader, row.Start, endHeader, row.End);
+                    throw Error(
+                        Messages.Composite.IntervalStartAfterEnd,
+                        startHeader,
+                        StartText(row.Start),
+                        row.Start.Cell.Address,
+                        endHeader,
+                        EndText(row.End),
+                        row.End.Cell.Address);
                 }
             }
 
@@ -284,14 +316,26 @@ public static class IntervalChecker
                 var isOverlapping = endInclusive ? order <= 0 : order < 0;
                 if (isOverlapping)
                 {
-                    throw Error(Messages.Composite.IntervalOverlap, endHeader, previous.End, startHeader, next.Start);
+                    throw AdjacentError(Messages.Composite.IntervalOverlap, previous, next);
                 }
 
                 if (!allowGap && HasGap(previous.End.Value!, next.Start.Value!, order))
                 {
-                    throw Error(Messages.Composite.IntervalGap, endHeader, previous.End, startHeader, next.Start);
+                    throw AdjacentError(Messages.Composite.IntervalGap, previous, next);
                 }
             }
+        }
+
+        private InvalidOperationException AdjacentError(CompositeFormat format, Row previous, Row next)
+        {
+            return Error(
+                format,
+                endHeader,
+                EndText(previous.End),
+                previous.End.Cell.Address,
+                startHeader,
+                StartText(next.Start),
+                next.Start.Cell.Address);
         }
 
         private bool HasGap(object previousEnd, object nextStart, int order)
@@ -356,21 +400,64 @@ public static class IntervalChecker
             return parsed;
         }
 
+        // enum 셀은 글자로 기억되므로 두 컬럼 비교와 같은 변환을 거쳐야 로드와 판정이 같다.
+        private static CompatibilityContext.ParsedCell FindBound(CompatibilityContext context, PropertySchemaBase bound)
+        {
+            var parsed = FindCell(context, bound.ColumnName);
+            if (parsed.Value is null)
+            {
+                return parsed;
+            }
+
+            return parsed with { Value = ColumnComparisonChecker.ComparableValueOf(bound, parsed.Value) };
+        }
+
+        private CompatibilityContext.ParsedCell FindGroupCell(CompatibilityContext context)
+        {
+            foreach (var header in groupByHeaders)
+            {
+                var parsed = context.FindParsedCell(header);
+                if (parsed is not null)
+                {
+                    return parsed;
+                }
+            }
+
+            throw new InvalidOperationException(Format(Messages.Composite.IntervalCellNotFound, groupByHeaders[0]));
+        }
+
+        private string StartText(CompatibilityContext.ParsedCell cell)
+        {
+            return BoundText(start, cell);
+        }
+
+        private string EndText(CompatibilityContext.ParsedCell cell)
+        {
+            return BoundText(end, cell);
+        }
+
+        private static string BoundText(PropertySchemaBase bound, CompatibilityContext.ParsedCell cell)
+        {
+            return cell.Value is null ? cell.Cell.Value : ColumnComparisonChecker.CellTextOf(bound, cell.Cell, cell.Value);
+        }
+
         private static InvalidOperationException Error(
             CompositeFormat format,
             string firstHeader,
-            CompatibilityContext.ParsedCell first,
+            string firstText,
+            string firstAddress,
             string secondHeader,
-            CompatibilityContext.ParsedCell second)
+            string secondText,
+            string secondAddress)
         {
             return new InvalidOperationException(Format(
                 format,
                 firstHeader,
-                first.Cell.Value,
-                first.Cell.Address,
+                firstText,
+                firstAddress,
                 secondHeader,
-                second.Cell.Value,
-                second.Cell.Address));
+                secondText,
+                secondAddress));
         }
     }
 }

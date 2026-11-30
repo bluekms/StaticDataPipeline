@@ -233,7 +233,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor IntervalColumnTypeNotSupported = new(
         id: "SDP0029",
         title: "Interval start and end must be ordered columns of the same type",
-        messageFormat: "record '{0}'의 [Interval]: '{1}' (타입 '{2}')와(과) '{3}' (타입 '{4}')은(는) 타입이 같은 숫자, char, 날짜, 시간 파라미터여야 하고 '{1}'은(는) nullable 일 수 없습니다",
+        messageFormat: "record '{0}'의 [Interval]: '{1}' (타입 '{2}')와(과) '{3}' (타입 '{4}')은(는) 타입이 같은 숫자, char, 날짜, 시간, enum 파라미터여야 하고 '{1}'은(는) nullable 일 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);

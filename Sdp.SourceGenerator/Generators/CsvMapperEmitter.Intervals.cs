@@ -99,7 +99,7 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("    }");
         sb.AppendLine();
 
-        EmitSort(sb, start, end, isEndNullable, indent + "    ");
+        EmitSort(sb, interval.Start, interval.End, indent + "    ");
         sb.AppendLine();
 
         sb.Append(indent).AppendLine("    for (var __i = 1; __i < rows.Count; __i++)");
@@ -140,11 +140,22 @@ internal static partial class CsvMapperEmitter
     }
 
     // 시작이 같은 행의 순서가 실행마다 달라지지 않도록 끝으로 한 번 더 견준다. 끝이 null 인 행이 가장 뒤다.
-    private static void EmitSort(StringBuilder sb, string start, string end, bool isEndNullable, string indent)
+    private static void EmitSort(
+        StringBuilder sb,
+        ParameterAnalysis startBound,
+        ParameterAnalysis endBound,
+        string indent)
     {
+        var end = EmitHelper.EscapeIdentifier(endBound.Name);
+        var isEndNullable = endBound.IsNullable;
+        var startOfA = SortKeyExpression(startBound, "__a");
+        var startOfB = SortKeyExpression(startBound, "__b");
+        var endOfA = SortKeyExpression(endBound, "__a");
+        var endOfB = SortKeyExpression(endBound, "__b");
+
         sb.Append(indent).AppendLine("rows.Sort(static (__a, __b) =>");
         sb.Append(indent).AppendLine("{");
-        sb.Append(indent).Append("    var __order = __a.").Append(start).Append(".CompareTo(__b.").Append(start).AppendLine(");");
+        sb.Append(indent).Append("    var __order = ").Append(startOfA).Append(".CompareTo(").Append(startOfB).AppendLine(");");
         sb.Append(indent).AppendLine("    if (__order != 0)");
         sb.Append(indent).AppendLine("    {");
         sb.Append(indent).AppendLine("        return __order;");
@@ -163,14 +174,29 @@ internal static partial class CsvMapperEmitter
             sb.Append(indent).AppendLine("        return -1;");
             sb.Append(indent).AppendLine("    }");
             sb.AppendLine();
-            sb.Append(indent).Append("    return __a.").Append(end).Append(".Value.CompareTo(__b.").Append(end).AppendLine(".Value);");
-        }
-        else
-        {
-            sb.Append(indent).Append("    return __a.").Append(end).Append(".CompareTo(__b.").Append(end).AppendLine(");");
         }
 
+        sb.Append(indent).Append("    return ").Append(endOfA).Append(".CompareTo(").Append(endOfB).AppendLine(");");
         sb.Append(indent).AppendLine("});");
+    }
+
+    // enum 의 CompareTo 는 값을 박싱하므로 기반 정수 타입으로 캐스팅해 견준다.
+    private static string SortKeyExpression(ParameterAnalysis bound, string instanceVariable)
+    {
+        var access = instanceVariable + "." + EmitHelper.EscapeIdentifier(bound.Name) + (bound.IsNullable ? ".Value" : string.Empty);
+        if (bound.Kind != ScalarKind.Enum)
+        {
+            return access;
+        }
+
+        return "((" + EnumUnderlyingTypeName(bound) + ")" + access + ")";
+    }
+
+    private static string EnumUnderlyingTypeName(ParameterAnalysis bound)
+    {
+        var enumType = (INamedTypeSymbol)TypeClassifier.UnwrapNullable(bound.Type);
+
+        return enumType.EnumUnderlyingType!.ToDisplayString();
     }
 
     private static void EmitAdjacentError(StringBuilder sb, string errorMethod, string previousRow, string nextRow, string indent)
@@ -204,6 +230,13 @@ internal static partial class CsvMapperEmitter
 
     private static string BoundValueText(ParameterAnalysis bound, string access)
     {
+        if (bound.Kind == ScalarKind.Enum)
+        {
+            var number = "(" + EnumUnderlyingTypeName(bound) + ")" + access;
+
+            return "global::System.FormattableString.Invariant($\"{" + access + "}={" + number + "}\")";
+        }
+
         var format = bound.DateTimeFormat ?? bound.TimeSpanFormat;
         if (format is null)
         {

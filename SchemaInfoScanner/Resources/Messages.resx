@@ -376,7 +376,7 @@
     <value>[Interval] on '{0}' uses '{1}' as both the start and the end column.</value>
   </data>
   <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
-    <value>[Interval] on '{0}': '{1}' and '{2}' must be numeric, char, date or time columns of the same type, and '{1}' must not be nullable.</value>
+    <value>[Interval] on '{0}': '{1}' and '{2}' must be numeric, char, date, time or enum columns of the same type, and '{1}' must not be nullable.</value>
   </data>
   <data name="IntervalGroupByNotSupported" xml:space="preserve">
     <value>[Interval] on '{0}': GroupBy column '{1}' must be a non-nullable single-value column.</value>

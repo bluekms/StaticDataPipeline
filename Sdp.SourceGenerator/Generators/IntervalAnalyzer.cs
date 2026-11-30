@@ -146,7 +146,9 @@ internal static class IntervalAnalyzer
 
     private static bool AreBoundsSupported(ParameterAnalysis start, ParameterAnalysis end)
     {
-        if (start.Collection is not null || start.Nested is not null || end.Collection is not null || end.Nested is not null)
+        var isStartSingleValue = start.Collection is null && start.Nested is null;
+        var isEndSingleValue = end.Collection is null && end.Nested is null;
+        if (!isStartSingleValue || !isEndSingleValue)
         {
             return false;
         }
@@ -163,9 +165,16 @@ internal static class IntervalAnalyzer
 
     private static bool IsGroupBySupported(ParameterAnalysis groupBy)
     {
-        return groupBy.Collection is null
-            && groupBy.Nested is null
-            && groupBy.Kind != ScalarKind.Unsupported
-            && !groupBy.IsNullable;
+        if (groupBy.Collection is not null || groupBy.IsNullable)
+        {
+            return false;
+        }
+
+        if (groupBy.Nested is { } nested)
+        {
+            return nested.IsTypeBrandingRecord;
+        }
+
+        return groupBy.Kind != ScalarKind.Unsupported;
     }
 }
