@@ -116,7 +116,21 @@ public class ValidationRuleTests(ExtractedCsvFixture fixture)
     }
 
     [Fact]
-    public async Task TwoTableValidateFailures_AreAggregated_AndCurrentKeepsPreviousSnapshot()
+    public async Task TwoTableValidateFailures_AreAggregated()
+    {
+        using var csv = fixture.CopyRpgCsv();
+        csv.Edit("Rpg.Gacha.csv", x => x.Set("Grade", "R", "Rate", "79.999"));
+        csv.Edit("Rpg.Shop.csv", x => x.Set("Id", "1", "LimitCount", "3"));
+
+        var exception = await LoadAssert.FailsWithAggregate(Load.Rpg(csv.Root), LoadAssert.TablesFailed);
+
+        Assert.Equal(2, exception.InnerExceptions.Count);
+        LoadAssert.ContainsAll(exception, "가챠 확률의 합은 100 이어야 하는데 99.999");
+        LoadAssert.ContainsAll(exception, "상점 상품 1 의 구매 제한 None 과 제한 수 3 가 맞지 않는다.");
+    }
+
+    [Fact]
+    public async Task TableValidateFailureAndRowFailureOfAnotherTable_AreAggregated_AndCurrentKeepsPreviousSnapshot()
     {
         var school = await LoadedSchool();
         var previous = school.Current;

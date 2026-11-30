@@ -74,7 +74,9 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("    global::Sdp.Csv.CsvHeaderIndex headers,");
         sb.Append(indent).AppendLine("    string[] values)");
         sb.Append(indent).AppendLine("{");
-        sb.Append(indent).Append("    return new ").Append(analysis.FullyQualifiedTypeName).AppendLine("(");
+        var hasComparisons = HasColumnComparisons(analysis.Parameters);
+        sb.Append(indent).Append(hasComparisons ? "    var __record = new " : "    return new ")
+            .Append(analysis.FullyQualifiedTypeName).AppendLine("(");
 
         for (var i = 0; i < analysis.Parameters.Length; i++)
         {
@@ -92,6 +94,11 @@ internal static partial class CsvMapperEmitter
         }
 
         sb.Append(indent).AppendLine("    );");
+        if (hasComparisons)
+        {
+            EmitColumnComparisonChecks(sb, analysis.Parameters, indent, basePathVar: null);
+        }
+
         sb.Append(indent).AppendLine("}");
     }
 

@@ -237,6 +237,40 @@ public static class CsvMapperHelper
         return new ArgumentException(message, nameof(value));
     }
 
+    public static Exception NotGreaterThan(string column, string value, string otherColumn, string otherValue)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNotGreaterThan, column, value, otherColumn, otherValue);
+
+        return new ArgumentException(message);
+    }
+
+    public static Exception NotGreaterThanOrEqual(string column, string value, string otherColumn, string otherValue)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNotGreaterThanOrEqual, column, value, otherColumn, otherValue);
+
+        return new ArgumentException(message);
+    }
+
+    public static Exception NotLessThan(string column, string value, string otherColumn, string otherValue)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNotLessThan, column, value, otherColumn, otherValue);
+
+        return new ArgumentException(message);
+    }
+
+    public static Exception NotLessThanOrEqual(string column, string value, string otherColumn, string otherValue)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNotLessThanOrEqual, column, value, otherColumn, otherValue);
+
+        return new ArgumentException(message);
+    }
+
+    // enum 의 순서는 선언에 있고 셀의 멤버 이름에는 보이지 않아, 두 컬럼 비교의 오류에 견준 정수를 함께 적는다. 추출기도 이 문구를 쓴다.
+    public static string EnumCellText(string cell, string underlyingValue)
+    {
+        return cell == underlyingValue ? cell : cell + "=" + underlyingValue;
+    }
+
     public static Exception CountOutOfRange(string name, int min, int max, int actualCount)
     {
         var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedCountOutOfRange, name, min, max, actualCount);

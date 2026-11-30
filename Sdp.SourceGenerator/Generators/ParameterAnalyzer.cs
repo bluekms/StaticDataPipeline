@@ -54,6 +54,7 @@ internal static class ParameterAnalyzer
         var hasSingleColumnCollectionAttribute = false;
         var isIgnored = false;
         string? nullArgumentAttribute = null;
+        var comparisons = ImmutableArray.CreateBuilder<ColumnComparisonInfo>();
 
         foreach (var attr in param.GetAttributes())
         {
@@ -202,6 +203,26 @@ internal static class ParameterAnalyzer
                     break;
                 }
 
+                case SdpAttributeNames.GreaterThan:
+                case SdpAttributeNames.GreaterThanOrEqual:
+                case SdpAttributeNames.LessThan:
+                case SdpAttributeNames.LessThanOrEqual:
+                {
+                    if (attr.ConstructorArguments.Length > 0 && attr.ConstructorArguments[0].IsNull)
+                    {
+                        nullArgumentAttribute ??= ColumnComparisonNames.ShortName(attrClass.Name);
+                    }
+
+                    if (attr.ConstructorArguments.Length > 0 &&
+                        attr.ConstructorArguments[0].Value is string otherParameterName)
+                    {
+                        var comparisonKind = ColumnComparisonNames.KindOf(attrClass.Name);
+                        comparisons.Add(new ColumnComparisonInfo(comparisonKind, otherParameterName));
+                    }
+
+                    break;
+                }
+
                 default:
                 {
                     hasUnsupportedAttribute = true;
@@ -284,6 +305,7 @@ internal static class ParameterAnalyzer
             hasLengthAttribute,
             hasSingleColumnCollectionAttribute,
             isIgnored,
+            comparisons.ToImmutable(),
             nullArgumentAttribute);
     }
 

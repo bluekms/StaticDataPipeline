@@ -182,6 +182,46 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor ComparisonColumnNotFound = new(
+        id: "SDP0023",
+        title: "Compared column must be a parameter of the same record",
+        messageFormat: "record '{0}'의 파라미터 '{1}'의 [{2}]가 가리키는 '{3}'은(는) 같은 record 의 파라미터가 아닙니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor ComparisonColumnTypeMismatch = new(
+        id: "SDP0024",
+        title: "Compared columns must have the same type",
+        messageFormat: "record '{0}'의 파라미터 '{1}'의 [{2}]가 가리키는 '{3}'의 타입 '{4}'이(가) '{1}'의 타입 '{5}'과(와) 다릅니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor ComparisonColumnNotComparable = new(
+        id: "SDP0025",
+        title: "Compared column must not be a collection or an ignored parameter",
+        messageFormat: "record '{0}'의 파라미터 '{1}'의 [{2}]가 가리키는 '{3}'은(는) 컬렉션이거나 [Ignore]가 붙어 있어 비교할 수 없습니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor ComparisonColumnIsSelf = new(
+        id: "SDP0026",
+        title: "Column cannot be compared with itself",
+        messageFormat: "record '{0}'의 파라미터 '{1}'의 [{2}]가 자기 자신을 가리킵니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor ComparisonDeclaredOnBothColumns = new(
+        id: "SDP0027",
+        title: "Same comparison is declared on both columns",
+        messageFormat: "record '{0}'의 파라미터 '{1}'의 [{2}]는 '{3}'의 [{4}]와 같은 비교입니다. 한쪽에만 붙이면 됩니다.",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Warning,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor TableSetRecordMustBePartial = new(
         id: "SDP0202",
         title: "TableSet record must be partial",

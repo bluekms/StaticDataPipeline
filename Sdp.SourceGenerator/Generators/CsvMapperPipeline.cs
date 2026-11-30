@@ -106,6 +106,9 @@ internal static class CsvMapperPipeline
 
         specificallyRejected.UnionWith(ValidateKeyNullability(symbol, syntax, allParameters, diagnostics));
 
+        var comparisonValidator = new ColumnComparisonValidator(symbol, syntax, parameters, diagnostics);
+        specificallyRejected.UnionWith(comparisonValidator.Validate());
+
         var unsupportedParameterNames = parameters
             .Where(static param => !ParameterEmittability.IsParameterEmittable(param))
             .Where(param => !specificallyRejected.Contains(param.Name))

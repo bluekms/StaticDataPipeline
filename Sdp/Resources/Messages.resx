@@ -138,4 +138,16 @@
   <data name="SwitchFkValueNotFound" xml:space="preserve">
     <value>{0}.{1}({2}) not found in {3} (when {4}={5})</value>
   </data>
+  <data name="MappedNotGreaterThan" xml:space="preserve">
+    <value>'{0}' ({1}) must be greater than '{2}' ({3}).</value>
+  </data>
+  <data name="MappedNotGreaterThanOrEqual" xml:space="preserve">
+    <value>'{0}' ({1}) must be greater than or equal to '{2}' ({3}).</value>
+  </data>
+  <data name="MappedNotLessThan" xml:space="preserve">
+    <value>'{0}' ({1}) must be less than '{2}' ({3}).</value>
+  </data>
+  <data name="MappedNotLessThanOrEqual" xml:space="preserve">
+    <value>'{0}' ({1}) must be less than or equal to '{2}' ({3}).</value>
+  </data>
 </root>

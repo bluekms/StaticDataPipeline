@@ -324,4 +324,37 @@
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
     <value>'{1}'의 [{0}]에는 null 인자를 줄 수 없습니다.</value>
   </data>
+  <data name="ColumnNotGreaterThan" xml:space="preserve">
+    <value>'{0}'의 값 {1}(셀 {2})은(는) '{3}'의 값 {4}(셀 {5})보다 커야 합니다.</value>
+  </data>
+  <data name="ColumnNotGreaterThanOrEqual" xml:space="preserve">
+    <value>'{0}'의 값 {1}(셀 {2})은(는) '{3}'의 값 {4}(셀 {5})보다 크거나 같아야 합니다.</value>
+  </data>
+  <data name="ColumnNotLessThan" xml:space="preserve">
+    <value>'{0}'의 값 {1}(셀 {2})은(는) '{3}'의 값 {4}(셀 {5})보다 작아야 합니다.</value>
+  </data>
+  <data name="ColumnNotLessThanOrEqual" xml:space="preserve">
+    <value>'{0}'의 값 {1}(셀 {2})은(는) '{3}'의 값 {4}(셀 {5})보다 작거나 같아야 합니다.</value>
+  </data>
+  <data name="ComparisonNotApplicable" xml:space="preserve">
+    <value>'{1}'에는 [{0}]을(를) 쓸 수 없습니다. 숫자, char, 날짜와 시간, enum 컬럼에만 쓸 수 있습니다.</value>
+  </data>
+  <data name="ComparisonColumnNotFound" xml:space="preserve">
+    <value>'{1}'의 [{0}]이(가) 가리키는 '{2}'은(는) 같은 record 의 컬럼이 아닙니다.</value>
+  </data>
+  <data name="ComparisonColumnTypeMismatch" xml:space="preserve">
+    <value>'{1}'의 [{0}]이(가) 가리키는 '{2}'은(는) 타입이 다릅니다.</value>
+  </data>
+  <data name="ComparisonColumnNotComparable" xml:space="preserve">
+    <value>'{1}'의 [{0}]이(가) 가리키는 '{2}'은(는) 컬렉션이거나 [Ignore] 가 붙은 컬럼입니다.</value>
+  </data>
+  <data name="ComparisonColumnIsSelf" xml:space="preserve">
+    <value>'{1}'의 [{0}]이(가) 자기 자신을 가리킵니다.</value>
+  </data>
+  <data name="ComparisonCellNotFound" xml:space="preserve">
+    <value>'{0}' 컬럼의 셀을 읽지 못해 [{1}]을(를) 검사할 수 없습니다.</value>
+  </data>
+  <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
+    <value>'{1}'의 [{0}]은(는) '{3}'의 [{2}]와(과) 같은 비교입니다. 한쪽에만 붙이면 됩니다.</value>
+  </data>
 </root>

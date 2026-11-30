@@ -65,9 +65,20 @@ public sealed class CompatibilityContext
     private readonly CollectMode collectMode;
     private readonly List<object?> duplicateCandidates = new();
     private readonly List<object?> keyScopeComponents = new();
+    private readonly Dictionary<string, ParsedCell> parsedCellsByHeader = new(StringComparer.Ordinal);
     private bool isKeyScope;
+    private CellData? lastConsumedCell;
+
+    public sealed record ParsedCell(CellData Cell, object? Value);
 
     public CellData Current => Cells[Position];
+
+    public ParsedCell? FindParsedCell(string header)
+    {
+        parsedCellsByHeader.TryGetValue(header, out var parsedCell);
+
+        return parsedCell;
+    }
 
     public string? PeekHeader(int offset = 0)
     {
@@ -86,10 +97,26 @@ public sealed class CompatibilityContext
                 Position));
         }
 
-        return Cells[Position++];
+        lastConsumedCell = Cells[Position++];
+
+        return lastConsumedCell;
     }
 
     public void Collect(object? key)
+    {
+        RememberParsedCell(key);
+        CollectKeyComponent(key);
+    }
+
+    private void RememberParsedCell(object? value)
+    {
+        if (lastConsumedCell?.Header is { } header)
+        {
+            parsedCellsByHeader[header] = new ParsedCell(lastConsumedCell, value);
+        }
+    }
+
+    private void CollectKeyComponent(object? key)
     {
         if (collectMode is CollectMode.None)
         {
@@ -130,6 +157,7 @@ public sealed class CompatibilityContext
 
     public void ConsumeNull()
     {
+        lastConsumedCell = Position < Cells.Count ? Cells[Position] : null;
         Position++;
         Collect(null);
     }

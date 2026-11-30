@@ -2,7 +2,6 @@ using Sdp.Attributes;
 
 namespace ScenarioTest.Records.School;
 
-// 학사 일정. CalendarTable.Validate 가 종료일이 시작일보다 앞서는 행을 잡는다.
 [StaticDataRecord("School", "Calendar")]
 public sealed partial record CalendarRecord(
     [Key] int Id,
@@ -15,6 +14,7 @@ public sealed partial record CalendarRecord(
 
     [DateTimeFormat("yyyy-MM-dd")]
     [NullString("")]
-    DateOnly? End,
+    [GreaterThanOrEqual(nameof(Start))]
+    DateOnly? End, // 한쪽만 nullable 인 비교의 입력. 종료일이 빈 행은 검사하지 않는다
 
     bool IsHoliday);

@@ -1,6 +1,6 @@
 # 5.6 진단 코드 목록
 
-[5.5 소스 제너레이터](./05-source-generator.md) 가 빌드 시점에 보고하는 진단의 전체 목록입니다. 모두 오류 수준이며, 메시지에는 문제가 된 record, 파라미터, 타입 이름이 들어갑니다. 원본은 `Sdp.SourceGenerator/SdpDiagnostics.cs` 와 `AnalyzerReleases.Unshipped.md` 입니다.
+[5.5 소스 제너레이터](./05-source-generator.md) 가 빌드 시점에 보고하는 진단의 전체 목록입니다. `SDP0027` 만 경고이고 나머지는 모두 오류 수준이며, 메시지에는 문제가 된 record, 파라미터, 타입 이름이 들어갑니다. 원본은 `Sdp.SourceGenerator/SdpDiagnostics.cs` 와 `AnalyzerReleases.Unshipped.md` 입니다.
 
 ## SDP00xx — Record 와 Attribute
 
@@ -27,6 +27,11 @@
 |`SDP0019`|`[CountRange]` 경계값이 음수다|0 이상으로 고친다|
 |`SDP0021`|값 하나를 감싼 record (타입 브랜딩) 의 내부 파라미터가 nullable 이다|내부 파라미터의 `?` 를 지우고, 값이 없을 수 있는 자리에 브랜딩 타입의 `?` 와 `[NullString]` 을 붙인다 ([5.3 타입 브랜딩 패턴](./03-type-branding.md))|
 |`SDP0022`|`[Key]` 가 붙은 파라미터가 nullable 이다|타입의 `?` 를 지운다|
+|`SDP0023`|`[GreaterThan]` 등 비교 Attribute 가 가리킨 이름이 같은 record 의 파라미터가 아니다|같은 record 의 파라미터 이름을 `nameof` 로 적는다|
+|`SDP0024`|비교 Attribute 가 붙은 파라미터와 가리킨 파라미터의 타입이 다르다|두 파라미터의 타입을 맞춘다|
+|`SDP0025`|비교 Attribute 가 가리킨 파라미터가 컬렉션이거나 `[Ignore]` 가 붙어 있다|값 하나짜리 컬럼을 가리킨다|
+|`SDP0026`|비교 Attribute 가 자기 자신을 가리킨다|다른 파라미터를 가리킨다|
+|`SDP0027`|(경고) 두 파라미터가 서로를 가리키며 같은 비교를 적었다. 예: `[LessThan(nameof(B))] A` 와 `[GreaterThan(nameof(A))] B`|한쪽의 Attribute 를 지운다|
 
 </br></br></br>
 

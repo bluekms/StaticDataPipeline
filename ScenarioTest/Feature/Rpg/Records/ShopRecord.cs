@@ -4,6 +4,25 @@ using Sdp.Attributes;
 
 namespace ScenarioTest.Records.Rpg;
 
+public enum PurchaseKind
+{
+    Normal,
+    Sale,
+}
+
+public enum LimitKind
+{
+    None,
+    Daily,
+    Account,
+}
+
+public sealed record PriceKey(
+    [ForeignKey("CurrencyTable", "Id")] CurrencyRecord.CurrencyId Currency,
+    PurchaseKind Kind);
+
+public sealed record Price([Key] PriceKey Key, uint Amount, [NullString("")] string? Note);
+
 // ItemIds 는 같은 아이템을 두 번 적어 두 개를 줄 수 있도록 집합이 아니라 배열로 받는다.
 // SaleStart 는 오프셋이 든 DateTimeOffset 이라 샘플 엑셀에 날짜 셀 대신 텍스트 셀로 넣는다.
 [StaticDataRecord("Rpg", "Shop")]

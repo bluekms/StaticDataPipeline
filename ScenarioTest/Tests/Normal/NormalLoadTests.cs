@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using ScenarioTest.Managers;
 using ScenarioTest.Records.Rpg;
 using ScenarioTest.Records.School;
+using ScenarioTest.Records.Science;
 using ScenarioTest.Support;
 
 namespace ScenarioTest.Tests.Normal;
@@ -83,6 +84,12 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         Assert.Null(elements.GetBySymbol("La").Group);
         Assert.Null(elements.GetBySymbol("Au").DiscoveredYear);
         Assert.Equal((sbyte)-2, elements.GetBySymbol("O").CommonOxidation);
+        Assert.Equal((sbyte)-2, elements.GetBySymbol("O").MinOxidation);
+        Assert.Equal((sbyte)2, elements.GetBySymbol("O").MaxOxidation);
+        Assert.Null(elements.GetBySymbol("He").MinOxidation);
+        Assert.Equal(3134m, elements.GetBySymbol("Fe").BoilingPointK);
+        Assert.Null(elements.GetBySymbol("Og").BoilingPointK);
+        Assert.Equal(new MassNumberRange(294, 294), elements.GetBySymbol("Og").Isotopes);
         Assert.Equal(1337.33m, elements.GetBySymbol("Au").MeltingPointK);
     }
 
@@ -168,6 +175,8 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         var potionReward = new QuestReward(new ItemRecord.ItemId(10001), 10);
         Assert.Contains(potionReward, (IReadOnlySet<QuestReward>)dragonNest.Rewards);
         Assert.Null(tables.QuestTable.Get(new QuestRecord.QuestId(1)).PrevQuestId);
+        Assert.Equal(Rarity.Rare, dragonNest.MinBonusRarity);
+        Assert.Equal(Rarity.Legendary, dragonNest.MaxBonusRarity);
         Assert.Equal(100m, tables.GachaTable!.Records.Sum(x => x.Rate));
         var ssr = tables.GachaTable.Get(GachaGrade.SSR);
         Assert.Equal([10002, 10003], ssr.PickupItemIds.Select(x => x.Value).Order());

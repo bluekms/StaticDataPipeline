@@ -21,6 +21,32 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
     }
 
     [Fact]
+    public async Task QuestBonusRarityHandEditedBelowMin_FailsShowingEnumOrder()
+    {
+        using var csv = fixture.CopyRpgCsv();
+        csv.Edit("Rpg.Quests.csv", x => x.Set("Id", "3", "MaxBonusRarity", "Uncommon"));
+
+        await LoadAssert.FailsWithSingle(
+            Load.Rpg(csv.Root),
+            LoadAssert.TablesFailed,
+            "[Rpg.Quests.csv] CSV row 4 (QuestRecord)",
+            "'MaxBonusRarity' (Uncommon=1) must be greater than or equal to 'MinBonusRarity' (Rare=2).");
+    }
+
+    [Fact]
+    public async Task CalendarEndHandEditedBeforeStart_FailsNamingFileRowAndBothColumns()
+    {
+        using var csv = fixture.CopySchoolCsv();
+        csv.Edit("School.Calendar.csv", x => x.Set("Id", "4", "End", "2026-09-23"));
+
+        await LoadAssert.FailsWithSingle(
+            Load.School(csv.Root),
+            LoadAssert.TablesFailed,
+            "[School.Calendar.csv] CSV row 5 (CalendarRecord)",
+            "'End' (2026-09-23) must be greater than or equal to 'Start' (2026-09-24).");
+    }
+
+    [Fact]
     public async Task StudentsCsvEmptied_FailsGradeForeignKeysAgainstEmptyTable()
     {
         using var csv = fixture.CopySchoolCsv();
@@ -55,6 +81,26 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
             "[Rpg.Buffs.csv] Duplicate key '3' in BuffRecord.");
     }
 
+    [Theory]
+    [InlineData("26", "BoilingPointK", "1811", "CSV row 6", "'BoilingPointK' (1811) must be greater than 'MeltingPointK' (1811).")]
+    [InlineData("79", "Isotopes.Heaviest", "21", "CSV row 7", "'Isotopes.Heaviest' (21) must be greater than or equal to 'Isotopes.Lightest' (168).")]
+    public async Task ElementRangeHandEditedOutOfOrder_FailsNamingBothColumns(
+        string number,
+        string column,
+        string value,
+        string expectedRow,
+        string expectedMessage)
+    {
+        using var csv = fixture.CopyScienceCsv();
+        csv.Edit("Science.Elements.csv", x => x.Set("Number", number, column, value));
+
+        await LoadAssert.FailsWithSingle(
+            Load.Science(csv.Root),
+            LoadAssert.TablesFailed,
+            "[Science.Elements.csv] " + expectedRow + " (ElementRecord)",
+            expectedMessage);
+    }
+
     [Fact]
     public async Task ElementNumberTypedTwice_FailsKeyDuplicate_ThoughElementTableHasNoKeyIndex()
     {
@@ -65,6 +111,25 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
             Load.Science(csv.Root),
             LoadAssert.TablesFailed,
             "[Science.Elements.csv] Duplicate key '26' in ElementRecord.");
+    }
+
+    [Theory]
+    [InlineData("8", "3", "CSV row 5", "'CommonOxidation' (3) must be less than or equal to 'MaxOxidation' (2).")]
+    [InlineData("6", "-5", "CSV row 4", "'CommonOxidation' (-5) must be greater than or equal to 'MinOxidation' (-4).")]
+    public async Task ElementCommonOxidationHandEditedOutsideMinAndMax_FailsNamingTheBrokenSide(
+        string number,
+        string commonOxidation,
+        string expectedRow,
+        string expectedMessage)
+    {
+        using var csv = fixture.CopyScienceCsv();
+        csv.Edit("Science.Elements.csv", x => x.Set("Number", number, "CommonOxidation", commonOxidation));
+
+        await LoadAssert.FailsWithSingle(
+            Load.Science(csv.Root),
+            LoadAssert.TablesFailed,
+            "[Science.Elements.csv] " + expectedRow + " (ElementRecord)",
+            expectedMessage);
     }
 
     [Fact]

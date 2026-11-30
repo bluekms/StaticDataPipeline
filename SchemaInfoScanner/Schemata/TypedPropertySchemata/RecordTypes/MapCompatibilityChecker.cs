@@ -2,6 +2,7 @@ using System.Globalization;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
 using SchemaInfoScanner.Resources;
+using SchemaInfoScanner.Schemata.AttributeCheckers;
 using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Schemata.TypedPropertySchemata.RecordTypes;
@@ -55,6 +56,7 @@ internal static class MapCompatibilityChecker
                 }
             }
 
+            ColumnComparisonChecker.Check(valueRecordSchema.MemberSchemata, keyContext);
             keyContext.RestorePath(previousPath);
         }
 

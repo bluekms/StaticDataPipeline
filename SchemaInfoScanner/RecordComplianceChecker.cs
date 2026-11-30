@@ -6,6 +6,7 @@ using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata;
+using SchemaInfoScanner.Schemata.AttributeCheckers;
 using SchemaInfoScanner.TypeCheckers;
 using Sdp.Attributes;
 
@@ -35,6 +36,8 @@ public static class RecordComplianceChecker
             }
 
             CheckKeyAttributeCount(recordSchema, logger);
+            CheckColumnComparisons(recordSchema, logger);
+            WarnColumnComparisons(recordSchema, logger);
 
             foreach (var propertySchema in recordSchema.PropertySchemata)
             {
@@ -81,6 +84,15 @@ public static class RecordComplianceChecker
                 exceptionCount += 1;
             }
 
+            try
+            {
+                CheckColumnComparisons(recordSchema, logger);
+            }
+            catch (InvalidAttributeUsageException)
+            {
+                exceptionCount += 1;
+            }
+
             foreach (var recordParameter in recordSchema.PropertySchemata)
             {
                 try
@@ -114,9 +126,33 @@ public static class RecordComplianceChecker
         throw new InvalidAttributeUsageException(message);
     }
 
+    private static void CheckColumnComparisons(RecordSchema recordSchema, ILogger logger)
+    {
+        var defects = ColumnComparisonChecker.FindDeclarationDefects(recordSchema.PropertySchemata);
+        if (defects.Count == 0)
+        {
+            return;
+        }
+
+        var message = string.Join(Environment.NewLine, defects);
+        LogException(logger, message, null);
+        throw new InvalidAttributeUsageException(message);
+    }
+
+    private static void WarnColumnComparisons(RecordSchema recordSchema, ILogger logger)
+    {
+        foreach (var warning in ColumnComparisonChecker.FindDeclarationWarnings(recordSchema.PropertySchemata))
+        {
+            LogWarning(logger, warning, null);
+        }
+    }
+
     private static readonly Action<ILogger, string, Exception?> LogTrace =
         LoggerMessage.Define<string>(LogLevel.Trace, new EventId(0, nameof(LogTrace)), "{Message}");
 
     private static readonly Action<ILogger, string, Exception?> LogException =
         LoggerMessage.Define<string>(LogLevel.Error, new EventId(1, nameof(LogException)), "{Message}");
+
+    private static readonly Action<ILogger, string, Exception?> LogWarning =
+        LoggerMessage.Define<string>(LogLevel.Warning, new EventId(2, nameof(LogWarning)), "{Message}");
 }

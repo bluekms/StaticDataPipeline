@@ -22,6 +22,10 @@ internal static class SdpAttributeNames
     public const string ForeignKey = "ForeignKeyAttribute";
     public const string SwitchForeignKey = "SwitchForeignKeyAttribute";
     public const string Ignore = "IgnoreAttribute";
+    public const string GreaterThan = "GreaterThanAttribute";
+    public const string GreaterThanOrEqual = "GreaterThanOrEqualAttribute";
+    public const string LessThan = "LessThanAttribute";
+    public const string LessThanOrEqual = "LessThanOrEqualAttribute";
 
     public static bool IsSdpAttribute(AttributeData attr)
         => attr.AttributeClass?.ContainingNamespace?.ToDisplayString() == Namespace;

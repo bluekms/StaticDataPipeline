@@ -137,10 +137,12 @@ Id	ItemId	Count
 - Rewards[1].Count
 - RequiredLevel
 - BonusGold
+- MinBonusRarity
+- MaxBonusRarity
 
 ### Headers (TSV)
 ```
-Id	Title	PrevQuestId	Kill.Monster	Kill.Count	Collect.Item	Collect.Count	Rewards[0].Item	Rewards[0].Count	Rewards[1].Item	Rewards[1].Count	RequiredLevel	BonusGold
+Id	Title	PrevQuestId	Kill.Monster	Kill.Count	Collect.Item	Collect.Count	Rewards[0].Item	Rewards[0].Count	Rewards[1].Item	Rewards[1].Count	RequiredLevel	BonusGold	MinBonusRarity	MaxBonusRarity
 ```
 
 ## ScenarioTest.Records.Rpg.RewardRecord

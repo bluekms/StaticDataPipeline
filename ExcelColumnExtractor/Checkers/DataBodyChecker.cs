@@ -4,6 +4,7 @@ using ExcelColumnExtractor.Mappings;
 using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Schemata;
+using SchemaInfoScanner.Schemata.AttributeCheckers;
 using SchemaInfoScanner.Schemata.TypedPropertySchemata;
 
 namespace ExcelColumnExtractor.Checkers;
@@ -50,6 +51,8 @@ public static class DataBodyChecker
             {
                 propertySchema.CheckCompatibility(context);
             }
+
+            ColumnComparisonChecker.Check(recordSchema.PropertySchemata, context);
         }
     }
 
