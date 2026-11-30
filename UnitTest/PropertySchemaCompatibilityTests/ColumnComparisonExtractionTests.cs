@@ -79,6 +79,46 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    // language=C#
+    private const string MaskCode = """
+        public enum Mask : ulong
+        {
+            Low = 1,
+            All = ulong.MaxValue,
+        }
+
+        [StaticDataRecord("Test", "TestSheet")]
+        public sealed partial record MyRecord(
+            Mask Min,
+            [GreaterThanOrEqual(nameof(Min))] Mask Max);
+        """;
+
+    [Fact]
+    public void UlongEnum_MemberBeyondLongRange_Passes_LikeTheLoader()
+    {
+        var logger = CreateLogger();
+
+        CheckRow(MaskCode, logger, new CellData("A2", "Low", "Min"), new CellData("B2", "All", "Max"));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void UlongEnum_Violation_MessageShowsUnsignedValue_LikeTheLoader()
+    {
+        var logger = CreateLogger();
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CheckRow(
+            MaskCode,
+            logger,
+            new CellData("A2", "All", "Min"),
+            new CellData("B2", "Low", "Max")));
+
+        Assert.Contains("All=18446744073709551615", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("Low=1", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
     [Theory]
     [InlineData("char", "", "A", "B", true)]
     [InlineData("char", "", "a", "B", false)]

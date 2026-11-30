@@ -100,6 +100,42 @@ public partial class ColumnComparisonMappingTests(ITestOutputHelper testOutputHe
         Assert.Empty(logger.Logs);
     }
 
+    public enum Mask : ulong
+    {
+        Low = 1,
+        All = ulong.MaxValue,
+    }
+
+    [StaticDataRecord("Compare", "UlongEnum")]
+    public sealed partial record MaskRangeRecord(
+        int Id,
+        Mask Min,
+        [GreaterThanOrEqual(nameof(Min))] Mask Max);
+
+    [Fact]
+    public void UlongEnum_MemberBeyondLongRange_Maps()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Min,Max\n1,Low,All";
+        Assert.Single(CsvLoader.Parse(csv, MaskRangeRecord.MapFromCsvRow));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void UlongEnum_Violation_MessageShowsUnsignedValue()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Min,Max\n1,All,Low";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, MaskRangeRecord.MapFromCsvRow));
+
+        Assert.Contains("All=18446744073709551615", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Contains("Low=1", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
     [StaticDataRecord("Compare", "Char")]
     public sealed partial record CharRangeRecord(int Id, char Min, [GreaterThan(nameof(Min))] char Max);
 
