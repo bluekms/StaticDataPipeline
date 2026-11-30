@@ -79,6 +79,55 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    [Theory]
+    [InlineData("char", "", "A", "B", true)]
+    [InlineData("char", "", "a", "B", false)]
+    [InlineData("sbyte", "", "-5", "-4", true)]
+    [InlineData("sbyte", "", "-4", "-5", false)]
+    [InlineData("uint", "", "3000000000", "4000000000", true)]
+    [InlineData("uint", "", "4000000000", "3000000000", false)]
+    [InlineData("ulong", "", "9223372036854775808", "18446744073709551615", true)]
+    [InlineData("ulong", "", "18446744073709551615", "9223372036854775808", false)]
+    [InlineData("double", "", "0.1", "0.2", true)]
+    [InlineData("double", "", "-1.5", "-2.5", false)]
+    [InlineData("DateOnly", "[DateTimeFormat(\"yyyy-MM-dd\")]", "2026-01-31", "2026-02-01", true)]
+    [InlineData("DateOnly", "[DateTimeFormat(\"yyyy-MM-dd\")]", "2026-02-01", "2026-01-31", false)]
+    [InlineData("TimeOnly", "[DateTimeFormat(\"HH:mm\")]", "09:00", "18:00", true)]
+    [InlineData("TimeOnly", "[DateTimeFormat(\"HH:mm\")]", "22:00", "02:00", false)]
+    [InlineData("TimeSpan", "[TimeSpanFormat(@\"hh\\:mm\")]", "01:00", "02:30", true)]
+    [InlineData("TimeSpan", "[TimeSpanFormat(@\"hh\\:mm\")]", "02:30", "02:30", false)]
+    [InlineData("DateTimeOffset", "[DateTimeFormat(\"yyyy-MM-dd HH:mm zzz\")]", "2026-01-01 09:00 +09:00", "2026-01-01 01:00 +00:00", true)]
+    [InlineData("DateTimeOffset", "[DateTimeFormat(\"yyyy-MM-dd HH:mm zzz\")]", "2026-01-01 01:00 +00:00", "2026-01-01 09:00 +09:00", false)]
+    public void GreaterThan_ComparesEachSupportedType_LikeTheLoader(
+        string type,
+        string format,
+        string min,
+        string max,
+        bool isValid)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $"""
+                    [StaticDataRecord("Test", "TestSheet")]
+                    public sealed partial record MyRecord(
+                        {format} {type} Min,
+                        {format} [GreaterThan(nameof(Min))] {type} Max);
+                    """;
+        var cells = new[] { new CellData("A2", min, "Min"), new CellData("B2", max, "Max") };
+
+        if (isValid)
+        {
+            CheckRow(code, logger, cells);
+        }
+        else
+        {
+            Assert.Throws<InvalidOperationException>(() => CheckRow(code, logger, cells));
+        }
+
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void MapValueRecord_ComparesEachValue()
     {
@@ -191,6 +240,7 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
     [InlineData("int Min, [GreaterThan(nameof(Min))] long Max", "Min")]
     [InlineData("[Length(2)] ImmutableArray<int> Min, [GreaterThan(nameof(Min))] int Max", "Min")]
     [InlineData("string Min, [GreaterThan(nameof(Min))] string Max", "GreaterThan")]
+    [InlineData("bool Min, [GreaterThan(nameof(Min))] bool Max", "GreaterThan")]
     [InlineData("int Min, [GreaterThan(null!)] int Max", "GreaterThan")]
     public void InvalidDeclaration_IsRejectedLikeTheGenerator(string parameters, string messagePart)
     {

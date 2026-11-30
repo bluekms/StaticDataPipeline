@@ -152,6 +152,9 @@ public class ColumnComparisonDiagnosticsTests(ITestOutputHelper testOutputHelper
     [Theory]
     [InlineData("string Min, [GreaterThan(nameof(Min))] string Max")]
     [InlineData("bool Min, [GreaterThan(nameof(Min))] bool Max")]
+    [InlineData("System.Guid Min, [GreaterThan(nameof(Min))] System.Guid Max")]
+    [InlineData("MapId Min, [GreaterThan(nameof(Min))] MapId Max")]
+    [InlineData("Span Min, [GreaterThan(nameof(Min))] Span Max")]
     [InlineData("int Min, [SingleColumnCollection(\",\")] [GreaterThan(nameof(Min))] System.Collections.Immutable.ImmutableArray<int> Max")]
     public void Reports_SDP0016_when_attribute_is_on_unordered_or_collection_type(string parameters)
     {
@@ -216,6 +219,10 @@ public class ColumnComparisonDiagnosticsTests(ITestOutputHelper testOutputHelper
                 Low,
                 High,
             }
+
+            public record struct MapId(int Value);
+
+            public sealed partial record Span(int From, int To);
 
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo({{parameters}});
