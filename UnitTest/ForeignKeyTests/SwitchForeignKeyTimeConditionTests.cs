@@ -70,10 +70,10 @@ public partial class SwitchForeignKeyTimeConditionTests(ITestOutputHelper testOu
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            EventTable? Event,
-            SaleTable? Sale,
-            ItemTable? Item,
-            CharacterTable? Character);
+            EventTable Event,
+            SaleTable Sale,
+            ItemTable Item,
+            CharacterTable Character);
     }
 
     [Fact]

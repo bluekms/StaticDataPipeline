@@ -75,10 +75,10 @@ public partial class SwitchForeignKeyTypedConditionValidationTests(ITestOutputHe
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            RewardTable? Reward,
-            SeasonTable? Season,
-            ItemTable? Item,
-            CharacterTable? Character);
+            RewardTable Reward,
+            SeasonTable Season,
+            ItemTable Item,
+            CharacterTable Character);
     }
 
     [Fact]

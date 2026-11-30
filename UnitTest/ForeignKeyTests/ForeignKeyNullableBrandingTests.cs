@@ -48,7 +48,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
     private sealed partial class QuestStaticData(ILogger logger)
         : StaticDataManager<QuestStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(ItemTable? Item, QuestTable? Quest, HintTable? Hint);
+        public sealed partial record TableSet(ItemTable Item, QuestTable Quest, HintTable Hint);
     }
 
     private const string ItemCsv =

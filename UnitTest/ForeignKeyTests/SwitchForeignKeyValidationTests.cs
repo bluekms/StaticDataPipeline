@@ -122,10 +122,10 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            QuestTable? Quest,
-            ItemTable? Item,
-            CharacterTable? Character,
-            CurrencyTable? Currency);
+            QuestTable Quest,
+            ItemTable Item,
+            CharacterTable Character,
+            CurrencyTable Currency);
 
         public QuestTable QuestTable => Current.Quest!;
     }
@@ -314,7 +314,7 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
     private sealed partial class ConditionColumnStaticData(ILogger logger)
         : StaticDataManager<ConditionColumnStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(BadConditionQuestTable? Quest, TargetTable? Target);
+        public sealed partial record TableSet(BadConditionQuestTable Quest, TargetTable Target);
 
         public BadConditionQuestTable QuestTable => Current.Quest!;
     }
@@ -346,7 +346,7 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
     private sealed partial class TargetTableStaticData(ILogger logger)
         : StaticDataManager<TargetTableStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(BadTargetQuestTable? Quest);
+        public sealed partial record TableSet(BadTargetQuestTable Quest);
 
         public BadTargetQuestTable QuestTable => Current.Quest!;
     }

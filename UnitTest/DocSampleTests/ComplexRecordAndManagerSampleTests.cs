@@ -40,8 +40,8 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         : StaticDataManager<GameStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            ItemCategoryTable? Categories,
-            ItemTable? Items);
+            ItemCategoryTable Categories,
+            ItemTable Items);
 
         public ItemCategoryTable Categories => Current.Categories!;
         public ItemTable Items => Current.Items!;

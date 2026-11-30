@@ -40,7 +40,7 @@ public class ForeignKeyMessageDetailEmissionTests(ITestOutputHelper testOutputHe
         public partial class GenManager(ILogger logger)
             : StaticDataManager<GenManager.TableSet>(logger)
         {
-            public sealed partial record TableSet(SkillTable? Skill, HeroTable? Hero);
+            public sealed partial record TableSet(SkillTable Skill, HeroTable Hero);
         }
         """;
 

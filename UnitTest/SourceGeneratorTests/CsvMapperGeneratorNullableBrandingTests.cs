@@ -235,7 +235,7 @@ public class CsvMapperGeneratorNullableBrandingTests(ITestOutputHelper testOutpu
             public sealed partial class QuestStaticData(ILogger logger)
                 : StaticDataManager<QuestStaticData.TableSet>(logger)
             {
-                public sealed partial record TableSet(QuestTable? Quest);
+                public sealed partial record TableSet(QuestTable Quest);
             }
             """;
 
@@ -291,7 +291,7 @@ public class CsvMapperGeneratorNullableBrandingTests(ITestOutputHelper testOutpu
             public sealed partial class GameStaticData(ILogger logger)
                 : StaticDataManager<GameStaticData.TableSet>(logger)
             {
-                public sealed partial record TableSet(ItemTable? Items, UsageTable? Usages);
+                public sealed partial record TableSet(ItemTable Items, UsageTable Usages);
             }
             """;
         var source = template

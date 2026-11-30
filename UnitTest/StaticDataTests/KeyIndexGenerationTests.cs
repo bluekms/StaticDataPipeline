@@ -88,7 +88,7 @@ public partial class KeyIndexGenerationTests
     private sealed partial class FailingSplitStaticData(ILogger logger)
         : StaticDataManager<FailingSplitStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(FailingVisibleItemTable? Visible, FailingHiddenItemTable? Hidden);
+        public sealed partial record TableSet(FailingVisibleItemTable Visible, FailingHiddenItemTable Hidden);
     }
 
     private sealed partial class SameMessageVisibleItemTable(ImmutableArray<ItemRecord> records)
@@ -112,13 +112,13 @@ public partial class KeyIndexGenerationTests
     private sealed partial class SameMessageStaticData(ILogger logger)
         : StaticDataManager<SameMessageStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(SameMessageVisibleItemTable? Visible, SameMessageHiddenItemTable? Hidden);
+        public sealed partial record TableSet(SameMessageVisibleItemTable Visible, SameMessageHiddenItemTable Hidden);
     }
 
     private sealed partial class ThreeWayStaticData(ILogger logger)
         : StaticDataManager<ThreeWayStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(ItemTable? All, VisibleItemTable? Visible, HiddenItemTable? Hidden);
+        public sealed partial record TableSet(ItemTable All, VisibleItemTable Visible, HiddenItemTable Hidden);
     }
 
     private sealed partial class ItemWithGetPropertyTable(ImmutableArray<ItemRecord> records)
@@ -130,7 +130,7 @@ public partial class KeyIndexGenerationTests
     private sealed partial class SplitStaticData(ILogger logger)
         : StaticDataManager<SplitStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(VisibleItemTable? Visible, HiddenItemTable? Hidden);
+        public sealed partial record TableSet(VisibleItemTable Visible, HiddenItemTable Hidden);
     }
 
     [Fact]
@@ -193,13 +193,13 @@ public partial class KeyIndexGenerationTests
     }
 
     [Fact]
-    public async Task ThreeTablesSharingOneRecord_ReportOnce_EvenWhenTheFirstIsDisabled()
+    public async Task ThreeTablesSharingOneRecord_ReportTheSameCsvErrorOnce()
     {
         using var dir = new CsvTestDirectory();
         dir.Write("Items.Sheet1.csv", "Id,Name,IsHidden\n1,Sword,false\n1,Bow,true");
         var staticData = new ThreeWayStaticData(NullLogger.Instance);
 
-        var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path, ["All"]));
+        var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         Assert.Single(exception.InnerExceptions);
     }

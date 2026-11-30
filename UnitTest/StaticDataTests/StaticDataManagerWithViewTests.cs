@@ -135,9 +135,9 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         : StaticDataManager<GameStaticData.TableSet, GameStaticData.ViewSet>(logger)
     {
         public sealed partial record TableSet(
-            EventTable? Events,
-            WeaponTable? Weapons,
-            ArmorTable? Armors);
+            EventTable Events,
+            WeaponTable Weapons,
+            ArmorTable Armors);
 
         public sealed partial record ViewSet(
             EventBundleView EventBundles,
@@ -179,9 +179,9 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         : StaticDataManager<FailingViewManager.TableSet, FailingViewManager.ViewSet>(logger)
     {
         public sealed partial record TableSet(
-            EventTable? Events,
-            WeaponTable? Weapons,
-            ArmorTable? Armors);
+            EventTable Events,
+            WeaponTable Weapons,
+            ArmorTable Armors);
 
         public sealed partial record ViewSet(
             FailingViewA A,
@@ -210,9 +210,9 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         : StaticDataManager<ValidateThrowingViewManager.TableSet, ValidateThrowingViewManager.ViewSet>(logger)
     {
         public sealed partial record TableSet(
-            EventTable? Events,
-            WeaponTable? Weapons,
-            ArmorTable? Armors);
+            EventTable Events,
+            WeaponTable Weapons,
+            ArmorTable Armors);
 
         public sealed partial record ViewSet(
             ValidateThrowingViewA A,

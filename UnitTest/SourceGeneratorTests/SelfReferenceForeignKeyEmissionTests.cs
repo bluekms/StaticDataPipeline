@@ -35,7 +35,7 @@ public class SelfReferenceForeignKeyEmissionTests(ITestOutputHelper testOutputHe
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(QuestTable? Quest);
+                public sealed partial record TableSet(QuestTable Quest);
             }
             """;
 
@@ -83,7 +83,7 @@ public class SelfReferenceForeignKeyEmissionTests(ITestOutputHelper testOutputHe
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(QuestTable? Quest);
+                public sealed partial record TableSet(QuestTable Quest);
             }
             """;
 
@@ -142,7 +142,7 @@ public class SelfReferenceForeignKeyEmissionTests(ITestOutputHelper testOutputHe
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(ItemTable? Item, QuestTable? Quest);
+                public sealed partial record TableSet(ItemTable Item, QuestTable Quest);
             }
             """;
 

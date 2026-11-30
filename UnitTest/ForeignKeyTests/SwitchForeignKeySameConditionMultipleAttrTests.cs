@@ -63,9 +63,9 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            QuestTable? Quest,
-            ItemTable? Item,
-            FooTable? Foo);
+            QuestTable Quest,
+            ItemTable Item,
+            FooTable Foo);
 
         public QuestTable QuestTable => Current.Quest!;
     }
@@ -106,10 +106,10 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
         : StaticDataManager<StaticDataTriple.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            QuestTripleTable? QuestTriple,
-            ItemTable? Item,
-            FooTable? Foo,
-            BarTable? Bar);
+            QuestTripleTable QuestTriple,
+            ItemTable Item,
+            FooTable Foo,
+            BarTable Bar);
 
         public QuestTripleTable QuestTripleTable => Current.QuestTriple!;
     }

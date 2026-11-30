@@ -48,19 +48,19 @@ public partial class IntervalOnLoadTests
     private sealed partial class EventStaticData(ILogger logger)
         : StaticDataManager<EventStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(EventTable? Events);
+        public sealed partial record TableSet(EventTable Events);
     }
 
     private sealed partial class ExpStaticData(ILogger logger)
         : StaticDataManager<ExpStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(ExpTable? Exp);
+        public sealed partial record TableSet(ExpTable Exp);
     }
 
     private sealed partial class ScoreStaticData(ILogger logger)
         : StaticDataManager<ScoreStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(ScoreTable? Score);
+        public sealed partial record TableSet(ScoreTable Score);
     }
 
     // 이름의 글자 순서로 견주는 구현이면 실패하도록, 선언 순서(S, A, B)가 사전 순서(A, B, S)와 다른 enum 을 쓴다.
@@ -81,7 +81,7 @@ public partial class IntervalOnLoadTests
     private sealed partial class BandStaticData(ILogger logger)
         : StaticDataManager<BandStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(BandTable? Bands);
+        public sealed partial record TableSet(BandTable Bands);
     }
 
     private enum Tier : byte
@@ -101,7 +101,7 @@ public partial class IntervalOnLoadTests
     private sealed partial class TierStaticData(ILogger logger)
         : StaticDataManager<TierStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(TierTable? Tiers);
+        public sealed partial record TableSet(TierTable Tiers);
     }
 
     private record struct EventKey(int Value);
@@ -116,7 +116,7 @@ public partial class IntervalOnLoadTests
     private sealed partial class PeriodStaticData(ILogger logger)
         : StaticDataManager<PeriodStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(PeriodTable? Periods);
+        public sealed partial record TableSet(PeriodTable Periods);
     }
 
     private sealed partial class AllEventTable(ImmutableArray<EventRecord> records)
@@ -125,7 +125,7 @@ public partial class IntervalOnLoadTests
     private sealed partial class TwoEventTablesStaticData(ILogger logger)
         : StaticDataManager<TwoEventTablesStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(EventTable? Events, AllEventTable? AllEvents);
+        public sealed partial record TableSet(EventTable Events, AllEventTable AllEvents);
     }
 
     [Fact]

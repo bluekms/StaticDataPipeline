@@ -35,7 +35,7 @@ public class ForeignKeyBrandingTargetEmissionTests(ITestOutputHelper testOutputH
         public partial class GenManager(ILogger logger)
             : StaticDataManager<GenManager.TableSet>(logger)
         {
-            public sealed partial record TableSet(ItemTable? Item, ConsumerTable? Consumer);
+            public sealed partial record TableSet(ItemTable Item, ConsumerTable Consumer);
         }
         """;
 
@@ -116,7 +116,7 @@ public class ForeignKeyBrandingTargetEmissionTests(ITestOutputHelper testOutputH
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(ItemTable? Item, GachaTable? Gacha);
+                public sealed partial record TableSet(ItemTable Item, GachaTable Gacha);
             }
             """;
 

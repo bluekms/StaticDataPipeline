@@ -64,8 +64,8 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
         : StaticDataManager<FkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            TagBundleTable? TagBundle,
-            FkConsumerTable? FkConsumer);
+            TagBundleTable TagBundle,
+            FkConsumerTable FkConsumer);
 
         public FkConsumerTable FkConsumerTable => Current.FkConsumer!;
     }
@@ -74,8 +74,8 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
         : StaticDataManager<SwitchFkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            TagBundleTable? TagBundle,
-            SwitchFkConsumerTable? SwitchFkConsumer);
+            TagBundleTable TagBundle,
+            SwitchFkConsumerTable SwitchFkConsumer);
 
         public SwitchFkConsumerTable SwitchFkConsumerTable => Current.SwitchFkConsumer!;
     }

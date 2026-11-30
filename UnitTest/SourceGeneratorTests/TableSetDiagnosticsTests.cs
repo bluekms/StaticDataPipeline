@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 using UnitTest.Utility;
@@ -56,7 +57,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
             }
 
             public partial class MidViewManager<TViewSet>(ILogger logger)
@@ -80,7 +81,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public sealed class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
             }
             """;
 
@@ -99,12 +100,40 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public sealed partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(RecTable? Recs);
+                public sealed partial record TableSet(RecTable Recs);
             }
             """;
 
         var diagnostics = SourceGeneratorTestHelper.Run(Header + source).Results.SelectMany(r => r.Diagnostics).ToList();
         Assert.DoesNotContain(diagnostics, d => d.Id == "SDP0219");
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Reports_SDP0231_when_tableset_member_is_nullable()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            public sealed partial class GenManager(ILogger logger)
+                : StaticDataManager<GenManager.TableSet>(logger)
+            {
+                public sealed partial record TableSet(RecTable? Recs);
+            }
+            """;
+
+        var results = SourceGeneratorTestHelper.Run(Header + source).Results;
+        var diagnostics = results.SelectMany(r => r.Diagnostics).ToList();
+        var generatedHintNames = results
+            .SelectMany(r => r.GeneratedSources)
+            .Select(s => s.HintName)
+            .ToList();
+
+        var diagnostic = Assert.Single(diagnostics, d => d.Id == "SDP0231");
+        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
+        Assert.Contains("'Recs'", diagnostic.GetMessage(CultureInfo.InvariantCulture), StringComparison.Ordinal);
+        Assert.DoesNotContain(generatedHintNames, x => x.EndsWith(".TableSetLoader.g.cs", StringComparison.Ordinal));
         Assert.Empty(logger.Logs);
     }
 

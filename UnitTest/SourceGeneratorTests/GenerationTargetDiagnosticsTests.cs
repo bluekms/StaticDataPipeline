@@ -109,7 +109,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
-                public sealed partial record TableSet(ItemTable? Item, ConsumerTable? Consumer);
+                public sealed partial record TableSet(ItemTable Item, ConsumerTable Consumer);
             }
             """;
 

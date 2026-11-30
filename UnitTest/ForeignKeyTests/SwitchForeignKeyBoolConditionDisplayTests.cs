@@ -33,7 +33,7 @@ public partial class SwitchForeignKeyBoolConditionDisplayTests(ITestOutputHelper
     private sealed partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(ItemTable? Item, PassTable? Pass);
+        public sealed partial record TableSet(ItemTable Item, PassTable Pass);
     }
 
     [Theory]

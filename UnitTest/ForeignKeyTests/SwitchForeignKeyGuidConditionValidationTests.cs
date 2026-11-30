@@ -61,9 +61,9 @@ public partial class SwitchForeignKeyGuidConditionValidationTests(ITestOutputHel
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            RewardTable? Reward,
-            ItemTable? Item,
-            CharacterTable? Character);
+            RewardTable Reward,
+            ItemTable Item,
+            CharacterTable Character);
 
         public RewardTable RewardTable => Current.Reward!;
     }

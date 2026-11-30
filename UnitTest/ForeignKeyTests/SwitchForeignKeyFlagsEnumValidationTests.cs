@@ -79,9 +79,9 @@ public partial class SwitchForeignKeyFlagsEnumValidationTests(ITestOutputHelper 
         : StaticDataManager<FlagsStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            GrantTable? Grant,
-            ItemTable? Item,
-            CharacterTable? Character);
+            GrantTable Grant,
+            ItemTable Item,
+            CharacterTable Character);
 
         public GrantTable GrantTable => Current.Grant!;
     }

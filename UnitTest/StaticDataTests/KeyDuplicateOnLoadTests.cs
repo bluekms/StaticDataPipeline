@@ -57,25 +57,25 @@ public partial class KeyDuplicateOnLoadTests
     private sealed partial class KeyedStaticData(ILogger logger)
         : StaticDataManager<KeyedStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(KeyedTable? Keyed);
+        public sealed partial record TableSet(KeyedTable Keyed);
     }
 
     private sealed partial class BrandedStaticData(ILogger logger)
         : StaticDataManager<BrandedStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(BrandedTable? Branded);
+        public sealed partial record TableSet(BrandedTable Branded);
     }
 
     private sealed partial class KeylessStaticData(ILogger logger)
         : StaticDataManager<KeylessStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(KeylessTable? Keyless);
+        public sealed partial record TableSet(KeylessTable Keyless);
     }
 
     private sealed partial class VisibleStaticData(ILogger logger)
         : StaticDataManager<VisibleStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(VisibleTable? Visible);
+        public sealed partial record TableSet(VisibleTable Visible);
     }
 
     private static string DuplicateKeyMessage(string fileName, string key, string recordName)

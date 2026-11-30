@@ -68,7 +68,7 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
     private sealed partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(SkillTable? Skill, HeroTable? Hero, PartyTable? Party);
+        public sealed partial record TableSet(SkillTable Skill, HeroTable Hero, PartyTable Party);
     }
 
     [Fact]

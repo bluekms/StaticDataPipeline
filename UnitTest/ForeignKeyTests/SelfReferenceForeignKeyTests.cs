@@ -33,7 +33,7 @@ public partial class SelfReferenceForeignKeyTests(ITestOutputHelper testOutputHe
     private sealed partial class SelfReferenceStaticData(ILogger logger)
         : StaticDataManager<SelfReferenceStaticData.TableSet>(logger)
     {
-        public sealed partial record TableSet(QuestTable? Quest);
+        public sealed partial record TableSet(QuestTable Quest);
     }
 
     private const string ValidQuestCsv =
@@ -92,20 +92,6 @@ public partial class SelfReferenceForeignKeyTests(ITestOutputHelper testOutputHe
         Assert.Contains("PrevQuestId", inner.Message, StringComparison.Ordinal);
         Assert.Contains("99", inner.Message, StringComparison.Ordinal);
         Assert.Contains("Quest.Id", inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
-    }
-
-    [Fact]
-    public async Task Load_SelfReferenceTableDisabled_Succeeds()
-    {
-        var logger = CreateLogger();
-
-        using var dir = CreateDirectory(MissingParentQuestCsv);
-
-        var staticData = new SelfReferenceStaticData(logger);
-        await staticData.LoadAsync(dir.Path, new List<string> { "Quest" });
-
-        Assert.Null(staticData.Current.Quest);
         Assert.Empty(logger.Logs);
     }
 }

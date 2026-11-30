@@ -77,11 +77,11 @@ public partial class ForeignKeyPrimitiveColumnToBrandingKeyTests(ITestOutputHelp
         : StaticDataManager<PrimitiveToBrandingStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            ItemTable? Item,
-            CurrencyTable? Currency,
-            AttendanceTable? Attendance,
-            RewardTable? Reward,
-            ShopTable? Shop);
+            ItemTable Item,
+            CurrencyTable Currency,
+            AttendanceTable Attendance,
+            RewardTable Reward,
+            ShopTable Shop);
 
         public AttendanceTable AttendanceTable => Current.Attendance!;
 

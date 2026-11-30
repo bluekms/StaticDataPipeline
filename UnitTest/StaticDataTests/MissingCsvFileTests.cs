@@ -36,13 +36,13 @@ public partial class MissingCsvFileTests(ITestOutputHelper testOutputHelper)
     {
         public sealed partial record TableSet(
             SchoolTable School,
-            StudentTable? Student);
+            StudentTable Student);
     }
 
     [Theory]
     [InlineData("School.Sheet1.csv")]
     [InlineData("Student.Sheet1.csv")]
-    public async Task Load_CsvFileMissing_FailsWithFileNameEvenForNullableMember(string missingFile)
+    public async Task Load_CsvFileMissing_FailsWithFileName(string missingFile)
     {
         var logger = CreateLogger();
 
