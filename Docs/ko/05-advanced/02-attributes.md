@@ -162,7 +162,7 @@ public sealed partial record ItemRecord(
 |대상|Record 파라미터. 중첩된 record 의 파라미터 포함|
 |인자|`otherColumnName` — 같은 Record 의 다른 파라미터 이름. `nameof(...)` 로 적습니다.|
 |다중 허용|X (종류가 다른 것은 함께 붙일 수 있습니다. 예: `[GreaterThan(nameof(Min))] [LessThan(nameof(Max))]`)|
-|대상 타입|정수와 실수 타입, `decimal`, `char`, `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly`, `TimeSpan` 과 그 nullable. 두 파라미터의 타입이 같아야 합니다 (한쪽만 nullable 인 것은 허용)|
+|대상 타입|정수와 실수 타입, `decimal`, `char`, `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly`, `TimeSpan`, `enum` 과 그 nullable. 두 파라미터의 타입이 같아야 합니다 (한쪽만 nullable 인 것은 허용). `string`, `bool`, record 에는 붙일 수 없습니다|
 |검증 시점|스캐너와 빌드 (선언), 추출과 로드 (값)|
 |대상 타입이 아닌 파라미터에 붙임|스캐너는 `ComparisonNotApplicable`, 빌드는 `SDP0016`|
 |가리킨 이름이 같은 Record 에 없음|스캐너는 `ComparisonColumnNotFound`, 빌드는 `SDP0023`|
@@ -175,6 +175,7 @@ public sealed partial record ItemRecord(
 - 규칙의 주인이 되는 컬럼에 붙입니다. 오류가 그 컬럼을 주어로 나옵니다. 종료일이 시작일 이후여야 하면 종료일에 `[GreaterThanOrEqual]` 을, 시작 체력이 최대 체력 이하여야 하면 시작 체력에 `[LessThanOrEqual]` 을 붙입니다.
 - 한 컬럼이 아래와 위를 함께 가지면 그 컬럼에 Greater 쪽과 Less 쪽을 하나씩 붙입니다. 예: `[GreaterThanOrEqual(nameof(Min))] [LessThanOrEqual(nameof(Max))] int Value`
 - 둘 중 하나라도 값이 null 이면 그 행은 검사하지 않습니다.
+- `enum` 은 underlying 정수로 견줍니다. 순서는 셀에 적힌 이름이 아니라 enum 선언을 따르므로, 멤버가 작은 것부터 큰 것 순으로 선언된 enum 에만 붙입니다. 셀에 이름을 적었으면 오류에 `Common=0` 처럼 이름과 정수가 함께 나옵니다. 두 컬럼은 같은 enum 이어야 합니다.
 - 중첩 record 안에 붙이면 그 record 안의 파라미터만 가리킬 수 있습니다. record 원소 컬렉션이면 원소마다 검사합니다.
 - 추출 오류에는 두 셀의 주소가, 로드 오류에는 CSV 파일과 행 번호가 함께 나옵니다.
 - 세 컬럼 이상이 얽힌 조건이나 다른 컬럼 값에 따라 달라지는 비교는 Table 의 `Validate` 에 씁니다.
