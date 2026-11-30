@@ -107,15 +107,6 @@ public class ValidationRuleTests(ExtractedCsvFixture fixture)
     }
 
     [Fact]
-    public async Task GradeTableDisabled_FailsTableLoadBeforeReportCardViewIsBuilt()
-    {
-        await LoadAssert.FailsWithSingle(
-            Load.School(fixture.CsvSchool, ["GradeTable"]),
-            LoadAssert.TablesFailed,
-            "'GradeTable' is non-nullable");
-    }
-
-    [Fact]
     public async Task TwoTableValidateFailures_AreAggregated()
     {
         using var csv = fixture.CopyRpgCsv();

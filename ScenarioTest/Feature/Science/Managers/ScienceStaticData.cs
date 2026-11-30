@@ -7,5 +7,5 @@ namespace ScenarioTest.Managers;
 public sealed partial class ScienceStaticData(ILogger logger)
     : StaticDataManager<ScienceStaticData.TableSet>(logger)
 {
-    public sealed partial record TableSet(ElementTable? ElementTable);
+    public sealed partial record TableSet(ElementTable ElementTable);
 }

@@ -17,12 +17,12 @@ public sealed partial class SchoolStaticData(ILogger logger)
         TeacherTable TeacherTable,
         TimetableTable TimetableTable,
         GradeTable GradeTable,
-        CalendarTable? CalendarTable,
-        CafeteriaTable? CafeteriaTable,
-        ClubTable? ClubTable,
-        BookTable? BookTable,
-        BookTalkTable? BookTalkTable,
-        RecommendationTable? RecommendationTable);
+        CalendarTable CalendarTable,
+        CafeteriaTable CafeteriaTable,
+        ClubTable ClubTable,
+        BookTable BookTable,
+        BookTalkTable BookTalkTable,
+        RecommendationTable RecommendationTable);
 
     public sealed partial record ViewSet(
         ReportCardView ReportCardView,
