@@ -79,6 +79,30 @@ public class ColumnComparisonDiagnosticsTests(ITestOutputHelper testOutputHelper
         Assert.Empty(logger.Logs);
     }
 
+    [Theory]
+    [InlineData("Grade Best, [GreaterThanOrEqual(nameof(Best))] Grade Worst")]
+    [InlineData("Grade Best, [NullString(\"\")] [GreaterThan(nameof(Best))] Grade? Worst")]
+    public void EnumColumnsOfSameEnum_ReportNothing(string parameters)
+    {
+        var logger = CreateLogger();
+
+        var diagnostics = RunWithParameters(parameters);
+
+        Assert.Empty(diagnostics);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Reports_SDP0024_when_enums_differ()
+    {
+        var logger = CreateLogger();
+
+        var diagnostics = RunWithParameters("Grade Min, [LessThan(nameof(Min))] Tier Max");
+
+        AssertSingle(diagnostics, SdpDiagnostics.ComparisonColumnTypeMismatch, "Test.Foo", "Max", "LessThan", "Min", "Test.Grade", "Test.Tier");
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void Reports_SDP0023_when_compared_column_is_not_in_the_record()
     {
@@ -179,6 +203,19 @@ public class ColumnComparisonDiagnosticsTests(ITestOutputHelper testOutputHelper
         var source = $$"""
             using Sdp.Attributes;
             namespace Test;
+
+            public enum Grade
+            {
+                S,
+                A,
+                B,
+            }
+
+            public enum Tier
+            {
+                Low,
+                High,
+            }
 
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo({{parameters}});

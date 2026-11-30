@@ -34,6 +34,51 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
         public sealed partial record MyRecord([Length(2)] FrozenDictionary<int, KeyedSpan> Spans);
         """;
 
+    // 이름의 글자 순서로 견주는 구현이면 실패하도록, 선언 순서(S, A, B)가 사전 순서(A, B, S)와 다른 enum 을 쓴다.
+    // language=C#
+    private const string GradeCode = """
+        public enum Grade
+        {
+            S,
+            A,
+            B,
+        }
+
+        [StaticDataRecord("Test", "TestSheet")]
+        public sealed partial record MyRecord(
+            Grade Best,
+            [NullString("")] [GreaterThanOrEqual(nameof(Best))] Grade? Worst);
+        """;
+
+    [Theory]
+    [InlineData("S", "B")]
+    [InlineData("A", "A")]
+    [InlineData("B", "")]
+    public void Enum_ComparesByUnderlyingValue_Passes(string best, string worst)
+    {
+        var logger = CreateLogger();
+
+        CheckRow(GradeCode, logger, new CellData("A2", best, "Best"), new CellData("B2", worst, "Worst"));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Enum_Violation_MessageShowsUnderlyingValues()
+    {
+        var logger = CreateLogger();
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CheckRow(
+            GradeCode,
+            logger,
+            new CellData("A2", "B", "Best"),
+            new CellData("B2", "S", "Worst")));
+
+        Assert.Contains("S=0", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("B=2", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void MapValueRecord_ComparesEachValue()
     {

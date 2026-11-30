@@ -59,6 +59,47 @@ public partial class ColumnComparisonMappingTests(ITestOutputHelper testOutputHe
     [StaticDataRecord("Compare", "NestedMap")]
     public sealed partial record SpanMapRecord(int Id, [Length(2)] FrozenDictionary<int, KeyedSpan> Spans);
 
+    // 이름의 글자 순서로 견주는 구현이면 실패하도록, 선언 순서(S, A, B)가 사전 순서(A, B, S)와 다른 enum 을 쓴다.
+    public enum Grade
+    {
+        S,
+        A,
+        B,
+    }
+
+    [StaticDataRecord("Compare", "Enum")]
+    public sealed partial record GradeRangeRecord(
+        int Id,
+        Grade Best,
+        [NullString("")] [GreaterThanOrEqual(nameof(Best))] Grade? Worst);
+
+    [Theory]
+    [InlineData("S", "B")]
+    [InlineData("A", "A")]
+    [InlineData("B", "")]
+    public void Enum_ComparesByUnderlyingValue_Maps(string best, string worst)
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Best,Worst\n1," + best + "," + worst;
+        Assert.Single(CsvLoader.Parse(csv, GradeRangeRecord.MapFromCsvRow));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Enum_Violation_MessageShowsUnderlyingValues()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Best,Worst\n1,B,S";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, GradeRangeRecord.MapFromCsvRow));
+
+        Assert.Contains("S=0", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Contains("B=2", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void GreaterThan_EndAfterStart_Maps()
     {
