@@ -1,6 +1,6 @@
 # Rpg 주제
 
-시나리오 테스트가 쓰는 RPG 게임 예제다. 워크북 하나(`Excel/Rpg.xlsx`)의 시트 16개를 Record 17개가 읽어 테이블 18개를 만든다.
+시나리오 테스트가 쓰는 RPG 게임 예제다. 워크북 하나(`Excel/Rpg.xlsx`)의 시트 17개를 Record 19개가 읽어 테이블 20개를 만든다.
 
 | 폴더 | 내용 |
 |---|---|
@@ -178,3 +178,5 @@ erDiagram
 ### 관계가 없는 테이블
 
 `BuffTable` 과 `DebuffTable` 은 FK 가 없고 다른 테이블도 이 둘을 가리키지 않는다. Buffs 시트 하나를 `IsDebuff` 값으로 나눠 만든 두 테이블이다.
+
+`EventPeriodServerTable` 과 `EventPeriodClientTable` 도 FK 가 없다. EventPeriods 시트의 같은 열을 서버는 `DateOnly`, 클라이언트는 `DateTime` 으로 읽는다. 두 Record 에 붙은 `[Interval]` 이 같은 이벤트의 기간끼리 겹치는 것을 추출과 로드에서 잡는다.

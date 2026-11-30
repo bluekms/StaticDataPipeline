@@ -12,6 +12,8 @@
 
 | 파일 | 설명 | 추출기가 말해야 하는 것 |
 |---|---|---|
+| `Rpg/EventPeriods/EventPeriodOverlapsInSameEvent.xlsx` | 이벤트 100 의 둘째 기간 시작일을 첫째 기간의 종료일과 같은 12-03 으로 적었다. 종료일은 기간에 들어가므로 두 기간이 겹친다. | `Intervals overlap: 'EndDay' (2026-12-03, cell E4) and 'StartDay' (2026-12-03, cell D5)` |
+| `Rpg/EventPeriods/EventPeriodEndWithTime.xlsx` | 첫째 기간의 종료일에 시각 18:00 을 함께 적었다. 이 열의 형식은 yyyy-MM-dd 라 서버(DateOnly)와 클라이언트(DateTime) 모두 시각이 든 셀을 받지 않는다. | `'2026-12-03 18:00:00'` |
 | `Rpg/Items/ItemPriceThousandsText.xlsx` | 가격을 1,000 처럼 천 단위 구분자가 든 텍스트로 적었다. 숫자만 받는다. | `'1,000'` |
 | `Rpg/Items/ItemPriceDecimalText.xlsx` | 정수 열(Price)에 150.0 을 적었다. 소수점은 받지 않는다. | `'150.0'` |
 | `Rpg/Items/ItemIdOutsideBand.xlsx` | 아이템 Id 대역은 10000~19999 인데 99999 를 적었다. | `Value(99999) must be between 10000 and 19999` |
