@@ -27,6 +27,107 @@ public class IntervalExtractionTests(ITestOutputHelper testOutputHelper)
         public sealed partial record MyRecord(long StartExp, long MaxExp);
         """;
 
+    // 이름의 글자 순서로 견주는 구현이면 실패하도록, 선언 순서(S, A, B)가 사전 순서(A, B, S)와 다른 enum 을 쓴다.
+    // language=C#
+    private const string BandCode = """
+        public enum Grade
+        {
+            S,
+            A,
+            B,
+        }
+
+        [StaticDataRecord("Test", "TestSheet")]
+        [Interval(nameof(From), nameof(To), EndInclusive = true)]
+        public sealed partial record MyRecord(Grade From, Grade To);
+        """;
+
+    // language=C#
+    private const string PeriodCode = """
+        public sealed partial record EventKey(int Value);
+
+        [StaticDataRecord("Test", "TestSheet")]
+        [Interval(nameof(Start), nameof(End), GroupBy = nameof(Event))]
+        public sealed partial record MyRecord(EventKey Event, int Start, int End);
+        """;
+
+    [Fact]
+    public void EnumBounds_AreComparedByUnderlyingValue_LikeTheLoader()
+    {
+        var logger = CreateLogger();
+
+        CheckSheet(
+            BandCode,
+            logger,
+            [new CellData("A2", "S", "From"), new CellData("B2", "A", "To")],
+            [new CellData("A3", "B", "From"), new CellData("B3", "B", "To")]);
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void EnumBounds_StartAfterEnd_ThrowsShowingUnderlyingValues()
+    {
+        var logger = CreateLogger();
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CheckSheet(
+            BandCode,
+            logger,
+            [new CellData("A2", "B", "From"), new CellData("B2", "S", "To")]));
+
+        Assert.Contains("B=2", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("S=0", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void EnumBounds_Overlap_ThrowsShowingUnderlyingValues()
+    {
+        var logger = CreateLogger();
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CheckSheet(
+            BandCode,
+            logger,
+            [new CellData("A2", "S", "From"), new CellData("B2", "B", "To")],
+            [new CellData("A3", "A", "From"), new CellData("B3", "B", "To")]));
+
+        Assert.Contains("B=2", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("A=1", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("Event", "7", true)]
+    [InlineData("Event", "8", false)]
+    [InlineData("Event.Value", "7", true)]
+    public void BrandingGroupBy_GroupsRowsOfTheSameId(string header, string secondEvent, bool isOverlap)
+    {
+        var logger = CreateLogger();
+        CellData[] first =
+        [
+            new CellData("A2", "7", header),
+            new CellData("B2", "1", "Start"),
+            new CellData("C2", "10", "End"),
+        ];
+        CellData[] second =
+        [
+            new CellData("A3", secondEvent, header),
+            new CellData("B3", "5", "Start"),
+            new CellData("C3", "15", "End"),
+        ];
+
+        if (isOverlap)
+        {
+            Assert.Throws<InvalidOperationException>(() => CheckSheet(PeriodCode, logger, first, second));
+        }
+        else
+        {
+            CheckSheet(PeriodCode, logger, first, second);
+        }
+
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void IntervalsThatOnlyTouch_Pass_EvenWhenRowsAreOutOfOrder()
     {
@@ -121,16 +222,30 @@ public class IntervalExtractionTests(ITestOutputHelper testOutputHelper)
     [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "[NullString(\"\")] int? Kind, int Start, int End", "Kind")]
     [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "[NullString(\"-\")] string? Kind, int Start, int End", "Kind")]
     [InlineData("[Interval(nameof(Start), nameof(End), EndInclusive = true, AllowGap = false)]", "decimal Start, decimal End", "EndInclusive")]
+    [InlineData("[Interval(nameof(Start), nameof(End), EndInclusive = true, AllowGap = false)]", "Grade Start, Grade End", "EndInclusive")]
+    [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "[NullString(\"\")] KindKey? Kind, int Start, int End", "Kind")]
+    [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "KindPair Kind, int Start, int End", "Kind")]
     public void InvalidDeclaration_IsRejectedLikeTheGenerator(string attribute, string parameters, string messagePart)
     {
         var logger = CreateLogger();
 
         // language=C#
-        var code = $"""
-                    [StaticDataRecord("Test", "TestSheet")]
-                    {attribute}
-                    public sealed partial record MyRecord({parameters});
-                    """;
+        var code = $$"""
+                     public enum Grade
+                     {
+                         S,
+                         A,
+                         B,
+                     }
+
+                     public sealed partial record KindKey(int Value);
+
+                     public sealed partial record KindPair(int First, int Second);
+
+                     [StaticDataRecord("Test", "TestSheet")]
+                     {{attribute}}
+                     public sealed partial record MyRecord({{parameters}});
+                     """;
 
         var exception = Assert.Throws<InvalidAttributeUsageException>(() => SimpleCordParser.Parse(code, logger));
 

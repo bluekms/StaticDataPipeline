@@ -37,6 +37,43 @@ public class UnityCompatibilityTests(ITestOutputHelper testOutputHelper)
                     [ForeignKey("Events", "Id")] int EventId,
                     string Name);
 
+                public enum Grade : byte
+                {
+                    S,
+                    A,
+                    B,
+                }
+
+                public sealed partial record SeasonKey(int Value);
+
+                [StaticDataRecord("File", "Periods")]
+                [Interval(nameof(StartAt), nameof(EndAt), GroupBy = nameof(Season))]
+                public sealed partial record PeriodRecord(
+                    [Key] int Id,
+                    SeasonKey Season,
+                    [DateTimeFormat("yyyy-MM-dd")] System.DateTime StartAt,
+                    [DateTimeFormat("yyyy-MM-dd")] [NullString("")] System.DateTime? EndAt);
+
+                [StaticDataRecord("File", "Bands")]
+                [Interval(nameof(From), nameof(To), EndInclusive = true)]
+                public sealed partial record BandRecord([Key] int Id, Grade From, [NullString("")] Grade? To);
+
+                [StaticDataRecord("File", "Exp")]
+                [Interval(nameof(StartExp), nameof(MaxExp), EndInclusive = true, AllowGap = false)]
+                public sealed partial record ExpRecord([Key] int Level, long StartExp, long MaxExp);
+
+                public sealed partial class PeriodTable : StaticDataTable<PeriodRecord>
+                {
+                }
+
+                public sealed partial class BandTable : StaticDataTable<BandRecord>
+                {
+                }
+
+                public sealed partial class ExpTable : StaticDataTable<ExpRecord>
+                {
+                }
+
                 public sealed partial class EventTable : StaticDataTable<EventRecord>
                 {
                 }
@@ -60,7 +97,12 @@ public class UnityCompatibilityTests(ITestOutputHelper testOutputHelper)
                     {
                     }
 
-                    public sealed partial record TableSet(EventTable? Events, ItemTable? Items);
+                    public sealed partial record TableSet(
+                        EventTable? Events,
+                        ItemTable? Items,
+                        PeriodTable? Periods,
+                        BandTable? Bands,
+                        ExpTable? Exp);
 
                     public sealed partial record ViewSet(EventView Event);
                 }

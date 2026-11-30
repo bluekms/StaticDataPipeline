@@ -15,6 +15,9 @@ public partial class IntervalOnLoadTests
     private const string EventsFile = "Events.Sheet1.csv";
     private const string ExpFile = "Exp.Sheet1.csv";
     private const string ScoreFile = "Score.Sheet1.csv";
+    private const string BandsFile = "Bands.Sheet1.csv";
+    private const string PeriodsFile = "Periods.Sheet1.csv";
+    private const string TiersFile = "Tiers.Sheet1.csv";
 
     [StaticDataRecord("Events", "Sheet1")]
     [Interval(nameof(StartAt), nameof(EndAt), GroupBy = nameof(EventGroup))]
@@ -58,6 +61,208 @@ public partial class IntervalOnLoadTests
         : StaticDataManager<ScoreStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(ScoreTable? Score);
+    }
+
+    // 이름의 글자 순서로 견주는 구현이면 실패하도록, 선언 순서(S, A, B)가 사전 순서(A, B, S)와 다른 enum 을 쓴다.
+    private enum Grade
+    {
+        S,
+        A,
+        B,
+    }
+
+    [StaticDataRecord("Bands", "Sheet1")]
+    [Interval(nameof(From), nameof(To), EndInclusive = true)]
+    private partial record BandRecord([Key] int Id, Grade From, Grade To);
+
+    private sealed partial class BandTable(ImmutableArray<BandRecord> records)
+        : StaticDataTable<BandRecord>(records);
+
+    private sealed partial class BandStaticData(ILogger logger)
+        : StaticDataManager<BandStaticData.TableSet>(logger)
+    {
+        public sealed partial record TableSet(BandTable? Bands);
+    }
+
+    private enum Tier : byte
+    {
+        Low,
+        Middle,
+        High,
+    }
+
+    [StaticDataRecord("Tiers", "Sheet1")]
+    [Interval(nameof(From), nameof(To))]
+    private partial record TierRecord([Key] int Id, Tier From, [NullString("")] Tier? To);
+
+    private sealed partial class TierTable(ImmutableArray<TierRecord> records)
+        : StaticDataTable<TierRecord>(records);
+
+    private sealed partial class TierStaticData(ILogger logger)
+        : StaticDataManager<TierStaticData.TableSet>(logger)
+    {
+        public sealed partial record TableSet(TierTable? Tiers);
+    }
+
+    private record struct EventKey(int Value);
+
+    [StaticDataRecord("Periods", "Sheet1")]
+    [Interval(nameof(Start), nameof(End), GroupBy = nameof(Event))]
+    private partial record PeriodRecord([Key] int Id, EventKey Event, int Start, int End);
+
+    private sealed partial class PeriodTable(ImmutableArray<PeriodRecord> records)
+        : StaticDataTable<PeriodRecord>(records);
+
+    private sealed partial class PeriodStaticData(ILogger logger)
+        : StaticDataManager<PeriodStaticData.TableSet>(logger)
+    {
+        public sealed partial record TableSet(PeriodTable? Periods);
+    }
+
+    private sealed partial class AllEventTable(ImmutableArray<EventRecord> records)
+        : StaticDataTable<EventRecord>(records);
+
+    private sealed partial class TwoEventTablesStaticData(ILogger logger)
+        : StaticDataManager<TwoEventTablesStaticData.TableSet>(logger)
+    {
+        public sealed partial record TableSet(EventTable? Events, AllEventTable? AllEvents);
+    }
+
+    [Fact]
+    public async Task EnumBounds_AreComparedByUnderlyingValue()
+    {
+        var csv =
+            """
+            Id,From,To
+            1,S,A
+            2,B,B
+            """;
+        using var dir = new CsvTestDirectory();
+        dir.Write(BandsFile, csv);
+        var staticData = new BandStaticData(NullLogger.Instance);
+
+        await staticData.LoadAsync(dir.Path);
+
+        Assert.Equal(2, staticData.Current.Bands!.Records.Length);
+    }
+
+    [Fact]
+    public async Task EnumBounds_Overlap_FailsShowingUnderlyingValues()
+    {
+        var csv =
+            """
+            Id,From,To
+            1,S,B
+            2,A,B
+            """;
+        using var dir = new CsvTestDirectory();
+        dir.Write(BandsFile, csv);
+        var staticData = new BandStaticData(NullLogger.Instance);
+
+        var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
+
+        var expected = Message(
+            SdpMessages.Composite.IntervalOverlap,
+            BandsFile,
+            "BandRecord[Id=1]",
+            "To=B=2",
+            "BandRecord[Id=2]",
+            "From=A=1");
+        Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
+    }
+
+    [Fact]
+    public async Task EnumBounds_StartAfterEnd_FailsShowingUnderlyingValues()
+    {
+        var csv =
+            """
+            Id,From,To
+            1,B,S
+            """;
+        using var dir = new CsvTestDirectory();
+        dir.Write(BandsFile, csv);
+        var staticData = new BandStaticData(NullLogger.Instance);
+
+        var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
+
+        var expected = Message(SdpMessages.Composite.IntervalStartAfterEnd, BandsFile, "BandRecord[Id=1]", "From=B=2", "To=S=0");
+        Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
+    }
+
+    [Theory]
+    [InlineData("Low,Middle", "Middle,", true)]
+    [InlineData("Low,", "High,", false)]
+    public async Task NullableEnumEnd_IsAnOpenEndedInterval(string first, string second, bool isValid)
+    {
+        var csv = "Id,From,To\n1," + first + "\n2," + second;
+        using var dir = new CsvTestDirectory();
+        dir.Write(TiersFile, csv);
+        var staticData = new TierStaticData(NullLogger.Instance);
+
+        if (isValid)
+        {
+            await staticData.LoadAsync(dir.Path);
+            Assert.Equal(2, staticData.Current.Tiers!.Records.Length);
+        }
+        else
+        {
+            var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
+            var expected = Message(
+                SdpMessages.Composite.IntervalOverlap,
+                TiersFile,
+                "TierRecord[Id=1]",
+                "To=",
+                "TierRecord[Id=2]",
+                "From=High=2");
+            Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
+        }
+    }
+
+    [Theory]
+    [InlineData("7", true)]
+    [InlineData("8", false)]
+    public async Task BrandingGroupBy_GroupsRowsOfTheSameId(string secondEvent, bool isOverlap)
+    {
+        var csv = "Id,Event,Start,End\n1,7,1,10\n2," + secondEvent + ",5,15";
+        using var dir = new CsvTestDirectory();
+        dir.Write(PeriodsFile, csv);
+        var staticData = new PeriodStaticData(NullLogger.Instance);
+
+        if (isOverlap)
+        {
+            var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
+            var expected = Message(
+                SdpMessages.Composite.IntervalOverlap,
+                PeriodsFile,
+                "PeriodRecord[Id=1]",
+                "End=10",
+                "PeriodRecord[Id=2]",
+                "Start=5");
+            Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
+        }
+        else
+        {
+            await staticData.LoadAsync(dir.Path);
+            Assert.Equal(2, staticData.Current.Periods!.Records.Length);
+        }
+    }
+
+    [Fact]
+    public async Task TwoTablesReadingTheSameCsv_ReportTheOverlapOnce()
+    {
+        var csv =
+            """
+            Id,EventGroup,StartAt,EndAt,IsHidden
+            1,1,2026-01-01,2026-02-01,false
+            2,1,2026-01-15,2026-03-01,false
+            """;
+        using var dir = new CsvTestDirectory();
+        dir.Write(EventsFile, csv);
+        var staticData = new TwoEventTablesStaticData(NullLogger.Instance);
+
+        var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
+
+        Assert.Single(exception.InnerExceptions);
     }
 
     [Fact]
@@ -141,7 +346,7 @@ public partial class IntervalOnLoadTests
     }
 
     [Fact]
-    public async Task RowsTheTableFiltersOut_AreNotChecked()
+    public async Task RowsTheTableFiltersOut_AreCheckedLikeTheExtractor()
     {
         var csv =
             """
@@ -150,9 +355,16 @@ public partial class IntervalOnLoadTests
             2,1,2026-01-15,2026-03-01,true
             """;
 
-        var staticData = await LoadEvents(csv);
+        var message = await LoadEventsFailure(csv);
 
-        Assert.Single(staticData.Current.Events!.Records);
+        var expected = Message(
+            SdpMessages.Composite.IntervalOverlap,
+            EventsFile,
+            "EventRecord[Id=1]",
+            "EndAt=2026-02-01",
+            "EventRecord[Id=2]",
+            "StartAt=2026-01-15");
+        Assert.Equal(expected, message);
     }
 
     [Fact]

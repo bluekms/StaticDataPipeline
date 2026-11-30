@@ -57,6 +57,8 @@ public class IntervalDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [InlineData("[NullString(\"\")] int? Kind, int Start, int End")]
     [InlineData("[NullString(\"-\")] string? Kind, int Start, int End")]
     [InlineData("[Length(2)] System.Collections.Immutable.ImmutableArray<int> Kind, int Start, int End")]
+    [InlineData("Span Kind, int Start, int End")]
+    [InlineData("[NullString(\"\")] EventKey? Kind, int Start, int End")]
     public void Reports_SDP0030_when_GroupBy_is_nullable_or_collection(string parameters)
     {
         var logger = CreateLogger();
@@ -89,11 +91,79 @@ public class IntervalDiagnosticsTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    [Theory]
+    [InlineData("[Interval(nameof(Start), nameof(End), EndInclusive = true)]", "Grade Start, Grade End")]
+    [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "EventKey Kind, int Start, int End")]
+    [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "Grade Kind, int Start, int End")]
+    [InlineData("[Interval(nameof(Start), nameof(End), GroupBy = nameof(Kind))]", "string Kind, int Start, int End")]
+    public void EnumBoundsAndBrandingGroupBy_ReportNothing(string attribute, string parameters)
+    {
+        var logger = CreateLogger();
+
+        var diagnostics = Run(attribute, parameters);
+
+        Assert.Empty(diagnostics);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Reports_SDP0031_when_inclusive_end_without_gap_is_enum()
+    {
+        var logger = CreateLogger();
+
+        var diagnostics = Run(
+            "[Interval(nameof(Start), nameof(End), EndInclusive = true, AllowGap = false)]",
+            "Grade Start, Grade End");
+
+        AssertSingle(diagnostics, SdpDiagnostics.IntervalInclusiveGapRequiresInteger, "Test.Foo", "Test.Grade");
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void InvalidDeclaration_StillCompilesTheTableThatCallsTheCheck()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using System.Collections.Immutable;
+            using Sdp.Attributes;
+            using Sdp.Table;
+            namespace Test;
+
+            [StaticDataRecord("File", "Sheet")]
+            [Interval(nameof(Start), "Missing")]
+            public sealed partial record Foo([Key] int Id, int Start, int End);
+
+            public sealed partial class FooTable(ImmutableArray<Foo> records)
+                : StaticDataTable<Foo>(records);
+            """;
+
+        var output = SourceGeneratorTestHelper.RunWithFinal(source);
+
+        var diagnostics = output.Run.Results.SelectMany(r => r.Diagnostics).ToList();
+        var diagnostic = Assert.Single(diagnostics, d => d.Severity == DiagnosticSeverity.Error);
+        Assert.Equal(SdpDiagnostics.IntervalColumnNotFound.Id, diagnostic.Id);
+        Assert.Empty(SourceGeneratorTestHelper.GetCompilationErrors(output.Final));
+        Assert.Empty(logger.Logs);
+    }
+
     private static List<Diagnostic> Run(string attribute, string parameters)
     {
         var source = $$"""
             using Sdp.Attributes;
             namespace Test;
+
+            public enum Grade
+            {
+                S,
+                A,
+                B,
+            }
+
+            public record struct EventKey(int Value);
+
+            public sealed partial record Span(int From, int To);
 
             [StaticDataRecord("File", "Sheet")]
             {{attribute}}
