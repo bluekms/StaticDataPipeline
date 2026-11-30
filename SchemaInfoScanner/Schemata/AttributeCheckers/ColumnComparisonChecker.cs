@@ -241,8 +241,9 @@ public static class ColumnComparisonChecker
             return;
         }
 
-        var value = ComparableValueOf(member, parsed.Value);
-        var otherValue = ComparableValueOf(other, otherParsed.Value);
+        var attributeName = kind.ToString();
+        var value = ComparableValueOf(member, parsed.Value, attributeName);
+        var otherValue = ComparableValueOf(other, otherParsed.Value, attributeName);
         var order = Comparer.DefaultInvariant.Compare(value, otherValue);
         var isSatisfied = kind switch
         {
@@ -277,7 +278,7 @@ public static class ColumnComparisonChecker
     }
 
     // EnumPropertySchema 는 셀의 글자(멤버 이름이나 숫자)를 그대로 기억한다. 그대로 견주면 글자 순서가 되어 로드의 enum 비교와 어긋난다.
-    internal static object ComparableValueOf(PropertySchemaBase member, object parsedValue)
+    internal static object ComparableValueOf(PropertySchemaBase member, object parsedValue, string attributeName)
     {
         if (!IsEnum(member))
         {
@@ -287,7 +288,7 @@ public static class ColumnComparisonChecker
         var enumType = (INamedTypeSymbol)UnwrapNullable(member.NamedTypeSymbol);
         var raw = (string)parsedValue;
 
-        return RangeAttributeChecker.ParseEnumValueOrName(enumType, raw);
+        return RangeAttributeChecker.ParseEnumValueOrName(enumType, raw, attributeName);
     }
 
     internal static string CellTextOf(PropertySchemaBase member, CellData cell, object comparedValue)
@@ -297,7 +298,7 @@ public static class ColumnComparisonChecker
             return cell.Value;
         }
 
-        var underlyingValue = ((long)comparedValue).ToString(CultureInfo.InvariantCulture);
+        var underlyingValue = ((Int128)comparedValue).ToString(CultureInfo.InvariantCulture);
 
         return CsvMapperHelper.EnumCellText(cell.Value, underlyingValue);
     }

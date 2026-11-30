@@ -8,14 +8,14 @@ namespace SchemaInfoScanner.Collectors;
 
 public static class EnumMemberValueResolver
 {
-    public static long Resolve(INamedTypeSymbol enumType, string memberName)
+    public static Int128 Resolve(INamedTypeSymbol enumType, string memberName, string attributeName)
     {
         var members = enumType.GetMembers()
             .OfType<IFieldSymbol>()
             .Where(x => x.IsConst)
             .ToList();
 
-        long? nextValue = 0;
+        Int128? nextValue = 0;
         IFieldSymbol? nonLiteralMember = null;
         foreach (var member in members)
         {
@@ -35,7 +35,8 @@ public static class EnumMemberValueResolver
                         CultureInfo.CurrentCulture,
                         Messages.Composite.EnumMemberValueNotLiteral,
                         nonLiteralMember?.Name ?? member.Name,
-                        enumType.Name));
+                        enumType.Name,
+                        attributeName));
                 }
 
                 nextValue = null;
@@ -67,11 +68,11 @@ public static class EnumMemberValueResolver
         return declaration?.EqualsValue?.Value;
     }
 
-    private static long? ResolveMemberValue(IFieldSymbol member, ExpressionSyntax? initializer, long? nextValue)
+    private static Int128? ResolveMemberValue(IFieldSymbol member, ExpressionSyntax? initializer, Int128? nextValue)
     {
         if (member.HasConstantValue)
         {
-            return ToInt64(member.ConstantValue);
+            return ToInt128(member.ConstantValue);
         }
 
         if (initializer is null)
@@ -82,17 +83,17 @@ public static class EnumMemberValueResolver
         return FoldLiteral(initializer);
     }
 
-    private static long? FoldLiteral(ExpressionSyntax expression)
+    private static Int128? FoldLiteral(ExpressionSyntax expression)
     {
         switch (expression)
         {
             case ParenthesizedExpressionSyntax parenthesized:
                 return FoldLiteral(parenthesized.Expression);
             case LiteralExpressionSyntax literal:
-                return ToInt64(literal.Token.Value);
+                return ToInt128(literal.Token.Value);
             case PrefixUnaryExpressionSyntax { Operand: LiteralExpressionSyntax operand } unary:
             {
-                var value = ToInt64(operand.Token.Value);
+                var value = ToInt128(operand.Token.Value);
                 if (value is null)
                 {
                     return null;
@@ -116,7 +117,7 @@ public static class EnumMemberValueResolver
         }
     }
 
-    private static long? ToInt64(object? value)
+    private static Int128? ToInt128(object? value)
     {
         return value switch
         {
@@ -127,7 +128,7 @@ public static class EnumMemberValueResolver
             int intValue => intValue,
             uint unsignedIntValue => unsignedIntValue,
             long longValue => longValue,
-            ulong unsignedLongValue when unsignedLongValue <= long.MaxValue => (long)unsignedLongValue,
+            ulong unsignedLongValue => unsignedLongValue,
             _ => null,
         };
     }

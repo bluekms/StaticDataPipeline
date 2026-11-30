@@ -48,9 +48,9 @@ public static class RangeAttributeChecker
 
         var (minName, maxName) = ExtractMinMax(attributeValues);
 
-        var valueUnderlying = ParseEnumValueOrName(enumType, memberName);
-        var minUnderlying = ParseEnumValueOrName(enumType, minName);
-        var maxUnderlying = ParseEnumValueOrName(enumType, maxName);
+        var valueUnderlying = ParseEnumValueOrName(enumType, memberName, "Range");
+        var minUnderlying = ParseEnumValueOrName(enumType, minName, "Range");
+        var maxUnderlying = ParseEnumValueOrName(enumType, maxName, "Range");
 
         if (valueUnderlying < minUnderlying || valueUnderlying > maxUnderlying)
         {
@@ -129,13 +129,14 @@ public static class RangeAttributeChecker
         return (T)Convert.ChangeType(raw, typeof(T), CultureInfo.InvariantCulture);
     }
 
-    internal static long ParseEnumValueOrName(INamedTypeSymbol enumType, string raw)
+    // long 과 ulong 의 값을 한 타입으로 견주려고 Int128 로 읽는다.
+    internal static Int128 ParseEnumValueOrName(INamedTypeSymbol enumType, string raw, string attributeName)
     {
-        if (IntegerCell.TryParse<long>(raw, out var asLong))
+        if (IntegerCell.TryParse<Int128>(raw, out var asInteger))
         {
-            return asLong;
+            return asInteger;
         }
 
-        return EnumMemberValueResolver.Resolve(enumType, raw);
+        return EnumMemberValueResolver.Resolve(enumType, raw, attributeName);
     }
 }
