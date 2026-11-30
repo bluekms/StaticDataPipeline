@@ -100,6 +100,108 @@ public partial class ColumnComparisonMappingTests(ITestOutputHelper testOutputHe
         Assert.Empty(logger.Logs);
     }
 
+    public enum Mask : ulong
+    {
+        Low = 1,
+        All = ulong.MaxValue,
+    }
+
+    [StaticDataRecord("Compare", "UlongEnum")]
+    public sealed partial record MaskRangeRecord(
+        int Id,
+        Mask Min,
+        [GreaterThanOrEqual(nameof(Min))] Mask Max);
+
+    [Fact]
+    public void UlongEnum_MemberBeyondLongRange_Maps()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Min,Max\n1,Low,All";
+        Assert.Single(CsvLoader.Parse(csv, MaskRangeRecord.MapFromCsvRow));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void UlongEnum_Violation_MessageShowsUnsignedValue()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Min,Max\n1,All,Low";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, MaskRangeRecord.MapFromCsvRow));
+
+        Assert.Contains("All=18446744073709551615", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Contains("Low=1", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [StaticDataRecord("Compare", "UlongKeyEnum")]
+    public sealed partial record KeyMaskRangeRecord(
+        [Key] Mask Min,
+        [GreaterThanOrEqual(nameof(Min))] Mask Max);
+
+    [Fact]
+    public void UlongKeyEnum_IntegerCellBeyondLongRange_Maps()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Min,Max\n9223372036854775808,All";
+        Assert.Single(CsvLoader.Parse(csv, KeyMaskRangeRecord.MapFromCsvRow));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void UlongKeyEnum_IntegerCellViolation_MessageShowsTheCellOnce()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Min,Max\n9223372036854775808,Low";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, KeyMaskRangeRecord.MapFromCsvRow));
+
+        Assert.Contains("9223372036854775808", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("9223372036854775808=", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Contains("Low=1", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    public enum Delta : sbyte
+    {
+        Down = -5,
+        Zero = 0,
+    }
+
+    [StaticDataRecord("Compare", "SignedEnum")]
+    public sealed partial record DeltaRangeRecord(
+        int Id,
+        Delta Min,
+        [GreaterThanOrEqual(nameof(Min))] Delta Max);
+
+    [Fact]
+    public void SignedEnum_NegativeMember_Maps()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Min,Max\n1,Down,Zero";
+        Assert.Single(CsvLoader.Parse(csv, DeltaRangeRecord.MapFromCsvRow));
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void SignedEnum_Violation_MessageShowsNegativeValue()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Min,Max\n1,Zero,Down";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, DeltaRangeRecord.MapFromCsvRow));
+
+        Assert.Contains("Down=-5", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Contains("Zero=0", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
     [StaticDataRecord("Compare", "Char")]
     public sealed partial record CharRangeRecord(int Id, char Min, [GreaterThan(nameof(Min))] char Max);
 

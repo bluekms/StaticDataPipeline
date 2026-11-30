@@ -355,8 +355,87 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
         Assert.Empty(logger.Logs);
     }
 
-    [Fact]
-    public void UlongLiteralBeyondLongRange_ThrowsWithMemberName()
+    [Theory]
+    [InlineData("Low", "All", "All", true)]
+    [InlineData("9223372036854775808", "18446744073709551615", "All", true)]
+    [InlineData("0", "10", "All", false)]
+    [InlineData("High", "All", "Low", false)]
+    public void UlongEnumBeyondLongRange_ComparesByUnderlyingValue(string min, string max, string cell, bool accepted)
+    {
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
+        if (factory.CreateLogger<RangeAttributeExplicitValueEnumTests>() is not TestOutputLogger<RangeAttributeExplicitValueEnumTests> logger)
+        {
+            throw new InvalidOperationException("Logger creation failed.");
+        }
+
+        // language=C#
+        var code = $$"""
+                   public enum Mask : ulong { Low = 1, High = 0x8000000000000000, All = 0xFFFFFFFFFFFFFFFF }
+
+                   [StaticDataRecord("Test", "TestSheet")]
+                   public sealed partial record MyRecord(
+                       [Range(typeof(Mask), "{{min}}", "{{max}}")]
+                       Mask Property,
+                   );
+                   """;
+
+        var catalogs = RangeAttributeTestHelpers.CreateCatalogs(code, logger);
+        var cells = new[] { new CellData("A1", cell) };
+        var context = CompatibilityContext.CreateNoCollect(catalogs, cells);
+        var propertySchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0].PropertySchemata[0];
+
+        var exception = Record.Exception(() => propertySchema.CheckCompatibility(context));
+
+        if (accepted)
+        {
+            Assert.Null(exception);
+        }
+        else
+        {
+            Assert.IsType<ArgumentOutOfRangeException>(exception);
+        }
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("ulong", "0", "18446744073709551616")]
+    [InlineData("ulong", "-1", "10")]
+    [InlineData("long", "0", "9223372036854775808")]
+    public void BoundOutsideTheUnderlyingType_IsNotReadAsANumber_LikeTheGenerator(string underlyingType, string min, string max)
+    {
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
+        if (factory.CreateLogger<RangeAttributeExplicitValueEnumTests>() is not TestOutputLogger<RangeAttributeExplicitValueEnumTests> logger)
+        {
+            throw new InvalidOperationException("Logger creation failed.");
+        }
+
+        // language=C#
+        var code = $$"""
+                   public enum Mask : {{underlyingType}} { Low = 1 }
+
+                   [StaticDataRecord("Test", "TestSheet")]
+                   public sealed partial record MyRecord(
+                       [Range(typeof(Mask), "{{min}}", "{{max}}")]
+                       Mask Property,
+                   );
+                   """;
+
+        var catalogs = RangeAttributeTestHelpers.CreateCatalogs(code, logger);
+        var cells = new[] { new CellData("A1", "Low") };
+        var context = CompatibilityContext.CreateNoCollect(catalogs, cells);
+        var propertySchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0].PropertySchemata[0];
+
+        var exception = Assert.Throws<InvalidOperationException>(() => propertySchema.CheckCompatibility(context));
+
+        Assert.Contains("Mask", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("18446744073709551615", true)]
+    [InlineData("9223372036854775807", false)]
+    public void UlongKeyEnum_IntegerCellBeyondLongRange_ComparesByUnderlyingValue(string cell, bool accepted)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         if (factory.CreateLogger<RangeAttributeExplicitValueEnumTests>() is not TestOutputLogger<RangeAttributeExplicitValueEnumTests> logger)
@@ -366,27 +445,29 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
         // language=C#
         var code = """
-                   public enum Mask : ulong { All = 0xFFFFFFFFFFFFFFFF }
+                   public enum Mask : ulong { Low = 1, High = 0x8000000000000000 }
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Mask), "0", "10")]
+                       [Key] [Range(typeof(Mask), "High", "18446744073709551615")]
                        Mask Property,
                    );
                    """;
 
         var catalogs = RangeAttributeTestHelpers.CreateCatalogs(code, logger);
-        var cells = new[] { new CellData("A1", "All") };
+        var cells = new[] { new CellData("A1", cell) };
         var context = CompatibilityContext.CreateNoCollect(catalogs, cells);
+        var propertySchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0].PropertySchemata[0];
 
-        foreach (var recordSchema in catalogs.RecordSchemaCatalog.StaticDataRecordSchemata)
+        var exception = Record.Exception(() => propertySchema.CheckCompatibility(context));
+
+        if (accepted)
         {
-            foreach (var propertySchema in recordSchema.PropertySchemata)
-            {
-                var exception = Assert.Throws<InvalidOperationException>(() => propertySchema.CheckCompatibility(context));
-                Assert.Contains("'All'", exception.Message, StringComparison.Ordinal);
-                Assert.Contains("[Range]", exception.Message, StringComparison.Ordinal);
-            }
+            Assert.Null(exception);
+        }
+        else
+        {
+            Assert.IsType<ArgumentOutOfRangeException>(exception);
         }
 
         Assert.Empty(logger.Logs);

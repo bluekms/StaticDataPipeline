@@ -44,6 +44,42 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    public enum Mask : ulong
+    {
+        Low = 1,
+        High = 0x8000000000000000,
+        All = ulong.MaxValue,
+    }
+
+    [StaticDataRecord("TypedRange", "UlongEnum")]
+    public sealed partial record UlongEnumRangeRecord(
+        [Key] [Range(typeof(Mask), "High", "18446744073709551615")] Mask Id);
+
+    [Theory]
+    [InlineData("High", true)]
+    [InlineData("All", true)]
+    [InlineData("18446744073709551615", true)]
+    [InlineData("Low", false)]
+    [InlineData("9223372036854775807", false)]
+    public void UlongEnumBeyondLongRange_ComparesByUnderlyingValue_LikeTheExtractor(string cell, bool isValid)
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id\n" + cell;
+        var exception = Record.Exception(() => CsvLoader.Parse(csv, UlongEnumRangeRecord.MapFromCsvRow));
+
+        if (isValid)
+        {
+            Assert.Null(exception);
+        }
+        else
+        {
+            Assert.IsType<ArgumentOutOfRangeException>(exception!.InnerException);
+        }
+
+        Assert.Empty(logger.Logs);
+    }
+
     [StaticDataRecord("TypedRange", "String")]
     public sealed partial record StringRangeRecord(
         int Id,

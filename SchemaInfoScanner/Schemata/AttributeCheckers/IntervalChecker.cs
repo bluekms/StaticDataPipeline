@@ -409,7 +409,7 @@ public static class IntervalChecker
                 return parsed;
             }
 
-            return parsed with { Value = ColumnComparisonChecker.ComparableValueOf(bound, parsed.Value) };
+            return parsed with { Value = ColumnComparisonChecker.ComparableValueOf(bound, parsed.Value, AttributeName) };
         }
 
         private CompatibilityContext.ParsedCell FindGroupCell(CompatibilityContext context)

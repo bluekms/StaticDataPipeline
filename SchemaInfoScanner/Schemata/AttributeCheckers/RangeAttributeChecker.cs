@@ -10,6 +10,8 @@ namespace SchemaInfoScanner.Schemata.AttributeCheckers;
 
 public static class RangeAttributeChecker
 {
+    private const string AttributeName = "Range";
+
     public static void Check<T>(PropertySchemaBase propertySchema, T value)
         where T : IComparable<T>
     {
@@ -48,9 +50,9 @@ public static class RangeAttributeChecker
 
         var (minName, maxName) = ExtractMinMax(attributeValues);
 
-        var valueUnderlying = ParseEnumValueOrName(enumType, memberName);
-        var minUnderlying = ParseEnumValueOrName(enumType, minName);
-        var maxUnderlying = ParseEnumValueOrName(enumType, maxName);
+        var valueUnderlying = ParseEnumValueOrName(enumType, memberName, AttributeName);
+        var minUnderlying = ParseEnumValueOrName(enumType, minName, AttributeName);
+        var maxUnderlying = ParseEnumValueOrName(enumType, maxName, AttributeName);
 
         if (valueUnderlying < minUnderlying || valueUnderlying > maxUnderlying)
         {
@@ -129,13 +131,32 @@ public static class RangeAttributeChecker
         return (T)Convert.ChangeType(raw, typeof(T), CultureInfo.InvariantCulture);
     }
 
-    internal static long ParseEnumValueOrName(INamedTypeSymbol enumType, string raw)
+    // long 과 ulong 의 값을 한 타입으로 견주려고 Int128 로 읽는다.
+    internal static Int128 ParseEnumValueOrName(INamedTypeSymbol enumType, string raw, string attributeName)
     {
-        if (IntegerCell.TryParse<long>(raw, out var asLong))
+        var isInteger = TryParseUnderlyingInteger(enumType, raw, out var asInteger);
+        if (isInteger)
         {
-            return asLong;
+            return asInteger;
         }
 
-        return EnumMemberValueResolver.Resolve(enumType, raw);
+        return EnumMemberValueResolver.Resolve(enumType, raw, attributeName);
+    }
+
+    // 소스 제너레이터가 enum 의 Range 경계로 받는 숫자와 같은 범위만 숫자로 읽는다. ulong enum 은 ulong, 그 밖에는 long 이다.
+    private static bool TryParseUnderlyingInteger(INamedTypeSymbol enumType, string raw, out Int128 value)
+    {
+        if (enumType.EnumUnderlyingType?.SpecialType == SpecialType.System_UInt64)
+        {
+            var isUnsigned = IntegerCell.TryParse<ulong>(raw, out var unsigned);
+            value = unsigned;
+
+            return isUnsigned;
+        }
+
+        var isSigned = IntegerCell.TryParse<long>(raw, out var signed);
+        value = signed;
+
+        return isSigned;
     }
 }
