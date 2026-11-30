@@ -33,7 +33,7 @@ public static class EnumMemberValueResolver
                 {
                     throw new InvalidOperationException(string.Format(
                         CultureInfo.CurrentCulture,
-                        Messages.Composite.EnumMemberValueNotLiteral,
+                        Messages.Composite.EnumMemberValueNotConstant,
                         nonLiteralMember?.Name ?? member.Name,
                         enumType.Name,
                         attributeName));
