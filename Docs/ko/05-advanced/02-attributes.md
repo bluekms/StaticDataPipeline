@@ -169,7 +169,11 @@ public sealed partial record ItemRecord(
 |두 파라미터의 타입이 다름|스캐너는 `ComparisonColumnTypeMismatch`, 빌드는 `SDP0024`|
 |가리킨 파라미터가 컬렉션이거나 `[Ignore]`|빌드는 `SDP0025`. 스캐너는 컬렉션이면 `ComparisonColumnNotComparable`, `[Ignore]` 이면 스키마에 없는 파라미터라 `ComparisonColumnNotFound`|
 |자기 자신을 가리킴|스캐너는 `ComparisonColumnIsSelf`, 빌드는 `SDP0026`|
+|두 파라미터가 서로를 가리키며 같은 비교를 적음|경고. 스캐너는 `ComparisonDeclaredOnBothColumns`, 빌드는 `SDP0027`|
 
+- 비교하는 두 컬럼 중 **한쪽에만** 붙입니다. `[GreaterThanOrEqual(nameof(Start))] End` 가 있으면 `Start` 에 `[LessThanOrEqual(nameof(End))]` 를 또 붙일 필요가 없습니다. 둘 다 붙이면 같은 검사를 두 번 적은 것이라 경고가 나옵니다.
+- 규칙의 주인이 되는 컬럼에 붙입니다. 오류가 그 컬럼을 주어로 나옵니다. 종료일이 시작일 이후여야 하면 종료일에 `[GreaterThanOrEqual]` 을, 시작 체력이 최대 체력 이하여야 하면 시작 체력에 `[LessThanOrEqual]` 을 붙입니다.
+- 한 컬럼이 아래와 위를 함께 가지면 그 컬럼에 Greater 쪽과 Less 쪽을 하나씩 붙입니다. 예: `[GreaterThanOrEqual(nameof(Min))] [LessThanOrEqual(nameof(Max))] int Value`
 - 둘 중 하나라도 값이 null 이면 그 행은 검사하지 않습니다.
 - 중첩 record 안에 붙이면 그 record 안의 파라미터만 가리킬 수 있습니다. record 원소 컬렉션이면 원소마다 검사합니다.
 - 추출 오류에는 두 셀의 주소가, 로드 오류에는 CSV 파일과 행 번호가 함께 나옵니다.

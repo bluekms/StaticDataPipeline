@@ -60,7 +60,7 @@ FK 값, 사용자 `Validate`, 뷰 빌드는 **로드에서만** 검사됩니다.
 |`[TimeSpanFormat]` 필수·오사용|O|—|—|`TimeSpan` 필수, 비-TimeSpan 금지|
 |`[RegularExpression]` 타입|O|—|—|`string` / `string?` 전용|
 |`[Range]` 적용 가능 타입|O|—|—|`bool`·컬렉션·record 금지|
-|`[GreaterThan]` 등 비교 Attribute 정합성|O|—|—|가리킨 파라미터가 같은 Record 에 있고 타입이 같아야 한다. 컬렉션·`[Ignore]`·자기 자신 금지 (빌드는 `SDP0016` / `SDP0023` ~ `SDP0026`)|
+|`[GreaterThan]` 등 비교 Attribute 정합성|O|—|—|가리킨 파라미터가 같은 Record 에 있고 타입이 같아야 한다. 컬렉션·`[Ignore]`·자기 자신 금지 (빌드는 `SDP0016` / `SDP0023` ~ `SDP0026`). 두 파라미터에 같은 비교를 적으면 경고 (빌드는 `SDP0027`)|
 |`[CountRange]` 정합성|O|—|—|`[SingleColumnCollection]` 필요, `[Length]` 배타, minCount ≥ 0, minCount ≤ maxCount (빌드는 `SDP0007` / `SDP0005` / `SDP0019` / `SDP0015`)|
 |`[SingleColumnCollection]` 정합성|O|—|—|Map 불가, 원소 primitive 만, `[Length]` 배타 (빌드는 `SDP0013`)|
 |`[Key]` 정합성|O|—|—|Record 당 최대 1개·non-nullable·컬렉션 불가는 선언 검사 (빌드는 최대 1개가 `SDP0003`, non-nullable 이 `SDP0022`) / Map Value 의 `[Key]` 정확히 하나는 선언 검사와 빌드 시 `SDP0017` — 로드는 Key 존재를 검사하지 않고 Map 키 중복과 Primary Key 중복(C)만 검사|
