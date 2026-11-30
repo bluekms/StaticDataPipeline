@@ -31,6 +31,54 @@ public class ColumnComparisonDiagnosticsTests(ITestOutputHelper testOutputHelper
         Assert.Empty(logger.Logs);
     }
 
+    [Theory]
+    [InlineData("[LessThanOrEqual(nameof(Max))] int Min, [GreaterThanOrEqual(nameof(Min))] int Max", "GreaterThanOrEqual", "LessThanOrEqual")]
+    [InlineData("[LessThan(nameof(Max))] int Min, [GreaterThan(nameof(Min))] int Max", "GreaterThan", "LessThan")]
+    [InlineData("[GreaterThan(nameof(Max))] int Min, [LessThan(nameof(Min))] int Max", "LessThan", "GreaterThan")]
+    public void Warns_SDP0027_when_both_columns_declare_the_same_comparison(
+        string parameters,
+        string kind,
+        string earlierKind)
+    {
+        var logger = CreateLogger();
+
+        var diagnostics = RunWithParameters(parameters);
+
+        var diagnostic = Assert.Single(diagnostics);
+        Assert.Equal(DiagnosticSeverity.Warning, diagnostic.Severity);
+        Assert.Equal(SdpDiagnostics.ComparisonDeclaredOnBothColumns.Id, diagnostic.Id);
+        var format = SdpDiagnostics.ComparisonDeclaredOnBothColumns.MessageFormat.ToString(CultureInfo.InvariantCulture);
+        var expected = string.Format(CultureInfo.InvariantCulture, format, "Test.Foo", "Max", kind, "Min", earlierKind);
+        Assert.Equal(expected, diagnostic.GetMessage(CultureInfo.InvariantCulture));
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("[LessThan(nameof(Max))] int Min, [GreaterThanOrEqual(nameof(Min))] int Max")]
+    [InlineData("int Min, int Max, [GreaterThanOrEqual(nameof(Min))] [LessThanOrEqual(nameof(Max))] int Value")]
+    [InlineData("[LessThanOrEqual(nameof(Max))] int Low, [LessThanOrEqual(nameof(Max))] int Middle, int Max")]
+    public void ComparisonsThatAreNotTheSame_ReportNothing(string parameters)
+    {
+        var logger = CreateLogger();
+
+        var diagnostics = RunWithParameters(parameters);
+
+        Assert.Empty(diagnostics);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void SameComparisonOnIgnoredColumn_ReportsOnlyTheError()
+    {
+        var logger = CreateLogger();
+
+        var diagnostics = RunWithParameters("[LessThan(nameof(Max))] int Min, [GreaterThan(nameof(Min))] [Ignore] int Max");
+
+        var diagnostic = Assert.Single(diagnostics);
+        Assert.Equal(SdpDiagnostics.ComparisonColumnNotComparable.Id, diagnostic.Id);
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void Reports_SDP0023_when_compared_column_is_not_in_the_record()
     {
@@ -127,6 +175,7 @@ public class ColumnComparisonDiagnosticsTests(ITestOutputHelper testOutputHelper
 
     private static List<Diagnostic> RunWithParameters(string parameters)
     {
+        // language=C#
         var source = $$"""
             using Sdp.Attributes;
             namespace Test;

@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Collections.Immutable;
 using Microsoft.Extensions.Logging;
 using Sdp.Attributes;
@@ -52,6 +53,11 @@ public partial class ColumnComparisonMappingTests(ITestOutputHelper testOutputHe
 
     [StaticDataRecord("Compare", "NestedArray")]
     public sealed partial record SpanArrayRecord(int Id, [Length(2)] ImmutableArray<Span> Spans);
+
+    public sealed partial record KeyedSpan([Key] int Slot, int From, [GreaterThan(nameof(From))] int To);
+
+    [StaticDataRecord("Compare", "NestedMap")]
+    public sealed partial record SpanMapRecord(int Id, [Length(2)] FrozenDictionary<int, KeyedSpan> Spans);
 
     [Fact]
     public void GreaterThan_EndAfterStart_Maps()
@@ -187,6 +193,19 @@ public partial class ColumnComparisonMappingTests(ITestOutputHelper testOutputHe
 
         var csv = "Id,Spans[0].From,Spans[0].To,Spans[1].From,Spans[1].To\n1,1,2,9,3";
         var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, SpanArrayRecord.MapFromCsvRow));
+
+        Assert.Contains("'Spans[1].To'", exception.InnerException!.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void MapValueRecord_ComparesEachValue()
+    {
+        var logger = CreateLogger();
+
+        var header = "Id,Spans[0].Slot,Spans[0].From,Spans[0].To,Spans[1].Slot,Spans[1].From,Spans[1].To";
+        var csv = header + "\n1,10,1,2,20,9,3";
+        var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, SpanMapRecord.MapFromCsvRow));
 
         Assert.Contains("'Spans[1].To'", exception.InnerException!.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);

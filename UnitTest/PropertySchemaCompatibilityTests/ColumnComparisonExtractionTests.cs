@@ -26,6 +26,34 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
         public sealed partial record MyRecord([Length(2)] ImmutableArray<Span> Spans);
         """;
 
+    // language=C#
+    private const string NestedMapCode = """
+        public sealed partial record KeyedSpan([Key] int Slot, int From, [GreaterThanOrEqual(nameof(From))] int To);
+
+        [StaticDataRecord("Test", "TestSheet")]
+        public sealed partial record MyRecord([Length(2)] FrozenDictionary<int, KeyedSpan> Spans);
+        """;
+
+    [Fact]
+    public void MapValueRecord_ComparesEachValue()
+    {
+        var logger = CreateLogger();
+
+        var exception = Assert.Throws<InvalidOperationException>(() => CheckRow(
+            NestedMapCode,
+            logger,
+            new CellData("A2", "10", "Spans[0].Slot"),
+            new CellData("B2", "1", "Spans[0].From"),
+            new CellData("C2", "1", "Spans[0].To"),
+            new CellData("D2", "20", "Spans[1].Slot"),
+            new CellData("E2", "5", "Spans[1].From"),
+            new CellData("F2", "4", "Spans[1].To")));
+
+        Assert.Contains("'Spans[1].To'", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("F2", exception.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void RowSatisfyingComparison_Passes()
     {
@@ -133,6 +161,46 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
 
         Assert.Contains(messagePart, exception.Message, StringComparison.Ordinal);
         Assert.Single(logger.Logs);
+    }
+
+    [Fact]
+    public void SameComparisonOnBothColumns_WarnsOnceAtTheLaterColumn()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string code = """
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord(
+                [LessThanOrEqual(nameof(Max))] int Min,
+                [GreaterThanOrEqual(nameof(Min))] int Max);
+            """;
+
+        SimpleCordParser.Parse(code, logger);
+
+        var log = Assert.Single(logger.Logs);
+        Assert.Equal(LogLevel.Warning, log.LogLevel);
+        Assert.Contains("'MyRecord.Max'", log.Message, StringComparison.Ordinal);
+        Assert.Contains("'Min'", log.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void GreaterAndLessOnOneColumn_DoesNotWarn()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string code = """
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord(
+                int Min,
+                int Max,
+                [GreaterThanOrEqual(nameof(Min))] [LessThanOrEqual(nameof(Max))] int Value);
+            """;
+
+        SimpleCordParser.Parse(code, logger);
+
+        Assert.Empty(logger.Logs);
     }
 
     private static void CheckRow(string code, ILogger logger, params CellData[] cells)
