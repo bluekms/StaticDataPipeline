@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using System.Globalization;
 using System.Text;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
@@ -17,8 +16,6 @@ internal sealed class FkParameterCheckEmitter(
     private readonly string propertyNameLiteral = SymbolDisplay.FormatLiteral(fkParameter.PropertyName, quote: true);
     private readonly string elementNameExpression = BuildElementNameExpression(fkParameter);
     private readonly string valueDisplay = BuildValueDisplay(fkParameter);
-    private readonly string sourceLiteral = SymbolDisplay.FormatLiteral(context.StaticPath + "." + fkParameter.PropertyName, quote: true);
-    private readonly string missingReportedVariable = "__fkMissingReported" + fkParameter.Index.ToString(CultureInfo.InvariantCulture);
     private readonly string instanceAccess = context.InstanceVariable + ".";
 
     public void Emit(string indent)
@@ -111,11 +108,7 @@ internal sealed class FkParameterCheckEmitter(
     {
         var setVariable = targetSets.Find(branch, valueTypeName);
 
-        sb.Append(body).Append("    if (").Append(setVariable).AppendLine(" is null)");
-        sb.Append(body).AppendLine("    {");
-        AppendTargetNotLoadedError(body + "        ", missingReportedVariable, branch.TableSetMember);
-        sb.Append(body).AppendLine("    }");
-        sb.Append(body).Append("    else if (!").Append(setVariable).AppendLine(".Contains(__v))");
+        sb.Append(body).Append("    if (!").Append(setVariable).AppendLine(".Contains(__v))");
         sb.Append(body).AppendLine("    {");
         AppendValueNotFoundError(body + "        ", branch.TableSetMember + "." + branch.TargetColumn);
         sb.Append(body).AppendLine("    }");
@@ -142,18 +135,9 @@ internal sealed class FkParameterCheckEmitter(
             sb.Append(body).Append("    if (!__matched && ").Append(conditionExpression).AppendLine(")");
             sb.Append(body).AppendLine("    {");
             sb.Append(body).AppendLine("        __matched = true;");
-            sb.Append(body).Append("        if (").Append(setVariable).AppendLine(" is not null)");
+            sb.Append(body).Append("        if (!").Append(setVariable).AppendLine(".Contains(__v))");
             sb.Append(body).AppendLine("        {");
-            sb.Append(body).Append("            if (!").Append(setVariable).AppendLine(".Contains(__v))");
-            sb.Append(body).AppendLine("            {");
-            AppendSwitchValueNotFoundError(body + "                ", branch, conditionColumnLiteral, conditionDisplay);
-            sb.Append(body).AppendLine("            }");
-            sb.Append(body).AppendLine("        }");
-
-            var switchMissingReported = FkSwitchCondition.MissingReportedVariable(fkParameter, branch.TableSetMember);
-            sb.Append(body).AppendLine("        else");
-            sb.Append(body).AppendLine("        {");
-            AppendTargetNotLoadedError(body + "            ", switchMissingReported, branch.TableSetMember);
+            AppendSwitchValueNotFoundError(body + "            ", branch, conditionColumnLiteral, conditionDisplay);
             sb.Append(body).AppendLine("        }");
             sb.Append(body).AppendLine("    }");
         }
@@ -165,17 +149,6 @@ internal sealed class FkParameterCheckEmitter(
         sb.Append(body).Append("            ").Append(conditionColumnLiteral)
             .Append(", global::System.FormattableString.Invariant($\"").Append(conditionDisplay).AppendLine("\")));");
         sb.Append(body).AppendLine("    }");
-    }
-
-    private void AppendTargetNotLoadedError(string lineIndent, string reportedVariable, string targetMember)
-    {
-        var targetLiteral = SymbolDisplay.FormatLiteral(targetMember, quote: true);
-        sb.Append(lineIndent).Append("if (!").Append(reportedVariable).AppendLine(")");
-        sb.Append(lineIndent).AppendLine("{");
-        sb.Append(lineIndent).Append("    ").Append(reportedVariable).AppendLine(" = true;");
-        sb.Append(lineIndent).Append("    __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkTargetNotLoadedError(")
-            .Append(sourceLiteral).Append(", ").Append(targetLiteral).AppendLine("));");
-        sb.Append(lineIndent).AppendLine("}");
     }
 
     private void AppendValueNotFoundError(string lineIndent, string target)

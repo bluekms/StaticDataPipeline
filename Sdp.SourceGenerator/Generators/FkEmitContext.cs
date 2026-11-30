@@ -3,13 +3,11 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Sdp.SourceGenerator.Generators;
 
-// DisplayBody 는 오류 메시지에 찍는 인스턴스 경로의 보간 문자열 본문이고(MonsterRecord[Id={__r.Id}].Drops[{__i1}]),
-// StaticPath 는 인스턴스와 무관한 선언 경로다(MonsterRecord.Drops).
+// DisplayBody 는 오류 메시지에 찍는 인스턴스 경로의 보간 문자열 본문이다(MonsterRecord[Id={__r.Id}].Drops[{__i1}]).
 internal sealed record FkEmitContext(
     string InstanceVariable,
     string DisplayBody,
     bool DisplayHasInterpolation,
-    string StaticPath,
     int Depth)
 {
     public static FkEmitContext Root(INamedTypeSymbol recordSymbol)
@@ -20,7 +18,6 @@ internal sealed record FkEmitContext(
             "__r",
             recordSymbol.Name + keyClause,
             keyClause.Length > 0,
-            recordSymbol.Name,
             Depth: 0);
     }
 
@@ -41,7 +38,6 @@ internal sealed record FkEmitContext(
             instanceVariable,
             DisplayBody + "." + propertyName,
             DisplayHasInterpolation,
-            StaticPath + "." + propertyName,
             Depth + 1);
     }
 
