@@ -171,6 +171,8 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         var potionReward = new QuestReward(new ItemRecord.ItemId(10001), 10);
         Assert.Contains(potionReward, (IReadOnlySet<QuestReward>)dragonNest.Rewards);
         Assert.Null(tables.QuestTable.Get(new QuestRecord.QuestId(1)).PrevQuestId);
+        Assert.Equal(Rarity.Rare, dragonNest.MinBonusRarity);
+        Assert.Equal(Rarity.Legendary, dragonNest.MaxBonusRarity);
         Assert.Equal(100m, tables.GachaTable!.Records.Sum(x => x.Rate));
         var ssr = tables.GachaTable.Get(GachaGrade.SSR);
         Assert.Equal([10002, 10003], ssr.PickupItemIds.Select(x => x.Value).Order());

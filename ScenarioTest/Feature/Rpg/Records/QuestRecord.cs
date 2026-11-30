@@ -22,7 +22,12 @@ public sealed partial record QuestRecord(
 
     [Range(1, 99)] byte RequiredLevel,
 
-    [NullString("")] long? BonusGold)
+    [NullString("")] long? BonusGold,
+
+    Rarity MinBonusRarity,
+
+    [GreaterThanOrEqual(nameof(MinBonusRarity))]
+    Rarity MaxBonusRarity) // enum 비교의 입력. 용의 둥지 행의 Rare, Legendary 는 선언 순서와 이름의 사전 순서가 반대다
 {
     public record struct QuestId(int Value);
 }

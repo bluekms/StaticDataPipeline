@@ -21,6 +21,19 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
     }
 
     [Fact]
+    public async Task QuestBonusRarityHandEditedBelowMin_FailsShowingEnumOrder()
+    {
+        using var csv = fixture.CopyRpgCsv();
+        csv.Edit("Rpg.Quests.csv", x => x.Set("Id", "3", "MaxBonusRarity", "Uncommon"));
+
+        await LoadAssert.FailsWithSingle(
+            Load.Rpg(csv.Root),
+            LoadAssert.TablesFailed,
+            "[Rpg.Quests.csv] CSV row 4 (QuestRecord)",
+            "'MaxBonusRarity' (Uncommon=1) must be greater than or equal to 'MinBonusRarity' (Rare=2).");
+    }
+
+    [Fact]
     public async Task CalendarEndHandEditedBeforeStart_FailsNamingFileRowAndBothColumns()
     {
         using var csv = fixture.CopySchoolCsv();
