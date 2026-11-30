@@ -1,6 +1,5 @@
 namespace ScenarioTest.Records.Rpg;
 
-// 여러 Record 가 함께 쓰는 enum 만 둔다. 한 Record 에서만 쓰는 타입은 그 Record 의 파일에 있다.
 public enum Rarity
 {
     Common,
