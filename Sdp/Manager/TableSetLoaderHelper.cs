@@ -14,7 +14,6 @@ public static class TableSetLoaderHelper
         string tableName,
         Func<string, ILogger, Task<T>> loadAsync,
         ILogger logger)
-        where T : class
     {
         var stopwatch = Stopwatch.StartNew();
 
