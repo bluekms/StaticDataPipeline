@@ -225,6 +225,17 @@ internal static class StaticDataManagerAnalyzer
         {
             cancellationToken.ThrowIfCancellationRequested();
 
+            var isNullable = param.NullableAnnotation == NullableAnnotation.Annotated;
+            if (isNullable)
+            {
+                allParametersValid = false;
+                diagnostics.Add(Diagnostic.Create(
+                    SdpDiagnostics.TableSetMemberMustBeNonNullable,
+                    param.Locations.FirstOrDefault() ?? Location.None,
+                    param.Name,
+                    param.Type.ToDisplayString()));
+            }
+
             var tableType = TypeClassifier.UnwrapNullable(param.Type);
             if (tableType is not INamedTypeSymbol tableSymbol || !IsStaticDataTableSubclass(tableSymbol))
             {
@@ -261,9 +272,8 @@ internal static class StaticDataManagerAnalyzer
                     tableSymbol.ToDisplayString()));
             }
 
-            var isNullable = param.NullableAnnotation == NullableAnnotation.Annotated;
             var recordType = ExtractRecordType(tableSymbol);
-            builder.Add(new TableInfo(param.Name, tableSymbol, recordType, isPartial, isNullable));
+            builder.Add(new TableInfo(param.Name, tableSymbol, recordType, isPartial));
         }
 
         return builder.ToImmutable();

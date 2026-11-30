@@ -486,6 +486,14 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor TableSetMemberMustBeNonNullable = new(
+        id: "SDP0231",
+        title: "TableSet member must be non-nullable",
+        messageFormat: "TableSet 파라미터 '{0}' (type '{1}')은 non-nullable로 선언되어야 합니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor ViewSetRecordMustBePartial = new(
         id: "SDP0301",
         title: "ViewSet record must be partial",
