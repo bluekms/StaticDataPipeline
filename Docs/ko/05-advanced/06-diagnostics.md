@@ -33,8 +33,8 @@
 |`SDP0026`|비교 Attribute 가 자기 자신을 가리킨다|다른 파라미터를 가리킨다|
 |`SDP0027`|(경고) 두 파라미터가 서로를 가리키며 같은 비교를 적었다. 예: `[LessThan(nameof(B))] A` 와 `[GreaterThan(nameof(A))] B`|한쪽의 Attribute 를 지운다|
 |`SDP0028`|`[Interval]` 이 가리킨 이름이 그 record 의 파라미터가 아니거나 `[Ignore]` 가 붙어 있다|record 의 파라미터 이름을 `nameof` 로 적는다|
-|`SDP0029`|`[Interval]` 의 시작과 끝이 타입이 같은 숫자, `char`, 날짜, 시간 파라미터가 아니거나 시작이 nullable 이다|두 파라미터의 타입을 맞추고 시작의 `?` 를 지운다|
-|`SDP0030`|`[Interval]` 의 `GroupBy` 파라미터가 nullable 이거나 컬렉션, record 다|nullable 이 아닌 값 하나짜리 파라미터를 가리킨다|
+|`SDP0029`|`[Interval]` 의 시작과 끝이 타입이 같은 숫자, `char`, 날짜, 시간, `enum` 파라미터가 아니거나 시작이 nullable 이다|두 파라미터의 타입을 맞추고 시작의 `?` 를 지운다|
+|`SDP0030`|`[Interval]` 의 `GroupBy` 파라미터가 nullable 이거나 컬렉션, 값이 여럿인 record 다|nullable 이 아닌 값 하나짜리 파라미터를 가리킨다|
 |`SDP0031`|정수가 아닌 타입에 `EndInclusive = true` 와 `AllowGap = false` 를 함께 썼다|끝을 포함하지 않는 구간으로 바꾸거나 정수 타입을 쓴다|
 |`SDP0032`|`[Interval]` 의 시작과 끝이 같은 파라미터다|서로 다른 파라미터를 가리킨다|
 

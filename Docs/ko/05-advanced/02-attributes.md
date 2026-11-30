@@ -244,11 +244,11 @@ public sealed partial record ItemRecord(
 |인자|`startColumnName`, `endColumnName` — 구간의 시작과 끝 파라미터 이름. `nameof(...)` 로 적습니다.|
 |선택 인자|`GroupBy` — 이 파라미터의 값이 같은 행끼리만 견줍니다. `EndInclusive` (기본 `false`) — 끝 값이 구간에 들어가는지. `AllowGap` (기본 `true`) — 구간 사이가 비어도 되는지.|
 |다중 허용|X|
-|대상 타입|시작과 끝은 타입이 같은 정수, 실수, `decimal`, `char`, `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly`, `TimeSpan`. 시작은 non-nullable, 끝은 nullable 일 수 있습니다. `GroupBy` 는 nullable 이 아닌 값 하나짜리 파라미터입니다.|
-|검증 시점|스캐너와 빌드 (선언), 추출 (시트의 모든 행), 로드 (Table 이 가진 `Records`, 사용자 `Validate` 앞)|
+|대상 타입|시작과 끝은 타입이 같은 정수, 실수, `decimal`, `char`, `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly`, `TimeSpan`, `enum`. 시작은 non-nullable, 끝은 nullable 일 수 있습니다. `GroupBy` 는 nullable 이 아닌 값 하나짜리 파라미터입니다. 값 하나를 감싼 타입 브랜딩도 됩니다.|
+|검증 시점|스캐너와 빌드 (선언), 추출 (시트의 모든 행), 로드 (CSV 의 모든 행, Table 을 만들기 전)|
 |가리킨 이름이 Record 에 없거나 `[Ignore]`|스캐너는 `IntervalColumnNotFound`, 빌드는 `SDP0028`|
 |시작과 끝의 타입이 다르거나 대상 타입이 아님, 시작이 nullable|스캐너는 `IntervalColumnTypeNotSupported`, 빌드는 `SDP0029`|
-|`GroupBy` 가 nullable, 컬렉션, record|스캐너는 `IntervalGroupByNotSupported`, 빌드는 `SDP0030`|
+|`GroupBy` 가 nullable, 컬렉션, 값이 여럿인 record|스캐너는 `IntervalGroupByNotSupported`, 빌드는 `SDP0030`|
 |정수가 아닌 타입에 `EndInclusive = true`, `AllowGap = false`|스캐너는 `IntervalInclusiveGapRequiresInteger`, 빌드는 `SDP0031`|
 |시작과 끝이 같은 파라미터|스캐너는 `IntervalColumnsMustDiffer`, 빌드는 `SDP0032`|
 
@@ -262,7 +262,9 @@ public sealed partial record ItemRecord(
 - 각 행에서 시작이 끝보다 뒤이면 실패합니다. 시작과 끝이 같은 것은 허용합니다.
 - 끝이 null 인 행은 끝없이 이어지는 구간입니다. 같은 그룹에서 그 행보다 뒤에 시작하는 행이 있으면 겹친 것으로 봅니다.
 - 시트의 행 순서는 상관없습니다.
-- 생성자에서 행을 걸러 내는 Table 은 로드할 때 걸러진 뒤의 행만 검사합니다. 추출은 시트의 모든 행을 검사합니다. 한 시트를 여러 Table 이 나눠 쓰면 나누는 기준 컬럼을 `GroupBy` 로 적어 추출도 같은 묶음으로 보게 합니다.
+- 추출과 로드 모두 시트의 모든 행을 함께 검사합니다. Table 이 생성자에서 걸러 내는 행도 들어갑니다. 한 시트를 여러 Table 이 나눠 쓰고 나눈 묶음끼리만 견줘야 하면 나누는 기준 컬럼을 `GroupBy` 로 적습니다.
+- 같은 CSV 를 읽는 Table 이 여럿이어도 로드의 오류는 한 번만 보고합니다.
+- `enum` 은 [비교 Attribute](#attr-comparison) 와 같이 underlying 정수로 견주고, 오류에 `Rare=2` 처럼 이름과 정수를 함께 적습니다.
 - `[StaticDataRecord]` 가 없는 record (중첩 record 등) 에 붙인 `[Interval]` 은 검사하지 않습니다.
 - 일부 행만 보는 조건, 다른 테이블에 있는 기간, 첫 구간의 시작이나 마지막 구간의 끝이 특정 값이어야 한다는 조건은 Table 의 `Validate` 에 씁니다. 끝 컬럼 없이 번호가 이어지는지만 보는 검사도 마찬가지입니다.
 

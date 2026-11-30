@@ -80,7 +80,7 @@ FK 값, 사용자 `Validate`, 뷰 빌드는 **로드에서만** 검사됩니다.
 |`[Range]` 값 범위|—|O|O||
 |`[RegularExpression]` 패턴 일치|—|O|O||
 |`[GreaterThan]` 등 두 컬럼의 대소 관계|—|O|O|한쪽이 null 이면 건너뛴다|
-|`[Interval]` 구간의 겹침과 빈틈|—|O|O|추출은 시트의 모든 행, 로드는 Table 이 가진 `Records` 를 사용자 `Validate` 앞에서 검사|
+|`[Interval]` 구간의 겹침과 빈틈|—|O|O|추출과 로드 모두 시트(CSV)의 모든 행을 검사. 로드는 Table 을 만들기 전|
 |`[CountRange]` 분할 원소 개수|—|O|O|단일 컬럼 컬렉션|
 |Primary Key 중복|—|O|O|`[Key]` 컬럼. 로드는 테이블을 만들기 전에 CSV 의 모든 행에서 검사하므로 인덱스를 선언하지 않은 테이블도 잡는다. `[Key]` 가 없는 Record 는 검사하지 않는다. 한 Record 로 Table 을 여럿 만들어도 같은 오류는 한 번만 보고한다|
 
