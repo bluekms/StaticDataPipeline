@@ -13,7 +13,7 @@ public abstract class StaticDataManager<TTableSet, TViewSet>(ILogger logger)
 
     public TableAndViewSet Current => current;
 
-    public async Task LoadAsync(string csvDir, List<string>? disabledTables = null)
+    public async Task LoadAsync(string csvDir)
     {
         if (Interlocked.CompareExchange(ref loading, 1, 0) != 0)
         {
@@ -24,7 +24,7 @@ public abstract class StaticDataManager<TTableSet, TViewSet>(ILogger logger)
         {
             var stopwatch = Stopwatch.StartNew();
 
-            var tableSet = await LoadTableSetAsync(csvDir, disabledTables, logger).ConfigureAwait(false);
+            var tableSet = await LoadTableSetAsync(csvDir, logger).ConfigureAwait(false);
             ValidateForeignKeys(tableSet);
             Validate(tableSet);
 
@@ -42,10 +42,7 @@ public abstract class StaticDataManager<TTableSet, TViewSet>(ILogger logger)
         }
     }
 
-    protected abstract Task<TTableSet> LoadTableSetAsync(
-        string csvDir,
-        List<string>? disabledTables,
-        ILogger logger);
+    protected abstract Task<TTableSet> LoadTableSetAsync(string csvDir, ILogger logger);
 
     protected abstract void ValidateForeignKeys(TTableSet tableSet);
 
