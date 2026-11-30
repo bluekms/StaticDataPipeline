@@ -168,7 +168,7 @@ public static class CsvDirOverlay
             return csvDir;
         }
 
-        var mergedDir = Path.Combine(Path.GetTempPath(), "sdp-csv-merged");
+        var mergedDir = Path.Combine(Path.GetTempPath(), "sdp-csv-merged-" + Environment.ProcessId);
         if (Directory.Exists(mergedDir))
         {
             Directory.Delete(mergedDir, recursive: true);
@@ -210,7 +210,7 @@ if (builder.Environment.IsDevelopment())
 await staticData.LoadAsync(csvDir);
 ```
 
-덮어쓸 폴더는 커밋하지 않고, 개발 환경에서만 합칩니다. 깨진 테이블의 CSV 파일 이름 (`GameData.Quests.csv`) 으로 그 폴더에 무엇을 두느냐에 따라 결과가 갈립니다.
+덮어쓸 폴더는 커밋하지 않고, 개발 환경에서만 합칩니다. 합친 폴더는 프로세스마다 따로 만들어 서버 둘을 함께 띄워도 서로의 폴더를 지우지 않습니다. 깨진 테이블의 CSV 파일 이름 (`GameData.Quests.csv`) 으로 그 폴더에 무엇을 두느냐에 따라 결과가 갈립니다.
 
 |덮어쓸 폴더에 두는 것|결과|맞는 상황|
 |---|---|---|
