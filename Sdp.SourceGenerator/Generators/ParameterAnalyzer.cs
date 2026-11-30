@@ -216,7 +216,8 @@ internal static class ParameterAnalyzer
                     if (attr.ConstructorArguments.Length > 0 &&
                         attr.ConstructorArguments[0].Value is string otherParameterName)
                     {
-                        comparisons.Add(new ColumnComparisonInfo(ColumnComparisonNames.KindOf(attrClass.Name), otherParameterName));
+                        var comparisonKind = ColumnComparisonNames.KindOf(attrClass.Name);
+                        comparisons.Add(new ColumnComparisonInfo(comparisonKind, otherParameterName));
                     }
 
                     break;

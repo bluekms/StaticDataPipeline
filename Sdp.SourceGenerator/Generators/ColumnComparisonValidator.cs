@@ -65,7 +65,8 @@ internal sealed class ColumnComparisonValidator(
     {
         var attributeName = comparison.Kind.ToString();
 
-        var isApplicable = param.Collection is null && param.Nested is null && ColumnComparisonNames.IsComparableKind(param.Kind);
+        var isSingleValue = param.Collection is null && param.Nested is null;
+        var isApplicable = isSingleValue && ColumnComparisonNames.IsComparableKind(param.Kind);
         if (!isApplicable)
         {
             Report(SdpDiagnostics.AttributeNotApplicable, path, attributeName);

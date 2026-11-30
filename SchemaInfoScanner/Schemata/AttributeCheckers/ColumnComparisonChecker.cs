@@ -22,7 +22,11 @@ public static class ColumnComparisonChecker
         LessThanOrEqual,
     }
 
-    private sealed record Comparison(PropertySchemaBase Member, Kind Kind, string? OtherPropertyName, PropertySchemaBase? Other);
+    private sealed record Comparison(
+        PropertySchemaBase Member,
+        Kind Kind,
+        string? OtherPropertyName,
+        PropertySchemaBase? Other);
 
     // 행마다 불리므로 같은 멤버 목록의 비교 선언은 한 번만 푼다.
     private static readonly ConditionalWeakTable<IReadOnlyList<PropertySchemaBase>, List<Comparison>> ComparisonsByMembers = new();
@@ -194,7 +198,8 @@ public static class ColumnComparisonChecker
             Kind.GreaterThanOrEqual => order >= 0,
             Kind.LessThan => order < 0,
             Kind.LessThanOrEqual => order <= 0,
-            _ => throw new InvalidOperationException(FormattableString.Invariant($"Unhandled comparison kind '{kind}'.")),
+            _ => throw new InvalidOperationException(FormattableString.Invariant(
+                $"Unhandled comparison kind '{kind}'.")),
         };
         if (isSatisfied)
         {
@@ -219,12 +224,16 @@ public static class ColumnComparisonChecker
             otherParsed.Cell.Address));
     }
 
-    private static CompatibilityContext.ParsedCell FindParsedCell(CompatibilityContext context, string header, Kind kind)
+    private static CompatibilityContext.ParsedCell FindParsedCell(
+        CompatibilityContext context,
+        string header,
+        Kind kind)
     {
         var parsed = context.FindParsedCell(header);
         if (parsed is null)
         {
-            throw new InvalidOperationException(Format(Messages.Composite.ComparisonCellNotFound, header, kind.ToString()));
+            var attributeName = kind.ToString();
+            throw new InvalidOperationException(Format(Messages.Composite.ComparisonCellNotFound, header, attributeName));
         }
 
         return parsed;
