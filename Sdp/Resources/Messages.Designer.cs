@@ -168,6 +168,15 @@ internal static class Messages
     internal static string MappedNotLessThanOrEqual
         => ResourceManager.GetString("MappedNotLessThanOrEqual", Culture)!;
 
+    internal static string IntervalStartAfterEnd
+        => ResourceManager.GetString("IntervalStartAfterEnd", Culture)!;
+
+    internal static string IntervalOverlap
+        => ResourceManager.GetString("IntervalOverlap", Culture)!;
+
+    internal static string IntervalGap
+        => ResourceManager.GetString("IntervalGap", Culture)!;
+
     internal static class Composite
     {
 #if NET8_0_OR_GREATER
@@ -211,6 +220,9 @@ internal static class Messages
         internal static CompositeFormat MappedNotGreaterThanOrEqual => CompositeFormat.Parse(Messages.MappedNotGreaterThanOrEqual);
         internal static CompositeFormat MappedNotLessThan => CompositeFormat.Parse(Messages.MappedNotLessThan);
         internal static CompositeFormat MappedNotLessThanOrEqual => CompositeFormat.Parse(Messages.MappedNotLessThanOrEqual);
+        internal static CompositeFormat IntervalStartAfterEnd => CompositeFormat.Parse(Messages.IntervalStartAfterEnd);
+        internal static CompositeFormat IntervalOverlap => CompositeFormat.Parse(Messages.IntervalOverlap);
+        internal static CompositeFormat IntervalGap => CompositeFormat.Parse(Messages.IntervalGap);
 #else
         // netstandard2.1 에는 CompositeFormat 이 없어 원본 포맷 문자열을 그대로 노출한다.
         // 호출부의 string.Format 은 string 오버로드로 동일하게 동작한다.
@@ -254,6 +266,9 @@ internal static class Messages
         internal static string MappedNotGreaterThanOrEqual => Messages.MappedNotGreaterThanOrEqual;
         internal static string MappedNotLessThan => Messages.MappedNotLessThan;
         internal static string MappedNotLessThanOrEqual => Messages.MappedNotLessThanOrEqual;
+        internal static string IntervalStartAfterEnd => Messages.IntervalStartAfterEnd;
+        internal static string IntervalOverlap => Messages.IntervalOverlap;
+        internal static string IntervalGap => Messages.IntervalGap;
 #endif
     }
 }

@@ -175,6 +175,11 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         var potionReward = new QuestReward(new ItemRecord.ItemId(10001), 10);
         Assert.Contains(potionReward, (IReadOnlySet<QuestReward>)dragonNest.Rewards);
         Assert.Null(tables.QuestTable.Get(new QuestRecord.QuestId(1)).PrevQuestId);
+        var serverPeriod = tables.EventPeriodServerTable!.Get(1);
+        Assert.Equal(new DateOnly(2026, 12, 3), serverPeriod.EndDay);
+        var clientPeriod = tables.EventPeriodClientTable!.Get(1);
+        Assert.Equal(new DateTime(2026, 12, 3), clientPeriod.EndDay);
+        Assert.Equal(3, tables.EventPeriodClientTable.Records.Length);
         Assert.Equal(Rarity.Rare, dragonNest.MinBonusRarity);
         Assert.Equal(Rarity.Legendary, dragonNest.MaxBonusRarity);
         Assert.Equal(100m, tables.GachaTable!.Records.Sum(x => x.Rate));

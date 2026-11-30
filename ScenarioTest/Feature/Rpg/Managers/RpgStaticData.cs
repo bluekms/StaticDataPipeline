@@ -22,6 +22,8 @@ public sealed partial class RpgStaticData(ILogger logger)
         QuestTable? QuestTable,
         StageServerTable? StageServerTable,
         StageClientTable? StageClientTable,
+        EventPeriodServerTable? EventPeriodServerTable,
+        EventPeriodClientTable? EventPeriodClientTable,
         ShopTable? ShopTable,
         BuffTable? BuffTable,
         DebuffTable? DebuffTable,

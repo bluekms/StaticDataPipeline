@@ -29,6 +29,36 @@ Id	Name	IsDebuff	DurationSec
 Id	Name	Cap
 ```
 
+## ScenarioTest.Records.Rpg.EventPeriodClientRecord
+- Excel File: `Rpg.xlsx`
+- Sheet Name: `EventPeriods`
+
+### Headers (List)
+- Id
+- EventId
+- StartDay
+- EndDay
+
+### Headers (TSV)
+```
+Id	EventId	StartDay	EndDay
+```
+
+## ScenarioTest.Records.Rpg.EventPeriodServerRecord
+- Excel File: `Rpg.xlsx`
+- Sheet Name: `EventPeriods`
+
+### Headers (List)
+- Id
+- EventId
+- StartDay
+- EndDay
+
+### Headers (TSV)
+```
+Id	EventId	StartDay	EndDay
+```
+
 ## ScenarioTest.Records.Rpg.FreeRewardRecord
 - Excel File: `Rpg.xlsx`
 - Sheet Name: `FreeRewards`

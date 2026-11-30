@@ -109,6 +109,8 @@ internal static class CsvMapperPipeline
         var comparisonValidator = new ColumnComparisonValidator(symbol, syntax, parameters, diagnostics);
         specificallyRejected.UnionWith(comparisonValidator.Validate());
 
+        var interval = IntervalAnalyzer.Analyze(symbol, syntax, parameters, diagnostics);
+
         var unsupportedParameterNames = parameters
             .Where(static param => !ParameterEmittability.IsParameterEmittable(param))
             .Where(param => !specificallyRejected.Contains(param.Name))
@@ -137,7 +139,7 @@ internal static class CsvMapperPipeline
             return new RecordAnalysis.NotSupportedMapper(symbol, diagnostics);
         }
 
-        return new RecordAnalysis.CsvMapper(symbol, diagnostics, parameters);
+        return new RecordAnalysis.CsvMapper(symbol, diagnostics, parameters, interval);
     }
 
     private static List<QualifiedParameter> FlattenParameters(ImmutableArray<ParameterAnalysis> parameters)

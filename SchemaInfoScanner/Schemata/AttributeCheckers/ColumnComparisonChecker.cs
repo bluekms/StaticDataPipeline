@@ -277,7 +277,7 @@ public static class ColumnComparisonChecker
     }
 
     // EnumPropertySchema 는 셀의 글자(멤버 이름이나 숫자)를 그대로 기억한다. 그대로 견주면 글자 순서가 되어 로드의 enum 비교와 어긋난다.
-    private static object ComparableValueOf(PropertySchemaBase member, object parsedValue)
+    internal static object ComparableValueOf(PropertySchemaBase member, object parsedValue)
     {
         if (!IsEnum(member))
         {
@@ -290,7 +290,7 @@ public static class ColumnComparisonChecker
         return RangeAttributeChecker.ParseEnumValueOrName(enumType, raw);
     }
 
-    private static string CellTextOf(PropertySchemaBase member, CellData cell, object comparedValue)
+    internal static string CellTextOf(PropertySchemaBase member, CellData cell, object comparedValue)
     {
         if (!IsEnum(member))
         {
@@ -322,7 +322,7 @@ public static class ColumnComparisonChecker
         return parsed;
     }
 
-    private static bool IsNaN(object value)
+    internal static bool IsNaN(object? value)
     {
         return value switch
         {
@@ -332,7 +332,7 @@ public static class ColumnComparisonChecker
         };
     }
 
-    private static bool IsComparable(PropertySchemaBase member)
+    internal static bool IsComparable(PropertySchemaBase member)
     {
         return member
             is BytePropertySchema or NullableBytePropertySchema
@@ -355,7 +355,7 @@ public static class ColumnComparisonChecker
             or EnumPropertySchema or NullableEnumPropertySchema;
     }
 
-    private static ITypeSymbol UnwrapNullable(INamedTypeSymbol type)
+    internal static ITypeSymbol UnwrapNullable(INamedTypeSymbol type)
     {
         if (type.OriginalDefinition.SpecialType == SpecialType.System_Nullable_T)
         {

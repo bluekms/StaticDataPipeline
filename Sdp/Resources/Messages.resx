@@ -150,4 +150,13 @@
   <data name="MappedNotLessThanOrEqual" xml:space="preserve">
     <value>'{0}' ({1}) must be less than or equal to '{2}' ({3}).</value>
   </data>
+  <data name="IntervalStartAfterEnd" xml:space="preserve">
+    <value>[{0}] {1}: {2} is after {3}.</value>
+  </data>
+  <data name="IntervalOverlap" xml:space="preserve">
+    <value>[{0}] Intervals overlap: {1} ({2}) and {3} ({4}).</value>
+  </data>
+  <data name="IntervalGap" xml:space="preserve">
+    <value>[{0}] Intervals have a gap: {1} ({2}) and {3} ({4}).</value>
+  </data>
 </root>

@@ -130,6 +130,19 @@ internal static class TypeClassifier
             or ScalarKind.TimeSpan;
     }
 
+    public static bool IsInteger(ScalarKind kind)
+    {
+        return kind
+            is ScalarKind.Byte
+            or ScalarKind.SByte
+            or ScalarKind.Int16
+            or ScalarKind.UInt16
+            or ScalarKind.Int32
+            or ScalarKind.UInt32
+            or ScalarKind.Int64
+            or ScalarKind.UInt64;
+    }
+
     public static bool IsNumeric(ScalarKind kind)
     {
         return kind

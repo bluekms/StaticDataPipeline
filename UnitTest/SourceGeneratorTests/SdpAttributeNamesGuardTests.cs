@@ -36,6 +36,7 @@ public class SdpAttributeNamesGuardTests(ITestOutputHelper testOutputHelper)
         Assert.Equal(nameof(GreaterThanOrEqualAttribute), SdpAttributeNames.GreaterThanOrEqual);
         Assert.Equal(nameof(LessThanAttribute), SdpAttributeNames.LessThan);
         Assert.Equal(nameof(LessThanOrEqualAttribute), SdpAttributeNames.LessThanOrEqual);
+        Assert.Equal(nameof(IntervalAttribute), SdpAttributeNames.Interval);
 
         Assert.Equal(SdpAttributeNames.Namespace, typeof(SingleColumnCollectionAttribute).Namespace);
 

@@ -98,7 +98,7 @@ internal static class TableFactoryEmitter
         sb.Append(indent).Append("    global::System.Collections.Immutable.ImmutableArray<")
             .Append(analysis.FullyQualifiedRecordName).AppendLine("> records;");
 
-        // CSV 를 읽고 키를 검사하다 난 오류는 같은 CSV 를 읽는 Table 마다 똑같이 난다. 표시해 두면 로더가 한 번만 알린다.
+        // CSV 를 읽고 키와 구간을 검사하다 난 오류는 같은 CSV 를 읽는 Table 마다 똑같이 난다. 표시해 두면 로더가 한 번만 알린다.
         sb.Append(indent).AppendLine("    try");
         sb.Append(indent).AppendLine("    {");
         sb.Append(indent).Append("        records = await global::Sdp.Csv.CsvLoader.LoadAsync<")
@@ -106,6 +106,12 @@ internal static class TableFactoryEmitter
             .Append(analysis.FullyQualifiedRecordName).Append(".MapFromCsvRow, ")
             .Append(analysis.FullyQualifiedRecordName).AppendLine(".IsEmptyCsvRow).ConfigureAwait(false);");
         KeyDuplicateCheckEmitter.Emit(sb, analysis.RecordSymbol, fileNameLit, indent + "        ");
+        if (IntervalAnalyzer.HasIntervalAttribute(analysis.RecordSymbol))
+        {
+            sb.Append(indent).Append("        ").Append(analysis.FullyQualifiedRecordName).Append('.')
+                .Append(CsvMapperEmitter.ValidateIntervalsMethod).Append("(records, ").Append(fileNameLit).AppendLine(");");
+        }
+
         sb.Append(indent).AppendLine("    }");
         sb.Append(indent).AppendLine("    catch (global::System.Exception __csvError)");
         sb.Append(indent).AppendLine("    {");

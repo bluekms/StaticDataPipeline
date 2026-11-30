@@ -60,6 +60,7 @@ FK 값, 사용자 `Validate`, 뷰 빌드는 **로드에서만** 검사됩니다.
 |`[TimeSpanFormat]` 필수·오사용|O|—|—|`TimeSpan` 필수, 비-TimeSpan 금지|
 |`[RegularExpression]` 타입|O|—|—|`string` / `string?` 전용|
 |`[Range]` 적용 가능 타입|O|—|—|`bool`·컬렉션·record 금지|
+|`[Interval]` 정합성|O|—|—|시작·끝·`GroupBy` 가 Record 의 파라미터이고 시작과 끝의 타입이 같아야 한다 (빌드는 `SDP0028` ~ `SDP0032`)|
 |`[GreaterThan]` 등 비교 Attribute 정합성|O|—|—|가리킨 파라미터가 같은 Record 에 있고 타입이 같아야 한다. 컬렉션·`[Ignore]`·자기 자신 금지 (빌드는 `SDP0016` / `SDP0023` ~ `SDP0026`). 두 파라미터에 같은 비교를 적으면 경고 (빌드는 `SDP0027`)|
 |`[CountRange]` 정합성|O|—|—|`[SingleColumnCollection]` 필요, `[Length]` 배타, minCount ≥ 0, minCount ≤ maxCount (빌드는 `SDP0007` / `SDP0005` / `SDP0019` / `SDP0015`)|
 |`[SingleColumnCollection]` 정합성|O|—|—|Map 불가, 원소 primitive 만, `[Length]` 배타 (빌드는 `SDP0013`)|
@@ -79,6 +80,7 @@ FK 값, 사용자 `Validate`, 뷰 빌드는 **로드에서만** 검사됩니다.
 |`[Range]` 값 범위|—|O|O||
 |`[RegularExpression]` 패턴 일치|—|O|O||
 |`[GreaterThan]` 등 두 컬럼의 대소 관계|—|O|O|한쪽이 null 이면 건너뛴다|
+|`[Interval]` 구간의 겹침과 빈틈|—|O|O|추출과 로드 모두 시트(CSV)의 모든 행을 검사. 로드는 Table 을 만들기 전|
 |`[CountRange]` 분할 원소 개수|—|O|O|단일 컬럼 컬렉션|
 |Primary Key 중복|—|O|O|`[Key]` 컬럼. 로드는 테이블을 만들기 전에 CSV 의 모든 행에서 검사하므로 인덱스를 선언하지 않은 테이블도 잡는다. `[Key]` 가 없는 Record 는 검사하지 않는다. 한 Record 로 Table 을 여럿 만들어도 같은 오류는 한 번만 보고한다|
 
@@ -126,7 +128,7 @@ FK 값, 사용자 `Validate`, 뷰 빌드는 **로드에서만** 검사됩니다.
 
 ## 추출을 거친 CSV 만 운영에 올린다
 
-셀 값 검사(C) 중 `[Range]`·`[RegularExpression]`·`[CountRange]` 와 `[GreaterThan]` 등 비교 Attribute 는 추출과 로드 양쪽에서 같은 규칙으로 동작합니다. Primary Key 중복도 양쪽에서 검사합니다. 그러나 같은 시트 컬럼을 가리키는 헤더 중복은 추출 단계에서만, 선언 정합성 검사(A·B)는 선언 검사와 빌드 시점에서만 수행되고 로드에서는 수행되지 않습니다. 추출 단계를 거치지 않은 CSV 를 런타임에 직접 넣으면 이런 검사가 빠지므로, 정상적인 파이프라인은 항상 추출기를 거친 CSV 만 운영에 올립니다.
+셀 값 검사(C) 중 `[Range]`·`[RegularExpression]`·`[CountRange]` , `[GreaterThan]` 등 비교 Attribute, `[Interval]` 은 추출과 로드 양쪽에서 같은 규칙으로 동작합니다. Primary Key 중복도 양쪽에서 검사합니다. 그러나 같은 시트 컬럼을 가리키는 헤더 중복은 추출 단계에서만, 선언 정합성 검사(A·B)는 선언 검사와 빌드 시점에서만 수행되고 로드에서는 수행되지 않습니다. 추출 단계를 거치지 않은 CSV 를 런타임에 직접 넣으면 이런 검사가 빠지므로, 정상적인 파이프라인은 항상 추출기를 거친 CSV 만 운영에 올립니다.
 
 ---
 

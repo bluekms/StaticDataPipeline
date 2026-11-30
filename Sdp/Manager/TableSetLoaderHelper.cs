@@ -121,6 +121,41 @@ public static class TableSetLoaderHelper
             conditionValue));
     }
 
+    public static Exception IntervalStartAfterEndError(string fileName, string row, string start, string end)
+    {
+        return new InvalidOperationException(string.Format(
+            CultureInfo.CurrentCulture,
+            Messages.Composite.IntervalStartAfterEnd,
+            fileName,
+            row,
+            start,
+            end));
+    }
+
+    public static Exception IntervalOverlapError(string fileName, string previousRow, string previousEnd, string nextRow, string nextStart)
+    {
+        return new InvalidOperationException(string.Format(
+            CultureInfo.CurrentCulture,
+            Messages.Composite.IntervalOverlap,
+            fileName,
+            previousRow,
+            previousEnd,
+            nextRow,
+            nextStart));
+    }
+
+    public static Exception IntervalGapError(string fileName, string previousRow, string previousEnd, string nextRow, string nextStart)
+    {
+        return new InvalidOperationException(string.Format(
+            CultureInfo.CurrentCulture,
+            Messages.Composite.IntervalGap,
+            fileName,
+            previousRow,
+            previousEnd,
+            nextRow,
+            nextStart));
+    }
+
     public static Exception DuplicateKeyError(string fileName, string recordName, string key)
     {
         return new InvalidOperationException(string.Format(

@@ -24,6 +24,7 @@ public class NormalExtractionTests(ExtractedCsvFixture fixture)
     [
         "Rpg.Buffs.csv",
         "Rpg.Currencies.csv",
+        "Rpg.EventPeriods.csv",
         "Rpg.FreeRewards.csv",
         "Rpg.Gacha.csv",
         "Rpg.Items.csv",

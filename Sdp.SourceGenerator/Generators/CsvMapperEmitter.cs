@@ -42,6 +42,11 @@ internal static partial class CsvMapperEmitter
                     $"Unhandled mapper analysis '{analysis.GetType().Name}'."));
         }
 
+        if (IntervalAnalyzer.HasIntervalAttribute(analysis.Symbol))
+        {
+            EmitIntervalValidation(sb, analysis, memberIndent);
+        }
+
         sb.Append(indent).AppendLine("}");
         EmitHelper.CloseContainingTypes(sb, scope);
 

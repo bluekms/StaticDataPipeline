@@ -38,7 +38,8 @@ internal abstract record RecordAnalysis(
     public sealed record CsvMapper(
         INamedTypeSymbol Symbol,
         IReadOnlyList<Diagnostic> Diagnostics,
-        ImmutableArray<ParameterAnalysis> Parameters)
+        ImmutableArray<ParameterAnalysis> Parameters,
+        IntervalInfo? Interval)
         : Mapper(Symbol, Diagnostics);
 
     public sealed record NotSupportedMapper(

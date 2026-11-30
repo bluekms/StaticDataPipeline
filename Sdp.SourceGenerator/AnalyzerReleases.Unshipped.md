@@ -32,6 +32,11 @@ SDP0024 | Sdp.SourceGenerator | Error | Compared columns must have the same type
 SDP0025 | Sdp.SourceGenerator | Error | Compared column must not be a collection or an ignored parameter
 SDP0026 | Sdp.SourceGenerator | Error | Column cannot be compared with itself
 SDP0027 | Sdp.SourceGenerator | Warning | Same comparison is declared on both columns
+SDP0028 | Sdp.SourceGenerator | Error | Interval column must be a parameter of the record
+SDP0029 | Sdp.SourceGenerator | Error | Interval start and end must be ordered columns of the same type
+SDP0030 | Sdp.SourceGenerator | Error | Interval GroupBy must be a non-nullable single-value column
+SDP0031 | Sdp.SourceGenerator | Error | EndInclusive with AllowGap = false requires an integer column
+SDP0032 | Sdp.SourceGenerator | Error | Interval start and end must be different columns
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial
 SDP0203 | Sdp.SourceGenerator | Error | StaticDataTable subclass must be partial
 SDP0204 | Sdp.SourceGenerator | Error | [ForeignKey] and [SwitchForeignKey] cannot coexist

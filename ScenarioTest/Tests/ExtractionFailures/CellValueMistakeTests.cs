@@ -23,6 +23,8 @@ public class CellValueMistakeTests
     [InlineData("Science/Elements/ElementIsotopeRangeReversed", "'Isotopes.Heaviest' (21, cell P7) must be greater than or equal to 'Isotopes.Lightest' (168, cell O7)")]
     [InlineData("School/Timetable/TimetableStartTimeNoLeadingZero", "'8:40'")]
     [InlineData("School/Timetable/TimetableStartTimeAfterSchool", "Value(18:00) must be between 08:00 and 17:00")]
+    [InlineData("Rpg/EventPeriods/EventPeriodOverlapsInSameEvent", "Intervals overlap: 'EndDay' (2026-12-03, cell E4) and 'StartDay' (2026-12-03, cell D5)")]
+    [InlineData("Rpg/EventPeriods/EventPeriodEndWithTime", "EventPeriodServerRecord", "EventPeriodClientRecord", "'2026-12-03 18:00:00'")]
     [InlineData("Rpg/Items/ItemPriceThousandsText", "'1,000'")]
     [InlineData("Rpg/Items/ItemPriceDecimalText", "'150.0'")]
     [InlineData("Rpg/Items/ItemIdOutsideBand", "Value(99999) must be between 10000 and 19999")]

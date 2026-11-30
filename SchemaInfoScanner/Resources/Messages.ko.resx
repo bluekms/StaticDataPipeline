@@ -357,4 +357,34 @@
   <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
     <value>'{1}'의 [{0}]은(는) '{3}'의 [{2}]와(과) 같은 비교입니다. 한쪽에만 붙이면 됩니다.</value>
   </data>
+  <data name="IntervalStartAfterEnd" xml:space="preserve">
+    <value>'{0}'의 값 {1}(셀 {2})이(가) '{3}'의 값 {4}(셀 {5})보다 뒤입니다.</value>
+  </data>
+  <data name="IntervalOverlap" xml:space="preserve">
+    <value>구간이 겹칩니다: '{0}'의 값 {1}(셀 {2}), '{3}'의 값 {4}(셀 {5}).</value>
+  </data>
+  <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
+    <value>구간이 겹칩니다: 셀 {1} 의 '{0}'이(가) 비어 있어 그 뒤에 시작하는 구간을 둘 수 없는데 셀 {4} 의 '{2}'이(가) {3} 입니다.</value>
+  </data>
+  <data name="IntervalGap" xml:space="preserve">
+    <value>구간 사이가 비어 있습니다: '{0}'의 값 {1}(셀 {2}), '{3}'의 값 {4}(셀 {5}).</value>
+  </data>
+  <data name="IntervalColumnNotFound" xml:space="preserve">
+    <value>'{0}'의 [Interval]이 가리키는 '{1}'은(는) 그 record 의 컬럼이 아닙니다.</value>
+  </data>
+  <data name="IntervalColumnsMustDiffer" xml:space="preserve">
+    <value>'{0}'의 [Interval]이 시작과 끝에 같은 컬럼 '{1}'을(를) 씁니다.</value>
+  </data>
+  <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
+    <value>'{0}'의 [Interval]: '{1}'와(과) '{2}'은(는) 타입이 같은 숫자, char, 날짜, 시간, enum 컬럼이어야 하고 '{1}'은(는) nullable 일 수 없습니다.</value>
+  </data>
+  <data name="IntervalGroupByNotSupported" xml:space="preserve">
+    <value>'{0}'의 [Interval]: GroupBy 컬럼 '{1}'은(는) nullable 이 아닌 값 하나짜리 컬럼이어야 합니다.</value>
+  </data>
+  <data name="IntervalInclusiveGapRequiresInteger" xml:space="preserve">
+    <value>'{0}'의 [Interval]: EndInclusive = true 와 AllowGap = false 를 함께 쓰는 것은 정수 컬럼에서만 됩니다.</value>
+  </data>
+  <data name="IntervalCellNotFound" xml:space="preserve">
+    <value>'{0}' 컬럼의 셀을 읽지 못해 [Interval]을 검사할 수 없습니다.</value>
+  </data>
 </root>

@@ -34,6 +34,21 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
     }
 
     [Fact]
+    public async Task EventPeriodHandEditedToOverlap_FailsInBothServerAndClientTables()
+    {
+        using var csv = fixture.CopyRpgCsv();
+        csv.Edit("Rpg.EventPeriods.csv", x => x.Set("Id", "2", "StartDay", "2026-12-03"));
+
+        var exception = await LoadAssert.FailsWithAggregate(Load.Rpg(csv.Root), LoadAssert.TablesFailed);
+
+        Assert.Equal(2, exception.InnerExceptions.Count);
+        LoadAssert.ContainsAll(
+            exception,
+            "[Rpg.EventPeriods.csv] Intervals overlap: EventPeriodServerRecord[Id=1] (EndDay=2026-12-03) and EventPeriodServerRecord[Id=2] (StartDay=2026-12-03).",
+            "[Rpg.EventPeriods.csv] Intervals overlap: EventPeriodClientRecord[Id=1] (EndDay=2026-12-03) and EventPeriodClientRecord[Id=2] (StartDay=2026-12-03).");
+    }
+
+    [Fact]
     public async Task CalendarEndHandEditedBeforeStart_FailsNamingFileRowAndBothColumns()
     {
         using var csv = fixture.CopySchoolCsv();

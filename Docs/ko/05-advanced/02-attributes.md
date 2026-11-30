@@ -12,6 +12,7 @@ Sdp 가 제공하는 Attribute 를 사전순으로 정리합니다.
 - [`[ForeignKey]`](#attr-foreignkey)
 - [`[GreaterThan]` / `[GreaterThanOrEqual]`](#attr-comparison)
 - [`[Ignore]`](#attr-ignore)
+- [`[Interval]`](#attr-interval)
 - [`[Key]`](#attr-key)
 - [`[Length]`](#attr-length)
 - [`[LessThan]` / `[LessThanOrEqual]`](#attr-comparison)
@@ -226,6 +227,62 @@ public sealed partial record ItemRecord(
     int Id,
     string Name,
     [Ignore] int InternalCacheKey);   // 시트에 컬럼이 없어도 되고, 로드 시 0 이 들어감
+```
+
+---
+
+<a id="attr-interval"></a>
+</br></br></br>
+
+## `[Interval(startColumnName, endColumnName)]`
+
+테이블의 행들이 구간의 열을 이룰 때, 구간이 서로 겹치거나 사이가 비는 것을 검사합니다. 기간이 있는 이벤트, 점수나 경험치 구간 테이블에 씁니다.
+
+|항목|내용|
+|-|-|
+|대상|`[StaticDataRecord]` 가 붙은 Record|
+|인자|`startColumnName`, `endColumnName` — 구간의 시작과 끝 파라미터 이름. `nameof(...)` 로 적습니다.|
+|선택 인자|`GroupBy` — 이 파라미터의 값이 같은 행끼리만 견줍니다. `EndInclusive` (기본 `false`) — 끝 값이 구간에 들어가는지. `AllowGap` (기본 `true`) — 구간 사이가 비어도 되는지.|
+|다중 허용|X|
+|대상 타입|시작과 끝은 타입이 같은 정수, 실수, `decimal`, `char`, `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly`, `TimeSpan`, `enum`. 시작은 non-nullable, 끝은 nullable 일 수 있습니다. `GroupBy` 는 nullable 이 아닌 값 하나짜리 파라미터입니다. 값 하나를 감싼 타입 브랜딩도 됩니다.|
+|검증 시점|스캐너와 빌드 (선언), 추출 (시트의 모든 행), 로드 (CSV 의 모든 행, Table 을 만들기 전)|
+|가리킨 이름이 Record 에 없거나 `[Ignore]`|스캐너는 `IntervalColumnNotFound`, 빌드는 `SDP0028`|
+|시작과 끝의 타입이 다르거나 대상 타입이 아님, 시작이 nullable|스캐너는 `IntervalColumnTypeNotSupported`, 빌드는 `SDP0029`|
+|`GroupBy` 가 nullable, 컬렉션, 값이 여럿인 record|스캐너는 `IntervalGroupByNotSupported`, 빌드는 `SDP0030`|
+|정수가 아닌 타입에 `EndInclusive = true`, `AllowGap = false`|스캐너는 `IntervalInclusiveGapRequiresInteger`, 빌드는 `SDP0031`|
+|시작과 끝이 같은 파라미터|스캐너는 `IntervalColumnsMustDiffer`, 빌드는 `SDP0032`|
+
+검사 규칙은 다음과 같습니다. 행을 시작 값 순서로 놓고 이웃한 두 행을 견줍니다.
+
+|옵션|겹침|빈틈 (`AllowGap = false` 일 때만)|
+|-|-|-|
+|`EndInclusive = false`|다음 시작 < 앞의 끝|다음 시작 > 앞의 끝|
+|`EndInclusive = true`|다음 시작 <= 앞의 끝|다음 시작 != 앞의 끝 + 1|
+
+- 각 행에서 시작이 끝보다 뒤이면 실패합니다. 시작과 끝이 같은 것은 허용합니다.
+- 끝이 null 인 행은 끝없이 이어지는 구간입니다. 같은 그룹에서 그 행보다 뒤에 시작하는 행이 있으면 겹친 것으로 봅니다.
+- 시트의 행 순서는 상관없습니다.
+- 추출과 로드 모두 시트의 모든 행을 함께 검사합니다. Table 이 생성자에서 걸러 내는 행도 들어갑니다. 한 시트를 여러 Table 이 나눠 쓰고 나눈 묶음끼리만 견줘야 하면 나누는 기준 컬럼을 `GroupBy` 로 적습니다.
+- 같은 CSV 를 읽는 Table 이 여럿이어도 로드의 오류는 한 번만 보고합니다.
+- `enum` 은 [비교 Attribute](#attr-comparison) 와 같이 underlying 정수로 견주고, 오류에 `Rare=2` 처럼 이름과 정수를 함께 적습니다.
+- `[StaticDataRecord]` 가 없는 record (중첩 record 등) 에 붙인 `[Interval]` 은 검사하지 않습니다.
+- 일부 행만 보는 조건, 다른 테이블에 있는 기간, 첫 구간의 시작이나 마지막 구간의 끝이 특정 값이어야 한다는 조건은 Table 의 `Validate` 에 씁니다. 끝 컬럼 없이 번호가 이어지는지만 보는 검사도 마찬가지입니다.
+
+```csharp
+[StaticDataRecord("Events", "Schedules")]
+[Interval(nameof(StartAt), nameof(EndAt), GroupBy = nameof(EventGroup))]
+public sealed partial record EventRecord(
+    [Key] int Id,
+    int EventGroup,
+    [DateTimeFormat("yyyy-MM-dd HH:mm")] DateTime StartAt,
+    [DateTimeFormat("yyyy-MM-dd HH:mm")] [NullString("")] DateTime? EndAt);
+
+[StaticDataRecord("Growth", "Exp")]
+[Interval(nameof(StartExp), nameof(MaxExp), EndInclusive = true, AllowGap = false)]
+public sealed partial record ExpRecord(
+    [Key] int Level,
+    long StartExp,
+    long MaxExp);
 ```
 
 ---
