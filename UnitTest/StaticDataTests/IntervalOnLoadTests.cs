@@ -143,7 +143,7 @@ public partial class IntervalOnLoadTests
 
         await staticData.LoadAsync(dir.Path);
 
-        Assert.Equal(2, staticData.Current.Bands!.Records.Length);
+        Assert.Equal(2, staticData.Current.Bands.Records.Length);
     }
 
     [Fact]
@@ -202,7 +202,7 @@ public partial class IntervalOnLoadTests
         if (isValid)
         {
             await staticData.LoadAsync(dir.Path);
-            Assert.Equal(2, staticData.Current.Tiers!.Records.Length);
+            Assert.Equal(2, staticData.Current.Tiers.Records.Length);
         }
         else
         {
@@ -243,7 +243,7 @@ public partial class IntervalOnLoadTests
         else
         {
             await staticData.LoadAsync(dir.Path);
-            Assert.Equal(2, staticData.Current.Periods!.Records.Length);
+            Assert.Equal(2, staticData.Current.Periods.Records.Length);
         }
     }
 
@@ -278,7 +278,7 @@ public partial class IntervalOnLoadTests
 
         var staticData = await LoadEvents(csv);
 
-        Assert.Equal(3, staticData.Current.Events!.Records.Length);
+        Assert.Equal(3, staticData.Current.Events.Records.Length);
     }
 
     [Fact]
@@ -382,7 +382,7 @@ public partial class IntervalOnLoadTests
 
         await staticData.LoadAsync(dir.Path);
 
-        Assert.Equal(2, staticData.Current.Exp!.Records.Length);
+        Assert.Equal(2, staticData.Current.Exp.Records.Length);
     }
 
     [Theory]

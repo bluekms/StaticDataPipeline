@@ -95,8 +95,8 @@ public partial class SwitchForeignKeyTypedConditionValidationTests(ITestOutputHe
         var staticData = new StaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        Assert.Equal(2, staticData.Current.Reward!.Records.Length);
-        Assert.Equal(2, staticData.Current.Season!.Records.Length);
+        Assert.Equal(2, staticData.Current.Reward.Records.Length);
+        Assert.Equal(2, staticData.Current.Season.Records.Length);
         Assert.Empty(logger.Logs);
     }
 

@@ -126,7 +126,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         var staticData = new NestedStaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        var monster = Assert.Single(staticData.Current.Monster!.Records);
+        var monster = Assert.Single(staticData.Current.Monster.Records);
         Assert.Equal(102, monster.Drops[1].ItemId);
         Assert.Equal(102, monster.Lootbox[7].ItemId);
         Assert.Equal(0, monster.LegacyItemId);

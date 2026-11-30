@@ -67,7 +67,7 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
             TagBundleTable TagBundle,
             FkConsumerTable FkConsumer);
 
-        public FkConsumerTable FkConsumerTable => Current.FkConsumer!;
+        public FkConsumerTable FkConsumerTable => Current.FkConsumer;
     }
 
     private sealed partial class SwitchFkStaticData(ILogger logger)
@@ -77,7 +77,7 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
             TagBundleTable TagBundle,
             SwitchFkConsumerTable SwitchFkConsumer);
 
-        public SwitchFkConsumerTable SwitchFkConsumerTable => Current.SwitchFkConsumer!;
+        public SwitchFkConsumerTable SwitchFkConsumerTable => Current.SwitchFkConsumer;
     }
 
     // FK target 이 [SingleColumnCollection] 인 구조의 거부는 SG 컴파일타임 진단(SDP0207)으로 검증된다.

@@ -137,6 +137,56 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    [Fact]
+    public void Reports_SDP0231_for_each_nullable_tableset_member()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            public sealed partial class SomeView(GenManager.TableSet tables)
+                : StaticDataView<GenManager.TableSet>(tables);
+
+            public sealed partial class GenManager(ILogger logger)
+                : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
+            {
+                public sealed partial record TableSet(RecTable? First, RecTable Second, RecTable? Third);
+                public sealed partial record ViewSet(SomeView V);
+            }
+            """;
+
+        var diagnostics = SourceGeneratorTestHelper.Run(Header + source).Results.SelectMany(r => r.Diagnostics).ToList();
+        var reportedMembers = diagnostics
+            .Where(d => d.Id == "SDP0231")
+            .Select(d => d.GetMessage(CultureInfo.InvariantCulture))
+            .ToList();
+
+        Assert.Equal(2, reportedMembers.Count);
+        Assert.Contains(reportedMembers, x => x.Contains("'First'", StringComparison.Ordinal));
+        Assert.Contains(reportedMembers, x => x.Contains("'Third'", StringComparison.Ordinal));
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Does_not_report_SDP0231_when_nullable_member_is_not_a_table()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            public sealed partial class GenManager(ILogger logger)
+                : StaticDataManager<GenManager.TableSet>(logger)
+            {
+                public sealed partial record TableSet(RecTable Recs, string? Note);
+            }
+            """;
+
+        var diagnostics = SourceGeneratorTestHelper.Run(Header + source).Results.SelectMany(r => r.Diagnostics).ToList();
+        Assert.Contains(diagnostics, d => d.Id == "SDP0213");
+        Assert.DoesNotContain(diagnostics, d => d.Id == "SDP0231");
+        Assert.Empty(logger.Logs);
+    }
+
     private TestOutputLogger<TableSetDiagnosticsTests> CreateLogger()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);

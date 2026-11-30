@@ -67,7 +67,7 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
             ItemTable Item,
             FooTable Foo);
 
-        public QuestTable QuestTable => Current.Quest!;
+        public QuestTable QuestTable => Current.Quest;
     }
 
     private const string QuestTripleCsv =
@@ -111,7 +111,7 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
             FooTable Foo,
             BarTable Bar);
 
-        public QuestTripleTable QuestTripleTable => Current.QuestTriple!;
+        public QuestTripleTable QuestTripleTable => Current.QuestTriple;
     }
 
     // 같은 condition 의 duplicate value 거부는 SG 컴파일타임 진단(SDP0208)으로 검증된다.

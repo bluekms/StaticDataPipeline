@@ -127,7 +127,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
             CharacterTable Character,
             CurrencyTable Currency);
 
-        public QuestTable QuestTable => Current.Quest!;
+        public QuestTable QuestTable => Current.Quest;
     }
 
     private static void WriteFixedCsvs(CsvTestDirectory dir)
@@ -316,7 +316,7 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
     {
         public sealed partial record TableSet(BadConditionQuestTable Quest, TargetTable Target);
 
-        public BadConditionQuestTable QuestTable => Current.Quest!;
+        public BadConditionQuestTable QuestTable => Current.Quest;
     }
 
     // tableSetName이 TableSet에 없는 경우
@@ -348,7 +348,7 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
     {
         public sealed partial record TableSet(BadTargetQuestTable Quest);
 
-        public BadTargetQuestTable QuestTable => Current.Quest!;
+        public BadTargetQuestTable QuestTable => Current.Quest;
     }
 
     // 이 클래스의 invalid 구조(NonExistentColumn, NonExistentTable) 거부는

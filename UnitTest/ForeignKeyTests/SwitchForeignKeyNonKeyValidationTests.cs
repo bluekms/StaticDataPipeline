@@ -75,7 +75,7 @@ public partial class SwitchForeignKeyNonKeyValidationTests(ITestOutputHelper tes
             EngineerTable Engineer,
             DesignerTable Designer);
 
-        public StaffTable StaffTable => Current.Staff!;
+        public StaffTable StaffTable => Current.Staff;
     }
 
     [Fact]

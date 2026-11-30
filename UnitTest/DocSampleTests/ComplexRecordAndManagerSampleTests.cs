@@ -43,8 +43,8 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
             ItemCategoryTable Categories,
             ItemTable Items);
 
-        public ItemCategoryTable Categories => Current.Categories!;
-        public ItemTable Items => Current.Items!;
+        public ItemCategoryTable Categories => Current.Categories;
+        public ItemTable Items => Current.Items;
     }
 
     private const string CategoriesCsv =

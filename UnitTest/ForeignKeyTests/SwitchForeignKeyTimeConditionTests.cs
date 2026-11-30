@@ -89,8 +89,8 @@ public partial class SwitchForeignKeyTimeConditionTests(ITestOutputHelper testOu
         var staticData = new StaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        Assert.Equal(3, staticData.Current.Event!.Records.Length);
-        Assert.Equal(2, staticData.Current.Sale!.Records.Length);
+        Assert.Equal(3, staticData.Current.Event.Records.Length);
+        Assert.Equal(2, staticData.Current.Sale.Records.Length);
         Assert.Empty(logger.Logs);
     }
 

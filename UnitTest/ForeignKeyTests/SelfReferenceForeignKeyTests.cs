@@ -69,7 +69,7 @@ public partial class SelfReferenceForeignKeyTests(ITestOutputHelper testOutputHe
         var staticData = new SelfReferenceStaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        var prevQuestIds = staticData.Current.Quest!.Records
+        var prevQuestIds = staticData.Current.Quest.Records
             .Select(record => record.PrevQuestId)
             .ToList();
         Assert.Equal([null, 1, 2], prevQuestIds);

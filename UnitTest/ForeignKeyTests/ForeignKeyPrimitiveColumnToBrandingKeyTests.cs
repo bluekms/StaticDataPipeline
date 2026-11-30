@@ -83,11 +83,11 @@ public partial class ForeignKeyPrimitiveColumnToBrandingKeyTests(ITestOutputHelp
             RewardTable Reward,
             ShopTable Shop);
 
-        public AttendanceTable AttendanceTable => Current.Attendance!;
+        public AttendanceTable AttendanceTable => Current.Attendance;
 
-        public RewardTable RewardTable => Current.Reward!;
+        public RewardTable RewardTable => Current.Reward;
 
-        public ShopTable ShopTable => Current.Shop!;
+        public ShopTable ShopTable => Current.Shop;
     }
 
     private const string ItemCsv =

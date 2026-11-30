@@ -65,7 +65,7 @@ public partial class SwitchForeignKeyGuidConditionValidationTests(ITestOutputHel
             ItemTable Item,
             CharacterTable Character);
 
-        public RewardTable RewardTable => Current.Reward!;
+        public RewardTable RewardTable => Current.Reward;
     }
 
     [Fact]

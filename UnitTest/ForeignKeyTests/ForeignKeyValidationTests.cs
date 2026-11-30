@@ -121,9 +121,9 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
             TeacherTable Teacher,
             StudentTable Student);
 
-        public SchoolTable SchoolTable => Current.School!;
-        public TeacherTable TeacherTable => Current.Teacher!;
-        public StudentTable StudentTable => Current.Student!;
+        public SchoolTable SchoolTable => Current.School;
+        public TeacherTable TeacherTable => Current.Teacher;
+        public StudentTable StudentTable => Current.Student;
     }
 
     [Fact]

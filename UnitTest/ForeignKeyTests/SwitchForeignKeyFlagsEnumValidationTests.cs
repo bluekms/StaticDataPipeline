@@ -83,7 +83,7 @@ public partial class SwitchForeignKeyFlagsEnumValidationTests(ITestOutputHelper 
             ItemTable Item,
             CharacterTable Character);
 
-        public GrantTable GrantTable => Current.Grant!;
+        public GrantTable GrantTable => Current.Grant;
     }
 
     private static void WriteFixedCsvs(CsvTestDirectory dir)

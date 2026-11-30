@@ -119,7 +119,7 @@ public partial class KeyDuplicateOnLoadTests
 
         await staticData.LoadAsync(dir.Path);
 
-        Assert.Equal(3, staticData.Current.Keyless!.Records.Length);
+        Assert.Equal(3, staticData.Current.Keyless.Records.Length);
     }
 
     [Fact]

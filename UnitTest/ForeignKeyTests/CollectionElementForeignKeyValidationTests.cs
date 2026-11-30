@@ -84,8 +84,8 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
         var staticData = new StaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        Assert.Equal(2, staticData.Current.Hero!.Records.Length);
-        Assert.Equal(2, staticData.Current.Party!.Records.Length);
+        Assert.Equal(2, staticData.Current.Hero.Records.Length);
+        Assert.Equal(2, staticData.Current.Party.Records.Length);
         Assert.Empty(logger.Logs);
     }
 

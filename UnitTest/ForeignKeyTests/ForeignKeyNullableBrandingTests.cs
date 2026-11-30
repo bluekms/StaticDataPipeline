@@ -92,7 +92,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
         var staticData = new QuestStaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        var quests = staticData.Current.Quest!.Records;
+        var quests = staticData.Current.Quest.Records;
         Assert.Null(quests[0].PrevQuestId);
         Assert.Null(quests[0].RewardItem);
         Assert.Equal(new QuestId(1), quests[1].PrevQuestId);
@@ -174,7 +174,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
         var staticData = new QuestStaticData(logger);
         await staticData.LoadAsync(dir.Path);
 
-        var hints = staticData.Current.Hint!.Records;
+        var hints = staticData.Current.Hint.Records;
         Assert.Equal(new QuestId(1), hints[0].Target);
         Assert.Null(hints[1].Target);
         Assert.Empty(logger.Logs);
