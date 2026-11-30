@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 using ScenarioTest.Managers;
 using ScenarioTest.Records.Rpg;
 using ScenarioTest.Records.School;
+using ScenarioTest.Records.Science;
 using ScenarioTest.Support;
 
 namespace ScenarioTest.Tests.Normal;
@@ -86,6 +87,9 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         Assert.Equal((sbyte)-2, elements.GetBySymbol("O").MinOxidation);
         Assert.Equal((sbyte)2, elements.GetBySymbol("O").MaxOxidation);
         Assert.Null(elements.GetBySymbol("He").MinOxidation);
+        Assert.Equal(3134m, elements.GetBySymbol("Fe").BoilingPointK);
+        Assert.Null(elements.GetBySymbol("Og").BoilingPointK);
+        Assert.Equal(new MassNumberRange(294, 294), elements.GetBySymbol("Og").Isotopes);
         Assert.Equal(1337.33m, elements.GetBySymbol("Au").MeltingPointK);
     }
 

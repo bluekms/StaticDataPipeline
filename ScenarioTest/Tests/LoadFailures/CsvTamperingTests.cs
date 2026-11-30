@@ -81,6 +81,26 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
             "[Rpg.Buffs.csv] Duplicate key '3' in BuffRecord.");
     }
 
+    [Theory]
+    [InlineData("26", "BoilingPointK", "1811", "CSV row 6", "'BoilingPointK' (1811) must be greater than 'MeltingPointK' (1811).")]
+    [InlineData("79", "Isotopes.Heaviest", "21", "CSV row 7", "'Isotopes.Heaviest' (21) must be greater than or equal to 'Isotopes.Lightest' (168).")]
+    public async Task ElementRangeHandEditedOutOfOrder_FailsNamingBothColumns(
+        string number,
+        string column,
+        string value,
+        string expectedRow,
+        string expectedMessage)
+    {
+        using var csv = fixture.CopyScienceCsv();
+        csv.Edit("Science.Elements.csv", x => x.Set("Number", number, column, value));
+
+        await LoadAssert.FailsWithSingle(
+            Load.Science(csv.Root),
+            LoadAssert.TablesFailed,
+            "[Science.Elements.csv] " + expectedRow + " (ElementRecord)",
+            expectedMessage);
+    }
+
     [Fact]
     public async Task ElementNumberTypedTwice_FailsKeyDuplicate_ThoughElementTableHasNoKeyIndex()
     {
