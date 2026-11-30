@@ -354,4 +354,7 @@
   <data name="ComparisonCellNotFound" xml:space="preserve">
     <value>No cell was read for column '{0}', so [{1}] cannot be checked.</value>
   </data>
+  <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
+    <value>[{0}] on '{1}' is the same comparison as [{2}] on '{3}'. Declaring it on one column is enough.</value>
+  </data>
 </root>

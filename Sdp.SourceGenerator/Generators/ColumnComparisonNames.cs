@@ -35,6 +35,19 @@ internal static class ColumnComparisonNames
         };
     }
 
+    public static ColumnComparisonKind MirrorOf(ColumnComparisonKind kind)
+    {
+        return kind switch
+        {
+            ColumnComparisonKind.GreaterThan => ColumnComparisonKind.LessThan,
+            ColumnComparisonKind.GreaterThanOrEqual => ColumnComparisonKind.LessThanOrEqual,
+            ColumnComparisonKind.LessThan => ColumnComparisonKind.GreaterThan,
+            ColumnComparisonKind.LessThanOrEqual => ColumnComparisonKind.GreaterThanOrEqual,
+            _ => throw new InvalidOperationException(FormattableString.Invariant(
+                $"Unhandled column comparison kind '{kind}'.")),
+        };
+    }
+
     public static bool IsComparableKind(ScalarKind kind)
     {
         return kind

@@ -31,6 +31,7 @@ SDP0023 | Sdp.SourceGenerator | Error | Compared column must be a parameter of t
 SDP0024 | Sdp.SourceGenerator | Error | Compared columns must have the same type
 SDP0025 | Sdp.SourceGenerator | Error | Compared column must not be a collection or an ignored parameter
 SDP0026 | Sdp.SourceGenerator | Error | Column cannot be compared with itself
+SDP0027 | Sdp.SourceGenerator | Warning | Same comparison is declared on both columns
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial
 SDP0203 | Sdp.SourceGenerator | Error | StaticDataTable subclass must be partial
 SDP0204 | Sdp.SourceGenerator | Error | [ForeignKey] and [SwitchForeignKey] cannot coexist

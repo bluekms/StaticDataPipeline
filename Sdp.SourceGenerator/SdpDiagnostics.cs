@@ -214,6 +214,14 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor ComparisonDeclaredOnBothColumns = new(
+        id: "SDP0027",
+        title: "Same comparison is declared on both columns",
+        messageFormat: "record '{0}'의 파라미터 '{1}'의 [{2}]는 '{3}'의 [{4}]와 같은 비교입니다. 한쪽에만 붙이면 됩니다.",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Warning,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor TableSetRecordMustBePartial = new(
         id: "SDP0202",
         title: "TableSet record must be partial",

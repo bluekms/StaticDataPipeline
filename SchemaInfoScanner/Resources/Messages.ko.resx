@@ -354,4 +354,7 @@
   <data name="ComparisonCellNotFound" xml:space="preserve">
     <value>'{0}' 컬럼의 셀을 읽지 못해 [{1}]을(를) 검사할 수 없습니다.</value>
   </data>
+  <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
+    <value>'{1}'의 [{0}]은(는) '{3}'의 [{2}]와(과) 같은 비교입니다. 한쪽에만 붙이면 됩니다.</value>
+  </data>
 </root>

@@ -46,11 +46,67 @@ public static class ColumnComparisonChecker
 
     public static List<string> FindDeclarationDefects(IReadOnlyList<PropertySchemaBase> members)
     {
-        var defects = new List<string>();
-        var visitedNestedRecords = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
-        AddDeclarationDefects(members, visitedNestedRecords, defects);
+        return MemberListsOf(members)
+            .SelectMany(x => ComparisonsOf(x))
+            .Select(x => FindDeclarationDefect(x))
+            .OfType<string>()
+            .ToList();
+    }
 
-        return defects;
+    public static List<string> FindDeclarationWarnings(IReadOnlyList<PropertySchemaBase> members)
+    {
+        var warnings = new List<string>();
+
+        foreach (var siblings in MemberListsOf(members))
+        {
+            var comparisons = ComparisonsOf(siblings);
+
+            for (var i = 0; i < comparisons.Count; i++)
+            {
+                var comparison = comparisons[i];
+                var mirrorKind = MirrorOf(comparison.Kind);
+                var earlier = comparisons
+                    .Take(i)
+                    .Where(x => x.Kind == mirrorKind)
+                    .Where(x => ReferenceEquals(x.Member, comparison.Other))
+                    .FirstOrDefault(x => ReferenceEquals(x.Other, comparison.Member));
+                if (earlier is null)
+                {
+                    continue;
+                }
+
+                warnings.Add(Format(
+                    Messages.Composite.ComparisonDeclaredOnBothColumns,
+                    comparison.Kind.ToString(),
+                    comparison.Member.PropertyName.FullName,
+                    mirrorKind.ToString(),
+                    earlier.Member.PropertyName.Name));
+            }
+        }
+
+        return warnings;
+    }
+
+    private static Kind MirrorOf(Kind kind)
+    {
+        return kind switch
+        {
+            Kind.GreaterThan => Kind.LessThan,
+            Kind.GreaterThanOrEqual => Kind.LessThanOrEqual,
+            Kind.LessThan => Kind.GreaterThan,
+            Kind.LessThanOrEqual => Kind.GreaterThanOrEqual,
+            _ => throw new InvalidOperationException(FormattableString.Invariant(
+                $"Unhandled comparison kind '{kind}'.")),
+        };
+    }
+
+    private static List<IReadOnlyList<PropertySchemaBase>> MemberListsOf(IReadOnlyList<PropertySchemaBase> members)
+    {
+        var memberLists = new List<IReadOnlyList<PropertySchemaBase>>();
+        var visitedNestedRecords = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
+        AddMemberLists(members, visitedNestedRecords, memberLists);
+
+        return memberLists;
     }
 
     private static List<Comparison> ComparisonsOf(IReadOnlyList<PropertySchemaBase> members)
@@ -81,19 +137,12 @@ public static class ColumnComparisonChecker
         return comparisons;
     }
 
-    private static void AddDeclarationDefects(
+    private static void AddMemberLists(
         IReadOnlyList<PropertySchemaBase> members,
         HashSet<INamedTypeSymbol> visitedNestedRecords,
-        List<string> defects)
+        List<IReadOnlyList<PropertySchemaBase>> memberLists)
     {
-        foreach (var comparison in ComparisonsOf(members))
-        {
-            var defect = FindDeclarationDefect(comparison);
-            if (defect is not null)
-            {
-                defects.Add(defect);
-            }
-        }
+        memberLists.Add(members);
 
         foreach (var member in members)
         {
@@ -108,7 +157,7 @@ public static class ColumnComparisonChecker
                 continue;
             }
 
-            AddDeclarationDefects(nestedRecord.MemberSchemata, visitedNestedRecords, defects);
+            AddMemberLists(nestedRecord.MemberSchemata, visitedNestedRecords, memberLists);
         }
     }
 

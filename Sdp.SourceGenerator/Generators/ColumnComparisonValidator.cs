@@ -29,7 +29,7 @@ internal sealed class ColumnComparisonValidator(
                 continue;
             }
 
-            var path = pathPrefix.Length == 0 ? param.Name : pathPrefix + "." + param.Name;
+            var path = PathOf(pathPrefix, param.Name);
 
             foreach (var comparison in param.Comparisons)
             {
@@ -40,6 +40,54 @@ internal sealed class ColumnComparisonValidator(
             ValidateNested(param.Collection?.ElementNested, path);
             ValidateNested(param.Collection?.ValueNested, path);
         }
+
+        ReportComparisonsDeclaredOnBothColumns(siblings, pathPrefix);
+    }
+
+    private void ReportComparisonsDeclaredOnBothColumns(ImmutableArray<ParameterAnalysis> siblings, string pathPrefix)
+    {
+        for (var i = 0; i < siblings.Length; i++)
+        {
+            var param = siblings[i];
+            if (param.IsIgnored)
+            {
+                continue;
+            }
+
+            foreach (var comparison in param.Comparisons)
+            {
+                var earlier = siblings
+                    .Take(i)
+                    .FirstOrDefault(x => x.Name == comparison.OtherParameterName);
+                if (earlier is null)
+                {
+                    continue;
+                }
+
+                var mirrorKind = ColumnComparisonNames.MirrorOf(comparison.Kind);
+                var isDeclaredOnEarlier = earlier.Comparisons
+                    .Where(x => x.Kind == mirrorKind)
+                    .Any(x => x.OtherParameterName == param.Name);
+                if (!isDeclaredOnEarlier)
+                {
+                    continue;
+                }
+
+                diagnostics.Add(Diagnostic.Create(
+                    SdpDiagnostics.ComparisonDeclaredOnBothColumns,
+                    syntax.Identifier.GetLocation(),
+                    symbol.ToDisplayString(),
+                    PathOf(pathPrefix, param.Name),
+                    comparison.Kind.ToString(),
+                    earlier.Name,
+                    mirrorKind.ToString()));
+            }
+        }
+    }
+
+    private static string PathOf(string pathPrefix, string parameterName)
+    {
+        return pathPrefix.Length == 0 ? parameterName : pathPrefix + "." + parameterName;
     }
 
     private void ValidateNested(NestedRecordInfo? nested, string path)
