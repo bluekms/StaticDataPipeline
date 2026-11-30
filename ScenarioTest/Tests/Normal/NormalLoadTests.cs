@@ -83,6 +83,9 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         Assert.Null(elements.GetBySymbol("La").Group);
         Assert.Null(elements.GetBySymbol("Au").DiscoveredYear);
         Assert.Equal((sbyte)-2, elements.GetBySymbol("O").CommonOxidation);
+        Assert.Equal((sbyte)-2, elements.GetBySymbol("O").MinOxidation);
+        Assert.Equal((sbyte)2, elements.GetBySymbol("O").MaxOxidation);
+        Assert.Null(elements.GetBySymbol("He").MinOxidation);
         Assert.Equal(1337.33m, elements.GetBySymbol("Au").MeltingPointK);
     }
 

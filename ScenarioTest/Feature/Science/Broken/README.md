@@ -13,3 +13,5 @@
 | 파일 | 설명 | 추출기가 말해야 하는 것 |
 |---|---|---|
 | `Science/Elements/ElementsSheetRenamed.xlsx` | 시트 이름을 Element(단수)로 바꿨다. Record 가 가리키는 시트 이름과 같아야 한다. | `Sheet 'Elements' not found in workbook 'Science'. Sheets in the workbook: Element` |
+| `Science/Elements/ElementOxidationAboveMax.xlsx` | 산소의 흔한 산화수를 최대 산화수(2)보다 큰 3 으로 적었다. 흔한 산화수는 최대 산화수 이하여야 한다. | `'CommonOxidation'` / `must be less than or equal to 'MaxOxidation'` / `cell I5` / `cell K5` |
+| `Science/Elements/ElementOxidationBelowMin.xlsx` | 탄소의 흔한 산화수를 최소 산화수(-4)보다 작은 -5 로 적었다. 흔한 산화수는 최소 산화수 이상이어야 한다. | `'CommonOxidation'` / `must be greater than or equal to 'MinOxidation'` / `cell I4` / `cell J4` |

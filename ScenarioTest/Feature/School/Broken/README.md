@@ -21,6 +21,7 @@
 | `School/Grades/GradeRankBeyondE.xlsx` | 등급(Rank)은 A~E 인데 F 를 적었다. | `Value(F) must be between A and E` |
 | `School/Clubs/ClubMeetingDayNotDayOfWeek.xlsx` | 요일 목록에 Funday 가 들어갔다. System.DayOfWeek 의 이름만 받는다. | `'Funday'` |
 | `School/Calendar/CalendarStartSlashText.xlsx` | 날짜를 2026/03/02 처럼 적었다. 이 열의 형식은 yyyy-MM-dd 다. | `'2026/03/02'` |
+| `School/Calendar/CalendarEndBeforeStart.xlsx` | 추석 연휴의 종료일을 시작일(2026-09-24)보다 앞선 2026-09-23 으로 적었다. 종료일은 시작일과 같거나 뒤여야 한다. | `'End'` / `must be greater than or equal to 'Start'` / `cell E7` / `cell D7` |
 | `School/Timetable/TimetableStartTimeNoLeadingZero.xlsx` | 시각을 8:40 처럼 적었다. 이 열의 형식은 HH:mm 이라 08:40 이어야 한다. | `'8:40'` |
 | `School/Timetable/TimetableStartTimeAfterSchool.xlsx` | 수업 시작 시각은 08:00~17:00 인데 18:00 을 적었다. | `Value(18:00) must be between 08:00 and 17:00` |
 | `School/Cafeteria/CafeteriaMenuDoubleComma.xlsx` | 메뉴 목록에 쉼표가 두 번 이어져 빈 항목이 생겼다. | `contains an empty value` |

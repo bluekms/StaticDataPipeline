@@ -74,4 +74,27 @@ public class WarningOnlyTests
         var bookTalksCsv = Path.Combine(workspace.CsvSchool, "Library.BookTalks.csv");
         Golden.AssertEquals("School", "Library.BookTalks.csv", bookTalksCsv);
     }
+
+    [Fact]
+    public void SameComparisonDeclaredOnBothCalendarColumns_WarnsOnceAndStillExtracts()
+    {
+        const string declaration = "    DateOnly Start,";
+        const string declarationWithMirror = "    [LessThanOrEqual(nameof(End))]\n    DateOnly Start,";
+        using var workspace = new ScenarioWorkspace();
+        var recordPath = Path.Combine(workspace.RecordsSchool, "CalendarRecord.cs");
+        var recordSource = File.ReadAllText(recordPath);
+        Assert.Contains(declaration, recordSource, StringComparison.Ordinal);
+        var sourceWithMirror = recordSource.Replace(declaration, declarationWithMirror, StringComparison.Ordinal);
+        File.WriteAllText(recordPath, sourceWithMirror);
+
+        var result = workspace.RunSchool();
+
+        ExtractionAssert.Succeeded(result);
+        var warning = Assert.Single(result.Warnings);
+        Assert.Contains("[GreaterThanOrEqual] on '", warning, StringComparison.Ordinal);
+        Assert.Contains("CalendarRecord.End'", warning, StringComparison.Ordinal);
+        Assert.Contains("[LessThanOrEqual] on 'Start'", warning, StringComparison.Ordinal);
+        var calendarCsv = Path.Combine(workspace.CsvSchool, "School.Calendar.csv");
+        Golden.AssertEquals("School", "School.Calendar.csv", calendarCsv);
+    }
 }

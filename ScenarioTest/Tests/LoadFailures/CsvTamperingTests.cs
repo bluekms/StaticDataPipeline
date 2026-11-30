@@ -21,6 +21,19 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
     }
 
     [Fact]
+    public async Task CalendarEndHandEditedBeforeStart_FailsNamingFileRowAndBothColumns()
+    {
+        using var csv = fixture.CopySchoolCsv();
+        csv.Edit("School.Calendar.csv", x => x.Set("Id", "4", "End", "2026-09-23"));
+
+        await LoadAssert.FailsWithSingle(
+            Load.School(csv.Root),
+            LoadAssert.TablesFailed,
+            "[School.Calendar.csv] CSV row 5 (CalendarRecord)",
+            "'End' (2026-09-23) must be greater than or equal to 'Start' (2026-09-24).");
+    }
+
+    [Fact]
     public async Task StudentsCsvEmptied_FailsGradeForeignKeysAgainstEmptyTable()
     {
         using var csv = fixture.CopySchoolCsv();
@@ -65,6 +78,25 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
             Load.Science(csv.Root),
             LoadAssert.TablesFailed,
             "[Science.Elements.csv] Duplicate key '26' in ElementRecord.");
+    }
+
+    [Theory]
+    [InlineData("8", "3", "CSV row 5", "'CommonOxidation' (3) must be less than or equal to 'MaxOxidation' (2).")]
+    [InlineData("6", "-5", "CSV row 4", "'CommonOxidation' (-5) must be greater than or equal to 'MinOxidation' (-4).")]
+    public async Task ElementCommonOxidationHandEditedOutsideMinAndMax_FailsNamingTheBrokenSide(
+        string number,
+        string commonOxidation,
+        string expectedRow,
+        string expectedMessage)
+    {
+        using var csv = fixture.CopyScienceCsv();
+        csv.Edit("Science.Elements.csv", x => x.Set("Number", number, "CommonOxidation", commonOxidation));
+
+        await LoadAssert.FailsWithSingle(
+            Load.Science(csv.Root),
+            LoadAssert.TablesFailed,
+            "[Science.Elements.csv] " + expectedRow + " (ElementRecord)",
+            expectedMessage);
     }
 
     [Fact]

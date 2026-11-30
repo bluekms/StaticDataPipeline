@@ -26,6 +26,13 @@ public sealed partial record ElementRecord(
     [NullString("N/A")] float? Electronegativity,
     [NullString("N/A")] decimal? MeltingPointK,
     [NullString("")] [Range(1, 18)] byte? Group,
-    [NullString("")] sbyte? CommonOxidation,
+
+    [NullString("")]
+    [GreaterThanOrEqual(nameof(MinOxidation))]
+    [LessThanOrEqual(nameof(MaxOxidation))]
+    sbyte? CommonOxidation, // 한 컬럼에 Greater 쪽과 Less 쪽 비교를 함께 붙인 경우
+
+    [NullString("")] sbyte? MinOxidation,
+    [NullString("")] sbyte? MaxOxidation,
     [NullString("고대")] short? DiscoveredYear,
     ElementCategory Category);
