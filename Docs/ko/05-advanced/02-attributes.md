@@ -134,10 +134,9 @@ public sealed partial record ScheduleRecord(
 |참조 컬럼이 컬렉션 (`ImmutableArray`·`FrozenSet`, 원소가 단일 값)|허용 — 원소마다 검사하고 nullable 원소의 `null` 은 건너뜀. 원소 타입이 타겟과 다르거나 Map·Record 원소 컬렉션이면 `SDP0211`|
 |타입 브랜딩 record 의 안쪽 파라미터에 부착|빌드 시 `SDP0229`. 브랜딩 타입으로 선언한 파라미터 앞에 붙인다|
 |`[Ignore]` 파라미터에 부착|빌드 시 `SDP0230`. 읽지 않는 컬럼은 검사할 값이 없다|
-|타겟 테이블이 `disabledTables` 로 빠짐|검증할 값이 있으면 로드 시 `FkTargetNotFound` 예외를 발생 (파라미터당 1회). 참조 값이 없으면 통과|
 |값 검증 실패|`AggregateException(FkValidationFailed, ...)` 내부에 `FkValueNotFound` 예외를 발생|
 
-로드 단계 예외는 단독으로 던져지지 않습니다 — `FkTargetNotFound`, `FkValueNotFound` 모두 `AggregateException(FkValidationFailed, ...)` 의 `InnerExceptions` 로 모여 한 번에 통보됩니다.
+로드 단계 예외는 단독으로 던져지지 않습니다 — `FkValueNotFound` 는 `AggregateException(FkValidationFailed, ...)` 의 `InnerExceptions` 로 모여 한 번에 통보됩니다.
 
 자세한 흐름과 예제는 [3.6 외래 키](../03-usage/06-foreign-keys.md) 를 참고하세요.
 
@@ -579,13 +578,12 @@ public sealed partial record QuestRecord(int Id, string Title);
 |타겟 컬럼명이 존재하지 않음|빌드 시 `SDP0206`|
 |참조 컬럼과 타겟 컬럼의 타입이 다름|빌드 시 `SDP0211`|
 |`conditionValue` 가 조건 컬럼 타입으로 해석되지 않음|빌드 시 `SDP0212` (정수·bool·char·Guid 는 `SDP0220` ~ `SDP0223`)|
-|타겟 테이블이 `disabledTables` 로 빠짐|조건에 맞은 분기의 타겟이 빠졌으면 로드 시 `FkTargetNotFound` 예외를 발생 (그 타겟만 적고, 타겟 테이블마다 1회). 빠진 타겟을 가리키는 행이 없으면 통과|
 |조건 컬럼 값이 어느 분기에도 매칭되지 않음|값 검증 단계에서 `SwitchFkConditionValueNotMatched` 예외를 발생|
 |값 검증 실패|`AggregateException(FkValidationFailed, ...)` 내부에 `FkValueNotFound` (조건값 포함) 예외를 발생|
 
 같은 파라미터 값이 **다른 컬럼의 값에 따라 다른 테이블을 참조** 해야 할 때 씁니다. 자세한 흐름과 예제는 [3.6 외래 키](../03-usage/06-foreign-keys.md) 를 참고하세요.
 
-로드 단계 예외도 단독으로 던져지지 않습니다 — `FkTargetNotFound`, `SwitchFkConditionValueNotMatched`, `FkValueNotFound` 모두 `AggregateException(FkValidationFailed, ...)` 의 `InnerExceptions` 로 모여 한 번에 통보됩니다.
+로드 단계 예외도 단독으로 던져지지 않습니다 — `SwitchFkConditionValueNotMatched`, `FkValueNotFound` 모두 `AggregateException(FkValidationFailed, ...)` 의 `InnerExceptions` 로 모여 한 번에 통보됩니다.
 
 ```csharp
 [StaticDataRecord("GameItems", "Rewards")]
