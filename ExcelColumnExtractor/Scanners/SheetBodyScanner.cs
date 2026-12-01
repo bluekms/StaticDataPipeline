@@ -2,7 +2,7 @@ using System.Globalization;
 using ExcelColumnExtractor.NameObjects;
 using ExcelColumnExtractor.Resources;
 using Microsoft.Extensions.Logging;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 
 namespace ExcelColumnExtractor.Scanners;
 

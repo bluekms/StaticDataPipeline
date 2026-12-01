@@ -10,7 +10,7 @@ using Sdp.Attributes;
 
 namespace ExcelColumnExtractor.Checkers;
 
-public static class PrimaryKeyDuplicateChecker
+public static class KeyDuplicateChecker
 {
     public static void Check(ExtractedTableMap extractedTableMap, ILogger<Program> logger)
     {
@@ -38,21 +38,21 @@ public static class PrimaryKeyDuplicateChecker
 
     private static void CheckTable(RecordSchema recordSchema, BodyColumnAggregator.ExtractedTable table)
     {
-        var keyProperty = recordSchema.PropertySchemata
+        var keyParameter = recordSchema.ParameterSchemata
             .FirstOrDefault(p => p.HasAttribute<KeyAttribute>());
 
-        if (keyProperty is null)
+        if (keyParameter is null)
         {
             return;
         }
 
-        var columnName = ResolveColumnName(keyProperty);
+        var columnName = ResolveColumnName(keyParameter);
         var columnIndexes = FindKeyHeaderIndexes(table.Headers, columnName);
         if (columnIndexes.Count == 0)
         {
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.PrimaryKeyHeaderNotFound,
+                Messages.Composite.KeyHeaderNotFound,
                 columnName));
         }
 
@@ -65,7 +65,7 @@ public static class PrimaryKeyDuplicateChecker
             {
                 duplicates.Add(string.Format(
                     CultureInfo.CurrentCulture,
-                    Messages.Composite.PrimaryKeyDuplicateFound,
+                    Messages.Composite.KeyDuplicateFound,
                     columnName,
                     FormatKeyValue(keyValues)));
             }
@@ -77,14 +77,14 @@ public static class PrimaryKeyDuplicateChecker
         }
     }
 
-    private static string ResolveColumnName(PropertySchemaBase keyProperty)
+    private static string ResolveColumnName(ParameterSchemaBase keyParameter)
     {
-        if (keyProperty.TryGetAttributeValue<ColumnNameAttribute, string>(out var columnName))
+        if (keyParameter.TryGetAttributeValue<ColumnNameAttribute, string>(out var columnName))
         {
             return columnName;
         }
 
-        return keyProperty.PropertyName.Name;
+        return keyParameter.ParameterName.Name;
     }
 
     private static List<int> FindKeyHeaderIndexes(IReadOnlyList<string> headers, string name)

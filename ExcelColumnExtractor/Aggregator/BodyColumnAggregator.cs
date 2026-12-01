@@ -6,7 +6,7 @@ using ExcelColumnExtractor.Resources;
 using ExcelColumnExtractor.Scanners;
 using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Schemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using FormulaCellsBySheet = System.Collections.Generic.IReadOnlyDictionary<
     string,
     System.Collections.Generic.IReadOnlyList<ExcelColumnExtractor.Scanners.SheetFormulaScanner.FormulaCell>>;

@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <data name="FileAlreadyOpen" xml:space="preserve">
-    <value>{0} is open. Reading from a copy. Last saved: {1}</value>
+    <value>'{0}' is open. Reading from a copy. Last saved: {1}</value>
   </data>
   <data name="FileAdded" xml:space="preserve">
     <value>File added: {0}</value>
@@ -19,22 +19,22 @@
     <value>File changed since last scan: {0}</value>
   </data>
   <data name="SheetScanned" xml:space="preserve">
-    <value>{0}: {1} row(s) scanned.</value>
+    <value>{1} row(s) read from sheet '{0}'.</value>
   </data>
   <data name="FolderPathsDifferent" xml:space="preserve">
     <value>The folder paths are different. {0} != {1}</value>
   </data>
   <data name="FileUpdatedBeforeCapture" xml:space="preserve">
-    <value>File {0} was updated before the last capture. {1} -> {2}</value>
+    <value>File '{0}' was updated before the last capture. {1} -> {2}</value>
   </data>
   <data name="RequiredHeaderNotFound" xml:space="preserve">
     <value>Header not found: {0}</value>
   </data>
   <data name="SheetHeadersLine" xml:space="preserve">
-    <value>SheetHeaders: {{ {0} }}</value>
+    <value>Sheet headers: {{ {0} }}</value>
   </data>
   <data name="RecordHeadersLine" xml:space="preserve">
-    <value>RecordHeaders: {{ {0} }}</value>
+    <value>Record headers: {{ {0} }}</value>
   </data>
   <data name="HeaderCaseSensitivity" xml:space="preserve">
     <value>Header case does not match. Record header: '{0}', sheet header: '{1}'</value>
@@ -43,7 +43,7 @@
     <value>Record headers '{0}' and '{1}' both refer to the same sheet column '{2}'. Check for duplicate [ColumnName] values.</value>
   </data>
   <data name="DuplicateSheetHeader" xml:space="preserve">
-    <value>Sheet header '{0}' appears more than once (columns {1}). A header required by a Record must appear exactly once.</value>
+    <value>Sheet header '{0}' appears more than once (columns {1}). A header required by a record must appear exactly once.</value>
   </data>
   <data name="SheetNotFound" xml:space="preserve">
     <value>Sheet '{0}' not found.</value>
@@ -58,37 +58,37 @@
     <value>Workbook name case does not match. Record workbook: '{0}', file: '{1}'. Workbook names are case-sensitive.</value>
   </data>
   <data name="InvalidStartCellAddress" xml:space="preserve">
-    <value>Invalid start cell address: '{0}'. Expected format: e.g., A1, B10.</value>
+    <value>Value '{0}' cannot be read as a start cell address. Example: A1, B10</value>
   </data>
   <data name="UnexpectedEndOfSheetWithStartCell" xml:space="preserve">
-    <value>Unexpected end of sheet: {0}. Start cell: {1}</value>
+    <value>Unexpected end of sheet: '{0}'. Start cell: {1}</value>
   </data>
   <data name="FileOrDirectoryNotExist" xml:space="preserve">
-    <value>The file or directory does not exist. {0}</value>
+    <value>File or folder not found: {0}</value>
   </data>
   <data name="StaticDataRecordAttributeNotFound" xml:space="preserve">
-    <value>StaticDataRecordAttribute is not found.</value>
+    <value>[StaticDataRecord] not found.</value>
   </data>
   <data name="DirectoryAlreadyHasFiles" xml:space="preserve">
-    <value>The directory already exists and contains {0} files.</value>
+    <value>The folder already exists and contains {0} files.</value>
   </data>
   <data name="ParseErrorCount" xml:space="preserve">
     <value>Parse errors: {0}</value>
   </data>
-  <data name="PrimaryKeyDuplicateFound" xml:space="preserve">
-    <value>Primary key '{0}' has duplicate value '{1}'.</value>
+  <data name="KeyDuplicateFound" xml:space="preserve">
+    <value>Key '{0}' has duplicate value '{1}'.</value>
   </data>
-  <data name="PrimaryKeyHeaderNotFound" xml:space="preserve">
-    <value>Primary key column '{0}' not found in sheet headers.</value>
+  <data name="KeyHeaderNotFound" xml:space="preserve">
+    <value>Key column '{0}' not found in sheet headers.</value>
   </data>
   <data name="EmptyStartCellInAttribute" xml:space="preserve">
-    <value>StartCell in StaticDataRecord attribute is empty for '{0}'.</value>
+    <value>StartCell in the [StaticDataRecord] attribute of record '{0}' is empty.</value>
   </data>
   <data name="OptionPathNotExist" xml:space="preserve">
-    <value>The path given to --{0} does not exist: {1}</value>
+    <value>Path given to --{0} not found: {1}</value>
   </data>
   <data name="StartCellOverriddenByAttribute" xml:space="preserve">
-    <value>'{0}' uses the StartCell '{1}' from its StaticDataRecord attribute; the --start-cell option '{2}' is ignored for this record.</value>
+    <value>Record '{0}' uses the StartCell '{1}' from its [StaticDataRecord] attribute; the --start-cell option '{2}' is ignored for this record.</value>
   </data>
   <data name="SheetIsHidden" xml:space="preserve">
     <value>Sheet '{0}' is hidden. Unhide every sheet that is extracted.</value>

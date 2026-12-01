@@ -4,7 +4,7 @@ using ExcelColumnExtractor.Aggregator;
 using ExcelColumnExtractor.Mappings;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Schemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using Sdp.Attributes;
 
 namespace ExcelColumnExtractor.Writers;

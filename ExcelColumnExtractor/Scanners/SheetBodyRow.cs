@@ -1,4 +1,4 @@
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 
 namespace ExcelColumnExtractor.Scanners;
 

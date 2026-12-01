@@ -16,15 +16,15 @@
     <value>Header file saved: {0}</value>
   </data>
   <data name="RecordNameNotFound" xml:space="preserve">
-    <value>RecordName {0} is not found.</value>
+    <value>Record '{0}' not found.</value>
   </data>
   <data name="RecordNameAmbiguous" xml:space="preserve">
-    <value>RecordName {0} matches more than one record: {1}. Use the full name.</value>
+    <value>Name '{0}' matches more than one record: {1}. Use the full name.</value>
   </data>
   <data name="ParseErrorCount" xml:space="preserve">
     <value>Parse errors: {0}</value>
   </data>
   <data name="HeaderContainsSeparator" xml:space="preserve">
-    <value>Header(s) of '{0}' contain the separator '{1}' and cannot be safely joined: [{2}]. Change the [ColumnName] value or pick a different --separator.</value>
+    <value>Header(s) of record '{0}' contain the separator '{1}' and cannot be safely joined: [{2}]. Change the [ColumnName] value or pick a different --separator.</value>
   </data>
 </root>

@@ -12,10 +12,10 @@ public class GenerateHeaderOptions
     [Option('n', "record-name", Required = true, HelpText = "레코드 이름")]
     public string RecordName { get; set; } = null!;
 
-    [Option('s', "separator", Default = "\t", Required = false, HelpText = "Header 구분자. 기본값: Tab")]
+    [Option('s', "separator", Default = "\t", Required = false, HelpText = "헤더 구분자. 기본값: Tab")]
     public string Separator { get; set; } = null!;
 
-    [Option('o', "output-file", Required = false, HelpText = "Header Name 파일 출력 경로. 없다면 콘솔에 출력")]
+    [Option('o', "output-file", Required = false, HelpText = "헤더 이름 파일 출력 경로. 없다면 콘솔에 출력")]
     public string OutputFileName { get; set; } = null!;
 
     [Option('l', "log-path", Required = false, HelpText = "로그 파일 경로")]

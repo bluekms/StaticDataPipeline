@@ -8,7 +8,7 @@ public sealed class ProgramOptions
     [Option('r', "record-path", Required = true, HelpText = "C# 레코드 파일 경로")]
     public string RecordCsPath { get; set; } = null!;
 
-    [Option('e', "excel-path", Required = true, HelpText = "액셀 파일 경로")]
+    [Option('e', "excel-path", Required = true, HelpText = "Excel 파일 경로")]
     public string ExcelPath { get; set; } = null!;
 
     [Option('o', "output-path", Required = true, HelpText = "출력 파일 경로")]
@@ -23,7 +23,7 @@ public sealed class ProgramOptions
     [Option('m', "min-log-level", Required = false, Default = LogEventLevel.Information, HelpText = "최소 로그 레벨 (Verbose, Debug, Information, Warning, Error, Fatal)")]
     public LogEventLevel MinLogLevel { get; set; }
 
-    [Option('f', "force", Required = false, Default = false, HelpText = "출력 디렉터리에 파일이 있어도 강제로 덮어씀")]
+    [Option('f', "force", Required = false, Default = false, HelpText = "출력 폴더에 파일이 있어도 강제로 덮어씀")]
     public bool Force { get; set; }
 
     [Option('s', "start-cell", Required = false, HelpText = "헤더 시작 셀 주소 (예: A1, C7). 생략하면 A1")]
