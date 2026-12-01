@@ -11,7 +11,7 @@ internal static partial class CsvMapperEmitter
     private const string ListType = "global::System.Collections.Generic.List";
     private const string LoaderHelper = "global::Sdp.Manager.TableSetLoaderHelper";
 
-    // TableFactory 는 [Interval] 이 붙은 Record 라면 선언이 잘못됐어도 이 메서드를 부르므로 본문이 없는 것도 만든다.
+    // TableFactory 는 [Interval] 이 붙은 레코드라면 선언이 잘못됐어도 이 메서드를 부르므로 본문이 없는 것도 만든다.
     private static void EmitIntervalValidation(StringBuilder sb, RecordAnalysis.Mapper analysis, string indent)
     {
         var recordName = analysis.FullyQualifiedTypeName;

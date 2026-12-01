@@ -71,8 +71,8 @@ internal sealed record ViewInfo(
     string? ViewTableSetName)
 {
     public bool IsFullyValid => IsPartial
-        && ContainingTypesPartial // 바깥 타입이 partial이 아닌 View에는 ViewFactoryPipeline이 BuildView를 만들지 않는다. 그 View를 유효로 보면 생성된 Build가 없는 BuildView를 호출해 CS0117이 난다.
+        && ContainingTypesPartial // 바깥 타입이 partial이 아닌 뷰에는 ViewFactoryPipeline이 BuildView를 만들지 않는다. 그 뷰를 유효로 보면 생성된 Build가 없는 BuildView를 호출해 CS0117이 난다.
         && HasValidCtor
-        && TargetsStaticDataManagerTableSet // View가 상속한 StaticDataView<T>의 T가 매니저의 TableSet과 다르면 BuildView(T)와 Build(매니저 TableSet)의 타입이 어긋나 CS0311이 난다(SDP0308).
+        && TargetsStaticDataManagerTableSet // 뷰가 상속한 StaticDataView<T>의 T가 매니저의 TableSet과 다르면 BuildView(T)와 Build(매니저 TableSet)의 타입이 어긋나 CS0311이 난다(SDP0308).
         && !IsNullable;
 }

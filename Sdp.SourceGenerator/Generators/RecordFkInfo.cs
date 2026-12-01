@@ -4,7 +4,7 @@ using Microsoft.CodeAnalysis;
 namespace Sdp.SourceGenerator.Generators;
 
 internal sealed record RecordFkInfo(
-    string TableSetMember,
+    string TableSetParameter,
     INamedTypeSymbol RecordSymbol,
     FkScope Scope);
 
@@ -16,7 +16,7 @@ internal sealed record FkScope(
 }
 
 internal sealed record FkChildScope(
-    string PropertyName,
+    string ParameterName,
     FkChildKind Kind,
     INamedTypeSymbol RecordSymbol,
     FkScope Scope);
@@ -67,7 +67,7 @@ internal sealed record FkNestedPosition(
 
 internal sealed record FkParameter(
     int Index,
-    string PropertyName,
+    string ParameterName,
     ITypeSymbol ValueType,
     FkCollectionKind Collection,
     string? ValueDisplayMember,
@@ -103,7 +103,7 @@ internal enum FkConditionDisplayKind
 }
 
 internal sealed record FkBranch(
-    string TableSetMember,
+    string TableSetParameter,
     string TargetColumn,
     string? ConditionColumn,
     string? ConditionValue,
@@ -114,10 +114,10 @@ internal sealed record FkBranch(
     string? TargetUnwrapMember,
     bool IsTargetNullable)
 {
-    public static FkBranch ForeignKey(string tableSetMember, string targetColumn, FkTargetResolution target)
+    public static FkBranch ForeignKey(string tableSetParameter, string targetColumn, FkTargetResolution target)
     {
         return new FkBranch(
-            tableSetMember,
+            tableSetParameter,
             targetColumn,
             ConditionColumn: null,
             ConditionValue: null,
@@ -130,7 +130,7 @@ internal sealed record FkBranch(
     }
 
     public static FkBranch SwitchForeignKey(
-        string tableSetMember,
+        string tableSetParameter,
         string targetColumn,
         string conditionColumn,
         string conditionValue,
@@ -141,7 +141,7 @@ internal sealed record FkBranch(
         FkTargetResolution target)
     {
         return new FkBranch(
-            tableSetMember,
+            tableSetParameter,
             targetColumn,
             conditionColumn,
             conditionValue,

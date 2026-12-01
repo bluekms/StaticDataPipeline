@@ -61,11 +61,11 @@ internal static class FkTargetResolver
     }
 
     private static IParameterSymbol? FindTargetParameter(
-        Dictionary<string, INamedTypeSymbol?> membersByName,
-        string tableSetMember,
+        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        string tableSetParameter,
         string columnName)
     {
-        if (!membersByName.TryGetValue(tableSetMember, out var targetRecord) || targetRecord is null)
+        if (!parametersByName.TryGetValue(tableSetParameter, out var targetRecord) || targetRecord is null)
         {
             return null;
         }
@@ -154,11 +154,11 @@ internal static class FkTargetResolver
 
     public static FkTargetResolution? ResolveFkTarget(
         ITypeSymbol parameterType,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
-        string tableSetMember,
+        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        string tableSetParameter,
         string columnName)
     {
-        var targetParam = FindTargetParameter(membersByName, tableSetMember, columnName);
+        var targetParam = FindTargetParameter(parametersByName, tableSetParameter, columnName);
         if (targetParam is null)
         {
             return null;

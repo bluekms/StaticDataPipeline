@@ -26,7 +26,7 @@ internal static class KeyParameterResolver
         return null;
     }
 
-    // 브랜딩 record 는 ToString() 이 "ItemId { Value = 3 }" 이라 안쪽 값만 찍는다.
+    // 강타입 래퍼는 ToString() 이 "ItemId { Value = 3 }" 이라 안쪽 값만 찍는다.
     public static string BuildValueDisplay(IParameterSymbol keyParameter, string instanceVariable)
     {
         var access = instanceVariable + "." + EmitHelper.EscapeIdentifier(keyParameter.Name);

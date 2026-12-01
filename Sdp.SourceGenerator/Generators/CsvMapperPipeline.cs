@@ -442,7 +442,7 @@ internal static class CsvMapperPipeline
             var keyParam = keyParams[0];
 
             // nullable [Key] 는 ValidateKeyNullability 가 SDP0022 로 알린다.
-            // ? 만 지우면 Map 의 키 타입과 같아지는 경우에는 SDP0018 을 겹쳐 내지 않는다.
+            // ? 만 지우면 Dictionary 의 키 타입과 같아지는 경우에는 SDP0018 을 겹쳐 내지 않는다.
             var keyTypeWithoutNullable = TypeClassifier.UnwrapNullable(keyParam.Type);
             var isSameTypeWithoutNullable = SymbolEqualityComparer.Default.Equals(keyTypeWithoutNullable, info.KeyType);
             if (keyParam.IsNullable && isSameTypeWithoutNullable)

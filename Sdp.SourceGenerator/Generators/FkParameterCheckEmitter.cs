@@ -13,14 +13,14 @@ internal sealed class FkParameterCheckEmitter(
 {
     private readonly string valueTypeName = fkParameter.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
     private readonly string recordDisplayExpression = context.BuildDisplayExpression();
-    private readonly string propertyNameLiteral = SymbolDisplay.FormatLiteral(fkParameter.PropertyName, quote: true);
+    private readonly string parameterNameLiteral = SymbolDisplay.FormatLiteral(fkParameter.ParameterName, quote: true);
     private readonly string elementNameExpression = BuildElementNameExpression(fkParameter);
     private readonly string valueDisplay = BuildValueDisplay(fkParameter);
     private readonly string instanceAccess = context.InstanceVariable + ".";
 
     public void Emit(string indent)
     {
-        var memberAccess = instanceAccess + EmitHelper.EscapeIdentifier(fkParameter.PropertyName);
+        var memberAccess = instanceAccess + EmitHelper.EscapeIdentifier(fkParameter.ParameterName);
         var isNullable = TypeClassifier.IsNullable(fkParameter.ValueType);
 
         sb.Append(indent).AppendLine("{");
@@ -86,11 +86,11 @@ internal sealed class FkParameterCheckEmitter(
     private static string BuildElementNameExpression(FkParameter fkParameter)
     {
         return fkParameter.Collection == FkCollectionKind.Array
-            ? "global::System.FormattableString.Invariant($\"" + fkParameter.PropertyName + "[{__vi}]\")"
-            : SymbolDisplay.FormatLiteral(fkParameter.PropertyName, quote: true);
+            ? "global::System.FormattableString.Invariant($\"" + fkParameter.ParameterName + "[{__vi}]\")"
+            : SymbolDisplay.FormatLiteral(fkParameter.ParameterName, quote: true);
     }
 
-    // 브랜딩 record 는 ToString() 이 "ItemId { Value = 3 }" 이라 안쪽 값만 찍는다.
+    // 강타입 래퍼는 ToString() 이 "ItemId { Value = 3 }" 이라 안쪽 값만 찍는다.
     private static string BuildValueDisplay(FkParameter fkParameter)
     {
         if (fkParameter.ValueDisplayMember is not { } valueDisplayMember)
@@ -110,7 +110,7 @@ internal sealed class FkParameterCheckEmitter(
 
         sb.Append(body).Append("    if (!").Append(setVariable).AppendLine(".Contains(__v))");
         sb.Append(body).AppendLine("    {");
-        AppendValueNotFoundError(body + "        ", branch.TableSetMember + "." + branch.TargetColumn);
+        AppendValueNotFoundError(body + "        ", branch.TableSetParameter + "." + branch.TargetColumn);
         sb.Append(body).AppendLine("    }");
     }
 
@@ -145,7 +145,7 @@ internal sealed class FkParameterCheckEmitter(
         sb.Append(body).AppendLine("    if (!__matched)");
         sb.Append(body).AppendLine("    {");
         sb.Append(body).AppendLine("        __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.SwitchFkConditionNotMatchedError(");
-        sb.Append(body).Append("            ").Append(recordDisplayExpression).Append(", ").Append(propertyNameLiteral).AppendLine(",");
+        sb.Append(body).Append("            ").Append(recordDisplayExpression).Append(", ").Append(parameterNameLiteral).AppendLine(",");
         sb.Append(body).Append("            ").Append(conditionColumnLiteral)
             .Append(", global::System.FormattableString.Invariant($\"").Append(conditionDisplay).AppendLine("\")));");
         sb.Append(body).AppendLine("    }");
@@ -167,7 +167,7 @@ internal sealed class FkParameterCheckEmitter(
         string conditionColumnLiteral,
         string conditionDisplay)
     {
-        var targetLiteral = SymbolDisplay.FormatLiteral(branch.TableSetMember + "." + branch.TargetColumn, quote: true);
+        var targetLiteral = SymbolDisplay.FormatLiteral(branch.TableSetParameter + "." + branch.TargetColumn, quote: true);
         sb.Append(lineIndent).AppendLine("__errors.Add(global::Sdp.Manager.TableSetLoaderHelper.SwitchFkValueNotFoundError(");
         sb.Append(lineIndent).Append("    ").Append(recordDisplayExpression).Append(", ").Append(elementNameExpression).AppendLine(",");
         sb.Append(lineIndent).Append("    global::System.FormattableString.Invariant($\"").Append(valueDisplay).Append("\"), ")

@@ -26,8 +26,8 @@ internal sealed class FkTargetSets
 
     private static Key CreateKey(FkBranch branch, string valueTypeName)
     {
-        return new Key(branch.TableSetMember, branch.TargetColumn, valueTypeName);
+        return new Key(branch.TableSetParameter, branch.TargetColumn, valueTypeName);
     }
 
-    private sealed record Key(string TableSetMember, string TargetColumn, string ValueTypeName);
+    private sealed record Key(string TableSetParameter, string TargetColumn, string ValueTypeName);
 }

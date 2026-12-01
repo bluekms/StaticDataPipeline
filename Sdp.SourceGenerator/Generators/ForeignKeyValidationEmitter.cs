@@ -18,7 +18,7 @@ internal static class ForeignKeyValidationEmitter
 
         foreach (var recordFkInfo in analysis.RecordFkInfos)
         {
-            var memberAccess = EmitHelper.EscapeIdentifier(recordFkInfo.TableSetMember);
+            var memberAccess = EmitHelper.EscapeIdentifier(recordFkInfo.TableSetParameter);
             sb.AppendLine();
             sb.Append(indent).AppendLine("    {");
             sb.Append(indent).Append("        var __records = tableSet.").Append(memberAccess).AppendLine(".Records;");
@@ -26,7 +26,7 @@ internal static class ForeignKeyValidationEmitter
             var fkParameters = new List<FkParameter>();
             CollectFkParameters(recordFkInfo.Scope, fkParameters);
 
-            var targetSets = FkTargetSetEmitter.Emit(sb, recordFkInfo.TableSetMember, fkParameters, indent + "        ");
+            var targetSets = FkTargetSetEmitter.Emit(sb, recordFkInfo.TableSetParameter, fkParameters, indent + "        ");
 
             foreach (var fkParameter in fkParameters)
             {
@@ -90,8 +90,8 @@ internal static class ForeignKeyValidationEmitter
     {
         var depth = (context.Depth + 1).ToString(CultureInfo.InvariantCulture);
         var instanceVariable = "__s" + depth;
-        var memberAccess = context.InstanceVariable + "." + EmitHelper.EscapeIdentifier(child.PropertyName);
-        var childContext = context.Enter(child.PropertyName, instanceVariable);
+        var memberAccess = context.InstanceVariable + "." + EmitHelper.EscapeIdentifier(child.ParameterName);
+        var childContext = context.Enter(child.ParameterName, instanceVariable);
 
         switch (child.Kind)
         {

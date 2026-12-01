@@ -30,7 +30,7 @@ internal static class FkSwitchCondition
             : branch.ConditionLiteral!;
     }
 
-    // bool 은 ToString() 이 "True" 라서 [SwitchForeignKey] 에 적는 표기(true, false)로 직접 찍는다.
+    // bool 은 ToString() 이 "True" 라서 [SwitchForeignKey] 에 적는 형식(true, false)으로 직접 찍는다.
     public static string BuildDisplay(string conditionAccess, FkBranch branch)
     {
         switch (branch.ConditionDisplayKind)

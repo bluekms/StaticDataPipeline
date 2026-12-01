@@ -7,7 +7,7 @@ internal static class FkTargetSetEmitter
 {
     public static FkTargetSets Emit(
         StringBuilder sb,
-        string tableSetMember,
+        string tableSetParameter,
         List<FkParameter> fkParameters,
         string indent)
     {
@@ -15,21 +15,21 @@ internal static class FkTargetSetEmitter
 
         foreach (var fkParameter in fkParameters)
         {
-            var propertyTypeFullyQualifiedName = fkParameter.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            var parameterTypeFullyQualifiedName = fkParameter.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
             foreach (var branch in fkParameter.Branches)
             {
-                if (targetSets.Contains(branch, propertyTypeFullyQualifiedName))
+                if (targetSets.Contains(branch, parameterTypeFullyQualifiedName))
                 {
                     continue;
                 }
 
-                var setVariable = targetSets.Add(branch, propertyTypeFullyQualifiedName);
+                var setVariable = targetSets.Add(branch, parameterTypeFullyQualifiedName);
 
-                var isSelfReference = branch.TableSetMember == tableSetMember;
+                var isSelfReference = branch.TableSetParameter == tableSetParameter;
                 var targetRecords = isSelfReference
                     ? "__records"
-                    : "tableSet." + EmitHelper.EscapeIdentifier(branch.TableSetMember) + ".Records";
-                EmitFkTargetSet(sb, branch, propertyTypeFullyQualifiedName, setVariable, targetRecords, indent);
+                    : "tableSet." + EmitHelper.EscapeIdentifier(branch.TableSetParameter) + ".Records";
+                EmitFkTargetSet(sb, branch, parameterTypeFullyQualifiedName, setVariable, targetRecords, indent);
             }
         }
 
@@ -39,13 +39,13 @@ internal static class FkTargetSetEmitter
     private static void EmitFkTargetSet(
         StringBuilder sb,
         FkBranch branch,
-        string propertyTypeFullyQualifiedName,
+        string parameterTypeFullyQualifiedName,
         string setVariable,
         string targetRecords,
         string indent)
     {
         sb.Append(indent).Append("var ").Append(setVariable)
-            .Append(" = new global::System.Collections.Generic.HashSet<").Append(propertyTypeFullyQualifiedName).AppendLine(">();");
+            .Append(" = new global::System.Collections.Generic.HashSet<").Append(parameterTypeFullyQualifiedName).AppendLine(">();");
         sb.Append(indent).Append("foreach (var __t in ").Append(targetRecords).AppendLine(")");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    ").Append(setVariable).Append(".Add(")
@@ -67,8 +67,8 @@ internal static class FkTargetSetEmitter
             return access;
         }
 
-        // 대상 열이 nullable 이고 값이 참조 타입이면 HashSet<T>.Add 가 CS8604 경고를 낸다.
-        // null 이 집합에 들어가도 FK 값이 null 인 행은 검사를 건너뛰므로 결과는 같다.
+        // 타겟 컬럼이 nullable 이고 값이 참조 타입이면 HashSet<T>.Add 가 CS8604 경고를 낸다.
+        // null 이 집합에 들어가도 외래 키 값이 null 인 행은 검사를 건너뛰므로 결과는 같다.
         if (branch.TargetUnwrapMember is { } nullableUnwrapMember)
         {
             return "(" + access + "?." + EmitHelper.EscapeIdentifier(nullableUnwrapMember) + ")!";

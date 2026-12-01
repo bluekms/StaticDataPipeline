@@ -288,7 +288,7 @@ internal static class SwitchForeignKeyConditionLiteralBuilder
     }
 
     // 시간 계열 조건 값은 빌드 기계의 시간대로 굽지 않고, 실행 기계에서 셀과 같은 CsvMapperHelper 파서로 파싱한다.
-    // 빌드 시 파싱은 값이 포맷에 맞는지와 조건 값 겹침(Normalized)을 판정하는 데만 쓴다.
+    // 프로젝트 빌드 시 파싱은 값이 형식에 맞는지와 조건 값 겹침(Normalized)을 판정하는 데만 쓴다.
     private static SwitchForeignKeyConditionLiteral? TryBuildDateTime(string conditionColumn, string conditionValue, string? dateTimeFormat)
     {
         if (dateTimeFormat is null)
@@ -327,7 +327,7 @@ internal static class SwitchForeignKeyConditionLiteralBuilder
         return new SwitchForeignKeyConditionLiteral(code, utcTicks, ParsesAtRuntime: true);
     }
 
-    // DateOnly/TimeOnly 는 생성기(netstandard2.0)에 없는 타입이라 빌드 시 판정은 DateTime 으로 해석한다.
+    // DateOnly/TimeOnly 는 소스 제너레이터(netstandard2.0)에 없는 타입이라 프로젝트 빌드 시 판정은 DateTime 으로 해석한다.
     private static SwitchForeignKeyConditionLiteral? TryBuildDateOnly(string conditionColumn, string conditionValue, string? dateTimeFormat)
     {
         if (dateTimeFormat is null)

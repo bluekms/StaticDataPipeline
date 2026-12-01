@@ -32,11 +32,11 @@ internal sealed record FkEmitContext(
         return "[" + keyParameter.Name + "=" + KeyParameterResolver.BuildValueDisplay(keyParameter, instanceVariable) + "]";
     }
 
-    public FkEmitContext Enter(string propertyName, string instanceVariable)
+    public FkEmitContext Enter(string parameterName, string instanceVariable)
     {
         return new FkEmitContext(
             instanceVariable,
-            DisplayBody + "." + propertyName,
+            DisplayBody + "." + parameterName,
             DisplayHasInterpolation,
             Depth + 1);
     }

@@ -2,7 +2,7 @@ using Microsoft.CodeAnalysis;
 
 namespace Sdp.SourceGenerator.Generators;
 
-// UnitTest SdpAttributeNamesGuardTests로 이 상수가 실제 attr과 이름이 같은 것을 확인
+// UnitTest SdpAttributeNamesGuardTests로 이 상수가 실제 Attribute 와 이름이 같은 것을 확인
 internal static class SdpAttributeNames
 {
     public const string Namespace = "Sdp.Attributes";

@@ -7,7 +7,7 @@ internal static class ForeignKeyTargetValidator
     public static void Validate(
         AttributeData attr,
         IParameterSymbol param,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
+        Dictionary<string, INamedTypeSymbol?> parametersByName,
         List<Diagnostic> diagnostics)
     {
         var args = attr.ConstructorArguments;
@@ -18,17 +18,17 @@ internal static class ForeignKeyTargetValidator
             return;
         }
 
-        ValidateColumn(tableSetName, columnName, param, membersByName, diagnostics);
+        ValidateColumn(tableSetName, columnName, param, parametersByName, diagnostics);
     }
 
     public static void ValidateColumn(
         string tableSetName,
         string columnName,
         IParameterSymbol param,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
+        Dictionary<string, INamedTypeSymbol?> parametersByName,
         List<Diagnostic> diagnostics)
     {
-        if (!membersByName.TryGetValue(tableSetName, out var targetRecord) || targetRecord is null)
+        if (!parametersByName.TryGetValue(tableSetName, out var targetRecord) || targetRecord is null)
         {
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.ForeignKeyTargetNotFound,
@@ -104,7 +104,7 @@ internal static class ForeignKeyTargetValidator
         // int, int 통과
         // int?, int 통과
         // int? int? 통과
-        // int, int? SDP0211 : 타깃 값이 Fk 타입보다 표현력이 넓음
+        // int, int? SDP0211 : 타겟 값이 외래 키 타입보다 표현력이 넓음
         if (!FkTargetResolver.IsNullabilityCompatible(fkValueType, targetParam.Type, brandingValue))
         {
             var targetTypeDisplay = targetParam.Type.ToDisplayString();
