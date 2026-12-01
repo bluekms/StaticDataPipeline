@@ -31,20 +31,20 @@ public static class TableSetLoaderHelper
     public static string ForeignKeyValidationFailedMessage
         => Messages.FkValidationFailed;
 
-    public static Exception FkValueNotFoundError(string source, string propertyName, string value, string target)
+    public static Exception FkValueNotFoundError(string source, string parameterName, string value, string target)
     {
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.FkValueNotFound,
             source,
-            propertyName,
+            parameterName,
             value,
             target));
     }
 
     public static Exception SwitchFkValueNotFoundError(
         string source,
-        string propertyName,
+        string parameterName,
         string value,
         string target,
         string conditionColumn,
@@ -54,7 +54,7 @@ public static class TableSetLoaderHelper
             CultureInfo.CurrentCulture,
             Messages.Composite.SwitchFkValueNotFound,
             source,
-            propertyName,
+            parameterName,
             value,
             target,
             conditionColumn,
@@ -106,13 +106,13 @@ public static class TableSetLoaderHelper
             recordName));
     }
 
-    public static Exception SwitchFkConditionNotMatchedError(string source, string propertyName, string conditionColumn, string conditionValue)
+    public static Exception SwitchFkConditionNotMatchedError(string source, string parameterName, string conditionColumn, string conditionValue)
     {
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.SwitchFkConditionValueNotMatched,
             source,
-            propertyName,
+            parameterName,
             conditionColumn,
             conditionValue));
     }

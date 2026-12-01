@@ -9,7 +9,7 @@ public static class ViewSetBuildHelper
 {
     public static TView Build<TView, TTableSet>(
         TTableSet tableSet,
-        string memberName,
+        string parameterName,
         Func<TTableSet, TView> buildView,
         ILogger logger)
     {
@@ -19,7 +19,7 @@ public static class ViewSetBuildHelper
 
         stopwatch.Stop();
 
-        logger.LogTrace(Messages.BuiltView, memberName, stopwatch.ElapsedMilliseconds);
+        logger.LogTrace(Messages.BuiltView, parameterName, stopwatch.ElapsedMilliseconds);
 
         return view;
     }
@@ -33,11 +33,11 @@ public static class ViewSetBuildHelper
             tableSetTypeName));
     }
 
-    public static Exception NullableViewMemberError(string parameterName, string typeName)
+    public static Exception NullableViewParameterError(string parameterName, string typeName)
     {
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
-            Messages.Composite.ViewSetMemberMustBeNonNullable,
+            Messages.Composite.ViewSetParameterMustBeNonNullable,
             parameterName,
             typeName));
     }
