@@ -6,92 +6,92 @@ using SchemaInfoScanner.NameObjects;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata;
 using SchemaInfoScanner.Schemata.SchemaValidators;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.RecordTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.RecordTypes;
 
 namespace SchemaInfoScanner.TypeCheckers;
 
 internal static class SupportedTypeChecker
 {
     public static void Check(
-        PropertySchemaBase property,
+        ParameterSchemaBase parameter,
         RecordSchemaCatalog recordSchemaCatalog,
         HashSet<RecordName> visited,
         ILogger logger)
     {
-        LogTrace(logger, property.PropertyName.FullName, null);
+        LogTrace(logger, parameter.ParameterName.FullName, null);
 
         var validator = new SchemaRuleValidator();
-        var validateResult = validator.Validate(property);
+        var validateResult = validator.Validate(parameter);
         if (!validateResult.IsValid)
         {
             var errorMessage = string.Join(", ", validateResult.Errors.Select(e => e.ErrorMessage));
             throw new InvalidAttributeUsageException(errorMessage);
         }
 
-        if (PrimitiveTypeChecker.IsSupportedPrimitiveType(property.NamedTypeSymbol))
+        if (PrimitiveTypeChecker.IsSupportedPrimitiveType(parameter.NamedTypeSymbol))
         {
-            PrimitiveTypeChecker.Check(property);
+            PrimitiveTypeChecker.Check(parameter);
 
             return;
         }
 
-        if (CollectionTypeChecker.IsSupportedCollectionType(property.NamedTypeSymbol))
+        if (CollectionTypeChecker.IsSupportedCollectionType(parameter.NamedTypeSymbol))
         {
-            CheckSupportedCollectionType(property, recordSchemaCatalog, visited, logger);
+            CheckSupportedCollectionType(parameter, recordSchemaCatalog, visited, logger);
 
             return;
         }
 
-        var recordSchema = recordSchemaCatalog.TryFind(property.NamedTypeSymbol);
+        var recordSchema = recordSchemaCatalog.TryFind(parameter.NamedTypeSymbol);
         if (recordSchema is null)
         {
             var innerException = new KeyNotFoundException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NotFoundInRecordSchemaDictionary,
-                property.NamedTypeSymbol.Name));
+                parameter.NamedTypeSymbol.Name));
 
             var msg = string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NotSupportedRecordType,
-                property.PropertyName.FullName);
+                parameter.ParameterName.FullName);
             throw new NotSupportedException(msg, innerException);
         }
 
-        var isDeclaredNullable = property.PropertyName.IsNullableTypeSyntax ||
-                                 property is RecordPropertySchema { AllowsNull: true };
+        var isDeclaredNullable = parameter.ParameterName.IsNullableTypeSyntax ||
+                                 parameter is RecordParameterSchema { AllowsNull: true };
         if (isDeclaredNullable)
         {
-            NullableSingleValueRecordChecker.CheckDirect(property);
+            NullableSingleValueRecordChecker.CheckDirect(parameter);
         }
 
-        SingleValueRecordChecker.CheckDirect(property);
+        SingleValueRecordChecker.CheckDirect(parameter);
         RecordTypeChecker.Check(recordSchema, recordSchemaCatalog, visited, logger);
     }
 
     private static void CheckSupportedCollectionType(
-        PropertySchemaBase property,
+        ParameterSchemaBase parameter,
         RecordSchemaCatalog recordSchemaCatalog,
         HashSet<RecordName> visited,
         ILogger logger)
     {
-        if (SetTypeChecker.IsSupportedSetType(property.NamedTypeSymbol))
+        if (SetTypeChecker.IsSupportedSetType(parameter.NamedTypeSymbol))
         {
-            SetTypeChecker.Check(property, recordSchemaCatalog, visited, logger);
+            SetTypeChecker.Check(parameter, recordSchemaCatalog, visited, logger);
         }
-        else if (ArrayTypeChecker.IsSupportedArrayType(property.NamedTypeSymbol))
+        else if (ArrayTypeChecker.IsSupportedArrayType(parameter.NamedTypeSymbol))
         {
-            ArrayTypeChecker.Check(property, recordSchemaCatalog, visited, logger);
+            ArrayTypeChecker.Check(parameter, recordSchemaCatalog, visited, logger);
         }
-        else if (MapTypeChecker.IsSupportedMapType(property.NamedTypeSymbol))
+        else if (MapTypeChecker.IsSupportedMapType(parameter.NamedTypeSymbol))
         {
-            MapTypeChecker.Check(property, recordSchemaCatalog, visited, logger);
+            MapTypeChecker.Check(parameter, recordSchemaCatalog, visited, logger);
         }
         else
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NotSupportedCollectionType,
-                property.PropertyName.FullName));
+                parameter.ParameterName.FullName));
         }
     }
 

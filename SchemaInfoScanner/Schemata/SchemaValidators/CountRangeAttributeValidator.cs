@@ -29,17 +29,17 @@ internal partial class SchemaRuleValidator
         });
     }
 
-    private static bool HasOrderedBounds(PropertySchemaBase property)
+    private static bool HasOrderedBounds(ParameterSchemaBase parameter)
     {
-        var minCount = property.GetAttributeValue<CountRangeAttribute, int>(0);
-        var maxCount = property.GetAttributeValue<CountRangeAttribute, int>(1);
+        var minCount = parameter.GetAttributeValue<CountRangeAttribute, int>(0);
+        var maxCount = parameter.GetAttributeValue<CountRangeAttribute, int>(1);
 
         return minCount <= maxCount;
     }
 
-    private static bool HasNonNegativeMinCount(PropertySchemaBase property)
+    private static bool HasNonNegativeMinCount(ParameterSchemaBase parameter)
     {
-        var minCount = property.GetAttributeValue<CountRangeAttribute, int>(0);
+        var minCount = parameter.GetAttributeValue<CountRangeAttribute, int>(0);
 
         return minCount >= 0;
     }

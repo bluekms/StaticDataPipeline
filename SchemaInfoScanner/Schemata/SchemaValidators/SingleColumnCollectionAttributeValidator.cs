@@ -19,7 +19,7 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.SingleColumnCollectionNotForUnsupportedCollection,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
 
             RuleFor(x => x)
@@ -28,7 +28,7 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.SingleColumnCollectionNotForMap,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
 
             RuleFor(x => x)

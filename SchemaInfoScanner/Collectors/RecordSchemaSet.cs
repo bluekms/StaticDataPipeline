@@ -5,7 +5,7 @@ using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemaFactories;
+using SchemaInfoScanner.Schemata.TypedParameterSchemaFactories;
 using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Collectors;
@@ -14,7 +14,7 @@ public sealed class RecordSchemaSet
 {
     private readonly Dictionary<RecordName, INamedTypeSymbol> recordNamedTypeSymbolDictionary = [];
     private readonly Dictionary<RecordName, List<AttributeInfo>> recordAttributeDictionary = [];
-    private readonly Dictionary<RecordName, List<PropertySchemaBase>> recordMemberSchemaDictionary = [];
+    private readonly Dictionary<RecordName, List<ParameterSchemaBase>> recordParameterSchemaDictionary = [];
 
     public int Count => recordAttributeDictionary.Count;
 
@@ -83,32 +83,32 @@ public sealed class RecordSchemaSet
         }
 
         var context = new SchemaFactoryContext(loadResult.SemanticModel);
-        foreach (var propertyName in result.ParameterNamedTypeSymbolCollector.ParameterNames)
+        foreach (var parameterName in result.ParameterNamedTypeSymbolCollector.ParameterNames)
         {
-            var propertySymbol = result.ParameterNamedTypeSymbolCollector[propertyName];
-            var attributes = result.ParameterAttributeCollector[propertyName];
+            var parameterSymbol = result.ParameterNamedTypeSymbolCollector[parameterName];
+            var attributes = result.ParameterAttributeCollector[parameterName];
             if (AttributeAccessors.HasAttribute<IgnoreAttribute>(attributes))
             {
                 continue;
             }
 
-            var parentRecordSymbol = result.RecordNamedTypeSymbolCollector[propertyName.RecordName];
+            var parentRecordSymbol = result.RecordNamedTypeSymbolCollector[parameterName.RecordName];
 
-            var parameterSchema = TypedPropertySchemaFactory.Create(
-                propertyName,
-                propertySymbol,
+            var parameterSchema = TypedParameterSchemaFactory.Create(
+                parameterName,
+                parameterSymbol,
                 attributes,
                 parentRecordSymbol,
                 context);
 
-            var recordName = propertyName.RecordName;
-            if (recordMemberSchemaDictionary.TryGetValue(recordName, out var recordMembers))
+            var recordName = parameterName.RecordName;
+            if (recordParameterSchemaDictionary.TryGetValue(recordName, out var recordParameters))
             {
-                recordMembers.Add(parameterSchema);
+                recordParameters.Add(parameterSchema);
             }
             else
             {
-                recordMemberSchemaDictionary.Add(recordName, [parameterSchema]);
+                recordParameterSchemaDictionary.Add(recordName, [parameterSchema]);
             }
         }
     }
@@ -118,11 +118,11 @@ public sealed class RecordSchemaSet
         return recordAttributeDictionary[recordName];
     }
 
-    public IReadOnlyList<PropertySchemaBase> GetRecordMemberSchemata(RecordName recordName)
+    public IReadOnlyList<ParameterSchemaBase> GetRecordParameterSchemata(RecordName recordName)
     {
-        if (recordMemberSchemaDictionary.TryGetValue(recordName, out var recordMembers))
+        if (recordParameterSchemaDictionary.TryGetValue(recordName, out var recordParameters))
         {
-            return recordMembers;
+            return recordParameters;
         }
 
         return [];

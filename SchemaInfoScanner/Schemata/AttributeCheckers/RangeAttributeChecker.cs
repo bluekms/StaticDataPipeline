@@ -3,7 +3,7 @@ using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Collectors;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
 using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Schemata.AttributeCheckers;
@@ -12,10 +12,10 @@ public static class RangeAttributeChecker
 {
     private const string AttributeName = "Range";
 
-    public static void Check<T>(PropertySchemaBase propertySchema, T value)
+    public static void Check<T>(ParameterSchemaBase parameterSchema, T value)
         where T : IComparable<T>
     {
-        var attributeValues = propertySchema.GetAttributeValueList<RangeAttribute>();
+        var attributeValues = parameterSchema.GetAttributeValueList<RangeAttribute>();
         if (attributeValues.Count is 0)
         {
             return;
@@ -23,12 +23,12 @@ public static class RangeAttributeChecker
 
         var (minRaw, maxRaw) = ExtractMinMax(attributeValues);
 
-        var min = ParseRangeBound<T>(propertySchema, minRaw);
-        var max = ParseRangeBound<T>(propertySchema, maxRaw);
+        var min = ParseRangeBound<T>(parameterSchema, minRaw);
+        var max = ParseRangeBound<T>(parameterSchema, maxRaw);
 
         if (CompareValues(value, min) < 0 || CompareValues(value, max) > 0)
         {
-            throw new ArgumentOutOfRangeException(propertySchema.PropertyName.FullName, value, string.Format(
+            throw new ArgumentOutOfRangeException(parameterSchema.ParameterName.FullName, value, string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.ValueOutOfRange,
                 value,
@@ -38,11 +38,11 @@ public static class RangeAttributeChecker
     }
 
     public static void CheckEnum(
-        PropertySchemaBase propertySchema,
+        ParameterSchemaBase parameterSchema,
         string memberName,
         INamedTypeSymbol enumType)
     {
-        var attributeValues = propertySchema.GetAttributeValueList<RangeAttribute>();
+        var attributeValues = parameterSchema.GetAttributeValueList<RangeAttribute>();
         if (attributeValues.Count is 0)
         {
             return;
@@ -56,7 +56,7 @@ public static class RangeAttributeChecker
 
         if (valueUnderlying < minUnderlying || valueUnderlying > maxUnderlying)
         {
-            throw new ArgumentOutOfRangeException(propertySchema.PropertyName.FullName, memberName, string.Format(
+            throw new ArgumentOutOfRangeException(parameterSchema.ParameterName.FullName, memberName, string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.ValueOutOfRange,
                 memberName,
@@ -91,39 +91,39 @@ public static class RangeAttributeChecker
         return value.CompareTo(bound);
     }
 
-    private static T ParseRangeBound<T>(PropertySchemaBase propertySchema, string raw)
+    private static T ParseRangeBound<T>(ParameterSchemaBase parameterSchema, string raw)
     {
         if (typeof(T) == typeof(TimeSpan))
         {
-            var format = propertySchema.GetAttributeValue<TimeSpanFormatAttribute, string>();
+            var format = parameterSchema.GetAttributeValue<TimeSpanFormatAttribute, string>();
 
             return (T)(object)TimeSpan.ParseExact(raw, format, CultureInfo.InvariantCulture);
         }
 
         if (typeof(T) == typeof(DateTime))
         {
-            var format = propertySchema.GetAttributeValue<DateTimeFormatAttribute, string>();
+            var format = parameterSchema.GetAttributeValue<DateTimeFormatAttribute, string>();
 
             return (T)(object)DateTime.ParseExact(raw, format, CultureInfo.InvariantCulture, DateTimeStyles.None);
         }
 
         if (typeof(T) == typeof(DateTimeOffset))
         {
-            var format = propertySchema.GetAttributeValue<DateTimeFormatAttribute, string>();
+            var format = parameterSchema.GetAttributeValue<DateTimeFormatAttribute, string>();
 
             return (T)(object)DateTimeOffset.ParseExact(raw, format, CultureInfo.InvariantCulture, DateTimeStyles.None);
         }
 
         if (typeof(T) == typeof(DateOnly))
         {
-            var format = propertySchema.GetAttributeValue<DateTimeFormatAttribute, string>();
+            var format = parameterSchema.GetAttributeValue<DateTimeFormatAttribute, string>();
 
             return (T)(object)DateOnly.ParseExact(raw, format, CultureInfo.InvariantCulture, DateTimeStyles.None);
         }
 
         if (typeof(T) == typeof(TimeOnly))
         {
-            var format = propertySchema.GetAttributeValue<DateTimeFormatAttribute, string>();
+            var format = parameterSchema.GetAttributeValue<DateTimeFormatAttribute, string>();
 
             return (T)(object)TimeOnly.ParseExact(raw, format, CultureInfo.InvariantCulture, DateTimeStyles.None);
         }

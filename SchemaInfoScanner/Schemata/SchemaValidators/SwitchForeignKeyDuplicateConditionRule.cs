@@ -15,14 +15,14 @@ internal partial class SchemaRuleValidator
         When(x => x.HasAttribute<SwitchForeignKeyAttribute>(), () =>
         {
             RuleFor(x => x)
-                .Custom((property, context) =>
+                .Custom((parameter, context) =>
                 {
-                    foreach (var dup in FindDuplicateSwitchForeignKeyConditions(property.AttributeList))
+                    foreach (var dup in FindDuplicateSwitchForeignKeyConditions(parameter.AttributeList))
                     {
                         context.AddFailure(string.Format(
                             CultureInfo.CurrentCulture,
                             Messages.Composite.SwitchForeignKeyDuplicateCondition,
-                            property.PropertyName.FullName,
+                            parameter.ParameterName.FullName,
                             dup.Column,
                             dup.Value));
                     }

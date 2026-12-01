@@ -14,26 +14,26 @@ namespace SchemaInfoScanner.TypeCheckers;
 public static class MapTypeChecker
 {
     public static void Check(
-        PropertySchemaBase property,
+        ParameterSchemaBase parameter,
         RecordSchemaCatalog recordSchemaCatalog,
         HashSet<RecordName> visited,
         ILogger logger)
     {
-        if (!IsSupportedMapType(property.NamedTypeSymbol))
+        if (!IsSupportedMapType(parameter.NamedTypeSymbol))
         {
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.ExpectedDictionaryType,
-                property.PropertyName.FullName));
+                parameter.ParameterName.FullName));
         }
 
-        var keySymbol = (INamedTypeSymbol)property.NamedTypeSymbol.TypeArguments[0];
+        var keySymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments[0];
         if (keySymbol.NullableAnnotation is NullableAnnotation.Annotated)
         {
-            throw NullableKey(property.PropertyName);
+            throw NullableKey(parameter.ParameterName);
         }
 
-        var valueSymbol = (INamedTypeSymbol)property.NamedTypeSymbol.TypeArguments[1];
+        var valueSymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments[1];
 
         if (PrimitiveTypeChecker.IsSupportedPrimitiveType(valueSymbol))
         {
@@ -42,12 +42,12 @@ public static class MapTypeChecker
 
         if (valueSymbol.NullableAnnotation is NullableAnnotation.Annotated)
         {
-            throw NullableValue(property.PropertyName);
+            throw NullableValue(parameter.ParameterName);
         }
 
         var valueRecordSchema = RecordTypeChecker.CheckAndGetSchema(valueSymbol, recordSchemaCatalog, visited, logger);
 
-        var valueRecordKeyParameterSchemata = valueRecordSchema.PropertySchemata
+        var valueRecordKeyParameterSchemata = valueRecordSchema.ParameterSchemata
             .Where(x => x.HasAttribute<KeyAttribute>())
             .ToList();
 
@@ -57,7 +57,7 @@ public static class MapTypeChecker
                 CultureInfo.CurrentCulture,
                 Messages.Composite.KeyAttributeRequiredInDictionaryValue,
                 valueRecordSchema.RecordName.FullName,
-                property.PropertyName.FullName));
+                parameter.ParameterName.FullName));
         }
 
         if (valueRecordKeyParameterSchemata.Count > 1)
@@ -97,7 +97,7 @@ public static class MapTypeChecker
         return symbol.Name == "FrozenDictionary" && symbol.Arity == 2;
     }
 
-    public static void CheckNonNullableKeyAndValue(PropertyName propertyName, INamedTypeSymbol symbol)
+    public static void CheckNonNullableKeyAndValue(ParameterName parameterName, INamedTypeSymbol symbol)
     {
         if (!IsSupportedMapType(symbol))
         {
@@ -107,13 +107,13 @@ public static class MapTypeChecker
         var keySymbol = (INamedTypeSymbol)symbol.TypeArguments[0];
         if (keySymbol.NullableAnnotation is NullableAnnotation.Annotated)
         {
-            throw NullableKey(propertyName);
+            throw NullableKey(parameterName);
         }
 
         var valueSymbol = (INamedTypeSymbol)symbol.TypeArguments[1];
         if (valueSymbol.NullableAnnotation is NullableAnnotation.Annotated)
         {
-            throw NullableValue(propertyName);
+            throw NullableValue(parameterName);
         }
     }
 
@@ -226,16 +226,16 @@ public static class MapTypeChecker
         }
     }
 
-    private static NotSupportedException NullableKey(PropertyName propertyName)
+    private static NotSupportedException NullableKey(ParameterName parameterName)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DictionaryKeyMustBeNonNullable, propertyName.FullName);
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DictionaryKeyMustBeNonNullable, parameterName.FullName);
 
         return new NotSupportedException(message);
     }
 
-    private static NotSupportedException NullableValue(PropertyName propertyName)
+    private static NotSupportedException NullableValue(ParameterName parameterName)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DictionaryValueMustBeNonNullable, propertyName.FullName);
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DictionaryValueMustBeNonNullable, parameterName.FullName);
 
         return new NotSupportedException(message);
     }

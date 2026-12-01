@@ -3,8 +3,8 @@ using FluentValidation;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes.NullableTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes.NullableTypes;
 using SchemaInfoScanner.TypeCheckers;
 using Sdp.Attributes;
 
@@ -19,12 +19,12 @@ internal partial class SchemaRuleValidator
             RuleFor(x => x)
                 .Must(x =>
                     IsDateTimeFormatCollection(x) ||
-                    IsDateTimeFormatPropertySchema(x))
+                    IsDateTimeFormatParameterSchema(x))
                 .WithMessage(x =>
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.DateTimeFormatAttributeNotApplicable,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
 
@@ -36,48 +36,48 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.DateTimeFormatAttributeRequired,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
     }
 
-    private static bool IsDateTimeFormatRequired(PropertySchemaBase property)
+    private static bool IsDateTimeFormatRequired(ParameterSchemaBase parameter)
     {
-        if (IsDateTimeFormatPropertySchema(property))
+        if (IsDateTimeFormatParameterSchema(parameter))
         {
             return true;
         }
 
-        return IsPrimitiveDateTimeFormatCollection(property);
+        return IsPrimitiveDateTimeFormatCollection(parameter);
     }
 
-    private static bool IsDateTimeFormatPropertySchema(PropertySchemaBase property)
+    private static bool IsDateTimeFormatParameterSchema(ParameterSchemaBase parameter)
     {
-        return property
-            is DateTimePropertySchema or NullableDateTimePropertySchema
-            or DateTimeOffsetPropertySchema or NullableDateTimeOffsetPropertySchema
-            or DateOnlyPropertySchema or NullableDateOnlyPropertySchema
-            or TimeOnlyPropertySchema or NullableTimeOnlyPropertySchema;
+        return parameter
+            is DateTimeParameterSchema or NullableDateTimeParameterSchema
+            or DateTimeOffsetParameterSchema or NullableDateTimeOffsetParameterSchema
+            or DateOnlyParameterSchema or NullableDateOnlyParameterSchema
+            or TimeOnlyParameterSchema or NullableTimeOnlyParameterSchema;
     }
 
-    private static bool IsDateTimeFormatCollection(PropertySchemaBase property)
+    private static bool IsDateTimeFormatCollection(ParameterSchemaBase parameter)
     {
-        if (MapTypeChecker.HasDateTimeFormatProperty(property.NamedTypeSymbol))
+        if (MapTypeChecker.HasDateTimeFormatProperty(parameter.NamedTypeSymbol))
         {
             return true;
         }
 
-        return IsPrimitiveDateTimeFormatCollection(property);
+        return IsPrimitiveDateTimeFormatCollection(parameter);
     }
 
-    private static bool IsPrimitiveDateTimeFormatCollection(PropertySchemaBase property)
+    private static bool IsPrimitiveDateTimeFormatCollection(ParameterSchemaBase parameter)
     {
-        if (!CollectionTypeChecker.IsPrimitiveCollection(property.NamedTypeSymbol))
+        if (!CollectionTypeChecker.IsPrimitiveCollection(parameter.NamedTypeSymbol))
         {
             return false;
         }
 
-        var typeArgument = property.NamedTypeSymbol.TypeArguments.Single();
+        var typeArgument = parameter.NamedTypeSymbol.TypeArguments.Single();
 
         return PrimitiveTypeChecker.IsDateTimeFormatType(typeArgument);
     }

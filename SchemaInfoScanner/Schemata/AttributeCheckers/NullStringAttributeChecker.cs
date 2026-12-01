@@ -9,14 +9,14 @@ public static class NullStringAttributeChecker
 {
     public sealed record Result(bool IsNull);
 
-    public static Result Check(PropertySchemaBase propertySchema, string argument)
+    public static Result Check(ParameterSchemaBase parameterSchema, string argument)
     {
-        if (!propertySchema.TryGetAttributeValue<NullStringAttribute, string>(0, out var attributeValue))
+        if (!parameterSchema.TryGetAttributeValue<NullStringAttribute, string>(0, out var attributeValue))
         {
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NullStringAttributeNotFound,
-                propertySchema.PropertyName.FullName));
+                parameterSchema.ParameterName.FullName));
         }
 
         return new(argument == attributeValue);

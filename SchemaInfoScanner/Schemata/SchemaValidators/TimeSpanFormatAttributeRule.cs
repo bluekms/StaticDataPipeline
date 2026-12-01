@@ -2,8 +2,8 @@ using System.Globalization;
 using FluentValidation;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes.NullableTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes.NullableTypes;
 using SchemaInfoScanner.TypeCheckers;
 using Sdp.Attributes;
 
@@ -18,12 +18,12 @@ internal partial class SchemaRuleValidator
             RuleFor(x => x)
                 .Must(x =>
                     IsTimeSpanCollection(x) ||
-                    x is TimeSpanPropertySchema or NullableTimeSpanPropertySchema)
+                    x is TimeSpanParameterSchema or NullableTimeSpanParameterSchema)
                 .WithMessage(x =>
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.TimeSpanFormatAttributeNotApplicable,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
 
@@ -35,39 +35,39 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.TimeSpanFormatAttributeRequired,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
     }
 
-    private static bool IsTimeSpanFormatRequired(PropertySchemaBase property)
+    private static bool IsTimeSpanFormatRequired(ParameterSchemaBase parameter)
     {
-        if (property is TimeSpanPropertySchema or NullableTimeSpanPropertySchema)
+        if (parameter is TimeSpanParameterSchema or NullableTimeSpanParameterSchema)
         {
             return true;
         }
 
-        return IsPrimitiveTimeSpanCollection(property);
+        return IsPrimitiveTimeSpanCollection(parameter);
     }
 
-    private static bool IsTimeSpanCollection(PropertySchemaBase property)
+    private static bool IsTimeSpanCollection(ParameterSchemaBase parameter)
     {
-        if (MapTypeChecker.HasTimeSpanProperty(property.NamedTypeSymbol))
+        if (MapTypeChecker.HasTimeSpanProperty(parameter.NamedTypeSymbol))
         {
             return true;
         }
 
-        return IsPrimitiveTimeSpanCollection(property);
+        return IsPrimitiveTimeSpanCollection(parameter);
     }
 
-    private static bool IsPrimitiveTimeSpanCollection(PropertySchemaBase property)
+    private static bool IsPrimitiveTimeSpanCollection(ParameterSchemaBase parameter)
     {
-        if (!CollectionTypeChecker.IsPrimitiveCollection(property.NamedTypeSymbol))
+        if (!CollectionTypeChecker.IsPrimitiveCollection(parameter.NamedTypeSymbol))
         {
             return false;
         }
 
-        var typeArgument = property.NamedTypeSymbol.TypeArguments.Single();
+        var typeArgument = parameter.NamedTypeSymbol.TypeArguments.Single();
 
         return PrimitiveTypeChecker.IsTimeSpanType(typeArgument);
     }

@@ -5,28 +5,28 @@ namespace SchemaInfoScanner.Extensions;
 
 public static class ParameterSchemaBaseAttributeAccessors
 {
-    public static bool HasAttribute<T>(this PropertySchemaBase propertySchema)
+    public static bool HasAttribute<T>(this ParameterSchemaBase parameterSchema)
         where T : Attribute
     {
-        return AttributeAccessors.HasAttribute<T>(propertySchema.AttributeList);
+        return AttributeAccessors.HasAttribute<T>(parameterSchema.AttributeList);
     }
 
     public static TValue GetAttributeValue<TAttribute, TValue>(
-        this PropertySchemaBase propertySchema,
+        this ParameterSchemaBase parameterSchema,
         int attributeParameterIndex = 0)
         where TAttribute : Attribute
     {
-        return AttributeAccessors.GetAttributeValue<TAttribute, TValue>(propertySchema.AttributeList, attributeParameterIndex);
+        return AttributeAccessors.GetAttributeValue<TAttribute, TValue>(parameterSchema.AttributeList, attributeParameterIndex);
     }
 
     public static bool TryGetAttributeValue<TAttribute, TValue>(
-        this PropertySchemaBase propertySchema,
+        this ParameterSchemaBase parameterSchema,
         int attributeParameterIndex,
         [NotNullWhen(true)] out TValue? value)
         where TAttribute : Attribute
     {
         var found = AttributeAccessors.TryGetAttributeValue<TAttribute, TValue>(
-            propertySchema.AttributeList,
+            parameterSchema.AttributeList,
             out var result,
             attributeParameterIndex);
         value = found ? result : default;
@@ -34,9 +34,9 @@ public static class ParameterSchemaBaseAttributeAccessors
         return found;
     }
 
-    public static IReadOnlyList<string> GetAttributeValueList<TAttribute>(this PropertySchemaBase propertySchema)
+    public static IReadOnlyList<string> GetAttributeValueList<TAttribute>(this ParameterSchemaBase parameterSchema)
         where TAttribute : Attribute
     {
-        return AttributeAccessors.GetAttributeValueList<TAttribute>(propertySchema.AttributeList);
+        return AttributeAccessors.GetAttributeValueList<TAttribute>(parameterSchema.AttributeList);
     }
 }

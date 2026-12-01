@@ -7,22 +7,22 @@ namespace SchemaInfoScanner.Collectors;
 
 public sealed class ParameterAttributeCollector
 {
-    private readonly Dictionary<PropertyName, IReadOnlyList<AttributeInfo>> attributesDictionary = [];
+    private readonly Dictionary<ParameterName, IReadOnlyList<AttributeInfo>> attributesDictionary = [];
 
     public int Count => attributesDictionary.Count;
 
-    public bool ContainsRecord(PropertyName propertyName)
+    public bool ContainsRecord(ParameterName parameterName)
     {
-        return attributesDictionary.ContainsKey(propertyName);
+        return attributesDictionary.ContainsKey(parameterName);
     }
 
-    public IReadOnlyList<AttributeInfo> this[PropertyName propertyName] => attributesDictionary[propertyName];
+    public IReadOnlyList<AttributeInfo> this[ParameterName parameterName] => attributesDictionary[parameterName];
 
     public void Collect(RecordName recordName, ParameterSyntax parameter, SemanticModel semanticModel)
     {
-        var recordPropertyName = new PropertyName(recordName, parameter);
+        var recordParameterName = new ParameterName(recordName, parameter);
         var attributeList = AttributeInfoReader.Read(parameter.AttributeLists, semanticModel);
 
-        attributesDictionary.Add(recordPropertyName, attributeList);
+        attributesDictionary.Add(recordParameterName, attributeList);
     }
 }

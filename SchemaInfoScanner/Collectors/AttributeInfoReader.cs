@@ -54,12 +54,12 @@ public static class AttributeInfoReader
 
     private static AttributeArgumentInfo ReadArgument(AttributeArgumentSyntax argument, SemanticModel semanticModel)
     {
-        var parameterName = argument.NameColon?.Name.Identifier.ValueText ?? argument.NameEquals?.Name.Identifier.ValueText;
+        var argumentName = argument.NameColon?.Name.Identifier.ValueText ?? argument.NameEquals?.Name.Identifier.ValueText;
         var expression = argument.Expression;
 
         if (expression is TypeOfExpressionSyntax typeOf)
         {
-            return new AttributeArgumentInfo(typeOf.Type.ToString(), null, false, parameterName);
+            return new AttributeArgumentInfo(typeOf.Type.ToString(), null, false, argumentName);
         }
 
         var model = semanticModel.SyntaxTree == expression.SyntaxTree
@@ -74,7 +74,7 @@ public static class AttributeInfoReader
 
         if (!constant.HasValue)
         {
-            return new AttributeArgumentInfo(expression.ToString(), null, false, parameterName);
+            return new AttributeArgumentInfo(expression.ToString(), null, false, argumentName);
         }
 
         var isEnumMember = expression is MemberAccessExpressionSyntax
@@ -83,7 +83,7 @@ public static class AttributeInfoReader
             ? memberAccess.Name.Identifier.ValueText
             : FormatConstant(constant.Value);
 
-        return new AttributeArgumentInfo(text, constant.Value, true, parameterName);
+        return new AttributeArgumentInfo(text, constant.Value, true, argumentName);
     }
 
     private static Optional<object?> FoldLiteral(ExpressionSyntax expression, SemanticModel model)

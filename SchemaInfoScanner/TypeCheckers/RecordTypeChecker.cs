@@ -57,7 +57,7 @@ internal static class RecordTypeChecker
             recordSchema.RecordName.FullName);
         LogTrace(logger, startedMsg, null);
 
-        foreach (var recordParameterSchema in recordSchema.PropertySchemata)
+        foreach (var recordParameterSchema in recordSchema.ParameterSchemata)
         {
             SupportedTypeChecker.Check(recordParameterSchema, recordSchemaCatalog, visited, logger);
         }
@@ -78,10 +78,10 @@ internal static class RecordTypeChecker
         return !RecordMethodNames.Except(methodSymbols).Any();
     }
 
-    // 생성기의 NestedRecordInfo.IsTypeBrandingRecord 와 같은 기준이어야 한다. [Ignore] 파라미터도 생성자 파라미터로 센다.
-    public static bool IsSingleValueRecord(INamedTypeSymbol recordSymbol, IReadOnlyList<PropertySchemaBase> members)
+    // 소스 제너레이터의 NestedRecordInfo.IsTypeBrandingRecord 와 같은 기준이어야 한다. [Ignore] 파라미터도 생성자 파라미터로 센다.
+    public static bool IsSingleValueRecord(INamedTypeSymbol recordSymbol, IReadOnlyList<ParameterSchemaBase> parameters)
     {
-        if (members.Count != 1 || !PrimitiveTypeChecker.IsSupportedPrimitiveType(members[0].NamedTypeSymbol))
+        if (parameters.Count != 1 || !PrimitiveTypeChecker.IsSupportedPrimitiveType(parameters[0].NamedTypeSymbol))
         {
             return false;
         }
@@ -113,12 +113,12 @@ internal static class RecordTypeChecker
 
     public static bool TryFindNestedRecordTypeSymbol(
         INamedTypeSymbol recordSymbol,
-        ITypeSymbol propertySymbol,
+        ITypeSymbol parameterSymbol,
         [NotNullWhen(true)] out INamedTypeSymbol? nestedRecordSymbol)
     {
         nestedRecordSymbol = null;
 
-        if (propertySymbol is not IErrorTypeSymbol errorType)
+        if (parameterSymbol is not IErrorTypeSymbol errorType)
         {
             return false;
         }
