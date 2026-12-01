@@ -102,11 +102,11 @@ internal static class Messages
     internal static string InvalidCellValueWithPattern
         => ResourceManager.GetString("InvalidCellValueWithPattern", Culture)!;
 
-    internal static string ValueTypeMustBeRecordPropertySchema
-        => ResourceManager.GetString("ValueTypeMustBeRecordPropertySchema", Culture)!;
+    internal static string ValueTypeMustBeRecordParameterSchema
+        => ResourceManager.GetString("ValueTypeMustBeRecordParameterSchema", Culture)!;
 
-    internal static string ValueRecordMustHaveOneKeyMember
-        => ResourceManager.GetString("ValueRecordMustHaveOneKeyMember", Culture)!;
+    internal static string ValueRecordMustHaveOneKeyParameter
+        => ResourceManager.GetString("ValueRecordMustHaveOneKeyParameter", Culture)!;
 
     internal static string StartIndexOutOfRange
         => ResourceManager.GetString("StartIndexOutOfRange", Culture)!;
@@ -291,8 +291,8 @@ internal static class Messages
     internal static string NotSupportedPrimitiveType
         => ResourceManager.GetString("NotSupportedPrimitiveType", Culture)!;
 
-    internal static string NotSupportedPropertyType
-        => ResourceManager.GetString("NotSupportedPropertyType", Culture)!;
+    internal static string NotSupportedParameterType
+        => ResourceManager.GetString("NotSupportedParameterType", Culture)!;
 
     internal static string FactoryNotSupportedPrimitiveType
         => ResourceManager.GetString("FactoryNotSupportedPrimitiveType", Culture)!;
@@ -427,8 +427,8 @@ internal static class Messages
         internal static CompositeFormat InvalidDataLength => CompositeFormat.Parse(Messages.InvalidDataLength);
         internal static CompositeFormat InvalidCellValue => CompositeFormat.Parse(Messages.InvalidCellValue);
         internal static CompositeFormat InvalidCellValueWithPattern => CompositeFormat.Parse(Messages.InvalidCellValueWithPattern);
-        internal static CompositeFormat ValueTypeMustBeRecordPropertySchema => CompositeFormat.Parse(Messages.ValueTypeMustBeRecordPropertySchema);
-        internal static CompositeFormat ValueRecordMustHaveOneKeyMember => CompositeFormat.Parse(Messages.ValueRecordMustHaveOneKeyMember);
+        internal static CompositeFormat ValueTypeMustBeRecordParameterSchema => CompositeFormat.Parse(Messages.ValueTypeMustBeRecordParameterSchema);
+        internal static CompositeFormat ValueRecordMustHaveOneKeyParameter => CompositeFormat.Parse(Messages.ValueRecordMustHaveOneKeyParameter);
         internal static CompositeFormat StartIndexOutOfRange => CompositeFormat.Parse(Messages.StartIndexOutOfRange);
         internal static CompositeFormat CannotValidateDuplicatesInNoneMode => CompositeFormat.Parse(Messages.CannotValidateDuplicatesInNoneMode);
         internal static CompositeFormat DuplicateValuesInArgument => CompositeFormat.Parse(Messages.DuplicateValuesInArgument);
@@ -480,7 +480,7 @@ internal static class Messages
         internal static CompositeFormat NotFoundInRecordSchemaDictionary => CompositeFormat.Parse(Messages.NotFoundInRecordSchemaDictionary);
         internal static CompositeFormat NotSupportedCollectionType => CompositeFormat.Parse(Messages.NotSupportedCollectionType);
         internal static CompositeFormat NotSupportedPrimitiveType => CompositeFormat.Parse(Messages.NotSupportedPrimitiveType);
-        internal static CompositeFormat NotSupportedPropertyType => CompositeFormat.Parse(Messages.NotSupportedPropertyType);
+        internal static CompositeFormat NotSupportedParameterType => CompositeFormat.Parse(Messages.NotSupportedParameterType);
         internal static CompositeFormat FactoryNotSupportedPrimitiveType => CompositeFormat.Parse(Messages.FactoryNotSupportedPrimitiveType);
         internal static CompositeFormat NotSupportedListType => CompositeFormat.Parse(Messages.NotSupportedListType);
         internal static CompositeFormat NotSupportedHashSetType => CompositeFormat.Parse(Messages.NotSupportedHashSetType);

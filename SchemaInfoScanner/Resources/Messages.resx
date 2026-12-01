@@ -7,25 +7,25 @@
     <value>2.0</value>
   </resheader>
   <data name="AlreadyVisited" xml:space="preserve">
-    <value>{0} already visited.</value>
+    <value>Record '{0}' already visited.</value>
   </data>
   <data name="CircularReference" xml:space="preserve">
-    <value>Circular reference detected: {0} directly or indirectly contains itself.</value>
+    <value>Circular reference detected: record '{0}' directly or indirectly contains itself.</value>
   </data>
   <data name="Ignored" xml:space="preserve">
-    <value>{0} ignored.</value>
+    <value>Record '{0}' ignored.</value>
   </data>
   <data name="RecordStarted" xml:space="preserve">
-    <value>{0} started.</value>
+    <value>Record '{0}' started.</value>
   </data>
   <data name="RecordFinished" xml:space="preserve">
-    <value>{0} finished.</value>
+    <value>Record '{0}' finished.</value>
   </data>
   <data name="CodeNotCompilable" xml:space="preserve">
     <value>Code is not compilable: {0}</value>
   </data>
   <data name="NoStaticDataRecordFound" xml:space="preserve">
-    <value>No static data record is found.</value>
+    <value>No record with [StaticDataRecord] found.</value>
   </data>
   <data name="RecordSchemaNotFound" xml:space="preserve">
     <value>Record schema not found: {0}</value>
@@ -34,61 +34,61 @@
     <value>There are {0} exceptions while collecting record schema set.</value>
   </data>
   <data name="RecordNotNamedTypeSymbol" xml:space="preserve">
-    <value>{0} is not a named type symbol</value>
+    <value>Record '{0}' is not a named type symbol.</value>
   </data>
   <data name="ParseResultCountMismatch" xml:space="preserve">
-    <value>Count mismatch</value>
+    <value>Count mismatch.</value>
   </data>
   <data name="ParseResultParameterNotFound" xml:space="preserve">
-    <value>{0} not found</value>
+    <value>Parameter '{0}' not found.</value>
   </data>
   <data name="AttributeHasNoProperty" xml:space="preserve">
-    <value>{0} has no property.</value>
+    <value>'{0}' has no property.</value>
   </data>
   <data name="UnsupportedExpressionType" xml:space="preserve">
-    <value>Unsupported expression type.</value>
+    <value>The expression type is not supported.</value>
   </data>
   <data name="ExpectedRecordCollectionType" xml:space="preserve">
-    <value>Expected {0} to be record collection type.</value>
+    <value>The type of parameter '{0}' must be a record collection type.</value>
   </data>
   <data name="NotSupportedType" xml:space="preserve">
-    <value>{0} is not supported type.</value>
+    <value>'{0}': the type is not supported.</value>
   </data>
   <data name="RecordSchemaTypeArgNotFound" xml:space="preserve">
-    <value>{0} is not found in the RecordSchemaDictionary</value>
+    <value>Type '{0}' not found in the RecordSchemaDictionary.</value>
   </data>
   <data name="NullStringAttributeNotFound" xml:space="preserve">
-    <value>Property {0} does not have a NullStringAttribute.</value>
+    <value>Parameter '{0}' does not have [NullString].</value>
   </data>
   <data name="RangeAttributeMustHaveTwoValues" xml:space="preserve">
-    <value>RangeAttribute must have two values.</value>
+    <value>[Range] must have two values.</value>
   </data>
   <data name="EnumMemberNotFound" xml:space="preserve">
-    <value>Enum member '{0}' not found on {1}.</value>
+    <value>Member '{0}' not found in enum '{1}'.</value>
   </data>
   <data name="EnumMemberValueNotConstant" xml:space="preserve">
-    <value>Enum member '{0}' of {1} has a value that cannot be read as an integer constant. [{2}] compares enum values, so it needs member values that are integer constants.</value>
+    <value>The value of member '{0}' of enum '{1}' cannot be read as an integer constant. [{2}] compares enum values, so member values must be integer constants.</value>
   </data>
   <data name="ValueOutOfRange" xml:space="preserve">
-    <value>Value({0}) must be between {1} and {2}.</value>
+    <value>Value '{0}' must be between '{1}' and '{2}'.</value>
   </data>
   <data name="DuplicateKeyInContext" xml:space="preserve">
-    <value>Parameter {0} has duplicate key: {1} in context {2}.</value>
+    <value>Parameter '{0}' has duplicate key '{1}'. Context: {2}</value>
   </data>
   <data name="InvalidDataLength" xml:space="preserve">
-    <value>Invalid data length: {0}</value>
+    <value>Data length does not match: {0}</value>
   </data>
   <data name="InvalidCellValue" xml:space="preserve">
-    <value>Invalid value '{0}' in cell {1}.</value>
+    <value>Value '{0}' in cell {1} cannot be read.</value>
   </data>
   <data name="InvalidCellValueWithPattern" xml:space="preserve">
-    <value>Invalid value '{0}' in cell {1}. Expected to match pattern '{2}'.</value>
+    <value>Value '{0}' in cell {1} must match pattern '{2}'.</value>
   </data>
-  <data name="ValueTypeMustBeRecordPropertySchema" xml:space="preserve">
-    <value>Value type of RecordKeyRecordValueMapSchema must be a RecordPropertySchema: {0}</value>
+  <data name="ValueTypeMustBeRecordParameterSchema" xml:space="preserve">
+    <value>Value type of RecordKeyRecordValueMapSchema must be a RecordParameterSchema: {0}</value>
   </data>
-  <data name="ValueRecordMustHaveOneKeyMember" xml:space="preserve">
-    <value>Value record must have exactly one [Key] member: {0}</value>
+  <data name="ValueRecordMustHaveOneKeyParameter" xml:space="preserve">
+    <value>The value record must have exactly one parameter with [Key]: {0}</value>
   </data>
   <data name="StartIndexOutOfRange" xml:space="preserve">
     <value>StartIndex {0} is out of range for the provided arguments.</value>
@@ -106,7 +106,7 @@
     <value>BeginKeyScope can only be called in KeyOnly collect mode: {0}</value>
   </data>
   <data name="NestedKeyScopesNotAllowed" xml:space="preserve">
-    <value>Nested key scopes are not allowed: {0}</value>
+    <value>Key scopes cannot be nested: {0}</value>
   </data>
   <data name="EndKeyScopeOnlyInKeyOnlyMode" xml:space="preserve">
     <value>EndKeyScope can only be called in KeyOnly collect mode: {0}</value>
@@ -118,271 +118,271 @@
     <value>No components collected in key scope: {0}</value>
   </data>
   <data name="ExpectedArrayType" xml:space="preserve">
-    <value>Expected {0} to be supported array type, but actually not supported.</value>
+    <value>The type of parameter '{0}' must be a supported array type.</value>
   </data>
   <data name="NullableRecordArrayNotSupported" xml:space="preserve">
-    <value>{0} is not supported array type. Nullable record item for array is not supported.</value>
+    <value>The array type of parameter '{0}' is not supported. A nullable record cannot be used as an array element.</value>
   </data>
   <data name="SingleColumnArrayOnlyPrimitive" xml:space="preserve">
-    <value>{0} is not supported array type. SingleColumnCollectionAttribute can only be used in primitive type array.</value>
+    <value>The array type of parameter '{0}' is not supported. [SingleColumnCollection] can be used only on an array of a primitive type.</value>
   </data>
   <data name="ExpectedHashSetType" xml:space="preserve">
-    <value>Expected {0} to be supported hashset type, but actually not supported.</value>
+    <value>The type of parameter '{0}' must be a supported set type.</value>
   </data>
   <data name="NullableRecordHashSetNotSupported" xml:space="preserve">
-    <value>{0} is not supported hashset type. Nullable record item for hashset is not supported.</value>
+    <value>The set type of parameter '{0}' is not supported. A nullable record cannot be used as a set element.</value>
   </data>
   <data name="SingleColumnHashSetOnlyPrimitive" xml:space="preserve">
-    <value>{0} is not supported hashset type. SingleColumnCollectionAttribute can only be used in primitive type hashset.</value>
+    <value>The set type of parameter '{0}' is not supported. [SingleColumnCollection] can be used only on a set of a primitive type.</value>
   </data>
   <data name="ExpectedDictionaryType" xml:space="preserve">
-    <value>Expected {0} to be supported dictionary type, but actually not supported.</value>
+    <value>The type of parameter '{0}' must be a supported dictionary type.</value>
   </data>
   <data name="DictionaryKeyMustBeNonNullable" xml:space="preserve">
-    <value>Key type of dictionary '{0}' must be non-nullable.</value>
+    <value>The key type of dictionary '{0}' cannot be nullable.</value>
   </data>
   <data name="DictionaryValueMustBeNonNullable" xml:space="preserve">
-    <value>Value type of dictionary '{0}' must be non-nullable.</value>
+    <value>The value type of dictionary '{0}' cannot be nullable.</value>
   </data>
   <data name="KeyAttributeRequiredInDictionaryValue" xml:space="preserve">
-    <value>{0} is used as a value in dictionary {1}, KeyAttribute must be used in one of the parameters.</value>
+    <value>Record '{0}' is used as a value of dictionary '{1}', so one of its parameters must have [Key].</value>
   </data>
   <data name="DictionaryKeyValueMustBeSameType" xml:space="preserve">
-    <value>Key and value type of dictionary must be same type.</value>
+    <value>The key and value types of a dictionary must be the same type.</value>
   </data>
   <data name="FileOrDirectoryNotExist" xml:space="preserve">
-    <value>The file or directory does not exist: {0}</value>
+    <value>File or folder not found: {0}</value>
   </data>
   <data name="NullableCollectionNotSupported" xml:space="preserve">
-    <value>{0}({1}): nullable collection type is not supported.</value>
+    <value>Parameter '{0}' (schema '{1}'): a nullable collection type is not supported.</value>
   </data>
   <data name="NullableRecordNotSupported" xml:space="preserve">
-    <value>{0} is not supported. Nullable record type is not supported.</value>
+    <value>The type of parameter '{0}' is not supported. A nullable record type is not supported.</value>
   </data>
   <data name="KeyAttributeMustBeNonNullable" xml:space="preserve">
-    <value>{0}({1}): parameter with KeyAttribute must be non-nullable.</value>
+    <value>Parameter '{0}' (schema '{1}'): a parameter with [Key] cannot be nullable.</value>
   </data>
   <data name="StaticDataRecordMustHaveAtMostOneKey" xml:space="preserve">
-    <value>{0}: StaticDataRecord must have at most one [Key] member. Composite key is not supported; use a record key instead.</value>
+    <value>Record '{0}': a StaticDataRecord can have at most one parameter with [Key]. Composite key is not supported; use a record key instead.</value>
   </data>
   <data name="DateTimeFormatAttributeNotApplicable" xml:space="preserve">
-    <value>{0}({1}): not a DateTime / DateTimeOffset / DateOnly / TimeOnly type, so DateTimeFormatAttribute cannot be used.</value>
+    <value>Parameter '{0}' (schema '{1}'): not a DateTime / DateTimeOffset / DateOnly / TimeOnly type, so [DateTimeFormat] cannot be used on it.</value>
   </data>
   <data name="DateTimeFormatAttributeRequired" xml:space="preserve">
-    <value>{0}({1}): DateTime / DateTimeOffset / DateOnly / TimeOnly types must use DateTimeFormatAttribute.</value>
+    <value>Parameter '{0}' (schema '{1}'): DateTime / DateTimeOffset / DateOnly / TimeOnly types must have [DateTimeFormat].</value>
   </data>
   <data name="SingleValueRecordInnerMustBeNonNullable" xml:space="preserve">
-    <value>{0} is not supported. A single-value record must wrap a non-nullable value, but {1} is nullable. Make {1} non-nullable, and where a value can be missing declare the record type itself as nullable with [NullString].</value>
+    <value>The type of parameter '{0}' is not supported. The value wrapped by a strongly typed wrapper cannot be nullable, but parameter '{1}' is nullable. Remove the ? from '{1}', and where a value can be missing declare the record type itself as nullable with [NullString].</value>
   </data>
   <data name="NullStringAttributeRequiredForNullable" xml:space="preserve">
-    <value>{0}({1}): nullable type must use NullStringAttribute.</value>
+    <value>Parameter '{0}' (schema '{1}'): a nullable type must have [NullString].</value>
   </data>
   <data name="NullStringAttributeRequiredForNullableArray" xml:space="preserve">
-    <value>{0}({1}): nullable primitive array type must use NullStringAttribute.</value>
+    <value>Parameter '{0}' (schema '{1}'): an array of a nullable primitive type must have [NullString].</value>
   </data>
   <data name="NullStringAttributeRequiredForNullableSet" xml:space="preserve">
-    <value>{0}({1}): nullable primitive set type must use NullStringAttribute.</value>
+    <value>Parameter '{0}' (schema '{1}'): a set of a nullable primitive type must have [NullString].</value>
   </data>
   <data name="NullStringAttributeRequiredForNullableMap" xml:space="preserve">
-    <value>{0}({1}): nullable primitive map type must use NullStringAttribute.</value>
+    <value>Parameter '{0}' (schema '{1}'): a dictionary of a nullable primitive type must have [NullString].</value>
   </data>
   <data name="NullStringAttributeNotAllowed" xml:space="preserve">
-    <value>{0}({1}): not a nullable or nullable-containing collection, so NullStringAttribute cannot be used.</value>
+    <value>Parameter '{0}' (schema '{1}'): not a nullable or nullable-containing collection, so [NullString] cannot be used on it.</value>
   </data>
   <data name="ColumnNameContainsForbiddenCharacter" xml:space="preserve">
-    <value>{0}: ColumnName "{1}" contains a forbidden character. The characters , " . [ ] and line breaks are not allowed in a column name.</value>
+    <value>Parameter '{0}': name '{1}' in [ColumnName] contains a character that cannot be used. The characters , " . [ ] and line breaks cannot be used in a column name.</value>
   </data>
   <data name="RegularExpressionAttributeOnlyForString" xml:space="preserve">
-    <value>{0}({1}): not a string, so RegularExpressionAttribute cannot be used.</value>
+    <value>Parameter '{0}' (schema '{1}'): not a string type, so [RegularExpression] cannot be used on it.</value>
   </data>
   <data name="RangeAttributeNotApplicable" xml:space="preserve">
-    <value>{0}({1}): not a numeric / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum type, so RangeAttribute cannot be used.</value>
+    <value>Parameter '{0}' (schema '{1}'): not a numeric / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum type, so [Range] cannot be used on it.</value>
   </data>
   <data name="CountRangeAttributeOnlyForSingleColumnCollection" xml:space="preserve">
-    <value>CountRangeAttribute can only be used with SingleColumnCollectionAttribute.</value>
+    <value>[CountRange] can be used only together with [SingleColumnCollection].</value>
   </data>
   <data name="CountRangeAndLengthMutuallyExclusive" xml:space="preserve">
-    <value>CountRangeAttribute and LengthAttribute cannot be used together.</value>
+    <value>[CountRange] and [Length] cannot be used together.</value>
   </data>
   <data name="LengthAndSingleColumnCollectionMutuallyExclusive" xml:space="preserve">
-    <value>LengthAttribute and SingleColumnCollectionAttribute cannot be used together. Use CountRangeAttribute to constrain the item count of a single-column collection.</value>
+    <value>[Length] and [SingleColumnCollection] cannot be used together. Use [CountRange] to constrain the element count of a single-column collection.</value>
   </data>
   <data name="CountRangeMinMustBeNonNegative" xml:space="preserve">
-    <value>CountRangeAttribute MinCount must be 0 or greater.</value>
+    <value>MinCount of [CountRange] must be 0 or greater.</value>
   </data>
   <data name="CountRangeMinMustNotExceedMax" xml:space="preserve">
-    <value>CountRangeAttribute MinCount must not exceed MaxCount.</value>
+    <value>MinCount of [CountRange] cannot exceed MaxCount.</value>
   </data>
   <data name="LengthAttributeNotApplicable" xml:space="preserve">
-    <value>{0}({1}): LengthAttribute can only be applied to a multi-column collection.</value>
+    <value>Parameter '{0}' (schema '{1}'): [Length] can be used only on a multi-column collection.</value>
   </data>
   <data name="LengthMustBePositive" xml:space="preserve">
-    <value>LengthAttribute value must be at least 1.</value>
+    <value>The value of [Length] must be at least 1.</value>
   </data>
   <data name="KeyAttributeNotForCollection" xml:space="preserve">
-    <value>{0}({1}): KeyAttribute cannot be applied to a collection.</value>
+    <value>Parameter '{0}' (schema '{1}'): [Key] cannot be used on a collection.</value>
   </data>
   <data name="CountOutOfRange" xml:space="preserve">
-    <value>Cell {0} contains {1} item(s), but {2} expects between {3} and {4}.</value>
+    <value>Cell {0} contains {1} element(s), but parameter '{2}' expects between {3} and {4}.</value>
   </data>
   <data name="SingleColumnCollectionNotForUnsupportedCollection" xml:space="preserve">
-    <value>{0}({1}): not a supported collection, so SingleColumnCollectionAttribute cannot be used.</value>
+    <value>Parameter '{0}' (schema '{1}'): not a supported collection, so [SingleColumnCollection] cannot be used on it.</value>
   </data>
   <data name="SingleColumnCollectionNotForMap" xml:space="preserve">
-    <value>{0}({1}): SingleColumnCollectionAttribute cannot be used with Map collection.</value>
+    <value>Parameter '{0}' (schema '{1}'): [SingleColumnCollection] cannot be used on a dictionary.</value>
   </data>
   <data name="FkSwitchFkConflict" xml:space="preserve">
-    <value>{0}: ForeignKeyAttribute and SwitchForeignKeyAttribute cannot be used together on the same parameter.</value>
+    <value>Parameter '{0}': [ForeignKey] and [SwitchForeignKey] cannot be used together on the same parameter.</value>
   </data>
   <data name="SwitchForeignKeyDuplicateCondition" xml:space="preserve">
-    <value>{0}: SwitchForeignKeyAttribute has duplicate condition (Column={1}, Value={2}). Each condition value must map to a single target.</value>
+    <value>Parameter '{0}': [SwitchForeignKey] has a duplicate condition (Column='{1}', Value='{2}'). Each condition value must map to a single target.</value>
   </data>
   <data name="TimeSpanFormatAttributeNotApplicable" xml:space="preserve">
-    <value>{0}({1}): TimeSpan is not applicable, so TimeSpanFormatAttribute cannot be used.</value>
+    <value>Parameter '{0}' (schema '{1}'): not a TimeSpan type, so [TimeSpanFormat] cannot be used on it.</value>
   </data>
   <data name="TimeSpanFormatAttributeRequired" xml:space="preserve">
-    <value>{0}({1}): TimeSpan type must use TimeSpanFormatAttribute.</value>
+    <value>Parameter '{0}' (schema '{1}'): a TimeSpan type must have [TimeSpanFormat].</value>
   </data>
   <data name="FileSchemaNotFound" xml:space="preserve">
-    <value>{0} is not supported type.</value>
+    <value>'{0}': the type is not supported.</value>
   </data>
   <data name="InvalidCellValueForEnum" xml:space="preserve">
-    <value>Invalid value '{0}' in cell {1}. Expected a member of {2}.</value>
+    <value>Value '{0}' in cell {1} must be a member of enum '{2}'.</value>
   </data>
   <data name="InvalidCellValueForKeyEnum" xml:space="preserve">
-    <value>Invalid value '{0}' in cell {1}. Expected a member of {2} or an integer of its underlying type.</value>
+    <value>Value '{0}' in cell {1} must be a member of enum '{2}' or an integer of its underlying type.</value>
   </data>
   <data name="SingleColumnCellEmptyValue" xml:space="preserve">
-    <value>Cell {0} contains an empty value for {1}.</value>
+    <value>Cell {0} contains an empty element for parameter '{1}'.</value>
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
-    <value>Indexed headers for '{0}' must run contiguously from [0]: only {1} contiguous group(s) found, but '{2}' exists.</value>
+    <value>Indexed headers for '{0}' must run contiguously from [0]: only {1} contiguous group(s) found, but column '{2}' exists.</value>
   </data>
   <data name="CompileErrorsOccurred" xml:space="preserve">
     <value>{0} compile errors occurred.</value>
   </data>
   <data name="NotSupportedRecordType" xml:space="preserve">
-    <value>{0} is not supported record type.</value>
+    <value>'{0}': the record type is not supported.</value>
   </data>
   <data name="NotSupportedRecordTypeWithMessage" xml:space="preserve">
-    <value>{0} is not supported record type. {1}</value>
+    <value>'{0}': the record type is not supported. {1}</value>
   </data>
   <data name="NotFoundInRecordSchemaDictionary" xml:space="preserve">
-    <value>{0} is not found in the record schema dictionary.</value>
+    <value>Type '{0}' not found in the record schema dictionary.</value>
   </data>
   <data name="NotSupportedCollectionType" xml:space="preserve">
-    <value>{0} is not supported collection type.</value>
+    <value>The collection type of parameter '{0}' is not supported.</value>
   </data>
   <data name="NotSupportedPrimitiveType" xml:space="preserve">
-    <value>{0} is not supported primitive type.</value>
+    <value>'{0}': the primitive type is not supported.</value>
   </data>
   <data name="RuntimeAssembliesNotFound" xml:space="preserve">
     <value>Runtime assemblies were not found (TRUSTED_PLATFORM_ASSEMBLIES is empty), so record sources cannot be compiled.</value>
   </data>
   <data name="TypeNotDeclaredInRecordSources" xml:space="preserve">
-    <value>The type '{1}' of {0} is not found in the record source folder or in the runtime libraries. Types from other assemblies cannot be used; declare the type in a file under the record source folder. For a runtime library type such as System.DayOfWeek, write its full name or add a using directive in the file; the project's implicit usings are not applied.</value>
+    <value>Type '{1}' of parameter '{0}' not found in the record source folder or in the runtime libraries. Types from other assemblies cannot be used; declare the type in a file under the record source folder. For a runtime library type such as System.DayOfWeek, write its full name or add a using directive in the file; the project's implicit usings are not applied.</value>
   </data>
-  <data name="NotSupportedPropertyType" xml:space="preserve">
-    <value>{0}({1}) is not a supported property type.</value>
+  <data name="NotSupportedParameterType" xml:space="preserve">
+    <value>Type '{1}' of parameter '{0}' is not supported.</value>
   </data>
   <data name="FactoryNotSupportedPrimitiveType" xml:space="preserve">
-    <value>{0}({1}) is not a supported primitive type.</value>
+    <value>Type '{1}' of parameter '{0}' is not a supported primitive type.</value>
   </data>
   <data name="NotSupportedListType" xml:space="preserve">
-    <value>{0}({1}) is not a supported list type.</value>
+    <value>Type '{1}' of parameter '{0}' is not a supported array type.</value>
   </data>
   <data name="NotSupportedHashSetType" xml:space="preserve">
-    <value>{0}({1}) is not a supported hash set type.</value>
+    <value>Type '{1}' of parameter '{0}' is not a supported set type.</value>
   </data>
   <data name="FactoryNotSupportedArrayType" xml:space="preserve">
-    <value>{0}({1}) is not a supported array type.</value>
+    <value>Type '{1}' of parameter '{0}' is not a supported array type.</value>
   </data>
   <data name="NotRecordArrayType" xml:space="preserve">
-    <value>{0}({1}) is not a record array: its element type is primitive.</value>
+    <value>Type '{1}' of parameter '{0}' is not a record array: its element type is a primitive type.</value>
   </data>
   <data name="NotSupportedNestedCollectionType" xml:space="preserve">
-    <value>{0}({1}) is not a supported nested collection type.</value>
+    <value>Type '{1}' of parameter '{0}' is not a supported nested collection type.</value>
   </data>
   <data name="FactoryDictionaryKeyMustBeRecordType" xml:space="preserve">
-    <value>{0}({1}) Key type of dictionary must be a supported record type.</value>
+    <value>Type '{1}' of parameter '{0}': the key type of a dictionary must be a supported record type.</value>
   </data>
   <data name="FactoryDictionaryValueMustBeRecordType" xml:space="preserve">
-    <value>{0}({1}) Value type of dictionary must be a supported record type.</value>
+    <value>Type '{1}' of parameter '{0}': the value type of a dictionary must be a supported record type.</value>
   </data>
   <data name="FactoryDictionaryKeyMustBePrimitiveType" xml:space="preserve">
-    <value>{0}({1}) Key type of dictionary must be a supported primitive type.</value>
+    <value>Type '{1}' of parameter '{0}': the key type of a dictionary must be a supported primitive type.</value>
   </data>
   <data name="FactoryNotSupportedRecordType" xml:space="preserve">
-    <value>{0}({1}) is not a supported record type.</value>
+    <value>Type '{1}' of parameter '{0}' is not a supported record type.</value>
   </data>
   <data name="NotRecordHashSetType" xml:space="preserve">
-    <value>{0}({1}) is not a record hash set: its element type is primitive.</value>
+    <value>Type '{1}' of parameter '{0}' is not a record set: its element type is a primitive type.</value>
   </data>
   <data name="InvalidFullName" xml:space="preserve">
-    <value>fullName should not be null, empty, or end with '.'</value>
+    <value>fullName cannot be null, empty, or end with '.'.</value>
   </data>
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
-    <value>[{0}] on '{1}' must not have a null argument.</value>
+    <value>[{0}] on parameter '{1}' cannot have a null argument.</value>
   </data>
   <data name="ColumnNotGreaterThan" xml:space="preserve">
-    <value>'{0}' ({1}, cell {2}) must be greater than '{3}' ({4}, cell {5}).</value>
+    <value>Value '{1}' in column '{0}' (cell {2}) must be greater than value '{4}' in column '{3}' (cell {5}).</value>
   </data>
   <data name="ColumnNotGreaterThanOrEqual" xml:space="preserve">
-    <value>'{0}' ({1}, cell {2}) must be greater than or equal to '{3}' ({4}, cell {5}).</value>
+    <value>Value '{1}' in column '{0}' (cell {2}) must be greater than or equal to value '{4}' in column '{3}' (cell {5}).</value>
   </data>
   <data name="ColumnNotLessThan" xml:space="preserve">
-    <value>'{0}' ({1}, cell {2}) must be less than '{3}' ({4}, cell {5}).</value>
+    <value>Value '{1}' in column '{0}' (cell {2}) must be less than value '{4}' in column '{3}' (cell {5}).</value>
   </data>
   <data name="ColumnNotLessThanOrEqual" xml:space="preserve">
-    <value>'{0}' ({1}, cell {2}) must be less than or equal to '{3}' ({4}, cell {5}).</value>
+    <value>Value '{1}' in column '{0}' (cell {2}) must be less than or equal to value '{4}' in column '{3}' (cell {5}).</value>
   </data>
   <data name="ComparisonNotApplicable" xml:space="preserve">
-    <value>[{0}] on '{1}' is not supported. It can be used on numeric, char, date, time and enum columns only.</value>
+    <value>[{0}] cannot be used on parameter '{1}'. It can be used only on numeric, char, date, time and enum parameters.</value>
   </data>
   <data name="ComparisonColumnNotFound" xml:space="preserve">
-    <value>[{0}] on '{1}' refers to '{2}', which is not a column of the same record.</value>
+    <value>[{0}] on parameter '{1}' refers to column '{2}', which is not found in the same record.</value>
   </data>
   <data name="ComparisonColumnTypeMismatch" xml:space="preserve">
-    <value>[{0}] on '{1}' compares with '{2}', but their types differ.</value>
+    <value>[{0}] on parameter '{1}' compares with column '{2}', but their types differ.</value>
   </data>
   <data name="ComparisonColumnNotComparable" xml:space="preserve">
-    <value>[{0}] on '{1}' refers to '{2}', which is a collection or an [Ignore] column.</value>
+    <value>[{0}] on parameter '{1}' refers to column '{2}', which is a collection or a column with [Ignore].</value>
   </data>
   <data name="ComparisonColumnIsSelf" xml:space="preserve">
-    <value>[{0}] on '{1}' refers to itself.</value>
+    <value>[{0}] on parameter '{1}' refers to itself.</value>
   </data>
   <data name="ComparisonCellNotFound" xml:space="preserve">
     <value>No cell was read for column '{0}', so [{1}] cannot be checked.</value>
   </data>
   <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
-    <value>[{0}] on '{1}' is the same comparison as [{2}] on '{3}'. Declaring it on one column is enough.</value>
+    <value>[{0}] on parameter '{1}' is the same comparison as [{2}] on parameter '{3}'. Use it on only one of them.</value>
   </data>
   <data name="IntervalStartAfterEnd" xml:space="preserve">
-    <value>'{0}' ({1}, cell {2}) is after '{3}' ({4}, cell {5}).</value>
+    <value>Value '{1}' in column '{0}' (cell {2}) is after value '{4}' in column '{3}' (cell {5}).</value>
   </data>
   <data name="IntervalOverlap" xml:space="preserve">
-    <value>Intervals overlap: '{0}' ({1}, cell {2}) and '{3}' ({4}, cell {5}).</value>
+    <value>Intervals overlap: value '{1}' in column '{0}' (cell {2}), value '{4}' in column '{3}' (cell {5})</value>
   </data>
   <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
-    <value>Intervals overlap: '{0}' is empty in cell {1}, so no interval can start after it, but '{2}' is {3} in cell {4}.</value>
+    <value>Intervals overlap: column '{0}' is empty in cell {1}, so no interval can start after it, but column '{2}' is '{3}' in cell {4}.</value>
   </data>
   <data name="IntervalGap" xml:space="preserve">
-    <value>Intervals have a gap: '{0}' ({1}, cell {2}) and '{3}' ({4}, cell {5}).</value>
+    <value>Intervals have a gap: value '{1}' in column '{0}' (cell {2}), value '{4}' in column '{3}' (cell {5})</value>
   </data>
   <data name="IntervalColumnNotFound" xml:space="preserve">
-    <value>[Interval] on '{0}' refers to '{1}', which is not a column of the record.</value>
+    <value>[Interval] on record '{0}' refers to column '{1}', which is not found in the record.</value>
   </data>
   <data name="IntervalColumnsMustDiffer" xml:space="preserve">
-    <value>[Interval] on '{0}' uses '{1}' as both the start and the end column.</value>
+    <value>[Interval] on record '{0}' uses column '{1}' as both the start and the end column.</value>
   </data>
   <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
-    <value>[Interval] on '{0}': '{1}' and '{2}' must be numeric, char, date, time or enum columns of the same type, and '{1}' must not be nullable.</value>
+    <value>[Interval] on record '{0}': columns '{1}' and '{2}' must be numeric, char, date, time or enum columns of the same type, and column '{1}' cannot be nullable.</value>
   </data>
   <data name="IntervalGroupByNotSupported" xml:space="preserve">
-    <value>[Interval] on '{0}': GroupBy column '{1}' must be a non-nullable single-value column.</value>
+    <value>[Interval] on record '{0}': GroupBy column '{1}' must be a single-value column and cannot be nullable.</value>
   </data>
   <data name="IntervalInclusiveGapRequiresInteger" xml:space="preserve">
-    <value>[Interval] on '{0}': EndInclusive = true with AllowGap = false is supported on integer columns only.</value>
+    <value>[Interval] on record '{0}': EndInclusive = true and AllowGap = false can be used together on integer columns only.</value>
   </data>
   <data name="IntervalCellNotFound" xml:space="preserve">
     <value>No cell was read for column '{0}', so [Interval] cannot be checked.</value>
