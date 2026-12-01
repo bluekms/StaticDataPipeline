@@ -29,7 +29,7 @@ public sealed partial record ItemRecord(
 | **1** | Id    | Name    | Subjects[0].Subject   | Subjects[0].Score   | Subjects[1].Subject   | Subjects[1].Score   | Subjects[2].Subject   | Subjects[2].Score   |
 | **2** | 1     | Alice   | Math                  | 90                  | English               | 85                  | Science               | 88                  |
 
-이 시트에 대응하는 Record 는 다음과 같습니다.
+이 시트에 대응하는 레코드는 다음과 같습니다.
 
 ```csharp
 [StaticDataRecord("StudentReport", "Grades")]
@@ -41,13 +41,13 @@ public sealed partial record StudentRecord(
 public sealed record SubjectScore(string Subject, int Score);
 ```
 
-`SubjectScore` 의 필드를 바꾸거나 반복 횟수를 조정하면 헤더 줄을 처음부터 다시 맞춰야 합니다. 시트가 여러 개 있다면 그 작업이 곱절로 늘어납니다. **`StaticDataHeaderGenerator`** 는 Record `.cs` 파일을 입력으로 받아 위와 같은 헤더 한 줄을 자동으로 출력해 주는 CLI 도구입니다.
+`SubjectScore` 의 파라미터를 바꾸거나 반복 횟수를 조정하면 헤더 줄을 처음부터 다시 맞춰야 합니다. 시트가 여러 개 있다면 그 작업이 곱절로 늘어납니다. **`StaticDataHeaderGenerator`** 는 레코드 `.cs` 파일을 입력으로 받아 위와 같은 헤더 한 줄을 자동으로 출력해 주는 CLI 도구입니다.
 
 </br></br></br>
 
 ## 실행해 보기
 
-앞에서 정의한 `StudentRecord` 를 그대로 사용합니다. Record `.cs` 가 `./Records` 폴더에 있다면 다음 한 줄로 표준 헤더가 담긴 Markdown 파일을 받아낼 수 있습니다.
+앞에서 정의한 `StudentRecord` 를 그대로 사용합니다. 레코드 `.cs` 가 `./Records` 폴더에 있다면 다음 한 줄로 표준 헤더가 담긴 Markdown 파일을 받아낼 수 있습니다.
 
 ```bash
 StaticDataHeaderGenerator.exe header ^
@@ -83,7 +83,7 @@ Id	Name	Subjects[0].Subject	Subjects[0].Score	Subjects[1].Subject	Subjects[1].Sc
 
 Excel 에 실제로 붙여넣을 줄은 **`### Headers (TSV)` 코드 블록 안의 한 줄** 입니다. 옵션, 출력 형식 전체는 [4.1](../04-cli-tools/01-header-generator.md) 에 정리되어 있습니다.
 
-폴더 안의 모든 `[StaticDataRecord]` Record 를 한꺼번에 뽑는 `all-header` 명령도 있습니다. 한 Markdown 파일 안에 시트별 섹션이 차례로 정리됩니다. 전체 명령 형태와 옵션은 [4.1 StaticDataHeaderGenerator](../04-cli-tools/01-header-generator.md) 에 정리되어 있습니다.
+폴더 안의 모든 `[StaticDataRecord]` 를 붙인 레코드를 한꺼번에 뽑는 `all-header` 명령도 있습니다. 한 Markdown 파일 안에 시트별 섹션이 차례로 정리됩니다. 전체 명령 형태와 옵션은 [4.1 StaticDataHeaderGenerator](../04-cli-tools/01-header-generator.md) 에 정리되어 있습니다.
 
 </br></br></br>
 
@@ -98,7 +98,7 @@ Excel 에 실제로 붙여넣을 줄은 **`### Headers (TSV)` 코드 블록 안�
 | **3** | 2     | Bob     | Math        | 70          | English     | 95          | Science     | 75          |
 
 1. `Student.md` 를 VS Code, 메모장, 브라우저 렌더링 등 편한 방식으로 엽니다.
-2. 해당 Record 섹션의 **`### Headers (TSV)` 아래 코드 블록 안의 한 줄** 만 정확히 선택해서 복사합니다 (` ``` ` 표시 줄은 포함하지 않습니다). 보통 그 줄에서 `Home → Shift+End → Ctrl+C` 가 안전합니다.
+2. 해당 레코드 섹션의 **`### Headers (TSV)` 아래 코드 블록 안의 한 줄** 만 정확히 선택해서 복사합니다 (` ``` ` 표시 줄은 포함하지 않습니다). 보통 그 줄에서 `Home → Shift+End → Ctrl+C` 가 안전합니다.
 3. Excel 의 `StudentReport.xlsx` 파일을 열고 `Grades` 시트로 갑니다.
 4. 헤더가 시작될 셀 (예: `A1`) 을 한 번 클릭합니다. 이 한 셀만 선택한 상태여야 합니다.
 5. `Ctrl + V` 로 붙여넣습니다.
@@ -117,7 +117,7 @@ Excel 에 실제로 붙여넣을 줄은 **`### Headers (TSV)` 코드 블록 안�
 
 ## 권장 작업 흐름
 
-표준 헤더가 확정되기 전에도 데이터 입력을 멈출 필요는 없습니다. **임시 헤더** 를 한 행 위에 두면 Record 정의와 데이터 입력을 병렬로 진행할 수 있습니다.
+표준 헤더가 확정되기 전에도 데이터 입력을 멈출 필요는 없습니다. **임시 헤더** 를 한 행 위에 두면 레코드 정의와 데이터 입력을 병렬로 진행할 수 있습니다.
 
 추출기 옵션을 `--start-cell B3` 으로 합의했다고 합시다. 이때 시트 구성은 다음과 같이 잡습니다.
 
@@ -128,16 +128,16 @@ Excel 에 실제로 붙여넣을 줄은 **`### Headers (TSV)` 코드 블록 안�
 | **3** |             | 표준 헤더    | 표준 헤더    | 표준 헤더    |
 | **4** |             | 데이터       | 데이터       | 데이터       |
 
-- `A` 열과 `1`, `2` 행은 추출기가 읽지 않는 자유 영역입니다. **이 테이블에 대한 일러두기, 변경 이력, 담당자 메모** 같은 시트 안에서만 의미 있는 정보를 적어 두기에 좋은 자리입니다.
+- `A` 컬럼과 `1`, `2` 행은 추출기가 읽지 않는 자유 영역입니다. **이 테이블에 대한 일러두기, 변경 이력, 담당자 메모** 같은 시트 안에서만 의미 있는 정보를 적어 두기에 좋은 자리입니다.
 - `B2` 행에는 데이터 작업자가 알아보기 쉬운 임시 이름을 적어 둡니다 (예: "ID", "이름", "수학 점수").
-- `B3` 행은 표준 헤더 자리입니다. Record 정의가 끝나기 전에는 비워 두고, `StaticDataHeaderGenerator` 결과 Markdown 의 `### Headers (TSV)` 코드 블록 안 한 줄을 그대로 붙여넣습니다.
+- `B3` 행은 표준 헤더 자리입니다. 레코드 정의가 끝나기 전에는 비워 두고, `StaticDataHeaderGenerator` 결과 Markdown 의 `### Headers (TSV)` 코드 블록 안 한 줄을 그대로 붙여넣습니다.
 - `B4` 부터 데이터를 채웁니다.
 
 데이터 작업자 입장의 흐름은 다음과 같이 흘러갑니다.
 
-1. 레코드 작업자와 컬럼 구성, 시작 셀 (`B3`) 을 합의합니다. 이 시점에는 Record `.cs` 가 아직 미완성이어도 됩니다.
+1. 레코드 작업자와 컬럼 구성, 시작 셀 (`B3`) 을 합의합니다. 이 시점에는 레코드 `.cs` 가 아직 미완성이어도 됩니다.
 2. `B2` 에 임시 헤더를 적고, `B4` 부터 데이터를 입력해 나갑니다.
-3. 레코드 작업자가 Record 를 확정하면 `StaticDataHeaderGenerator` 를 돌려 표준 헤더를 받아옵니다.
+3. 레코드 작업자가 레코드를 확정하면 `StaticDataHeaderGenerator` 를 돌려 표준 헤더를 받아옵니다.
 4. 그 결과를 `B3` 에 붙여넣습니다. 임시 헤더는 그대로 둬도 되고, 깔끔하게 지워도 됩니다.
 5. 이후 추출은 `ExcelColumnExtractor --start-cell B3` 으로 진행됩니다 (CI 에서 자동 실행을 권장).
 
@@ -149,9 +149,9 @@ sequenceDiagram
     D->>R: 컬럼 구성 · 시작 셀 합의
     par 병렬 진행
         D->>D: 임시 헤더 + 데이터 입력
-        R->>R: Record .cs 작성 · 빌드
+        R->>R: 레코드 .cs 작성 · 빌드
     end
-    R->>B: Record 커밋
+    R->>B: 레코드 커밋
     B->>B: StaticDataHeaderGenerator all-header
     B-->>D: 표준 헤더 Markdown
     D->>D: TSV 한 줄을 B3 에 붙여넣기
@@ -161,9 +161,9 @@ sequenceDiagram
 
 ### 표준 헤더를 받는 경로
 
-3번에서 생성기를 **누가** 돌리는지는 팀마다 다를 수 있지만, 데이터 작업자가 실행 파일과 `.cs` 폴더를 직접 다루지 않아도 되는 다음 방식을 권장합니다.
+3번에서 헤더 생성기를 **누가** 돌리는지는 팀마다 다를 수 있지만, 데이터 작업자가 실행 파일과 `.cs` 폴더를 직접 다루지 않아도 되는 다음 방식을 권장합니다.
 
-- 레코드 작업자 (또는 CI) 가 Record 가 바뀔 때마다 `all-header` 로 전체 헤더를 한 Markdown 파일에 뽑아 정해진 자리에 올려 둡니다 ([4.1 — 권장 워크플로우](../04-cli-tools/01-header-generator.md#권장-워크플로우)).
+- 레코드 작업자 (또는 CI) 가 레코드가 바뀔 때마다 `all-header` 로 전체 헤더를 한 Markdown 파일에 뽑아 정해진 자리에 올려 둡니다 ([4.1 — 권장 워크플로우](../04-cli-tools/01-header-generator.md#권장-워크플로우)).
 - 데이터 작업자는 그 파일에서 자기 시트의 섹션만 찾아 붙여넣습니다.
 - 컬럼이 추가되거나 이름이 바뀌거나 반복 횟수 (`[Length]`) 가 달라지면 헤더 줄도 바뀝니다. 레코드 작업자가 변경을 알리면 같은 자리에서 갱신된 Markdown 을 다시 받아 붙여넣습니다.
 
@@ -175,4 +175,4 @@ sequenceDiagram
 
 ---
 
-[← 이전: 3.1 Excel 작업하기](./01-record-to-excel.md) | [목차](../README.md) | [다음: 3.3 첫 Record 정의하기 →](./03-first-record.md)
+[← 이전: 3.1 Excel 작업하기](./01-record-to-excel.md) | [목차](../README.md) | [다음: 3.3 첫 레코드 정의하기 →](./03-first-record.md)
