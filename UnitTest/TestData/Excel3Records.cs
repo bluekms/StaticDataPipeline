@@ -6,10 +6,10 @@ namespace Docs.SampleRecords.Excel3;
 
 /// <summary>
 /// Excel3 - 복합 예제 (School 도메인)
-/// nested record Id 래핑 패턴, 외부 정의 record 재사용
+/// 중첩 레코드 Id 래핑 패턴, 외부 정의 레코드 재사용
 /// </summary>
 
-// 외부 정의 nested record - 여러 record에서 재사용
+// 외부 정의 중첩 레코드 - 여러 레코드에서 재사용
 public sealed record Address(
     [ColumnName("도시")] string City,
     [ColumnName("상세주소")] string Detail);
@@ -31,7 +31,7 @@ public sealed record School(
     public record struct SchoolId(int Value);
 }
 
-// Teacher 시트 - School 비PK FK 예제 (SchoolName은 School의 PK가 아님)
+// Teacher 시트 - School 의 키가 아닌 컬럼을 가리키는 외래 키 예제 (SchoolName은 School의 키가 아님)
 [StaticDataRecord("Excel3", "Teacher")]
 public sealed record Teacher(
     Teacher.TeacherId Id,
@@ -41,7 +41,7 @@ public sealed record Teacher(
     public record struct TeacherId(int Value);
 }
 
-// Student 시트 - School + Teacher 다중 FK 예제
+// Student 시트 - School + Teacher 다중 외래 키 예제
 [StaticDataRecord("Excel3", "Student")]
 public sealed record Student(
     Student.StudentId Id,

@@ -4,8 +4,8 @@ using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Collectors;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Schemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.CollectionTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
 using Sdp.Attributes;
 using UnitTest.Utility;
 using Xunit.Abstractions;
@@ -41,7 +41,7 @@ public partial class AttributeArgumentEvaluationTests(ITestOutputHelper testOutp
         var logger = CreateLogger();
         var setup = CreateSetup("[SingleColumnCollection] ImmutableArray<int> Tags", logger);
 
-        var schema = Assert.IsType<SingleColumnPrimitiveArrayPropertySchema>(setup.Schema);
+        var schema = Assert.IsType<SingleColumnPrimitiveArrayParameterSchema>(setup.Schema);
         Assert.Equal(",", schema.Separator);
         Assert.Empty(logger.Logs);
     }
@@ -68,8 +68,8 @@ public partial class AttributeArgumentEvaluationTests(ITestOutputHelper testOutp
         var recordSchema = parseResult.RawRecordSchemata[0];
 
         Assert.Equal(["Book", "Items"], recordSchema.GetAttributeValueList<StaticDataRecordAttribute>());
-        Assert.True(recordSchema.PropertySchemata[0].HasAttribute<KeyAttribute>());
-        Assert.True(recordSchema.PropertySchemata[1].TryGetAttributeValue<ColumnNameAttribute, string>(out var columnName));
+        Assert.True(recordSchema.ParameterSchemata[0].HasAttribute<KeyAttribute>());
+        Assert.True(recordSchema.ParameterSchemata[1].TryGetAttributeValue<ColumnNameAttribute, string>(out var columnName));
         Assert.Equal("MyRecord", columnName);
         Assert.Empty(logger.Logs);
     }
@@ -88,11 +88,11 @@ public partial class AttributeArgumentEvaluationTests(ITestOutputHelper testOutp
                             """;
         var parseResult = SimpleCordParser.Parse(code, logger);
 
-        Assert.Equal(["A", "C"], parseResult.RawRecordSchemata[0].PropertySchemata[0].GetAttributeValueList<RangeAttribute>());
+        Assert.Equal(["A", "C"], parseResult.RawRecordSchemata[0].ParameterSchemata[0].GetAttributeValueList<RangeAttribute>());
         Assert.Empty(logger.Logs);
     }
 
-    private sealed record Setup(PropertySchemaBase Schema, MetadataCatalogs Catalogs);
+    private sealed record Setup(ParameterSchemaBase Schema, MetadataCatalogs Catalogs);
 
     private static Setup CreateSetup(string parameterDeclaration, ILogger logger)
     {
@@ -110,7 +110,7 @@ public partial class AttributeArgumentEvaluationTests(ITestOutputHelper testOutp
         RecordComplianceChecker.Check(recordSchemaCatalog, logger);
         var catalogs = new MetadataCatalogs(recordSchemaCatalog);
 
-        return new Setup(Assert.Single(recordSchemaCatalog.StaticDataRecordSchemata[0].PropertySchemata), catalogs);
+        return new Setup(Assert.Single(recordSchemaCatalog.StaticDataRecordSchemata[0].ParameterSchemata), catalogs);
     }
 
     private TestOutputLogger<AttributeArgumentEvaluationTests> CreateLogger()

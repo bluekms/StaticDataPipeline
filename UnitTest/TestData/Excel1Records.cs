@@ -5,10 +5,10 @@ namespace Docs.SampleRecords.Excel1;
 
 /// <summary>
 /// Excel1 - 기본 기능 예제
-/// 단순한 primitive 타입부터 배열, SingleColumnCollection까지
+/// 단순한 기본 타입부터 배열, SingleColumnCollection까지
 /// </summary>
 
-// 1. 기본 시트 - primitive 타입 + nullable
+// 1. 기본 시트 - 기본 타입 + nullable
 [StaticDataRecord("Excel1", "FirstSheet")]
 public sealed record FirstSheet(
     int Id,

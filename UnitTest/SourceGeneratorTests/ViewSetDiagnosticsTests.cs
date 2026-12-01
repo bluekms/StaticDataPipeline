@@ -28,7 +28,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
         """;
 
     [Fact]
-    public void Reports_SDP0305_when_viewset_member_is_not_a_view()
+    public void Reports_SDP0305_when_viewset_parameter_is_not_a_view()
     {
         var logger = CreateLogger();
 
@@ -51,7 +51,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Reports_SDP0302_when_viewset_member_is_nullable()
+    public void Reports_SDP0302_when_viewset_parameter_is_nullable()
     {
         var logger = CreateLogger();
 

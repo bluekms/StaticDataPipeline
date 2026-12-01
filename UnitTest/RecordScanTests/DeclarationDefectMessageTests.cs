@@ -5,7 +5,7 @@ using Xunit.Abstractions;
 
 namespace UnitTest.RecordScanTests;
 
-// 추출기와 헤더 생성기가 Record 선언을 읽다가 멈출 때 내는 문구를 선언 결함마다 확인한다.
+// 추출기와 헤더 생성기가 레코드 선언을 읽다가 멈출 때 내는 문구를 선언 결함마다 확인한다.
 public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
 {
     public static TheoryData<string, string, string> Defects()
@@ -17,7 +17,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
             """
             using Sdp.Attributes;
 
-            // [Key] 는 하나. 복합 키는 중첩 record 로 표현한다.
+            // [Key] 는 하나. 복합 키는 중첩 레코드로 표현한다.
             [StaticDataRecord("Invalid", "Students")]
             public sealed partial record StudentRecord(
                 [Key] int Id,
@@ -31,7 +31,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
             using System.Collections.Immutable;
             using Sdp.Attributes;
 
-            // [Length] 는 열을 펼치고 [SingleColumnCollection] 은 한 셀에 담으므로 함께 쓸 수 없다.
+            // [Length] 는 컬럼을 펼치고 [SingleColumnCollection] 은 한 셀에 담으므로 함께 쓸 수 없다.
             [StaticDataRecord("Invalid", "Cafeteria")]
             public sealed partial record CafeteriaRecord(
                 [Key] int Id,
@@ -45,7 +45,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
 
             public record struct NpcId([NullString("")] int? Value);
 
-            // 값 하나를 감싼 record 의 안쪽 값은 nullable 일 수 없다. 값이 없을 수 있는 자리는 NpcId? 와 [NullString] 으로 적는다.
+            // 강타입 래퍼의 안쪽 값은 nullable 일 수 없다. 값이 없을 수 있는 자리는 NpcId? 와 [NullString] 으로 적는다.
             [StaticDataRecord("Invalid", "Notices")]
             public sealed partial record NoticeRecord(
                 [Key] int Id,
@@ -79,7 +79,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
 
             public sealed record SubjectScore(SubjectCode Subject, int Score);
 
-            // Map 의 Value record 에 [Key] 가 없으면 FrozenDictionary 의 키를 정할 수 없다.
+            // Dictionary 의 값 레코드에 [Key] 가 없으면 FrozenDictionary 의 키를 정할 수 없다.
             [StaticDataRecord("Invalid", "Grades")]
             public sealed partial record GradeRecord(
                 [Key] int StudentId,
@@ -95,7 +95,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
 
             public sealed record Mentee(int StudentId, Mentor Mentor);
 
-            // 중첩 record 의 순환 참조. 열을 펼치는 일이 끝나지 않으므로 선언 단계에서 막힌다.
+            // 중첩 레코드의 순환 참조. 컬럼을 펼치는 일이 끝나지 않으므로 선언 단계에서 막힌다.
             [StaticDataRecord("Invalid", "Mentoring")]
             public sealed partial record MentoringRecord(
                 [Key] int Id,
@@ -113,7 +113,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
                 Currency,
             }
 
-            // 한 열의 대상 테이블을 고정([ForeignKey])과 조건부([SwitchForeignKey])로 동시에 정할 수 없다.
+            // 한 컬럼의 타겟 테이블을 고정([ForeignKey])과 조건부([SwitchForeignKey])로 동시에 정할 수 없다.
             [StaticDataRecord("Invalid", "Rewards")]
             public sealed partial record RewardRecord(
                 [Key] int Id,
@@ -177,7 +177,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
             """
             using Sdp.Attributes;
 
-            // Visibility 는 Record 소스 폴더에도 BCL 에도 없는 타입이다.
+            // Visibility 는 레코드 소스 폴더에도 BCL 에도 없는 타입이다.
             [StaticDataRecord("Invalid", "Clubs")]
             public sealed partial record ClubRecord(
                 [Key] int Id,
@@ -198,19 +198,19 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
                 [SingleColumnCollection(",")] ImmutableArray<DayOfWeek> MeetingDays);
             """;
 
-        data.Add(nameof(twoKeys), twoKeys, "must have at most one [Key] member");
-        data.Add(nameof(lengthWithSingleColumn), lengthWithSingleColumn, "LengthAttribute and SingleColumnCollectionAttribute cannot be used together");
-        data.Add(nameof(innerNullableBranding), innerNullableBranding, "A single-value record must wrap a non-nullable value");
-        data.Add(nameof(columnNameForbiddenChar), columnNameForbiddenChar, "ColumnName \"a,b\" contains a forbidden character");
-        data.Add(nameof(mapValueWithoutKey), mapValueWithoutKey, "KeyAttribute must be used in one of the parameters");
+        data.Add(nameof(twoKeys), twoKeys, "can have at most one parameter with [Key]");
+        data.Add(nameof(lengthWithSingleColumn), lengthWithSingleColumn, "[Length] and [SingleColumnCollection] cannot be used together");
+        data.Add(nameof(innerNullableBranding), innerNullableBranding, "The value wrapped by a strongly typed wrapper cannot be nullable");
+        data.Add(nameof(columnNameForbiddenChar), columnNameForbiddenChar, "name 'a,b' in [ColumnName] contains a character that cannot be used");
+        data.Add(nameof(mapValueWithoutKey), mapValueWithoutKey, "so one of its parameters must have [Key]");
         data.Add(nameof(circularRecord), circularRecord, "Circular reference detected");
         data.Add(nameof(fkAndSwitchFkTogether), fkAndSwitchFkTogether, "cannot be used together on the same parameter");
-        data.Add(nameof(guidWithRange), guidWithRange, "RangeAttribute cannot be used");
-        data.Add(nameof(guidWithDateTimeFormat), guidWithDateTimeFormat, "DateTimeFormatAttribute cannot be used");
-        data.Add(nameof(dateOnlyWithoutFormat), dateOnlyWithoutFormat, "must use DateTimeFormatAttribute");
-        data.Add(nameof(nullableWithoutNullString), nullableWithoutNullString, "nullable type must use NullStringAttribute");
-        data.Add(nameof(undeclaredType), undeclaredType, "is not found in the record source folder or in the runtime libraries");
-        data.Add(nameof(bclEnumWithoutUsing), bclEnumWithoutUsing, "The type 'DayOfWeek'");
+        data.Add(nameof(guidWithRange), guidWithRange, "[Range] cannot be used on it");
+        data.Add(nameof(guidWithDateTimeFormat), guidWithDateTimeFormat, "[DateTimeFormat] cannot be used on it");
+        data.Add(nameof(dateOnlyWithoutFormat), dateOnlyWithoutFormat, "must have [DateTimeFormat]");
+        data.Add(nameof(nullableWithoutNullString), nullableWithoutNullString, "a nullable type must have [NullString]");
+        data.Add(nameof(undeclaredType), undeclaredType, "not found in the record source folder or in the runtime libraries");
+        data.Add(nameof(bclEnumWithoutUsing), bclEnumWithoutUsing, "Type 'DayOfWeek'");
         data.Add(nameof(bclEnumWithoutUsing), bclEnumWithoutUsing, "the project's implicit usings are not applied");
 
         return data;

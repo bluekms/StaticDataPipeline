@@ -3,9 +3,9 @@ using SchemaInfoScanner;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Collectors;
 using SchemaInfoScanner.Exceptions;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.CollectionTypes;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes.NullableTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes.NullableTypes;
 using UnitTest.Utility;
 using Xunit.Abstractions;
 
@@ -55,7 +55,7 @@ public partial class SymbolNameTests(ITestOutputHelper testOutputHelper)
         var recordSchemaCatalog = new RecordSchemaCatalog(new RecordSchemaSet(loadResult, logger));
         RecordComplianceChecker.Check(recordSchemaCatalog, logger);
         var catalogs = new MetadataCatalogs(recordSchemaCatalog);
-        var kindSchema = recordSchemaCatalog.StaticDataRecordSchemata[0].PropertySchemata[1];
+        var kindSchema = recordSchemaCatalog.StaticDataRecordSchemata[0].ParameterSchemata[1];
 
         kindSchema.CheckCompatibility(CompatibilityContext.CreateNoCollect(catalogs, [new CellData("B2", "Archer")]));
         Assert.Throws<InvalidOperationException>(() => kindSchema.CheckCompatibility(CompatibilityContext.CreateNoCollect(catalogs, [new CellData("B3", "Mage")])));
@@ -108,7 +108,7 @@ public partial class SymbolNameTests(ITestOutputHelper testOutputHelper)
                                 public sealed partial record ItemRecord([Key] int Id, [NullString("-")] string? Name);
                                 """;
         var parseResult = SimpleCordParser.Parse(declared, logger);
-        Assert.IsType<NullableStringPropertySchema>(parseResult.RawRecordSchemata[0].PropertySchemata[1]);
+        Assert.IsType<NullableStringParameterSchema>(parseResult.RawRecordSchemata[0].ParameterSchemata[1]);
         Assert.Empty(logger.Logs);
     }
 
@@ -139,7 +139,7 @@ public partial class SymbolNameTests(ITestOutputHelper testOutputHelper)
                             """;
         var parseResult = SimpleCordParser.Parse(code, logger);
 
-        Assert.IsType<PrimitiveArrayPropertySchema>(parseResult.RawRecordSchemata[0].PropertySchemata[1]);
+        Assert.IsType<PrimitiveArrayParameterSchema>(parseResult.RawRecordSchemata[0].ParameterSchemata[1]);
         Assert.Empty(logger.Logs);
     }
 

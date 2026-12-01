@@ -71,7 +71,7 @@ public class IgnoredParameterTests(ITestOutputHelper testOutputHelper)
             requiredHeaderMap,
             logger);
         DataBodyChecker.Check(catalogs, extractedTableMap, programLogger);
-        PrimaryKeyDuplicateChecker.Check(extractedTableMap, programLogger);
+        KeyDuplicateChecker.Check(extractedTableMap, programLogger);
 
         return Assert.Single(extractedTableMap.SortedTables).Value;
     }

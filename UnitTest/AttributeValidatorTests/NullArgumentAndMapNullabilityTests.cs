@@ -59,7 +59,7 @@ public class NullArgumentAndMapNullabilityTests(ITestOutputHelper testOutputHelp
     }
 
     [Fact]
-    public void DictionaryWithNullableKey_ReportsPropertyName()
+    public void DictionaryWithNullableKey_ReportsParameterName()
     {
         var logger = CreateLogger();
 
@@ -82,7 +82,7 @@ public class NullArgumentAndMapNullabilityTests(ITestOutputHelper testOutputHelp
     }
 
     [Fact]
-    public void DictionaryWithNullableValue_ReportsPropertyName()
+    public void DictionaryWithNullableValue_ReportsParameterName()
     {
         var logger = CreateLogger();
 

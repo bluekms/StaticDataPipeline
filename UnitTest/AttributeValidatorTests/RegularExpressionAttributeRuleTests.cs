@@ -50,7 +50,7 @@ public partial class RegularExpressionAttributeRuleTests(ITestOutputHelper testO
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [RegularExpression(@"^[\w\.-]+@[\w\.-]+\.\w+$")]
-                       int Property,
+                       int Parameter,
                    );
                    """;
 

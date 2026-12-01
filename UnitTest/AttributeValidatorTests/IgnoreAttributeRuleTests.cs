@@ -25,7 +25,7 @@ public partial class IgnoreAttributeRuleTests(ITestOutputHelper testOutputHelper
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [Ignore]
-                       ImmutableArray<int> IgnoredProperty,
+                       ImmutableArray<int> IgnoredParameter,
                        int Id,
                    );
                    """;

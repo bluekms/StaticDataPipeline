@@ -135,7 +135,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
     }
 
     [Fact]
-    public async Task Load_RecordInRecordPointsToMissingKey_ReportsMemberPath()
+    public async Task Load_RecordInRecordPointsToMissingKey_ReportsParameterPath()
     {
         var logger = CreateLogger();
 
@@ -143,8 +143,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
 
         var inner = await LoadAndGetSingleError(dir, logger);
 
-        Assert.Contains("MonsterRecord[Id=1].FirstKill.ItemId(999)", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Item.Id", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].FirstKill.ItemId", "999", "Item.Id");
         Assert.Empty(logger.Logs);
     }
 
@@ -157,7 +156,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
 
         var inner = await LoadAndGetSingleError(dir, logger);
 
-        Assert.Contains("MonsterRecord[Id=1].Bonus.Second.ItemId(999)", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].Bonus.Second.ItemId", "999", "Item.Id");
         Assert.Empty(logger.Logs);
     }
 
@@ -170,7 +169,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
 
         var inner = await LoadAndGetSingleError(dir, logger);
 
-        Assert.Contains("MonsterRecord[Id=1].Drops[1].ItemId(999)", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].Drops[1].ItemId", "999", "Item.Id");
         Assert.Empty(logger.Logs);
     }
 
@@ -183,9 +182,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
 
         var inner = await LoadAndGetSingleError(dir, logger);
 
-        Assert.Contains("MonsterRecord[Id=1].Objectives.TargetId(999)", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Currency.Id", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Kind=Currency", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].Objectives.TargetId", "999", "Currency.Id", "Kind=Currency");
         Assert.Empty(logger.Logs);
     }
 
@@ -198,7 +195,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
 
         var inner = await LoadAndGetSingleError(dir, logger);
 
-        Assert.Contains("MonsterRecord[Id=1].Lootbox[Slot=7].ItemId(999)", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].Lootbox[Slot=7].ItemId", "999", "Item.Id");
         Assert.Empty(logger.Logs);
     }
 
@@ -217,8 +214,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
 
         var inner = await LoadAndGetSingleError(dir, logger);
 
-        Assert.Contains("NodeRecord[Id=2].Links[0].TargetId(9)", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Node.Id", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "NodeRecord[Id=2].Links[0].TargetId", "9", "Node.Id");
         Assert.Empty(logger.Logs);
     }
 

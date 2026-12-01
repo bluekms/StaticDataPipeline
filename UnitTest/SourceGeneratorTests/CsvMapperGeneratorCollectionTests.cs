@@ -220,7 +220,7 @@ public class CsvMapperGeneratorCollectionTests(ITestOutputHelper testOutputHelpe
         var mapperTree = SourceGeneratorTestHelper.GetSingleTree(result, "CsvMapper.g.cs");
         var code = mapperTree.ToString();
 
-        // nested record 안의 고정 길이 컬렉션도 basePath 기반으로 emit 된다.
+        // 중첩 레코드 안의 고정 길이 컬렉션도 basePath 기반으로 emit 된다.
         Assert.DoesNotContain("NotSupportedException", code);
         Assert.Contains("__MapArray_", code);
         Assert.Contains("basePath + \".\"", code);

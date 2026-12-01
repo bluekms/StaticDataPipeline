@@ -5,10 +5,10 @@ using Xunit.Abstractions;
 
 namespace UnitTest.SourceGeneratorTests;
 
-// FK/SwitchFK 오설정은 런타임에서 검사가 생성되지 않아 "조용히 건너뛰는" 것처럼 보이지만,
+// [ForeignKey]/[SwitchForeignKey] 오설정은 런타임에서 검사가 생성되지 않아 "조용히 건너뛰는" 것처럼 보이지만,
 // 실제로는 아래 진단들이 컴파일타임 Error 로 빌드를 실패시켜 출하를 막는다.
 // 이 테스트는 (1) 각 진단이 방출되는지, (2) 심각도가 Error 인지(= Warning 으로 격하되어 조용히
-// 통과되지 않는지)를 잠가, SG 리팩터로 진단이 사라지면 곧바로 실패하도록 한다.
+// 통과되지 않는지)를 잠가, 소스 제너레이터 리팩터로 진단이 사라지면 곧바로 실패하도록 한다.
 public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
 {
     // language=C#
@@ -289,7 +289,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
     {
         var logger = CreateLogger();
 
-        // "Item"과 "0"은 표기만 다른 같은 enum 값 — 두 번째 branch는 도달 불가.
+        // "Item"과 "0"은 형식만 다른 같은 enum 값 — 두 번째 branch는 도달 불가.
         // language=C#
         const string source =
             """

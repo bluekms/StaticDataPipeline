@@ -3,7 +3,7 @@ using Microsoft.Extensions.Logging;
 using SchemaInfoScanner;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Collectors;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using UnitTest.Utility;
 using Xunit.Abstractions;
 
@@ -71,7 +71,7 @@ public class CrossFileDeclarationTests(ITestOutputHelper testOutputHelper)
         var recordSchemaCatalog = CreateCatalog(results, logger);
         var catalogs = new MetadataCatalogs(recordSchemaCatalog);
         var player = Assert.Single(recordSchemaCatalog.StaticDataRecordSchemata);
-        var gradeSchema = player.PropertySchemata.Single(x => x.PropertyName.Name == "Grade");
+        var gradeSchema = player.ParameterSchemata.Single(x => x.ParameterName.Name == "Grade");
 
         var accepted = CompatibilityContext.CreateNoCollect(catalogs, [new CellData("B2", "Gold")]);
         gradeSchema.CheckCompatibility(accepted);

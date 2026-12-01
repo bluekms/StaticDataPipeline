@@ -110,7 +110,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Reports_SDP0231_when_tableset_member_is_nullable()
+    public void Reports_SDP0231_when_tableset_parameter_is_nullable()
     {
         var logger = CreateLogger();
 
@@ -138,7 +138,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Reports_SDP0231_for_each_nullable_tableset_member()
+    public void Reports_SDP0231_for_each_nullable_tableset_parameter()
     {
         var logger = CreateLogger();
 
@@ -156,19 +156,19 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
             """;
 
         var diagnostics = SourceGeneratorTestHelper.Run(Header + source).Results.SelectMany(r => r.Diagnostics).ToList();
-        var reportedMembers = diagnostics
+        var reportedParameters = diagnostics
             .Where(d => d.Id == "SDP0231")
             .Select(d => d.GetMessage(CultureInfo.InvariantCulture))
             .ToList();
 
-        Assert.Equal(2, reportedMembers.Count);
-        Assert.Contains(reportedMembers, x => x.Contains("'First'", StringComparison.Ordinal));
-        Assert.Contains(reportedMembers, x => x.Contains("'Third'", StringComparison.Ordinal));
+        Assert.Equal(2, reportedParameters.Count);
+        Assert.Contains(reportedParameters, x => x.Contains("'First'", StringComparison.Ordinal));
+        Assert.Contains(reportedParameters, x => x.Contains("'Third'", StringComparison.Ordinal));
         Assert.Empty(logger.Logs);
     }
 
     [Fact]
-    public void Does_not_report_SDP0231_when_nullable_member_is_not_a_table()
+    public void Does_not_report_SDP0231_when_nullable_parameter_is_not_a_table()
     {
         var logger = CreateLogger();
 

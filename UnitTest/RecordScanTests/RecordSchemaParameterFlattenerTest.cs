@@ -327,7 +327,7 @@ public partial class RecordSchemaParameterFlattenerTest(ITestOutputHelper testOu
             testOutputHelper.WriteLine(header);
         }
 
-        // 싱글 파라메터 레코드는 Id.Value가 아닌 Id로 출력
+        // 강타입 래퍼는 Id.Value가 아닌 Id로 출력
         Assert.Equal(3, results.Count);
         Assert.Equal("Id", results[0]);
         Assert.Equal("Name", results[1]);
@@ -369,8 +369,8 @@ public partial class RecordSchemaParameterFlattenerTest(ITestOutputHelper testOu
             testOutputHelper.WriteLine(header);
         }
 
-        // EntityId는 싱글 파라메터 → Id
-        // Address는 멀티 파라메터 → Location.City, Location.Street
+        // EntityId는 강타입 래퍼 -> Id
+        // Address는 멀티 파라미터 -> Location.City, Location.Street
         Assert.Equal(4, results.Count);
         Assert.Equal("Id", results[0]);
         Assert.Equal("Name", results[1]);

@@ -3,7 +3,7 @@ using SchemaInfoScanner;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Collectors;
 using SchemaInfoScanner.Exceptions;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using UnitTest.Utility;
 using Xunit.Abstractions;
 
@@ -26,7 +26,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
                        [CountRange(1, 3)]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -53,7 +53,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
                        [CountRange(1, 3)]
-                       FrozenSet<int> Property,
+                       FrozenSet<int> Parameter,
                    );
                    """;
 
@@ -79,7 +79,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [CountRange(1, 5)]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -106,7 +106,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
                        [CountRange(0, 5)]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -133,7 +133,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
                        [CountRange(-1, 5)]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -161,7 +161,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                        [SingleColumnCollection(",")]
                        [CountRange(1, 5)]
                        [Length(3)]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -191,7 +191,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
                        [CountRange(2, 5)]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -201,9 +201,9 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
 
         foreach (var recordSchema in catalogs.RecordSchemaCatalog.StaticDataRecordSchemata)
         {
-            foreach (var propertySchema in recordSchema.PropertySchemata)
+            foreach (var parameterSchema in recordSchema.ParameterSchemata)
             {
-                propertySchema.CheckCompatibility(context);
+                parameterSchema.CheckCompatibility(context);
             }
         }
 
@@ -227,7 +227,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
                        [CountRange(2, 5)]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -237,9 +237,9 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
 
         foreach (var recordSchema in catalogs.RecordSchemaCatalog.StaticDataRecordSchemata)
         {
-            foreach (var propertySchema in recordSchema.PropertySchemata)
+            foreach (var parameterSchema in recordSchema.ParameterSchemata)
             {
-                var ex = Assert.Throws<ArgumentOutOfRangeException>(() => propertySchema.CheckCompatibility(context));
+                var ex = Assert.Throws<ArgumentOutOfRangeException>(() => parameterSchema.CheckCompatibility(context));
             }
         }
 

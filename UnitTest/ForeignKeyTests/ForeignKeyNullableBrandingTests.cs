@@ -118,8 +118,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("QuestRecord[Id=2].PrevQuestId(99)", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Quest.Id", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "QuestRecord[Id=2].PrevQuestId", "99", "Quest.Id");
         Assert.Empty(logger.Logs);
     }
 
@@ -139,8 +138,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("QuestRecord[Id=1].RewardItem(shield)", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Item.Code", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "QuestRecord[Id=1].RewardItem", "shield", "Item.Code");
         Assert.Empty(logger.Logs);
     }
 
@@ -160,7 +158,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("QuestRecord[Id=1].Related[1](77)", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "QuestRecord[Id=1].Related[1]", "77", "Quest.Id");
         Assert.Empty(logger.Logs);
     }
 
@@ -192,8 +190,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("HintRecord[Id=1].Target(42)", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Kind=Quest", inner.Message, StringComparison.Ordinal);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "HintRecord[Id=1].Target", "42", "Quest.Id", "Kind=Quest");
         Assert.Empty(logger.Logs);
     }
 

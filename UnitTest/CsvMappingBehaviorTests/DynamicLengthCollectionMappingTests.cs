@@ -58,7 +58,7 @@ public partial class DynamicLengthCollectionMappingTests(ITestOutputHelper testO
         string Name);
 
     [Fact]
-    public void BareImmutableArray_WorksAlongsideScalarFields()
+    public void BareImmutableArray_WorksAlongsideScalarParameters()
     {
         var logger = CreateLogger();
 

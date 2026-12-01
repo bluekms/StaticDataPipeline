@@ -124,8 +124,8 @@ public partial class DateTimeFormatMappingTests(ITestOutputHelper testOutputHelp
         Assert.Empty(logger.Logs);
     }
 
-    // 포맷 속성이 없는 DateTime/TimeSpan 은 이제 컴파일타임에 SDP0004(Error)로 차단되므로
-    // 런타임 throw 동작 테스트 대신 생성기 테스트(Skips_emit_for_*_without_*Format)가 이를 검증한다.
+    // 형식 Attribute 가 없는 DateTime/TimeSpan 은 이제 컴파일타임에 SDP0004(Error)로 차단되므로
+    // 런타임 throw 동작 테스트 대신 소스 제너레이터 테스트(Skips_emit_for_*_without_*Format)가 이를 검증한다.
     [StaticDataRecord("DateTime", "DateArray")]
     public sealed partial record DateTimeArrayRecord(
         int Id,

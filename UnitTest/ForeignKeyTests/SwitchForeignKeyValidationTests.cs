@@ -60,7 +60,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         """;
 
     // RewardId=5는 CharacterTable에 존재하지만 ItemTable에는 없음
-    // SwitchFK는 RewardType=Item일 때 ItemTable만 검사해야 하므로 실패해야 함
+    // [SwitchForeignKey] 는 RewardType=Item일 때 ItemTable만 검사해야 하므로 실패해야 함
     private const string CrossTableQuestCsv =
         """
         QuestId,RewardType,RewardId
@@ -259,7 +259,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         }
 
         // RewardId=5는 CharacterTable에 있지만 ItemTable에는 없음
-        // RewardType=Item이므로 ItemTable만 검사 → 실패해야 함 (OR 검사가 아님을 증명)
+        // RewardType=Item이므로 ItemTable만 검사 -> 실패해야 함 (OR 검사가 아님을 증명)
         using var dir = new CsvTestDirectory();
         dir.Write("Quest.Sheet1.csv", CrossTableQuestCsv);
         WriteFixedCsvs(dir);
@@ -281,7 +281,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
 
 public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper testOutputHelper)
 {
-    // conditionColumnName이 Record에 없는 경우
+    // conditionColumnName이 레코드에 없는 경우
     private const string BadConditionQuestCsv =
         """
         Id,RewardId
@@ -352,9 +352,9 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
     }
 
     // 이 클래스의 invalid 구조(NonExistentColumn, NonExistentTable) 거부는
-    // SG 컴파일타임 진단(SDP0205/SDP0209)으로 검증된다. record 정의는 #pragma disable 로 남긴다.
-    // 런타임에서는 SG-emit ValidateForeignKeys 가 해당 SwitchForeignKey 분기를 만들지 않으므로
-    // FK 검사가 일어나지 않는다. 아래 테스트가 그 동작을 검증한다.
+    // 소스 제너레이터의 컴파일타임 진단(SDP0205/SDP0209)으로 검증된다. 레코드 정의는 #pragma disable 로 남긴다.
+    // 런타임에서는 소스 제너레이터가 방출한 ValidateForeignKeys 가 해당 SwitchForeignKey 분기를 만들지 않으므로
+    // 외래 키 검사가 일어나지 않는다. 아래 테스트가 그 동작을 검증한다.
     [Fact]
     public async Task Load_SwitchFkConditionColumnNotFound_SkipsFkValidation()
     {
