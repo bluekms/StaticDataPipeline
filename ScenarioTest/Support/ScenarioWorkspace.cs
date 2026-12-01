@@ -78,7 +78,7 @@ public sealed class ScenarioWorkspace : IDisposable
         var exists = File.Exists(file);
         if (!exists)
         {
-            throw new ArgumentException(FormattableString.Invariant($"깨진 워크북 '{brokenPath}' 이 없다: {file}"));
+            throw new ArgumentException(FormattableString.Invariant($"깨진 Excel 파일 '{brokenPath}' 이 없다: {file}"));
         }
 
         File.Copy(file, WorkbookPath(workbook), overwrite: true);

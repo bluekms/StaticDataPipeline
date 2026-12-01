@@ -1,15 +1,15 @@
 # Rpg 주제
 
-시나리오 테스트가 쓰는 RPG 게임 예제다. 워크북 하나(`Excel/Rpg.xlsx`)의 시트 17개를 Record 19개가 읽어 테이블 20개를 만든다.
+시나리오 테스트가 쓰는 RPG 게임 예제다. Excel 파일 하나(`Excel/Rpg.xlsx`)의 시트 17개를 레코드 19개가 읽어 테이블 20개를 만든다.
 
 | 폴더 | 내용 |
 |---|---|
-| `Excel` | 정상 워크북 |
-| `Records` | 시트의 열을 선언한 Record |
-| `Tables` | Record 를 담는 테이블 |
+| `Excel` | 정상 Excel 파일 |
+| `Records` | 시트의 컬럼을 선언한 레코드 |
+| `Tables` | 레코드를 담는 테이블 |
 | `Managers` | 테이블 묶음(`RpgStaticData.TableSet`) |
-| `Golden` | 정상 워크북을 추출한 CSV 와 헤더 목록 |
-| `Broken` | 한 군데씩 망가뜨린 워크북. 설명은 `Broken/README.md` |
+| `Golden` | 정상 Excel 파일을 추출한 CSV 와 헤더 목록 |
+| `Broken` | 한 군데씩 망가뜨린 Excel 파일. 설명은 `Broken/README.md` |
 
 ## 테이블 관계
 
@@ -17,10 +17,10 @@
 
 | 그림에서 | 뜻 |
 |---|---|
-| 선 | FK. 선의 글자는 FK 가 걸린 열이고, 선이 닿는 쪽 테이블의 `Id` 를 가리킨다 |
+| 선 | 외래 키. 선의 글자는 외래 키가 걸린 컬럼이고, 선이 닿는 쪽 테이블의 `Id` 를 가리킨다 |
 | 실선 | 항상 그 테이블을 가리킨다 |
 | 점선 | 행마다 가리키는 테이블이 다르다 |
-| 상자 안 | 키와 FK 열만 적었다. 나머지 열은 `Records` 의 선언에 있다 |
+| 상자 안 | 키와 외래 키 컬럼만 적었다. 나머지 컬럼은 `Records` 의 선언에 있다 |
 
 ### 상점과 뽑기
 
@@ -53,9 +53,9 @@ erDiagram
 
 몬스터를 중심으로 묶인다. 퀘스트는 잡을 몬스터와 모을 아이템을, 스테이지는 보스를 가리킨다.
 
-`QuestTable.PrevQuestId` 는 자기 테이블을 가리키고, 첫 퀘스트는 이 칸을 비워 둔다.
+`QuestTable.PrevQuestId` 는 자기 테이블을 가리키고, 첫 퀘스트는 이 셀을 비워 둔다.
 
-`StageServerTable` 과 `StageClientTable` 은 서로 가리키지 않는다. Stages 시트 하나를 서버와 클라이언트가 각자 필요한 열만 읽는다.
+`StageServerTable` 과 `StageClientTable` 은 서로 가리키지 않는다. Stages 시트 하나를 서버와 클라이언트가 각자 필요한 컬럼만 읽는다.
 
 ```mermaid
 erDiagram
@@ -97,7 +97,7 @@ erDiagram
 
 ### 보상
 
-한 열이 아이템을 가리킬 수도, 재화를 가리킬 수도 있는 테이블이다.
+한 컬럼이 아이템을 가리킬 수도, 재화를 가리킬 수도 있는 테이블이다.
 
 `RewardTable.TargetId` 는 `Kind` 가 Item 이면 `ItemTable`, Currency 면 `CurrencyTable` 을 가리킨다(`[SwitchForeignKey]`).
 
@@ -177,6 +177,6 @@ erDiagram
 
 ### 관계가 없는 테이블
 
-`BuffTable` 과 `DebuffTable` 은 FK 가 없고 다른 테이블도 이 둘을 가리키지 않는다. Buffs 시트 하나를 `IsDebuff` 값으로 나눠 만든 두 테이블이다.
+`BuffTable` 과 `DebuffTable` 은 외래 키가 없고 다른 테이블도 이 둘을 가리키지 않는다. Buffs 시트 하나를 `IsDebuff` 값으로 나눠 만든 두 테이블이다.
 
-`EventPeriodServerTable` 과 `EventPeriodClientTable` 도 FK 가 없다. EventPeriods 시트의 같은 열을 서버는 `DateOnly`, 클라이언트는 `DateTime` 으로 읽는다. 두 Record 에 붙은 `[Interval]` 이 같은 이벤트의 기간끼리 겹치는 것을 추출과 로드에서 잡는다.
+`EventPeriodServerTable` 과 `EventPeriodClientTable` 도 외래 키가 없다. EventPeriods 시트의 같은 컬럼을 서버는 `DateOnly`, 클라이언트는 `DateTime` 으로 읽는다. 두 레코드에 붙은 `[Interval]` 이 같은 이벤트의 기간끼리 겹치는 것을 추출과 로드에서 잡는다.

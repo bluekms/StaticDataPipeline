@@ -2,7 +2,7 @@ using Sdp.Attributes;
 
 namespace ScenarioTest.Records.Rpg;
 
-// Stages 시트의 클라이언트 쪽 열. 화면에 쓰는 값이다. 추출 CSV 는 두 Record 열의 합집합이고 각 로더는 자기 열만 읽는다.
+// Stages 시트의 클라이언트 쪽 컬럼. 화면에 쓰는 값이다. 추출 CSV 는 두 레코드 컬럼의 합집합이고 각 로더는 자기 컬럼만 읽는다.
 [StaticDataRecord("Rpg", "Stages")]
 public sealed partial record StageClientRecord(
     [Key] StageClientRecord.StageId Id,
@@ -13,6 +13,6 @@ public sealed partial record StageClientRecord(
     [NullString("")] string? Bgm,
     [ForeignKey("MonsterTable", "Id")] MonsterId Boss)
 {
-    // 서버의 StageId 와 같은 열을 읽지만, 실제 클라이언트는 서버 어셈블리의 타입을 참조할 수 없어 따로 둔다.
+    // 서버의 StageId 와 같은 컬럼을 읽지만, 실제 클라이언트는 서버 어셈블리의 타입을 참조할 수 없어 따로 둔다.
     public record struct StageId(int Value);
 }

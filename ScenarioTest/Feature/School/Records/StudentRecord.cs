@@ -3,7 +3,7 @@ using Sdp.Attributes;
 namespace ScenarioTest.Records.School;
 
 // 학생. 추출 실패 시나리오의 셀 변조 대부분이 이 시트를 쓴다.
-// 16자리 CardNo 는 샘플 엑셀에 문자열 셀로 넣는다(숫자 셀은 Excel 이 15자리에서 끊는다).
+// 16자리 CardNo 는 샘플 Excel 파일에 문자열 셀로 넣는다(숫자 셀은 Excel 이 15자리에서 끊는다).
 // StudentId 헤더는 "Id" 와 "Id.Value" 둘 다 받는다(이 시트는 Id, Grades 시트는 StudentId.Value 를 쓴다).
 [StaticDataRecord("School", "Students")]
 public sealed partial record StudentRecord(

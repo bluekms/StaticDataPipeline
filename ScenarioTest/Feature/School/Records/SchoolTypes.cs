@@ -2,7 +2,7 @@ using Sdp.Attributes;
 
 namespace ScenarioTest.Records.School;
 
-// School 의 enum 과 중첩 record 를 Record 와 다른 파일에 두어 스캐너가 폴더 전체를 한 컴파일로 읽는 경로를 지나게 한다.
+// School 의 enum 과 중첩 record 를 레코드와 다른 파일에 두어 스캐너가 폴더 전체를 한 컴파일로 읽는 경로를 지나게 한다.
 public enum Gender
 {
     Male,

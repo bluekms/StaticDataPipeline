@@ -35,8 +35,8 @@ public class DeclarationDefectTests
 
         ExtractionAssert.FailsWith(
             result,
-            "[GreaterThanOrEqual] on '",
-            "CalendarRecord.End' refers to 'Begin', which is not a column of the same record.");
+            "[GreaterThanOrEqual] on parameter '",
+            "CalendarRecord.End' refers to column 'Begin', which is not found in the same record.");
         Assert.False(Directory.Exists(workspace.CsvSchool));
     }
 }
