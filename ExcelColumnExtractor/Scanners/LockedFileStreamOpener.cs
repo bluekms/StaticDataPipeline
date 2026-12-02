@@ -87,7 +87,7 @@ public class LockedFileStreamOpener : IDisposable
         {
             File.Copy(fileName, tempFileName, overwrite: true);
         }
-        catch (IOException)
+        catch (IOException e) when (IsSharingViolation(e))
         {
             File.Delete(tempFileName);
             var message = string.Format(
