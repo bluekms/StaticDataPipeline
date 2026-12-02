@@ -12,7 +12,7 @@ SDP0004 | Sdp.SourceGenerator | Error | CSV mapper does not support this paramet
 SDP0005 | Sdp.SourceGenerator | Error | CountRange and Length are mutually exclusive
 SDP0006 | Sdp.SourceGenerator | Error | Record must declare a primary constructor
 SDP0007 | Sdp.SourceGenerator | Error | CountRange requires SingleColumnCollection
-SDP0008 | Sdp.SourceGenerator | Error | Collection parameter must not be nullable
+SDP0008 | Sdp.SourceGenerator | Error | Collection parameter cannot be nullable
 SDP0009 | Sdp.SourceGenerator | Error | SingleColumnCollection cannot be used on FrozenDictionary
 SDP0010 | Sdp.SourceGenerator | Error | Range bound is out of the parameter type's range
 SDP0011 | Sdp.SourceGenerator | Error | Use the numeric [Range] form instead of the typed form
@@ -25,8 +25,8 @@ SDP0017 | Sdp.SourceGenerator | Error | FrozenDictionary value record must have 
 SDP0018 | Sdp.SourceGenerator | Error | FrozenDictionary key type must match the value record's [Key] parameter
 SDP0019 | Sdp.SourceGenerator | Error | CountRange bounds must be non-negative
 SDP0020 | Sdp.SourceGenerator | Error | Attribute argument must not be null
-SDP0021 | Sdp.SourceGenerator | Error | Strongly typed wrapper must wrap a non-nullable value
-SDP0022 | Sdp.SourceGenerator | Error | [Key] parameter must be non-nullable
+SDP0021 | Sdp.SourceGenerator | Error | Strongly typed wrapper cannot wrap a nullable value
+SDP0022 | Sdp.SourceGenerator | Error | [Key] parameter cannot be nullable
 SDP0023 | Sdp.SourceGenerator | Error | Compared column must be a parameter of the same record
 SDP0024 | Sdp.SourceGenerator | Error | Compared columns must have the same type
 SDP0025 | Sdp.SourceGenerator | Error | Compared column must not be a collection or an ignored parameter
@@ -34,7 +34,7 @@ SDP0026 | Sdp.SourceGenerator | Error | Column cannot be compared with itself
 SDP0027 | Sdp.SourceGenerator | Warning | Same comparison is declared on both columns
 SDP0028 | Sdp.SourceGenerator | Error | Interval column must be a parameter of the record
 SDP0029 | Sdp.SourceGenerator | Error | Interval start and end must be ordered columns of the same type
-SDP0030 | Sdp.SourceGenerator | Error | Interval GroupBy must be a non-nullable single-value column
+SDP0030 | Sdp.SourceGenerator | Error | Interval GroupBy must be a single-value column and cannot be nullable
 SDP0031 | Sdp.SourceGenerator | Error | EndInclusive with AllowGap = false requires an integer column
 SDP0032 | Sdp.SourceGenerator | Error | Interval start and end must be different columns
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial

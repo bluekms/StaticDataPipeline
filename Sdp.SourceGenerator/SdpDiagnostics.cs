@@ -64,7 +64,7 @@ internal static class SdpDiagnostics
 
     public static readonly DiagnosticDescriptor NullableCollectionNotSupported = new(
         id: "SDP0008",
-        title: "Collection parameter must not be nullable",
+        title: "Collection parameter cannot be nullable",
         messageFormat: "레코드 '{0}'의 파라미터 '{1}': nullable 컬렉션은 지원하지 않습니다. 컬렉션은 nullable 일 수 없고 원소만 nullable 일 수 있습니다. 예: ImmutableArray<int?> 는 되고 ImmutableArray<int>? 는 안 됩니다.",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
@@ -161,14 +161,14 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor AttributeArgumentMustNotBeNull = new(
         id: "SDP0020",
         title: "Attribute argument must not be null",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}'의 [{2}]에는 null 인자를 줄 수 없습니다",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}'의 [{2}] Attribute 에는 null 인자를 줄 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
     public static readonly DiagnosticDescriptor SingleValueRecordInnerMustBeNonNullable = new(
         id: "SDP0021",
-        title: "Strongly typed wrapper must wrap a non-nullable value",
+        title: "Strongly typed wrapper cannot wrap a nullable value",
         messageFormat: "레코드 '{0}'의 파라미터 '{1}': '{2}' 타입은 강타입 래퍼인데 안쪽 파라미터 '{3}'의 타입이 nullable 입니다. 안쪽의 ? 를 지우고, 값이 없을 수 있는 자리는 '{2}?' 타입으로 선언하고 [NullString] 을 붙이세요.",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
@@ -176,7 +176,7 @@ internal static class SdpDiagnostics
 
     public static readonly DiagnosticDescriptor KeyMustBeNonNullable = new(
         id: "SDP0022",
-        title: "[Key] parameter must be non-nullable",
+        title: "[Key] parameter cannot be nullable",
         messageFormat: "레코드 '{0}'의 파라미터 '{1}': [Key] 를 붙인 파라미터는 nullable 일 수 없습니다. 타입의 ? 를 지우세요.",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
@@ -233,15 +233,15 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor IntervalColumnTypeNotSupported = new(
         id: "SDP0029",
         title: "Interval start and end must be ordered columns of the same type",
-        messageFormat: "레코드 '{0}'의 [Interval]: '{1}' 컬럼('{2}' 타입)과 '{3}' 컬럼('{4}' 타입)은 타입이 같은 숫자, char, 날짜, 시간, enum 파라미터여야 하고 '{1}' 컬럼은 nullable 일 수 없습니다",
+        messageFormat: "레코드 '{0}'의 [Interval]: '{1}' 컬럼('{2}' 타입)과 '{3}' 컬럼('{4}' 타입)은 타입이 같은 숫자, char, 날짜, 시간, enum 컬럼이어야 하고 '{1}' 컬럼은 nullable 일 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
     public static readonly DiagnosticDescriptor IntervalGroupByNotSupported = new(
         id: "SDP0030",
-        title: "Interval GroupBy must be a non-nullable single-value column",
-        messageFormat: "레코드 '{0}'의 [Interval]: GroupBy 의 '{1}' 컬럼은 단일 값 파라미터여야 하고 nullable 일 수 없습니다",
+        title: "Interval GroupBy must be a single-value column and cannot be nullable",
+        messageFormat: "레코드 '{0}'의 [Interval]: GroupBy 의 '{1}' 컬럼은 단일 값 컬럼이어야 하고 nullable 일 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -425,7 +425,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor SwitchForeignKeyCharConditionValueInvalid = new(
         id: "SDP0222",
         title: "SwitchForeignKey condition value can never match the char condition column",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] ConditionValue '{1}' 값은 한 글자가 아니라서 char 타입인 로드할 때 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다",
+        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] ConditionValue '{1}' 값은 한 글자가 아니라서 로드할 때 char 타입인 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
