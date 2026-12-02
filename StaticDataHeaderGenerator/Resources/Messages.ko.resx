@@ -7,24 +7,24 @@
     <value>2.0</value>
   </resheader>
   <data name="GeneratingHeaderFile" xml:space="preserve">
-    <value>헤더 파일 생성 중...</value>
+    <value>헤더 생성 중...</value>
   </data>
   <data name="HeadersGenerated" xml:space="preserve">
     <value>헤더 생성 완료: {0}</value>
   </data>
   <data name="HeaderFileSaved" xml:space="preserve">
-    <value>헤더 파일 저장됨: {0}</value>
+    <value>헤더 파일을 저장했습니다: {0}</value>
   </data>
   <data name="RecordNameNotFound" xml:space="preserve">
-    <value>'{0}' 레코드를 찾을 수 없습니다.</value>
+    <value>[StaticDataRecord] 를 붙인 레코드 중에 '{0}' 이름이 없습니다.</value>
   </data>
   <data name="RecordNameAmbiguous" xml:space="preserve">
-    <value>'{0}' 이름에 해당하는 레코드가 여러 개입니다: {1}. 전체 이름을 사용하세요.</value>
+    <value>'{0}' 이름에 해당하는 레코드가 여러 개입니다: {1}. --record-name 에 네임스페이스를 포함한 전체 이름을 지정하세요.</value>
   </data>
   <data name="ParseErrorCount" xml:space="preserve">
-    <value>파싱 오류: {0}개</value>
+    <value>명령줄 옵션 오류: {0}개</value>
   </data>
   <data name="HeaderContainsSeparator" xml:space="preserve">
-    <value>'{0}' 레코드의 헤더가 '{1}' 구분자를 포함하고 있어 안전하게 연결할 수 없습니다: [{2}]. [ColumnName] 값을 바꾸거나 --separator 를 다른 글자로 지정하세요.</value>
+    <value>'{0}' 레코드의 헤더에 '{1}' 구분자가 들어 있어 한 줄로 이을 수 없습니다: {2}. --separator 에 다른 글자를 지정하거나 [ColumnName] 값을 바꾸세요.</value>
   </data>
 </root>

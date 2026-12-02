@@ -39,11 +39,6 @@ public class Program
             Messages.Composite.ParseErrorCount,
             errorList.Count));
 
-        foreach (var error in errorList)
-        {
-            Console.WriteLine(error.ToString());
-        }
-
         return 1;
     }
 }
