@@ -126,6 +126,9 @@ internal static class Messages
     internal static string RecordErrorLine
         => ResourceManager.GetString("RecordErrorLine", Culture)!;
 
+    internal static string HeaderRowStartCellLine
+        => ResourceManager.GetString("HeaderRowStartCellLine", Culture)!;
+
     internal static string FileLockedByAnotherProgram
         => ResourceManager.GetString("FileLockedByAnotherProgram", Culture)!;
 
@@ -163,6 +166,7 @@ internal static class Messages
         internal static CompositeFormat SheetHasNoDataRows => CompositeFormat.Parse(Messages.SheetHasNoDataRows);
         internal static CompositeFormat BrandedHeaderBothForms => CompositeFormat.Parse(Messages.BrandedHeaderBothForms);
         internal static CompositeFormat RecordErrorLine => CompositeFormat.Parse(Messages.RecordErrorLine);
+        internal static CompositeFormat HeaderRowStartCellLine => CompositeFormat.Parse(Messages.HeaderRowStartCellLine);
         internal static CompositeFormat FileLockedByAnotherProgram => CompositeFormat.Parse(Messages.FileLockedByAnotherProgram);
     }
 }

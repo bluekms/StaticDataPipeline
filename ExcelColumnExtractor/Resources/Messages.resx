@@ -108,6 +108,9 @@
   <data name="RecordErrorLine" xml:space="preserve">
     <value>Sheet '{1}' of workbook '{0}' (record {2}): {3}</value>
   </data>
+  <data name="HeaderRowStartCellLine" xml:space="preserve">
+    <value>Start cell of the header row: {0}</value>
+  </data>
   <data name="FileLockedByAnotherProgram" xml:space="preserve">
     <value>File '{0}' is in use by another program and cannot be read. Close the file in that program and extract again.</value>
   </data>

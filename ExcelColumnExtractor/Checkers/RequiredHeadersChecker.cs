@@ -159,6 +159,10 @@ public static class RequiredHeadersChecker
                     CultureInfo.CurrentCulture,
                     Messages.Composite.RequiredHeaderNotFound,
                     standardHeader);
+                var startCellLine = string.Format(
+                    CultureInfo.CurrentCulture,
+                    Messages.Composite.HeaderRowStartCellLine,
+                    ExcelSheetProcessor.ToAddress(startAddress.Column, startAddress.Row));
                 var sheetHeadersLine = string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.SheetHeadersLine,
@@ -168,7 +172,14 @@ public static class RequiredHeadersChecker
                     Messages.Composite.RecordHeadersLine,
                     string.Join(", ", standardHeaders.Select(x => x.Name)));
 
-                throw new ArgumentException(string.Join(Environment.NewLine, notFoundLine, sheetHeadersLine, recordHeadersLine));
+                var notFoundMessage = string.Join(
+                    Environment.NewLine,
+                    notFoundLine,
+                    startCellLine,
+                    sheetHeadersLine,
+                    recordHeadersLine);
+
+                throw new ArgumentException(notFoundMessage);
             }
 
             var sheetHeader = sheetHeaders[index];

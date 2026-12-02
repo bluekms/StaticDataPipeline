@@ -108,6 +108,9 @@
   <data name="RecordErrorLine" xml:space="preserve">
     <value>'{0}' Excel 파일의 '{1}' 시트 (레코드 {2}): {3}</value>
   </data>
+  <data name="HeaderRowStartCellLine" xml:space="preserve">
+    <value>헤더 행의 시작 셀: {0}</value>
+  </data>
   <data name="FileLockedByAnotherProgram" xml:space="preserve">
     <value>'{0}' 파일을 다른 프로그램이 쓰고 있어 읽을 수 없습니다. 그 프로그램에서 파일을 닫고 다시 추출하세요.</value>
   </data>
