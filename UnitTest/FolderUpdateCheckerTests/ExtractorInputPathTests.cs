@@ -1,4 +1,5 @@
 using System.Globalization;
+using CLICommonLibrary;
 using ExcelColumnExtractor;
 using ExcelColumnExtractor.Scanners;
 using Microsoft.Extensions.Logging;
@@ -23,7 +24,7 @@ public class ExtractorInputPathTests(ITestOutputHelper testOutputHelper)
             ExcelPath = directory.Path,
             OutputPath = directory.Path,
         };
-        var ex = Assert.Throws<ArgumentException>(() => Program.Run(options, CreateProgramLogger()));
+        var ex = Assert.Throws<CliInputException>(() => Program.Run(options, CreateProgramLogger()));
 
         var expected = string.Format(CultureInfo.CurrentCulture, ExtractorMessages.Composite.OptionPathNotExist, "record-path", Path.GetFullPath(missing));
         Assert.Equal(expected, ex.Message);
@@ -54,7 +55,7 @@ public class ExtractorInputPathTests(ITestOutputHelper testOutputHelper)
             ExcelPath = missing,
             OutputPath = directory.Path,
         };
-        var ex = Assert.Throws<ArgumentException>(() => Program.Run(options, CreateProgramLogger()));
+        var ex = Assert.Throws<CliInputException>(() => Program.Run(options, CreateProgramLogger()));
 
         var expected = string.Format(CultureInfo.CurrentCulture, ExtractorMessages.Composite.OptionPathNotExist, "excel-path", Path.GetFullPath(missing));
         Assert.Equal(expected, ex.Message);

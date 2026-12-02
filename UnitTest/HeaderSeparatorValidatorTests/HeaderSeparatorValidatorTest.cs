@@ -1,3 +1,4 @@
+using CLICommonLibrary;
 using StaticDataHeaderGenerator;
 
 namespace UnitTest.HeaderSeparatorValidatorTests;
@@ -14,11 +15,11 @@ public partial class HeaderSeparatorValidatorTest
     }
 
     [Fact]
-    public void SingleConflict_ThrowsInvalidOperationException()
+    public void SingleConflict_ThrowsCliInputException()
     {
         var headers = new List<string> { "Id", "Sub,Total", "Price" };
 
-        var exception = Assert.Throws<InvalidOperationException>(() =>
+        var exception = Assert.Throws<CliInputException>(() =>
             HeaderSeparatorValidator.Validate("ItemRecord", headers, ","));
 
         Assert.Contains("ItemRecord", exception.Message, StringComparison.Ordinal);
@@ -30,7 +31,7 @@ public partial class HeaderSeparatorValidatorTest
     {
         var headers = new List<string> { "A,B", "Id", "C,D", "Name" };
 
-        var exception = Assert.Throws<InvalidOperationException>(() =>
+        var exception = Assert.Throws<CliInputException>(() =>
             HeaderSeparatorValidator.Validate("OrderRecord", headers, ","));
 
         Assert.Contains("A,B", exception.Message, StringComparison.Ordinal);
@@ -42,7 +43,7 @@ public partial class HeaderSeparatorValidatorTest
     {
         var headers = new List<string> { "Id", "Name\tinternal", "Price" };
 
-        var exception = Assert.Throws<InvalidOperationException>(() =>
+        var exception = Assert.Throws<CliInputException>(() =>
             HeaderSeparatorValidator.Validate("ItemRecord", headers, "\t"));
 
         Assert.Contains(@"'\t'", exception.Message, StringComparison.Ordinal);
@@ -55,7 +56,7 @@ public partial class HeaderSeparatorValidatorTest
     {
         var headers = new List<string> { "Id", "Sub - Total", "Price" };
 
-        Assert.Throws<InvalidOperationException>(() =>
+        Assert.Throws<CliInputException>(() =>
             HeaderSeparatorValidator.Validate("ItemRecord", headers, " - "));
     }
 
@@ -88,7 +89,7 @@ public partial class HeaderSeparatorValidatorTest
     {
         var headers = new List<string> { "Id", "Sub,Item.Id", "Sub,Item.Name" };
 
-        var exception = Assert.Throws<InvalidOperationException>(() =>
+        var exception = Assert.Throws<CliInputException>(() =>
             HeaderSeparatorValidator.Validate("OrderRecord", headers, ","));
 
         Assert.Contains("Sub,Item.Id", exception.Message, StringComparison.Ordinal);

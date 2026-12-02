@@ -23,8 +23,8 @@
 | `Rpg/Shop/ShopSaleStartWithoutOffset.xlsx` | 판매 시작 시각에 시간대 오프셋(+09:00)이 없다. 이 컬럼의 형식은 yyyy-MM-dd HH:mm:ss zzz 다. | `'2026-03-01 00:00:00'` |
 | `Rpg/Shop/ShopSaleDurationWithoutUnit.xlsx` | 판매 기간에 단위 '일' 을 빼고 숫자 7 만 적었다. 이 컬럼의 형식은 d'일' 이라 7일 처럼 적어야 한다. | `'7'` |
 | `Rpg/Items/TagsFirstColumnDeleted.xlsx` | 배열 컬럼 Tags[0] 을 지워 Tags[1], Tags[2] 만 남았다. 인덱스 헤더는 [0] 부터 이어져야 한다. | `Indexed headers for 'Tags' must run contiguously from [0]` |
-| `Rpg/Monsters/SpawnMapHeaderShortened.xlsx` | 중첩 헤더 Spawn.Map 을 Spawn 으로 줄여 적었다. 중첩 레코드의 컬럼은 바깥.안쪽 이름 전체가 헤더다. | `Header not found: Spawn.Map` |
+| `Rpg/Monsters/SpawnMapHeaderShortened.xlsx` | 중첩 헤더 Spawn.Map 을 Spawn 으로 줄여 적었다. 중첩 레코드의 컬럼은 바깥.안쪽 이름 전체가 헤더다. | `Header 'Spawn.Map' not found in the sheet.` |
 | `Rpg/Items/ItemsSheetHidden.xlsx` | Items 시트를 숨겼다. 숨긴 시트는 읽지 않고 오류 하나로 알린다. | `is hidden` / `Items` |
-| `Rpg/Items/ItemPricesByFormula.xlsx` | 아이템 9개를 더 넣고 12개 행의 Price 를 수식(=100*2)으로 채웠다. 수식 셀은 받지 않으며, 주소는 10개까지만 나열하고 전체 개수를 적는다. | `has formulas in cells` / `(12 cells)` |
+| `Rpg/Items/ItemPricesByFormula.xlsx` | 아이템 9개를 더 넣고 12개 행의 Price 를 수식(=100*2)으로 채웠다. 수식 셀은 받지 않으며, 주소는 10개까지만 나열하고 전체 개수를 적는다. | `have formulas (12 cells in total)` |
 | `Rpg/Gacha/GachaRatesAsPercentCells.xlsx` | 확률을 2 가 아니라 0.02 에 퍼센트 서식(0.000%)을 입혀 적었다. 추출은 서식을 경고하고 저장된 값 0.02 를 쓰므로 합이 1 이 되어 로드에서 GachaTable.Validate 가 거부한다. | 실패하지 않는다(경고만 남기거나 다음 단계에서 걸린다) |
 | `Rpg/Currencies/CurrencyCapThousandsFormat.xlsx` | Cap 두 셀에 천 단위 서식(#,##0)을 입혔다. 값은 그대로 읽히고 서식만 경고로 알린다. | 실패하지 않는다(경고만 남기거나 다음 단계에서 걸린다) |

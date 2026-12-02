@@ -6,8 +6,8 @@ namespace ScenarioTest.Tests.ExtractionFailures;
 public class DuplicateKeyMistakeTests
 {
     [Theory]
-    [InlineData("School/Students/StudentIdCopied", "Duplicate key in column 'Id': '20260101' (cells B7, B10).")]
-    [InlineData("School/Timetable/TimetableSlotDuplicated", "Duplicate key in column 'Slot.ClassRoomId', 'Slot.Day', 'Slot.Period': '102', 'Mon', '1' (cells B6, B7).")]
+    [InlineData("School/Students/StudentIdCopied", "Duplicate key 'Id' = '20260101' (rows 7, 10).")]
+    [InlineData("School/Timetable/TimetableSlotDuplicated", "Duplicate key 'Slot.ClassRoomId', 'Slot.Day', 'Slot.Period' = '102', 'Mon', '1' (rows 6, 7).")]
     public void DuplicateKey_FailsExtraction(string brokenWorkbook, params string[] expected)
     {
         using var workspace = new ScenarioWorkspace();

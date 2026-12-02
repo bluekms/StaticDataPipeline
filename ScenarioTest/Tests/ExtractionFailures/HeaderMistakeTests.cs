@@ -25,8 +25,13 @@ public class HeaderMistakeTests
 
         var result = workspace.RunSchool();
 
-        ExtractionAssert.FailsWith(result, "Header 'Phone' not found in the sheet.");
+        ExtractionAssert.FailsWith(
+            result,
+            "Sheet 'Students' of workbook 'School' (record ScenarioTest.Records.School.StudentRecord): Header 'Phone' not found in the sheet.",
+            "Extraction failed for 1 record(s). No CSV files were written.");
+        Assert.Contains("Start cell of the header row: B3", result.LogLines);
         Assert.Contains(result.LogLines, x => x.EndsWith("IsDormitory, 비고 }", StringComparison.Ordinal));
+        Assert.DoesNotContain(result.Errors, x => x.Contains('"', StringComparison.Ordinal));
         ExtractionAssert.HasNoStackTrace(result);
         Assert.False(File.Exists(Path.Combine(workspace.CsvSchool, "School.Students.csv")));
     }

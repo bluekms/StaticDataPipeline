@@ -1,3 +1,4 @@
+using CLICommonLibrary;
 using Microsoft.Extensions.Logging;
 using StaticDataHeaderGenerator.OptionHandlers;
 using StaticDataHeaderGenerator.ProgramOptions;
@@ -64,7 +65,7 @@ public class HeaderGeneratorNameResolutionTests(ITestOutputHelper testOutputHelp
             RecordName = "ItemRecord",
             Separator = "\t",
         };
-        var ex = Assert.Throws<ArgumentException>(() => GenerateHeaderHandler.Run(options, logger));
+        var ex = Assert.Throws<CliInputException>(() => GenerateHeaderHandler.Run(options, logger));
 
         Assert.Contains("A.ItemRecord", ex.Message, StringComparison.Ordinal);
         Assert.Contains("B.ItemRecord", ex.Message, StringComparison.Ordinal);
@@ -158,7 +159,7 @@ public class HeaderGeneratorNameResolutionTests(ITestOutputHelper testOutputHelp
             RecordName = "Score",
             Separator = "\t",
         };
-        var ex = Assert.Throws<ArgumentException>(() => GenerateHeaderHandler.Run(options, logger));
+        var ex = Assert.Throws<CliInputException>(() => GenerateHeaderHandler.Run(options, logger));
 
         Assert.Contains("Score", ex.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);

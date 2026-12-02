@@ -153,7 +153,8 @@ public partial class FolderUpdateCheckerTest : IDisposable
         var before = new FolderState("DummyPath", beforeState);
         var after = new FolderState("DummyPath", afterState);
 
-        Assert.Throws<InvalidOperationException>(() => FolderUpdateChecker.Check(before, after, logger));
+        var exception = Assert.Throws<InvalidOperationException>(() => FolderUpdateChecker.Check(before, after, logger));
+        Assert.StartsWith("The modified time of file 'dummy' moved backward during extraction (", exception.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 }
