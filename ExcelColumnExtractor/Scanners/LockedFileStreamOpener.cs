@@ -1,4 +1,7 @@
+using System.Globalization;
 using System.Text;
+using CLICommonLibrary;
+using ExcelColumnExtractor.Resources;
 
 namespace ExcelColumnExtractor.Scanners;
 
@@ -84,10 +87,20 @@ public class LockedFileStreamOpener : IDisposable
         {
             File.Copy(fileName, tempFileName, overwrite: true);
         }
-        catch (Exception e)
+        catch (IOException)
         {
             File.Delete(tempFileName);
-            throw new IOException(e.Message, cause);
+            var message = string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.FileLockedByAnotherProgram,
+                Path.GetFileName(fileName));
+
+            throw new CliInputException(message, cause);
+        }
+        catch (Exception)
+        {
+            File.Delete(tempFileName);
+            throw;
         }
 
         return tempFileName;

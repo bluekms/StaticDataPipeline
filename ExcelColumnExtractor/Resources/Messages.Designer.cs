@@ -123,6 +123,9 @@ internal static class Messages
     internal static string BrandedHeaderBothForms
         => ResourceManager.GetString("BrandedHeaderBothForms", Culture)!;
 
+    internal static string FileLockedByAnotherProgram
+        => ResourceManager.GetString("FileLockedByAnotherProgram", Culture)!;
+
     internal static class Composite
     {
         internal static CompositeFormat FileAlreadyOpen => CompositeFormat.Parse(Messages.FileAlreadyOpen);
@@ -158,5 +161,6 @@ internal static class Messages
         internal static CompositeFormat ColumnHasNumberFormat => CompositeFormat.Parse(Messages.ColumnHasNumberFormat);
         internal static CompositeFormat SheetHasNoDataRows => CompositeFormat.Parse(Messages.SheetHasNoDataRows);
         internal static CompositeFormat BrandedHeaderBothForms => CompositeFormat.Parse(Messages.BrandedHeaderBothForms);
+        internal static CompositeFormat FileLockedByAnotherProgram => CompositeFormat.Parse(Messages.FileLockedByAnotherProgram);
     }
 }

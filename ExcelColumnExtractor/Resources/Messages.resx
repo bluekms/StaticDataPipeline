@@ -105,4 +105,7 @@
   <data name="BrandedHeaderBothForms" xml:space="preserve">
     <value>Both '{0}' and '{1}' exist in the sheet headers. Keep only one of them.</value>
   </data>
+  <data name="FileLockedByAnotherProgram" xml:space="preserve">
+    <value>File '{0}' is in use by another program and cannot be read. Close the file in that program and extract again.</value>
+  </data>
 </root>

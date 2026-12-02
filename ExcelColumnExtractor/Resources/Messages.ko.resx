@@ -105,4 +105,7 @@
   <data name="BrandedHeaderBothForms" xml:space="preserve">
     <value>시트에 '{0}', '{1}' 헤더가 함께 있습니다. 하나만 남기세요.</value>
   </data>
+  <data name="FileLockedByAnotherProgram" xml:space="preserve">
+    <value>'{0}' 파일을 다른 프로그램이 쓰고 있어 읽을 수 없습니다. 그 프로그램에서 파일을 닫고 다시 추출하세요.</value>
+  </data>
 </root>
