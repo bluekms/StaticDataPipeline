@@ -39,9 +39,6 @@ internal static class Messages
     internal static string RecordNameAmbiguous
         => ResourceManager.GetString("RecordNameAmbiguous", Culture)!;
 
-    internal static string ParseErrorCount
-        => ResourceManager.GetString("ParseErrorCount", Culture)!;
-
     internal static string HeaderContainsSeparator
         => ResourceManager.GetString("HeaderContainsSeparator", Culture)!;
 
@@ -51,7 +48,6 @@ internal static class Messages
         internal static CompositeFormat HeaderFileSaved => CompositeFormat.Parse(Messages.HeaderFileSaved);
         internal static CompositeFormat RecordNameNotFound => CompositeFormat.Parse(Messages.RecordNameNotFound);
         internal static CompositeFormat RecordNameAmbiguous => CompositeFormat.Parse(Messages.RecordNameAmbiguous);
-        internal static CompositeFormat ParseErrorCount => CompositeFormat.Parse(Messages.ParseErrorCount);
         internal static CompositeFormat HeaderContainsSeparator => CompositeFormat.Parse(Messages.HeaderContainsSeparator);
     }
 }

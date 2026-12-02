@@ -90,9 +90,6 @@ internal static class Messages
     internal static string DirectoryAlreadyHasFiles
         => ResourceManager.GetString("DirectoryAlreadyHasFiles", Culture)!;
 
-    internal static string ParseErrorCount
-        => ResourceManager.GetString("ParseErrorCount", Culture)!;
-
     internal static string KeyDuplicateFound
         => ResourceManager.GetString("KeyDuplicateFound", Culture)!;
 
@@ -150,7 +147,6 @@ internal static class Messages
         internal static CompositeFormat UnexpectedEndOfSheetWithStartCell => CompositeFormat.Parse(Messages.UnexpectedEndOfSheetWithStartCell);
         internal static CompositeFormat FileOrDirectoryNotExist => CompositeFormat.Parse(Messages.FileOrDirectoryNotExist);
         internal static CompositeFormat DirectoryAlreadyHasFiles => CompositeFormat.Parse(Messages.DirectoryAlreadyHasFiles);
-        internal static CompositeFormat ParseErrorCount => CompositeFormat.Parse(Messages.ParseErrorCount);
         internal static CompositeFormat KeyDuplicateFound => CompositeFormat.Parse(Messages.KeyDuplicateFound);
         internal static CompositeFormat KeyHeaderNotFound => CompositeFormat.Parse(Messages.KeyHeaderNotFound);
         internal static CompositeFormat EmptyStartCellInAttribute => CompositeFormat.Parse(Messages.EmptyStartCellInAttribute);

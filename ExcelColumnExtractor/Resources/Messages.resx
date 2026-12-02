@@ -72,9 +72,6 @@
   <data name="DirectoryAlreadyHasFiles" xml:space="preserve">
     <value>Output folder '{1}' already contains {0} file(s). Use --force to overwrite.</value>
   </data>
-  <data name="ParseErrorCount" xml:space="preserve">
-    <value>Command-line option errors: {0}</value>
-  </data>
   <data name="KeyDuplicateFound" xml:space="preserve">
     <value>Duplicate key in column {0}: {1} (cells {2}, {3}).</value>
   </data>

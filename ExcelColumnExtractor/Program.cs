@@ -154,11 +154,6 @@ public class Program
             return 0;
         }
 
-        Console.WriteLine(string.Format(
-            CultureInfo.CurrentCulture,
-            Messages.Composite.ParseErrorCount,
-            errorList.Count));
-
         return 1;
     }
 

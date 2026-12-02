@@ -21,9 +21,6 @@
   <data name="RecordNameAmbiguous" xml:space="preserve">
     <value>Name '{0}' matches more than one record: {1}. Pass the full name including the namespace to --record-name.</value>
   </data>
-  <data name="ParseErrorCount" xml:space="preserve">
-    <value>Command-line option errors: {0}</value>
-  </data>
   <data name="HeaderContainsSeparator" xml:space="preserve">
     <value>Headers of record '{0}' contain the separator '{1}' and cannot be joined into one line: {2}. Pick a different --separator or change the [ColumnName] value.</value>
   </data>
