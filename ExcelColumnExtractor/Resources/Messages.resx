@@ -10,13 +10,13 @@
     <value>'{0}' is open in another program. Reading from a copy; unsaved changes are not extracted. Last saved: {1}</value>
   </data>
   <data name="FileAdded" xml:space="preserve">
-    <value>File added: {0}</value>
+    <value>File added during extraction: {0}</value>
   </data>
   <data name="FileRemoved" xml:space="preserve">
-    <value>File removed: {0}</value>
+    <value>File removed during extraction: {0}</value>
   </data>
   <data name="FileUpdated" xml:space="preserve">
-    <value>File changed since last scan: {0}</value>
+    <value>File changed during extraction: {0}</value>
   </data>
   <data name="SheetScanned" xml:space="preserve">
     <value>{1} row(s) read from sheet '{0}' of workbook '{2}'.</value>
@@ -25,7 +25,7 @@
     <value>The folder paths are different. {0} != {1}</value>
   </data>
   <data name="FileUpdatedBeforeCapture" xml:space="preserve">
-    <value>File '{0}' was updated before the last capture. {1} -> {2}</value>
+    <value>The modified time of file '{0}' moved backward during extraction ({1} -> {2}). Check whether the file was reverted to an older version, then extract again.</value>
   </data>
   <data name="RequiredHeaderNotFound" xml:space="preserve">
     <value>Header '{0}' not found in the sheet.</value>

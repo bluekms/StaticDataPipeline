@@ -10,13 +10,13 @@
     <value>'{0}' 파일이 다른 프로그램에서 열려 있어 사본을 읽습니다. 저장하지 않은 내용은 추출되지 않습니다. 마지막으로 저장한 시각: {1}</value>
   </data>
   <data name="FileAdded" xml:space="preserve">
-    <value>파일이 추가되었습니다: {0}</value>
+    <value>추출하는 동안 파일이 추가되었습니다: {0}</value>
   </data>
   <data name="FileRemoved" xml:space="preserve">
-    <value>파일이 삭제되었습니다: {0}</value>
+    <value>추출하는 동안 파일이 삭제되었습니다: {0}</value>
   </data>
   <data name="FileUpdated" xml:space="preserve">
-    <value>마지막 스캔 이후 변경된 파일: {0}</value>
+    <value>추출하는 동안 파일이 수정되었습니다: {0}</value>
   </data>
   <data name="SheetScanned" xml:space="preserve">
     <value>'{2}' Excel 파일의 '{0}' 시트에서 {1}개 행을 읽었습니다.</value>
@@ -25,7 +25,7 @@
     <value>폴더 경로가 다릅니다. {0} != {1}</value>
   </data>
   <data name="FileUpdatedBeforeCapture" xml:space="preserve">
-    <value>'{0}' 파일이 마지막 캡처 이전에 수정되었습니다. {1} -> {2}</value>
+    <value>추출하는 동안 '{0}' 파일의 수정 시각이 더 이른 시각으로 바뀌었습니다 ({1} -> {2}). 파일이 이전 버전으로 되돌려졌는지 확인하고 다시 추출하세요.</value>
   </data>
   <data name="RequiredHeaderNotFound" xml:space="preserve">
     <value>시트에 '{0}' 헤더가 없습니다.</value>
