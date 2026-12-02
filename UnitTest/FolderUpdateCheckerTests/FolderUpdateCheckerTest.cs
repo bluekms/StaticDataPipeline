@@ -86,7 +86,7 @@ public partial class FolderUpdateCheckerTest : IDisposable
         FolderUpdateChecker.Check(before, after, logger);
 
         Assert.Single(logger.Logs);
-        Assert.Equal("File added: Foo", logger.Logs.First().Message);
+        Assert.Equal("File added during extraction: Foo", logger.Logs.First().Message);
     }
 
     [Fact]
@@ -112,7 +112,7 @@ public partial class FolderUpdateCheckerTest : IDisposable
         FolderUpdateChecker.Check(before, after, logger);
 
         Assert.Single(logger.Logs);
-        Assert.Equal("File removed: Foo", logger.Logs.First().Message);
+        Assert.Equal("File removed during extraction: Foo", logger.Logs.First().Message);
     }
 
     [Fact]
@@ -134,7 +134,7 @@ public partial class FolderUpdateCheckerTest : IDisposable
         FolderUpdateChecker.Check(before, after, logger);
 
         Assert.Single(logger.Logs);
-        Assert.Equal("File changed since last scan: dummy", logger.Logs.First().Message);
+        Assert.Equal("File changed during extraction: dummy", logger.Logs.First().Message);
     }
 
     [Fact]

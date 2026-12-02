@@ -10,8 +10,8 @@ namespace UnitTest.FolderUpdateCheckerTests;
 public partial class FolderUpdateCheckerLocalizationTest(ITestOutputHelper testOutputHelper)
 {
     [Theory]
-    [InlineData("en", "File added: Foo")]
-    [InlineData("ko", "파일이 추가되었습니다: Foo")]
+    [InlineData("en", "File added during extraction: Foo")]
+    [InlineData("ko", "추출하는 동안 파일이 추가되었습니다: Foo")]
     public void AddedMessage_ByLocale(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Trace);
@@ -47,8 +47,8 @@ public partial class FolderUpdateCheckerLocalizationTest(ITestOutputHelper testO
     }
 
     [Theory]
-    [InlineData("en", "File removed: Foo")]
-    [InlineData("ko", "파일이 삭제되었습니다: Foo")]
+    [InlineData("en", "File removed during extraction: Foo")]
+    [InlineData("ko", "추출하는 동안 파일이 삭제되었습니다: Foo")]
     public void RemovedMessage_ByLocale(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Trace);
@@ -84,8 +84,8 @@ public partial class FolderUpdateCheckerLocalizationTest(ITestOutputHelper testO
     }
 
     [Theory]
-    [InlineData("en", "File changed since last scan: dummy")]
-    [InlineData("ko", "마지막 스캔 이후 변경된 파일: dummy")]
+    [InlineData("en", "File changed during extraction: dummy")]
+    [InlineData("ko", "추출하는 동안 파일이 수정되었습니다: dummy")]
     public void UpdatedMessage_ByLocale(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Trace);

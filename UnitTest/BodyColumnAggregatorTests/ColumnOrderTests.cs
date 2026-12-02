@@ -148,7 +148,7 @@ public class ColumnOrderTests(ITestOutputHelper testOutputHelper)
 
         testOutputHelper.WriteLine(exception.Message);
         Assert.Contains("Name", exception.Message, StringComparison.Ordinal);
-        Assert.Contains("B, D", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("B1, D1", exception.Message, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -194,7 +194,7 @@ public class ColumnOrderTests(ITestOutputHelper testOutputHelper)
             startCell: "B2"));
 
         testOutputHelper.WriteLine(exception.Message);
-        Assert.Contains("C, E", exception.Message, StringComparison.Ordinal);
+        Assert.Contains("C2, E2", exception.Message, StringComparison.Ordinal);
     }
 
     private static void AssertTable(

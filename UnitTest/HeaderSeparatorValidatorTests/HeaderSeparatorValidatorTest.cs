@@ -42,8 +42,12 @@ public partial class HeaderSeparatorValidatorTest
     {
         var headers = new List<string> { "Id", "Name\tinternal", "Price" };
 
-        Assert.Throws<InvalidOperationException>(() =>
+        var exception = Assert.Throws<InvalidOperationException>(() =>
             HeaderSeparatorValidator.Validate("ItemRecord", headers, "\t"));
+
+        Assert.Contains(@"'\t'", exception.Message, StringComparison.Ordinal);
+        Assert.Contains(@"'Name\tinternal'", exception.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("\t", exception.Message, StringComparison.Ordinal);
     }
 
     [Fact]

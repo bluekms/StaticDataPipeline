@@ -47,8 +47,8 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         });
 
         Assert.DoesNotContain(logger.Logs, log => log.LogLevel == LogLevel.Warning);
-        Assert.Single(logger.Logs, log => log.LogLevel == LogLevel.Error && log.Message.Contains("State.Items", StringComparison.Ordinal));
-        Assert.Contains("State.Items", exception.Message, StringComparison.Ordinal);
+        Assert.Single(logger.Logs, log => log.LogLevel == LogLevel.Error && log.Message.Contains("'Items'", StringComparison.Ordinal));
+        Assert.Contains("'Items'", exception.Message, StringComparison.Ordinal);
     }
 
     [Fact]
@@ -166,7 +166,7 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         });
 
         Assert.Empty(table.Rows);
-        Assert.Contains(logger.Logs, log => log.LogLevel == LogLevel.Information && log.Message.Contains("State.Items", StringComparison.Ordinal));
+        Assert.Contains(logger.Logs, log => log.LogLevel == LogLevel.Information && log.Message.Contains("'Items'", StringComparison.Ordinal));
         Assert.DoesNotContain(logger.Logs, log => log.LogLevel == LogLevel.Warning);
     }
 
@@ -180,7 +180,7 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         });
 
         Assert.Empty(table.Rows);
-        Assert.Contains(logger.Logs, log => log.LogLevel == LogLevel.Information && log.Message.Contains("State.Items", StringComparison.Ordinal));
+        Assert.Contains(logger.Logs, log => log.LogLevel == LogLevel.Information && log.Message.Contains("'Items'", StringComparison.Ordinal));
     }
 
     [Fact]

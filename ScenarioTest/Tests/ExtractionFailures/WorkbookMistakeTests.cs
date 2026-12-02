@@ -21,6 +21,17 @@ public class WorkbookMistakeTests
     }
 
     [Fact]
+    public void StartCellBelowLastRowOfSheet_FailsNamingSheetAndStartCell()
+    {
+        using var workspace = new ScenarioWorkspace();
+
+        var result = workspace.RunScience("-s", "B999");
+
+        ExtractionAssert.FailsWith(result, "Sheet 'Elements' of workbook 'Science' ends before the row of start cell B999.");
+        ExtractionAssert.HasNoStackTrace(result);
+    }
+
+    [Fact]
     public void ScienceWorkbookMissingFromFolder_FailsNamingWorkbook_WithoutCsv()
     {
         using var workspace = new ScenarioWorkspace();
@@ -106,10 +117,10 @@ public class WorkbookMistakeTests
 
         var result = workspace.RunRpg();
 
-        ExtractionAssert.FailsWith(result, "has formulas in cells", "(12 cells)");
+        ExtractionAssert.FailsWith(result, "has formulas in cells", "(12 cells in total)");
         var error = Assert.Single(result.Errors, x => x.Contains("has formulas in cells", StringComparison.Ordinal));
         var start = error.IndexOf("in cells ", StringComparison.Ordinal) + "in cells ".Length;
-        var end = error.IndexOf(" (12 cells)", StringComparison.Ordinal);
+        var end = error.IndexOf(" (12 cells in total)", StringComparison.Ordinal);
         Assert.True(end > start, error);
         var addresses = error[start..end];
         Assert.Equal(10, addresses.Split(',').Length);
