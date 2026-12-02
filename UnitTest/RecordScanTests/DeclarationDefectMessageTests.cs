@@ -198,7 +198,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
                 [SingleColumnCollection(",")] ImmutableArray<DayOfWeek> MeetingDays);
             """;
 
-        data.Add(nameof(twoKeys), twoKeys, "can have at most one parameter with [Key]");
+        data.Add(nameof(twoKeys), twoKeys, "at most one parameter can have [Key]");
         data.Add(nameof(lengthWithSingleColumn), lengthWithSingleColumn, "[Length] and [SingleColumnCollection] cannot be used together");
         data.Add(nameof(innerNullableBranding), innerNullableBranding, "The value wrapped by a strongly typed wrapper cannot be nullable");
         data.Add(nameof(columnNameForbiddenChar), columnNameForbiddenChar, "name 'a,b' in [ColumnName] contains a character that cannot be used");
