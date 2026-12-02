@@ -97,7 +97,7 @@
     <value>Value '{0}' in column '{3}' cannot be read as {1} in format '{2}'.</value>
   </data>
   <data name="CellEnumMemberUndefined" xml:space="preserve">
-    <value>Value '{0}' in column '{2}' is not a defined member of {1}.</value>
+    <value>Value '{0}' in column '{2}' is not a member of enum '{1}'.</value>
   </data>
   <data name="MappedValueOutOfRange" xml:space="preserve">
     <value>'{0}' must be within [{1}, {2}].</value>

@@ -208,7 +208,7 @@ internal static class Messages
         internal static CompositeFormat IntervalOverlap => CompositeFormat.Parse(Messages.IntervalOverlap);
         internal static CompositeFormat IntervalGap => CompositeFormat.Parse(Messages.IntervalGap);
 #else
-        // netstandard2.1 에는 CompositeFormat 이 없어 원본 포맷 문자열을 그대로 노출한다.
+        // netstandard2.1 에는 CompositeFormat 이 없어 원본 형식 문자열을 그대로 노출한다.
         // 호출부의 string.Format 은 string 오버로드로 동일하게 동작한다.
         internal static string FkValueNotFound => Messages.FkValueNotFound;
         internal static string SwitchFkConditionValueNotMatched => Messages.SwitchFkConditionValueNotMatched;

@@ -49,7 +49,7 @@
     <value>CSV {0}행: 닫는 따옴표 뒤에 예상하지 못한 텍스트가 있습니다.</value>
   </data>
   <data name="CsvRowValueCountShortage" xml:space="preserve">
-    <value>행의 값 수({0})가 헤더의 값 수({1})보다 적습니다.</value>
+    <value>행의 값 수({0})가 헤더의 컬럼 수({1})보다 적습니다.</value>
   </data>
   <data name="CsvHeaderNotFound" xml:space="preserve">
     <value>CSV에서 '{0}' 헤더를 찾을 수 없습니다.</value>
@@ -82,10 +82,10 @@
     <value>'{0}' 뷰는 '{1}' TableSet 을 대상으로 하지만, 매니저의 TableSet 은 '{2}' 타입입니다.</value>
   </data>
   <data name="ViewMustBePartial" xml:space="preserve">
-    <value>'{0}' 뷰 타입은 partial로 선언되어야 합니다.</value>
+    <value>'{0}' 뷰 타입은 partial 로 선언해야 합니다.</value>
   </data>
   <data name="ViewContainingTypeMustBePartial" xml:space="preserve">
-    <value>'{0}' 뷰 타입을 감싸는 모든 타입은 partial로 선언되어야 합니다.</value>
+    <value>'{0}' 뷰 타입을 감싸는 모든 타입은 partial 로 선언해야 합니다.</value>
   </data>
   <data name="CannotEmitDueToDiagnostics" xml:space="preserve">
     <value>Sdp.SourceGenerator: '{0}' 타입은 SDP 진단에 의해 빌드할 수 없습니다. 프로젝트 빌드 출력의 SDP 진단을 확인하세요.</value>
@@ -97,7 +97,7 @@
     <value>'{3}' 컬럼의 '{0}' 값을 '{2}' 형식의 {1} 타입으로 읽을 수 없습니다.</value>
   </data>
   <data name="CellEnumMemberUndefined" xml:space="preserve">
-    <value>'{2}' 컬럼의 '{0}' 값은 {1}에 정의된 멤버가 아닙니다.</value>
+    <value>'{2}' 컬럼의 '{0}' 값은 enum '{1}'의 멤버가 아닙니다.</value>
   </data>
   <data name="MappedValueOutOfRange" xml:space="preserve">
     <value>'{0}'의 값은 [{1}, {2}] 범위 안이어야 합니다.</value>

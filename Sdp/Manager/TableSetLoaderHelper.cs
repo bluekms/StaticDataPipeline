@@ -106,7 +106,11 @@ public static class TableSetLoaderHelper
             recordName));
     }
 
-    public static Exception SwitchFkConditionNotMatchedError(string source, string parameterName, string conditionColumn, string conditionValue)
+    public static Exception SwitchFkConditionNotMatchedError(
+        string source,
+        string parameterName,
+        string conditionColumn,
+        string conditionValue)
     {
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
