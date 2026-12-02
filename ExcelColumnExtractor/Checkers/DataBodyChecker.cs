@@ -28,7 +28,7 @@ public static class DataBodyChecker
             {
                 failures.Add(new(recordSchema, e));
                 var exceptionForLog = InputFailure.ExceptionForLog(e);
-                LogError(logger, recordSchema, e.Message, exceptionForLog);
+                LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
             }
         }
 
@@ -61,6 +61,6 @@ public static class DataBodyChecker
         intervalRows?.Check();
     }
 
-    private static readonly Action<ILogger, RecordSchema, string, Exception?> LogError =
-        LoggerMessage.Define<RecordSchema, string>(LogLevel.Error, new EventId(0, nameof(DataBodyChecker)), "{RecordSchema}: {ErrorMessage}");
+    private static readonly Action<ILogger, string, Exception?> LogError =
+        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(DataBodyChecker)), "{Message}");
 }

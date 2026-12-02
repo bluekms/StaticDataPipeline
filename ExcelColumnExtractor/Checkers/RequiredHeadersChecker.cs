@@ -70,7 +70,7 @@ public static class RequiredHeadersChecker
             {
                 failures.Add(new(recordSchema, e));
                 var exceptionForLog = InputFailure.ExceptionForLog(e);
-                LogError(logger, recordSchema, e.Message, exceptionForLog);
+                LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
             }
         }
 
@@ -86,13 +86,7 @@ public static class RequiredHeadersChecker
             return;
         }
 
-        var msg = string.Format(
-            CultureInfo.CurrentCulture,
-            Messages.Composite.SheetIsHidden,
-            excelSheetName.SheetName,
-            excelSheetName.WorkbookName);
-
-        throw new ArgumentException(msg);
+        throw new ArgumentException(Messages.SheetIsHidden);
     }
 
     private static RequiredHeaderMapping ResolveRequiredHeaderMapping(
@@ -266,8 +260,8 @@ public static class RequiredHeadersChecker
         return -1;
     }
 
-    private static readonly Action<ILogger, RecordSchema, string, Exception?> LogError =
-        LoggerMessage.Define<RecordSchema, string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{RecordSchema}: {ErrorMessage}");
+    private static readonly Action<ILogger, string, Exception?> LogError =
+        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
 
     private static readonly Action<ILogger, string, Exception?> LogWorkbookError =
         LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogWorkbookError)), "{ErrorMessage}");

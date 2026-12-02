@@ -8,7 +8,7 @@ namespace CLICommonLibrary;
 
 public static class Logger
 {
-    private const string OutputTemplate = "{Timestamp:yyyy-MM-dd HH:mm:ss} [{Level}] {Message}{NewLine}{Exception}";
+    private const string OutputTemplate = "{Timestamp:yyyy-MM-dd HH:mm:ss} [{Level}] {Message:lj}{NewLine}{Exception}";
 
     public static ILogger<T> CreateLogger<T>(LogEventLevel minLogLevel, string logPath)
     {

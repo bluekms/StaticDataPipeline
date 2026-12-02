@@ -1,4 +1,3 @@
-using System.Globalization;
 using SchemaInfoScanner.Schemata;
 
 namespace ExcelColumnExtractor.Exceptions;
@@ -29,6 +28,6 @@ public sealed class ExtractionException : Exception
     {
         return string.Join(
             Environment.NewLine,
-            failures.Select(x => string.Format(CultureInfo.InvariantCulture, "{0}: {1}", x.RecordSchema.RecordName.FullName, x.Cause.Message)));
+            failures.Select(x => RecordErrorLine.Format(x.RecordSchema, x.Cause.Message)));
     }
 }

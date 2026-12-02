@@ -115,11 +115,7 @@ public sealed class ExcelSheetProcessor
 
         if (!sheetFound)
         {
-            throw new ArgumentException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.SheetNotFound,
-                excelSheetName.SheetName,
-                excelSheetName.WorkbookName));
+            throw new ArgumentException(Messages.SheetNotFound);
         }
 
         var excelPhysicalRow = 0;
@@ -130,9 +126,7 @@ public sealed class ExcelSheetProcessor
                 throw new EndOfStreamException(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.UnexpectedEndOfSheetWithStartCell,
-                    excelSheetName.SheetName,
-                    startCell,
-                    excelSheetName.WorkbookName));
+                    startCell));
             }
 
             excelPhysicalRow++;

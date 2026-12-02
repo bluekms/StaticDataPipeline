@@ -26,7 +26,7 @@ public static class KeyDuplicateChecker
             {
                 failures.Add(new(recordSchema, e));
                 var exceptionForLog = InputFailure.ExceptionForLog(e);
-                LogError(logger, recordSchema, e.Message, exceptionForLog);
+                LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
             }
         }
 
@@ -141,6 +141,6 @@ public static class KeyDuplicateChecker
         }
     }
 
-    private static readonly Action<ILogger, RecordSchema, string, Exception?> LogError =
-        LoggerMessage.Define<RecordSchema, string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{RecordSchema}: {ErrorMessage}");
+    private static readonly Action<ILogger, string, Exception?> LogError =
+        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
 }

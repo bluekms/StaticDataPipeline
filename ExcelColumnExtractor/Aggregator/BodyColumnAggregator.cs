@@ -79,7 +79,7 @@ public static class BodyColumnAggregator
             {
                 failures.Add(new(recordSchema, e));
                 var exceptionForLog = InputFailure.ExceptionForLog(e);
-                LogError(logger, recordSchema, e.Message, exceptionForLog);
+                LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
             }
         }
 
@@ -113,11 +113,7 @@ public static class BodyColumnAggregator
         var sheetFormulaCells = formulaCellsBySheet.GetValueOrDefault(excelSheetName.SheetName);
         if (sheetFormulaCells is null)
         {
-            throw new ArgumentException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.SheetNotFound,
-                excelSheetName.SheetName,
-                excelSheetName.WorkbookName));
+            throw new ArgumentException(Messages.SheetNotFound);
         }
 
         var startRow = ExcelSheetProcessor.ParseStartCell(startCell).Row;
@@ -134,18 +130,16 @@ public static class BodyColumnAggregator
         var msg = string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.FormulaCellsFound,
-            excelSheetName.SheetName,
             string.Join(", ", formulaCells.Take(MaxReportedFormulaCells)),
-            formulaCells.Count,
-            excelSheetName.WorkbookName);
+            formulaCells.Count);
 
         throw new InvalidOperationException(msg);
     }
 
     private const int MaxReportedFormulaCells = 10;
 
-    private static readonly Action<ILogger, RecordSchema, string, Exception?> LogError =
-        LoggerMessage.Define<RecordSchema, string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{RecordSchema}: {ErrorMessage}");
+    private static readonly Action<ILogger, string, Exception?> LogError =
+        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
 
     private static readonly Action<ILogger, string, Exception?> LogInformation =
         LoggerMessage.Define<string>(LogLevel.Information, new EventId(2, nameof(LogInformation)), "{Message}");

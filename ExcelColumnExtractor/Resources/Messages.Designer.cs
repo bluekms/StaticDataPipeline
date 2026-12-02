@@ -123,6 +123,9 @@ internal static class Messages
     internal static string BrandedHeaderBothForms
         => ResourceManager.GetString("BrandedHeaderBothForms", Culture)!;
 
+    internal static string RecordErrorLine
+        => ResourceManager.GetString("RecordErrorLine", Culture)!;
+
     internal static string FileLockedByAnotherProgram
         => ResourceManager.GetString("FileLockedByAnotherProgram", Culture)!;
 
@@ -141,7 +144,6 @@ internal static class Messages
         internal static CompositeFormat HeaderCaseSensitivity => CompositeFormat.Parse(Messages.HeaderCaseSensitivity);
         internal static CompositeFormat DuplicateRequiredHeader => CompositeFormat.Parse(Messages.DuplicateRequiredHeader);
         internal static CompositeFormat DuplicateSheetHeader => CompositeFormat.Parse(Messages.DuplicateSheetHeader);
-        internal static CompositeFormat SheetNotFound => CompositeFormat.Parse(Messages.SheetNotFound);
         internal static CompositeFormat WorkbookPartNotFound => CompositeFormat.Parse(Messages.WorkbookPartNotFound);
         internal static CompositeFormat SheetNotFoundInWorkbook => CompositeFormat.Parse(Messages.SheetNotFoundInWorkbook);
         internal static CompositeFormat WorkbookNotFound => CompositeFormat.Parse(Messages.WorkbookNotFound);
@@ -155,12 +157,12 @@ internal static class Messages
         internal static CompositeFormat EmptyStartCellInAttribute => CompositeFormat.Parse(Messages.EmptyStartCellInAttribute);
         internal static CompositeFormat OptionPathNotExist => CompositeFormat.Parse(Messages.OptionPathNotExist);
         internal static CompositeFormat StartCellOverriddenByAttribute => CompositeFormat.Parse(Messages.StartCellOverriddenByAttribute);
-        internal static CompositeFormat SheetIsHidden => CompositeFormat.Parse(Messages.SheetIsHidden);
         internal static CompositeFormat FormulaCellsFound => CompositeFormat.Parse(Messages.FormulaCellsFound);
         internal static CompositeFormat CellHasSurroundingWhitespace => CompositeFormat.Parse(Messages.CellHasSurroundingWhitespace);
         internal static CompositeFormat ColumnHasNumberFormat => CompositeFormat.Parse(Messages.ColumnHasNumberFormat);
         internal static CompositeFormat SheetHasNoDataRows => CompositeFormat.Parse(Messages.SheetHasNoDataRows);
         internal static CompositeFormat BrandedHeaderBothForms => CompositeFormat.Parse(Messages.BrandedHeaderBothForms);
+        internal static CompositeFormat RecordErrorLine => CompositeFormat.Parse(Messages.RecordErrorLine);
         internal static CompositeFormat FileLockedByAnotherProgram => CompositeFormat.Parse(Messages.FileLockedByAnotherProgram);
     }
 }
