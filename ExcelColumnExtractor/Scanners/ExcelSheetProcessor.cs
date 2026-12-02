@@ -60,17 +60,6 @@ public sealed class ExcelSheetProcessor
         var startAddress = ParseStartCell(startCell);
 
         using var opener = new LockedFileStreamOpener(excelSheetName.ExcelPath);
-        if (opener.IsTemp)
-        {
-            var lastWriteTime = File.GetLastWriteTime(excelSheetName.ExcelPath);
-            var msg = string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FileAlreadyOpen,
-                Path.GetFileName(excelSheetName.ExcelPath),
-                lastWriteTime);
-            LogInformation(logger, msg, null);
-        }
-
         ProcessCore(opener.Stream, excelSheetName, startCell, startAddress, logger);
     }
 
@@ -79,17 +68,6 @@ public sealed class ExcelSheetProcessor
         var startAddress = ParseStartCell(startCell);
 
         using var opener = await LockedFileStreamOpener.CreateAsync(excelSheetName.ExcelPath, cancellationToken);
-        if (opener.IsTemp)
-        {
-            var lastWriteTime = File.GetLastWriteTime(excelSheetName.ExcelPath);
-            var msg = string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FileAlreadyOpen,
-                Path.GetFileName(excelSheetName.ExcelPath),
-                lastWriteTime);
-            LogInformation(logger, msg, null);
-        }
-
         ProcessCore(opener.Stream, excelSheetName, startCell, startAddress, logger);
     }
 
@@ -359,9 +337,6 @@ public sealed class ExcelSheetProcessor
 
         return new(column, row);
     }
-
-    private static readonly Action<ILogger, string, Exception?> LogInformation =
-        LoggerMessage.Define<string>(LogLevel.Information, new EventId(0, nameof(LogInformation)), "{Message}");
 
     private static readonly Action<ILogger, string, Exception?> LogWarning =
         LoggerMessage.Define<string>(LogLevel.Warning, new EventId(1, nameof(LogWarning)), "{Message}");
