@@ -24,6 +24,12 @@ public class GenerateAllHeaderHandler
 
             return 0;
         }
+        catch (CliInputException e)
+        {
+            LogError(logger, e.Message, null);
+
+            return 1;
+        }
         catch (Exception e)
         {
             LogError(logger, e.Message, e);
@@ -115,6 +121,12 @@ public class GenerateAllHeaderHandler
             await RunAsync(options, logger, cancellationToken);
 
             return 0;
+        }
+        catch (CliInputException e)
+        {
+            LogError(logger, e.Message, null);
+
+            return 1;
         }
         catch (Exception e)
         {

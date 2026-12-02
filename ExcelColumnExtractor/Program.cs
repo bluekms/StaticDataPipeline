@@ -44,6 +44,12 @@ public class Program
             // 레코드별 원인은 검사기가 이미 Error 로 남겼다.
             return 1;
         }
+        catch (CliInputException e)
+        {
+            LogError(logger, e.Message, null);
+
+            return 1;
+        }
         catch (Exception e)
         {
             LogError(logger, e.Message, e);
@@ -116,7 +122,7 @@ public class Program
 
         var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.OptionPathNotExist, optionName, Path.GetFullPath(path));
 
-        throw new ArgumentException(message);
+        throw new CliInputException(message);
     }
 
     private static string EnsureOutputDirectory(ProgramOptions options)
@@ -135,7 +141,7 @@ public class Program
             var fileCount = Directory.GetFiles(path).Length;
             if (fileCount > 0)
             {
-                throw new ArgumentException(string.Format(
+                throw new CliInputException(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.DirectoryAlreadyHasFiles,
                     fileCount,

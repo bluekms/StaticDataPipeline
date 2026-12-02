@@ -1,4 +1,5 @@
 using System.Globalization;
+using CLICommonLibrary;
 using StaticDataHeaderGenerator.Resources;
 
 namespace StaticDataHeaderGenerator;
@@ -21,7 +22,7 @@ internal static class HeaderSeparatorValidator
             return;
         }
 
-        throw new InvalidOperationException(string.Format(
+        throw new CliInputException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.HeaderContainsSeparator,
             recordFullName,
