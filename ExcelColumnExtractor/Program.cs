@@ -63,11 +63,6 @@ public class Program
         var totalSw = Stopwatch.StartNew();
         var sw = Stopwatch.StartNew();
         var catalogs = RecordScanner.Scan(options.RecordCsPath, logger);
-        if (catalogs.RecordSchemaCatalog.StaticDataRecordSchemata.Count == 0)
-        {
-            throw new ArgumentException(Messages.StaticDataRecordAttributeNotFound);
-        }
-
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(RecordScanner), null);
 
         sw.Restart();
@@ -143,7 +138,8 @@ public class Program
                 throw new ArgumentException(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.DirectoryAlreadyHasFiles,
-                    fileCount));
+                    fileCount,
+                    Path.GetFullPath(path)));
             }
         }
 
@@ -162,11 +158,6 @@ public class Program
             CultureInfo.CurrentCulture,
             Messages.Composite.ParseErrorCount,
             errorList.Count));
-
-        foreach (var error in errorList)
-        {
-            Console.WriteLine(error.ToString());
-        }
 
         return 1;
     }

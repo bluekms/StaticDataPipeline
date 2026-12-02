@@ -69,14 +69,11 @@
   <data name="FileOrDirectoryNotExist" xml:space="preserve">
     <value>File or folder not found: {0}</value>
   </data>
-  <data name="StaticDataRecordAttributeNotFound" xml:space="preserve">
-    <value>[StaticDataRecord] not found.</value>
-  </data>
   <data name="DirectoryAlreadyHasFiles" xml:space="preserve">
-    <value>The folder already exists and contains {0} files.</value>
+    <value>Output folder '{1}' already contains {0} file(s). Use --force to overwrite.</value>
   </data>
   <data name="ParseErrorCount" xml:space="preserve">
-    <value>Parse errors: {0}</value>
+    <value>Command-line option errors: {0}</value>
   </data>
   <data name="KeyDuplicateFound" xml:space="preserve">
     <value>Duplicate key in column {0}: {1} (cells {2}, {3}).</value>

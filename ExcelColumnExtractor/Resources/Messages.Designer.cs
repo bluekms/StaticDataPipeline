@@ -87,9 +87,6 @@ internal static class Messages
     internal static string FileOrDirectoryNotExist
         => ResourceManager.GetString("FileOrDirectoryNotExist", Culture)!;
 
-    internal static string StaticDataRecordAttributeNotFound
-        => ResourceManager.GetString("StaticDataRecordAttributeNotFound", Culture)!;
-
     internal static string DirectoryAlreadyHasFiles
         => ResourceManager.GetString("DirectoryAlreadyHasFiles", Culture)!;
 
@@ -142,10 +139,10 @@ internal static class Messages
         internal static CompositeFormat SheetHeadersLine => CompositeFormat.Parse(Messages.SheetHeadersLine);
         internal static CompositeFormat RecordHeadersLine => CompositeFormat.Parse(Messages.RecordHeadersLine);
         internal static CompositeFormat HeaderCaseSensitivity => CompositeFormat.Parse(Messages.HeaderCaseSensitivity);
-        internal static CompositeFormat WorkbookPartNotFound => CompositeFormat.Parse(Messages.WorkbookPartNotFound);
         internal static CompositeFormat DuplicateRequiredHeader => CompositeFormat.Parse(Messages.DuplicateRequiredHeader);
         internal static CompositeFormat DuplicateSheetHeader => CompositeFormat.Parse(Messages.DuplicateSheetHeader);
         internal static CompositeFormat SheetNotFound => CompositeFormat.Parse(Messages.SheetNotFound);
+        internal static CompositeFormat WorkbookPartNotFound => CompositeFormat.Parse(Messages.WorkbookPartNotFound);
         internal static CompositeFormat SheetNotFoundInWorkbook => CompositeFormat.Parse(Messages.SheetNotFoundInWorkbook);
         internal static CompositeFormat WorkbookNotFound => CompositeFormat.Parse(Messages.WorkbookNotFound);
         internal static CompositeFormat WorkbookNameCaseMismatch => CompositeFormat.Parse(Messages.WorkbookNameCaseMismatch);
