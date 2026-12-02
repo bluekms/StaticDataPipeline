@@ -128,7 +128,7 @@ public sealed partial record ScheduleRecord(
 |`[SwitchForeignKey]` 와 함께 붙임|스캐너는 `FkSwitchFkConflict`, 빌드는 `SDP0204` 로 거부|
 |타겟이 TableSet 에 없음|빌드 시 `SDP0205`|
 |타겟이 `[SingleColumnCollection]` 컬럼|빌드 시 `SDP0207`|
-|타겟 컬럼명이 존재하지 않음|빌드 시 `SDP0206`|
+|타겟 컬럼명이 없음|빌드 시 `SDP0206`|
 |타겟이 컬렉션 타입 컬럼 (`ImmutableArray`, `FrozenSet`, `FrozenDictionary`)|빌드 시 `SDP0214`|
 |참조 컬럼과 타겟 컬럼의 타입이 다름|빌드 시 `SDP0211`|
 |참조 컬럼이 컬렉션 (`ImmutableArray`·`FrozenSet`, 원소가 단일 값)|허용 — 원소마다 검사하고 nullable 원소의 `null` 은 건너뜀. 원소 타입이 타겟과 다르거나 Dictionary·레코드 원소 컬렉션이면 `SDP0211`|
@@ -575,7 +575,7 @@ public sealed partial record QuestRecord(int Id, string Title);
 |조건 컬럼이 컬렉션 타입|빌드 시 `SDP0224`|
 |조건 컬럼이 단일 값 타입이 아님 (강타입 래퍼)|빌드 시 `SDP0227`|
 |실수·날짜·시간·string 조건값이 조건 컬럼 타입으로 해석되지 않음 (날짜·시간은 조건 컬럼의 형식 기준)|빌드 시 `SDP0228`|
-|타겟 컬럼명이 존재하지 않음|빌드 시 `SDP0206`|
+|타겟 컬럼명이 없음|빌드 시 `SDP0206`|
 |참조 컬럼과 타겟 컬럼의 타입이 다름|빌드 시 `SDP0211`|
 |`conditionValue` 가 조건 컬럼 타입으로 해석되지 않음|빌드 시 `SDP0212` (정수·bool·char·Guid 는 `SDP0220` ~ `SDP0223`)|
 |조건 컬럼 값이 어느 분기에도 매칭되지 않음|값 검증 단계에서 `SwitchFkConditionValueNotMatched` 예외를 발생|

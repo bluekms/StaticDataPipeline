@@ -116,7 +116,7 @@ AggregateException: 외래 키 검증에 실패했습니다.
 |-|-|-|
 |`ImmutableArray<int>` (여러 셀)|`'HeroRecord[Id=1].SkillIds[1]'의 '9999' 값`|대괄호 숫자는 헤더 `SkillIds[1]` 의 그 번호|
 |`[SingleColumnCollection]` 배열 (한 셀)|`'PartyRecord[Id=1].HeroIds[1]'의 '7' 값`|셀 안에서 구분자로 나눈 순서. 0 부터 센다|
-|`FrozenSet<int>`|`'GachaRecord[Grade=SSR].PickupItemIds'의 '19999' 값`|집합은 순서가 없어 번호를 적지 않는다|
+|`FrozenSet<int>`|`'GachaRecord[Grade=SSR].PickupItemIds'의 '19999' 값`|Set 은 순서가 없어 번호를 적지 않는다|
 |강타입 래퍼 컬럼 (`ItemId ItemId`)|`'ShopRecord[Id=3].ItemId'의 '19999' 값`|강타입 래퍼의 안쪽 값을 적는다|
 |`bool` 조건의 `[SwitchForeignKey]`|`… ('IsPremium=true'일 때)`|선언에 적는 형식과 같이 소문자|
 
@@ -293,7 +293,7 @@ AggregateException: 외래 키 검증에 실패했습니다.
 |-|-|-|
 |레코드 하나|`Reward FirstKill`|`MonsterRecord[Id=1001].FirstKill.ItemId`|
 |`ImmutableArray<record>`|`ImmutableArray<Drop> Drops`|`MonsterRecord[Id=1001].Drops[2].ItemId` — 대괄호 숫자는 헤더 `Drops[2]` 의 그 번호|
-|`FrozenSet<record>`|`FrozenSet<Objective> Objectives`|`MonsterRecord[Id=1001].Objectives.TargetId` — 집합은 순서가 없어 번호를 적지 않는다|
+|`FrozenSet<record>`|`FrozenSet<Objective> Objectives`|`MonsterRecord[Id=1001].Objectives.TargetId` — Set 은 순서가 없어 번호를 적지 않는다|
 |Dictionary 의 Value 레코드|`FrozenDictionary<int, LootSlot> Lootbox`|`MonsterRecord[Id=1001].Lootbox[Slot=5].ItemId` — Value 레코드의 `[Key]` 파라미터 이름과 값|
 
 지켜야 할 규칙은 두 가지입니다.
