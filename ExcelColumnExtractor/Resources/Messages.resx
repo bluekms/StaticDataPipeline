@@ -73,7 +73,7 @@
     <value>Output folder '{1}' already contains {0} file(s). Use --force to overwrite.</value>
   </data>
   <data name="KeyDuplicateFound" xml:space="preserve">
-    <value>Duplicate key in column {0}: {1} (cells {2}, {3}).</value>
+    <value>Duplicate key {0} = {1} (rows {2}, {3}).</value>
   </data>
   <data name="KeyHeaderNotFound" xml:space="preserve">
     <value>Key column '{0}' not found in sheet headers.</value>

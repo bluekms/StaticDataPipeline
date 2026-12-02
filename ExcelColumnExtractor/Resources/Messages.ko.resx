@@ -73,7 +73,7 @@
     <value>'{1}' 출력 폴더에 이미 파일이 {0}개 있습니다. 덮어쓰려면 --force 를 지정하세요.</value>
   </data>
   <data name="KeyDuplicateFound" xml:space="preserve">
-    <value>{0} 키 컬럼의 {1} 값이 중복되어 있습니다 (셀 {2}, {3}).</value>
+    <value>{0} 키 컬럼의 {1} 값이 {2}행과 {3}행에 중복되어 있습니다.</value>
   </data>
   <data name="KeyHeaderNotFound" xml:space="preserve">
     <value>'{0}' 키 컬럼을 시트 헤더에서 찾을 수 없습니다.</value>

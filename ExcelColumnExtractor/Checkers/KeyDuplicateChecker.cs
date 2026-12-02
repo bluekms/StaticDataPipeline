@@ -3,6 +3,7 @@ using ExcelColumnExtractor.Aggregator;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Mappings;
 using ExcelColumnExtractor.Resources;
+using ExcelColumnExtractor.Scanners;
 using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Schemata;
@@ -57,25 +58,30 @@ public static class KeyDuplicateChecker
         }
 
         var keyHeaders = columnIndexes.Select(i => table.Headers[i]).ToList();
+        var quotedKeyHeaders = QuoteAndJoin(keyHeaders);
         var firstKeyColumnIndex = columnIndexes[0];
 
         var duplicates = new List<string>();
-        var firstCellByKey = new Dictionary<IReadOnlyList<string>, string>(KeyValueComparer.Instance);
+        var firstRowByKey = new Dictionary<IReadOnlyList<string>, int>(KeyValueComparer.Instance);
         foreach (var row in table.Rows)
         {
             var keyValues = columnIndexes.Select(i => row.Data[i].Value).ToList();
-            var cell = row.Data[firstKeyColumnIndex].Address;
-            var isNewKey = firstCellByKey.TryAdd(keyValues, cell);
-            if (!isNewKey)
+            var keyCellAddress = row.Data[firstKeyColumnIndex].Address.ToUpperInvariant();
+            var sheetRow = ExcelSheetProcessor.ParseCellAddress(keyCellAddress).Row;
+            var isDuplicate = firstRowByKey.TryGetValue(keyValues, out var firstRow);
+            if (!isDuplicate)
             {
-                duplicates.Add(string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.KeyDuplicateFound,
-                    QuoteAndJoin(keyHeaders),
-                    QuoteAndJoin(keyValues),
-                    firstCellByKey[keyValues],
-                    cell));
+                firstRowByKey.Add(keyValues, sheetRow);
+                continue;
             }
+
+            duplicates.Add(string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.KeyDuplicateFound,
+                quotedKeyHeaders,
+                QuoteAndJoin(keyValues),
+                firstRow,
+                sheetRow));
         }
 
         if (duplicates.Count > 0)
