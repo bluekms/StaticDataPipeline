@@ -91,9 +91,9 @@ public class WarningOnlyTests
 
         ExtractionAssert.Succeeded(result);
         var warning = Assert.Single(result.Warnings);
-        Assert.Contains("[GreaterThanOrEqual] on '", warning, StringComparison.Ordinal);
+        Assert.Contains("[GreaterThanOrEqual] on parameter '", warning, StringComparison.Ordinal);
         Assert.Contains("CalendarRecord.End'", warning, StringComparison.Ordinal);
-        Assert.Contains("[LessThanOrEqual] on 'Start'", warning, StringComparison.Ordinal);
+        Assert.Contains("[LessThanOrEqual] on parameter 'Start'", warning, StringComparison.Ordinal);
         var calendarCsv = Path.Combine(workspace.CsvSchool, "School.Calendar.csv");
         Golden.AssertEquals("School", "School.Calendar.csv", calendarCsv);
     }

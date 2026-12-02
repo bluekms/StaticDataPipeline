@@ -73,7 +73,7 @@ public partial class FrozenSetMappingTests(ITestOutputHelper testOutputHelper)
         string Name);
 
     [Fact]
-    public void MapRecordWithMixedFieldsIncludingSet()
+    public void MapRecordWithMixedParametersIncludingSet()
     {
         var logger = CreateLogger();
 

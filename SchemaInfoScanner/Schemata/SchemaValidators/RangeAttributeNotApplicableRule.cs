@@ -2,8 +2,8 @@ using System.Globalization;
 using FluentValidation;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes.NullableTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes.NullableTypes;
 using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Schemata.SchemaValidators;
@@ -20,32 +20,32 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.RangeAttributeNotApplicable,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
     }
 
-    private static bool IsRangeApplicable(PropertySchemaBase property)
+    private static bool IsRangeApplicable(ParameterSchemaBase parameter)
     {
-        return property
-            is BytePropertySchema or NullableBytePropertySchema
-            or SBytePropertySchema or NullableSBytePropertySchema
-            or Int16PropertySchema or NullableInt16PropertySchema
-            or UInt16PropertySchema or NullableUInt16PropertySchema
-            or Int32PropertySchema or NullableInt32PropertySchema
-            or UInt32PropertySchema or NullableUInt32PropertySchema
-            or Int64PropertySchema or NullableInt64PropertySchema
-            or UInt64PropertySchema or NullableUInt64PropertySchema
-            or FloatPropertySchema or NullableFloatPropertySchema
-            or DoublePropertySchema or NullableDoublePropertySchema
-            or DecimalPropertySchema or NullableDecimalPropertySchema
-            or CharPropertySchema or NullableCharPropertySchema
-            or DateTimePropertySchema or NullableDateTimePropertySchema
-            or DateTimeOffsetPropertySchema or NullableDateTimeOffsetPropertySchema
-            or DateOnlyPropertySchema or NullableDateOnlyPropertySchema
-            or TimeOnlyPropertySchema or NullableTimeOnlyPropertySchema
-            or TimeSpanPropertySchema or NullableTimeSpanPropertySchema
-            or StringPropertySchema or NullableStringPropertySchema
-            or EnumPropertySchema or NullableEnumPropertySchema;
+        return parameter
+            is ByteParameterSchema or NullableByteParameterSchema
+            or SByteParameterSchema or NullableSByteParameterSchema
+            or Int16ParameterSchema or NullableInt16ParameterSchema
+            or UInt16ParameterSchema or NullableUInt16ParameterSchema
+            or Int32ParameterSchema or NullableInt32ParameterSchema
+            or UInt32ParameterSchema or NullableUInt32ParameterSchema
+            or Int64ParameterSchema or NullableInt64ParameterSchema
+            or UInt64ParameterSchema or NullableUInt64ParameterSchema
+            or FloatParameterSchema or NullableFloatParameterSchema
+            or DoubleParameterSchema or NullableDoubleParameterSchema
+            or DecimalParameterSchema or NullableDecimalParameterSchema
+            or CharParameterSchema or NullableCharParameterSchema
+            or DateTimeParameterSchema or NullableDateTimeParameterSchema
+            or DateTimeOffsetParameterSchema or NullableDateTimeOffsetParameterSchema
+            or DateOnlyParameterSchema or NullableDateOnlyParameterSchema
+            or TimeOnlyParameterSchema or NullableTimeOnlyParameterSchema
+            or TimeSpanParameterSchema or NullableTimeSpanParameterSchema
+            or StringParameterSchema or NullableStringParameterSchema
+            or EnumParameterSchema or NullableEnumParameterSchema;
     }
 }

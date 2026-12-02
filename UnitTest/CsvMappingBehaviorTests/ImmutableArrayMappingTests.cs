@@ -67,7 +67,7 @@ public partial class ImmutableArrayMappingTests(ITestOutputHelper testOutputHelp
         string Name);
 
     [Fact]
-    public void MapRecordWithMixedFields()
+    public void MapRecordWithMixedParameters()
     {
         var logger = CreateLogger();
 

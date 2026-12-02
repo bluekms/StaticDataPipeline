@@ -15,7 +15,7 @@ internal static class SourceGeneratorTestHelper
     public static GeneratorRunOutput RunWithFinal(string source)
         => RunWithFinal(source, LanguageVersion.Latest);
 
-    // langVersion 으로 소비자 컴파일레이션의 C# 버전을 내릴 수 있다.
+    // langVersion 으로 소비자 프로젝트의 C# 버전을 내릴 수 있다.
     // 유니티(C# 9) 호환 검증이 생성 코드 문법을 이 게이트로 잡는다.
     public static GeneratorRunOutput RunWithFinal(string source, LanguageVersion langVersion)
         => RunWithFinal(source, langVersion, []);

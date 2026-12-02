@@ -7,7 +7,7 @@ internal static class SwitchForeignKeyValidator
     public static void ValidateTarget(
         AttributeData attr,
         IParameterSymbol param,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         List<Diagnostic> diagnostics)
     {
         var hasTableSetName = TryGetTargetTableSetName(attr, out var tableSetName);
@@ -17,7 +17,7 @@ internal static class SwitchForeignKeyValidator
             return;
         }
 
-        ForeignKeyTargetValidator.ValidateColumn(tableSetName, columnName, param, membersByName, diagnostics);
+        ForeignKeyTargetValidator.ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics);
     }
 
     public static void ValidateConditionUniqueness(
@@ -66,13 +66,13 @@ internal static class SwitchForeignKeyValidator
             return;
         }
 
-        var conditionProperty = SwitchForeignKeyConditionLiteralBuilder.FindConditionParameter(recordType, conditionColumn);
-        if (conditionProperty is null)
+        var conditionParameter = SwitchForeignKeyConditionLiteralBuilder.FindConditionParameter(recordType, conditionColumn);
+        if (conditionParameter is null)
         {
             return;
         }
 
-        var conditionType = TypeClassifier.UnwrapNullable(conditionProperty.Type);
+        var conditionType = TypeClassifier.UnwrapNullable(conditionParameter.Type);
         SwitchForeignKeyConditionLiteralBuilder.ReadFormats(recordType, conditionColumn, out var dateTimeFormat, out var timeSpanFormat);
         var seenValues = new HashSet<string>(StringComparer.Ordinal);
         var firstValueByNormalized = new Dictionary<string, string>(StringComparer.Ordinal);
@@ -93,7 +93,7 @@ internal static class SwitchForeignKeyValidator
 
             var normalizedValue = literal.Normalized;
 
-            // 표기까지 동일한 중복은 SDP0208이 담당한다.
+            // 적은 글자까지 동일한 중복은 SDP0208이 담당한다.
             var isNewValue = seenValues.Add(conditionValue);
             if (!isNewValue)
             {
@@ -139,8 +139,8 @@ internal static class SwitchForeignKeyValidator
                 continue;
             }
 
-            var conditionProperty = SwitchForeignKeyConditionLiteralBuilder.FindConditionParameter(recordType, conditionColumn);
-            if (conditionProperty is not null)
+            var conditionParameter = SwitchForeignKeyConditionLiteralBuilder.FindConditionParameter(recordType, conditionColumn);
+            if (conditionParameter is not null)
             {
                 continue;
             }

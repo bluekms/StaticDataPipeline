@@ -24,7 +24,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd HH:mm:ss.fff")]
-                       DateTime Property,
+                       DateTime Parameter,
                    );
                    """;
 
@@ -49,7 +49,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       DateTime Property,
+                       DateTime Parameter,
                    );
                    """;
 
@@ -75,7 +75,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd HH:mm:ss.fff")]
-                       int Property,
+                       int Parameter,
                    );
                    """;
 
@@ -102,7 +102,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
                        [Length(2)]
-                       ImmutableArray<DateTime> Property,
+                       ImmutableArray<DateTime> Parameter,
                    );
                    """;
 
@@ -128,7 +128,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [Length(2)]
-                       ImmutableArray<DateTime> Property,
+                       ImmutableArray<DateTime> Parameter,
                    );
                    """;
 
@@ -161,7 +161,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
                        [Length(2)]
-                       FrozenDictionary<int, EventInfo> Property,
+                       FrozenDictionary<int, EventInfo> Parameter,
                    );
                    """;
 
@@ -193,7 +193,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
                        [Length(2)]
-                       FrozenDictionary<int, PlainInfo> Property,
+                       FrozenDictionary<int, PlainInfo> Parameter,
                    );
                    """;
 
@@ -222,7 +222,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                     [StaticDataRecord("Test", "TestSheet")]
                     public sealed partial record MyRecord(
                         [DateTimeFormat("{format}")]
-                        {type} Property,
+                        {type} Parameter,
                     );
                     """;
 
@@ -252,7 +252,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                     public sealed partial record MyRecord(
                         [DateTimeFormat("{format}")]
                         [NullString("")]
-                        {type}? Property,
+                        {type}? Parameter,
                     );
                     """;
 
@@ -280,7 +280,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
         var code = $"""
                     [StaticDataRecord("Test", "TestSheet")]
                     public sealed partial record MyRecord(
-                        {type} Property,
+                        {type} Parameter,
                     );
                     """;
 
@@ -306,7 +306,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
-                       Guid Property,
+                       Guid Parameter,
                    );
                    """;
 
@@ -333,7 +333,7 @@ public partial class DateTimeFormatAttributeRuleTests(ITestOutputHelper testOutp
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
                        [Length(2)]
-                       FrozenSet<DateOnly> Property,
+                       FrozenSet<DateOnly> Parameter,
                    );
                    """;
 

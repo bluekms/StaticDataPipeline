@@ -7,7 +7,7 @@ internal static class ForeignKeyAnalyzer
 {
     public static ImmutableArray<RecordFkInfo> CollectRecordFkInfos(
         ImmutableArray<TableInfo> tables,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         Dictionary<INamedTypeSymbol, ImmutableArray<ParameterAnalysis>> recordParameters,
         CancellationToken cancellationToken)
     {
@@ -26,7 +26,7 @@ internal static class ForeignKeyAnalyzer
             var isCached = cache.TryGetValue(table.RecordSymbol, out var scope);
             if (!isCached)
             {
-                scope = AnalyzeRootScope(table.RecordSymbol, membersByName, recordParameters, cancellationToken);
+                scope = AnalyzeRootScope(table.RecordSymbol, recordsByTableSetParameter, recordParameters, cancellationToken);
                 cache[table.RecordSymbol] = scope;
             }
 
@@ -41,7 +41,7 @@ internal static class ForeignKeyAnalyzer
         return builder.ToImmutable();
     }
 
-    // 검증기와 분석기가 같은 Record 를 두 번 분석하지 않도록 매니저 분석 한 번 동안 결과를 나눠 쓴다.
+    // 검증기와 분석기가 같은 레코드를 두 번 분석하지 않도록 매니저 분석 한 번 동안 결과를 나눠 쓴다.
     public static ImmutableArray<ParameterAnalysis> CollectRecordParameters(
         INamedTypeSymbol recordType,
         IMethodSymbol primaryCtor,
@@ -60,7 +60,7 @@ internal static class ForeignKeyAnalyzer
 
     private static FkScope AnalyzeRootScope(
         INamedTypeSymbol recordType,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         Dictionary<INamedTypeSymbol, ImmutableArray<ParameterAnalysis>> recordParameters,
         CancellationToken cancellationToken)
     {
@@ -73,7 +73,7 @@ internal static class ForeignKeyAnalyzer
         var parameters = CollectRecordParameters(recordType, primaryCtor, recordParameters, cancellationToken);
         var nextParameterIndex = 0;
 
-        return AnalyzeScope(recordType, primaryCtor, parameters, membersByName, ref nextParameterIndex);
+        return AnalyzeScope(recordType, primaryCtor, parameters, recordsByTableSetParameter, ref nextParameterIndex);
     }
 
     // parameters 는 ParameterAnalyzer 가 primaryCtor.Parameters 와 같은 순서로 돌려준 것이다.
@@ -81,7 +81,7 @@ internal static class ForeignKeyAnalyzer
         INamedTypeSymbol recordType,
         IMethodSymbol primaryCtor,
         ImmutableArray<ParameterAnalysis> parameters,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         ref int nextParameterIndex)
     {
         var parameterBuilder = ImmutableArray.CreateBuilder<FkParameter>();
@@ -90,14 +90,14 @@ internal static class ForeignKeyAnalyzer
         for (var parameterIndex = 0; parameterIndex < parameters.Length; parameterIndex++)
         {
             var param = primaryCtor.Parameters[parameterIndex];
-            var fkParameter = AnalyzeFkParameter(recordType, param, membersByName, nextParameterIndex);
+            var fkParameter = AnalyzeFkParameter(recordType, param, recordsByTableSetParameter, nextParameterIndex);
             if (fkParameter is not null)
             {
                 parameterBuilder.Add(fkParameter);
                 nextParameterIndex++;
             }
 
-            var childScope = AnalyzeChildScope(param, parameters[parameterIndex], membersByName, ref nextParameterIndex);
+            var childScope = AnalyzeChildScope(param, parameters[parameterIndex], recordsByTableSetParameter, ref nextParameterIndex);
             if (childScope is not null)
             {
                 childBuilder.Add(childScope);
@@ -110,7 +110,7 @@ internal static class ForeignKeyAnalyzer
     private static FkChildScope? AnalyzeChildScope(
         IParameterSymbol param,
         ParameterAnalysis parameter,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         ref int nextParameterIndex)
     {
         var position = FkNestedPosition.Find(parameter);
@@ -119,8 +119,8 @@ internal static class ForeignKeyAnalyzer
             return null;
         }
 
-        // nullable 중첩 record 는 타입 브랜딩만 매퍼가 만들고 나머지는 빌드가 멈추므로 검사 코드를 만들지 않는다.
-        // 브랜딩 record 는 안쪽 FK 가 SDP0229 로 거부되고, 브랜딩 파라미터 자체의 FK 는 AnalyzeFkParameter 가 다룬다.
+        // nullable 중첩 레코드는 강타입 래퍼만 매퍼가 만들고 나머지는 프로젝트 빌드가 멈추므로 검사 코드를 만들지 않는다.
+        // 강타입 래퍼는 안쪽 외래 키가 SDP0229 로 거부되고, 강타입 래퍼 파라미터 자체의 외래 키는 AnalyzeFkParameter 가 다룬다.
         if (position.IsNullable || position.Nested.IsTypeBrandingRecord)
         {
             return null;
@@ -133,7 +133,7 @@ internal static class ForeignKeyAnalyzer
             return null;
         }
 
-        var scope = AnalyzeScope(nestedType, nestedCtor, position.Nested.Parameters, membersByName, ref nextParameterIndex);
+        var scope = AnalyzeScope(nestedType, nestedCtor, position.Nested.Parameters, recordsByTableSetParameter, ref nextParameterIndex);
         if (scope.IsEmpty)
         {
             return null;
@@ -145,10 +145,10 @@ internal static class ForeignKeyAnalyzer
     private static FkParameter? AnalyzeFkParameter(
         INamedTypeSymbol recordType,
         IParameterSymbol param,
-        Dictionary<string, INamedTypeSymbol?> membersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         int parameterIndex)
     {
-        // [ForeignKey] 는 파라미터에 하나만 붙는다. 둘 이상이면 컴파일러가 CS0579 로 빌드를 멈춘다.
+        // [ForeignKey] 는 파라미터에 하나만 붙는다. 둘 이상이면 컴파일러가 CS0579 로 프로젝트 빌드를 멈춘다.
         FkBranch? foreignKey = null;
         var switchBranchBuilder = ImmutableArray.CreateBuilder<FkBranch>();
         string? formatsConditionColumn = null;
@@ -168,7 +168,7 @@ internal static class ForeignKeyAnalyzer
                 args[0].Value is string tableSetName &&
                 args[1].Value is string columnName)
             {
-                var resolution = FkTargetResolver.ResolveFkTarget(param.Type, membersByName, tableSetName, columnName);
+                var resolution = FkTargetResolver.ResolveFkTarget(param.Type, recordsByTableSetParameter, tableSetName, columnName);
                 if (resolution is null)
                 {
                     continue;
@@ -183,20 +183,20 @@ internal static class ForeignKeyAnalyzer
                      args[2].Value is string switchTableSetName &&
                      args[3].Value is string switchColumnName)
             {
-                var conditionProperty = SwitchForeignKeyConditionLiteralBuilder.FindConditionParameter(recordType, conditionColumn);
-                if (conditionProperty is null)
+                var conditionParameter = SwitchForeignKeyConditionLiteralBuilder.FindConditionParameter(recordType, conditionColumn);
+                if (conditionParameter is null)
                 {
                     continue;
                 }
 
-                var switchResolution = FkTargetResolver.ResolveFkTarget(param.Type, membersByName, switchTableSetName, switchColumnName);
+                var switchResolution = FkTargetResolver.ResolveFkTarget(param.Type, recordsByTableSetParameter, switchTableSetName, switchColumnName);
                 if (switchResolution is null)
                 {
                     continue;
                 }
 
-                // 조건 타입·값이 유효하지 않은 분기는 진단(SDP0227/0228 등)이 빌드를 막으므로 생성 대상에서 뺀다.
-                var conditionType = TypeClassifier.UnwrapNullable(conditionProperty.Type);
+                // 조건 타입·값이 유효하지 않은 분기는 진단(SDP0227/0228 등)이 프로젝트 빌드를 막으므로 생성 대상에서 뺀다.
+                var conditionType = TypeClassifier.UnwrapNullable(conditionParameter.Type);
                 if (!SwitchForeignKeyConditionLiteralBuilder.IsScalarConditionType(conditionType))
                 {
                     continue;
@@ -222,7 +222,7 @@ internal static class ForeignKeyAnalyzer
                     conditionLiteral.Code,
                     conditionLiteral.ParsesAtRuntime,
                     dateTimeFormat ?? timeSpanFormat,
-                    ResolveConditionDisplayKind(conditionProperty.Type),
+                    ResolveConditionDisplayKind(conditionParameter.Type),
                     switchResolution));
             }
         }

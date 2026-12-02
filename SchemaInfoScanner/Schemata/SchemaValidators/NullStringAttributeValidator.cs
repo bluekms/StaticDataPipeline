@@ -21,7 +21,7 @@ internal partial class SchemaRuleValidator
                         CultureInfo.CurrentCulture,
                         Messages.Composite.AttributeArgumentMustNotBeNull,
                         "NullString",
-                        x.PropertyName.FullName));
+                        x.ParameterName.FullName));
         });
 
         // nullable 타입이면 반드시 있어야 한다.
@@ -33,11 +33,11 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeRequiredForNullable,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
 
-        // nullable 타입이 사용된 array 이면 반드시 있어야 한다.
+        // nullable 타입이 사용된 배열이면 반드시 있어야 한다.
         When(IsNullablePrimitiveArray, () =>
         {
             RuleFor(x => x)
@@ -46,11 +46,11 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeRequiredForNullableArray,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
 
-        // nullable 타입이 사용된 set 이라면 반드시 있어야 한다.
+        // nullable 타입이 사용된 Set 이라면 반드시 있어야 한다.
         When(IsNullablePrimitiveSet, () =>
         {
             RuleFor(x => x)
@@ -59,11 +59,11 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeRequiredForNullableSet,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
 
-        // nullable 타입이 사용된 map 이라면 반드시 있어야 한다.
+        // nullable 타입이 사용된 Dictionary 라면 반드시 있어야 한다.
         When(IsNullablePrimitiveMapValue, () =>
         {
             RuleFor(x => x)
@@ -72,7 +72,7 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeRequiredForNullableMap,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
 
@@ -84,62 +84,62 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeNotAllowed,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
     }
 
-    private static bool IsNullablePrimitiveArray(PropertySchemaBase property)
+    private static bool IsNullablePrimitiveArray(ParameterSchemaBase parameter)
     {
-        if (!ArrayTypeChecker.IsPrimitiveArrayType(property.NamedTypeSymbol))
+        if (!ArrayTypeChecker.IsPrimitiveArrayType(parameter.NamedTypeSymbol))
         {
             return false;
         }
 
-        var typeArgument = property.NamedTypeSymbol.TypeArguments.Single();
+        var typeArgument = parameter.NamedTypeSymbol.TypeArguments.Single();
 
         return typeArgument.NullableAnnotation is NullableAnnotation.Annotated;
     }
 
-    private static bool IsNullablePrimitiveSet(PropertySchemaBase property)
+    private static bool IsNullablePrimitiveSet(ParameterSchemaBase parameter)
     {
-        if (!SetTypeChecker.IsPrimitiveSetType(property.NamedTypeSymbol))
+        if (!SetTypeChecker.IsPrimitiveSetType(parameter.NamedTypeSymbol))
         {
             return false;
         }
 
-        var typeArgument = property.NamedTypeSymbol.TypeArguments.Single();
+        var typeArgument = parameter.NamedTypeSymbol.TypeArguments.Single();
 
         return typeArgument.NullableAnnotation is NullableAnnotation.Annotated;
     }
 
-    private static bool IsNullablePrimitiveMapValue(PropertySchemaBase property)
+    private static bool IsNullablePrimitiveMapValue(ParameterSchemaBase parameter)
     {
-        if (!MapTypeChecker.IsSupportedMapType(property.NamedTypeSymbol))
+        if (!MapTypeChecker.IsSupportedMapType(parameter.NamedTypeSymbol))
         {
             return false;
         }
 
-        var valueSymbol = (INamedTypeSymbol)property.NamedTypeSymbol.TypeArguments[1];
+        var valueSymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments[1];
 
         return valueSymbol.NullableAnnotation is NullableAnnotation.Annotated;
     }
 
-    private static bool IsDisallowType(PropertySchemaBase property)
+    private static bool IsDisallowType(ParameterSchemaBase parameter)
     {
-        if (!CollectionTypeChecker.IsSupportedCollectionType(property.NamedTypeSymbol))
+        if (!CollectionTypeChecker.IsSupportedCollectionType(parameter.NamedTypeSymbol))
         {
-            return !property.IsNullable();
+            return !parameter.IsNullable();
         }
 
-        if (MapTypeChecker.IsSupportedMapType(property.NamedTypeSymbol))
+        if (MapTypeChecker.IsSupportedMapType(parameter.NamedTypeSymbol))
         {
-            var valueSymbol = (INamedTypeSymbol)property.NamedTypeSymbol.TypeArguments[1];
+            var valueSymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments[1];
 
             return valueSymbol.NullableAnnotation is not NullableAnnotation.Annotated;
         }
 
-        var typeArgument = property.NamedTypeSymbol.TypeArguments.Single();
+        var typeArgument = parameter.NamedTypeSymbol.TypeArguments.Single();
 
         return typeArgument.NullableAnnotation is not NullableAnnotation.Annotated;
     }

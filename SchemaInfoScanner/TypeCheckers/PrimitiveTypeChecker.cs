@@ -7,18 +7,18 @@ namespace SchemaInfoScanner.TypeCheckers;
 
 internal static class PrimitiveTypeChecker
 {
-    public static void Check(PropertySchemaBase property)
+    public static void Check(ParameterSchemaBase parameter)
     {
-        if (!IsSupportedPrimitiveType(property.NamedTypeSymbol))
+        if (!IsSupportedPrimitiveType(parameter.NamedTypeSymbol))
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NotSupportedPrimitiveType,
-                property.PropertyName.FullName));
+                parameter.ParameterName.FullName));
         }
     }
 
-    // 생성기의 TypeClassifier.IsNullable 과 같은 규칙이어야 한다.
+    // 소스 제너레이터의 TypeClassifier.IsNullable 과 같은 규칙이어야 한다.
     public static bool IsNullablePrimitiveType(ITypeSymbol symbol)
     {
         if (symbol.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T)
@@ -109,7 +109,7 @@ internal static class PrimitiveTypeChecker
         return GetLastName(symbol) is "Guid" or "Guid?";
     }
 
-    // 생성기의 AttributeApplicabilityValidator.IsDateTimeKind 와 같은 집합이어야 한다.
+    // 소스 제너레이터의 AttributeApplicabilityValidator.IsDateTimeKind 와 같은 집합이어야 한다.
     public static bool IsDateTimeFormatType(ITypeSymbol symbol)
     {
         return IsDateTimeType(symbol) ||

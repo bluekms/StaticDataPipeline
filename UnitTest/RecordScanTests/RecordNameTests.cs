@@ -104,7 +104,7 @@ public partial class RecordNameTests(ITestOutputHelper testOutputHelper)
         var itemDataSchemas = recordSchemaCatalog.FindAll("ItemData");
         Assert.NotEmpty(itemDataSchemas);
 
-        // 에러 없이 ComplianceCheck 통과
+        // 오류 없이 ComplianceCheck 통과
         RecordComplianceChecker.Check(recordSchemaCatalog, logger);
         Assert.Empty(logger.Logs);
     }
@@ -140,7 +140,7 @@ public partial class RecordNameTests(ITestOutputHelper testOutputHelper)
         var itemDataSchemas = recordSchemaCatalog.FindAll("ItemData");
         Assert.NotEmpty(itemDataSchemas);
 
-        // 에러 없이 ComplianceCheck 통과
+        // 오류 없이 ComplianceCheck 통과
         RecordComplianceChecker.Check(recordSchemaCatalog, logger);
         Assert.Empty(logger.Logs);
     }

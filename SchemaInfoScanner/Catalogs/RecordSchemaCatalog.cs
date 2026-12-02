@@ -25,9 +25,9 @@ public sealed class RecordSchemaCatalog
         {
             var namedTypeSymbol = recordSchemaSet.GetNamedTypeSymbol(recordName);
             var recordAttributes = recordSchemaSet.GetRecordAttributes(recordName);
-            var recordMemberSchemata = recordSchemaSet.GetRecordMemberSchemata(recordName);
+            var recordParameterSchemata = recordSchemaSet.GetRecordParameterSchemata(recordName);
 
-            recordSchemata.Add(recordName, new(recordName, namedTypeSymbol, recordAttributes, recordMemberSchemata));
+            recordSchemata.Add(recordName, new(recordName, namedTypeSymbol, recordAttributes, recordParameterSchemata));
         }
 
         recordSchemaDictionary = recordSchemata.Values
@@ -87,12 +87,12 @@ public sealed class RecordSchemaCatalog
                 }
             }
 
-            if (recordSchema.PropertySchemata.Count > 0)
+            if (recordSchema.ParameterSchemata.Count > 0)
             {
                 sb.AppendLine("Parameters:");
-                foreach (var recordParameterSchema in recordSchema.PropertySchemata)
+                foreach (var recordParameterSchema in recordSchema.ParameterSchemata)
                 {
-                    sb.AppendLine(CultureInfo.InvariantCulture, $"  {recordParameterSchema.PropertyName}");
+                    sb.AppendLine(CultureInfo.InvariantCulture, $"  {recordParameterSchema.ParameterName}");
                     sb.AppendLine(CultureInfo.InvariantCulture, $"    Type: {recordParameterSchema.NamedTypeSymbol}");
 
                     if (recordParameterSchema.AttributeList.Count > 0)

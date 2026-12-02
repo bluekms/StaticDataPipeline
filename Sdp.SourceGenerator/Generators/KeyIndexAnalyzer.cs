@@ -13,7 +13,7 @@ internal static class KeyIndexAnalyzer
         INamedTypeSymbol staticDataTableBase,
         INamedTypeSymbol record)
     {
-        // 사용자 base 를 거쳐 상속한 Table 은 base 와 어느 쪽이 인덱스를 가질지 정할 수 없어 만들지 않는다.
+        // 사용자 base 를 거쳐 상속한 테이블은 base 와 어느 쪽이 인덱스를 가질지 정할 수 없어 만들지 않는다.
         if (!SymbolEqualityComparer.Default.Equals(table.BaseType, staticDataTableBase))
         {
             return null;
@@ -52,7 +52,7 @@ internal static class KeyIndexAnalyzer
             .Any(static x => x.AttributeClass!.Name == SdpAttributeNames.NoKeyIndex);
     }
 
-    // Get 이나 TryGet 을 키 타입으로 이미 선언한 Table 은 자기 인덱스를 갖고 있다고 보고 아무것도 만들지 않는다.
+    // Get 이나 TryGet 을 키 타입으로 이미 선언한 테이블은 자기 인덱스를 갖고 있다고 보고 아무것도 만들지 않는다.
     // 메서드가 아닌 같은 이름의 멤버가 있으면 생성한 메서드가 이름 충돌로 컴파일되지 않으므로 그때도 만들지 않는다.
     private static bool DeclaresLookup(INamedTypeSymbol table, ITypeSymbol keyType)
     {

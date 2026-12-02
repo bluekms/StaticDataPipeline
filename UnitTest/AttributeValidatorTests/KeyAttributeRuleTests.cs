@@ -28,7 +28,7 @@ public partial class KeyAttributeRuleTests(ITestOutputHelper testOutputHelper)
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Length(2)] FrozenDictionary<int, ValueRecord> Properties,
+                       [Length(2)] FrozenDictionary<int, ValueRecord> Parameters,
                    );
                    """;
 
@@ -58,7 +58,7 @@ public partial class KeyAttributeRuleTests(ITestOutputHelper testOutputHelper)
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Length(2)] FrozenDictionary<int, ValueRecord> Properties,
+                       [Length(2)] FrozenDictionary<int, ValueRecord> Parameters,
                    );
                    """;
 
@@ -88,7 +88,7 @@ public partial class KeyAttributeRuleTests(ITestOutputHelper testOutputHelper)
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Length(2)] FrozenDictionary<int, ValueRecord> Properties,
+                       [Length(2)] FrozenDictionary<int, ValueRecord> Parameters,
                    );
                    """;
 
@@ -172,7 +172,7 @@ public partial class KeyAttributeRuleTests(ITestOutputHelper testOutputHelper)
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Length(2)] FrozenDictionary<int, ValueRecord> Properties,
+                       [Length(2)] FrozenDictionary<int, ValueRecord> Parameters,
                    );
                    """;
 
@@ -185,7 +185,7 @@ public partial class KeyAttributeRuleTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void StaticDataRecord_MultipleKeyMembers_ThrowsInvalidAttributeUsageException()
+    public void StaticDataRecord_MultipleKeyParameters_ThrowsInvalidAttributeUsageException()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         if (factory.CreateLogger<KeyAttributeRuleTests>() is not TestOutputLogger<KeyAttributeRuleTests> logger)

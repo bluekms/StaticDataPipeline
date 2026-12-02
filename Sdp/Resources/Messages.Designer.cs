@@ -60,14 +60,14 @@ internal static class Messages
     internal static string CsvUnterminatedQuote
         => ResourceManager.GetString("CsvUnterminatedQuote", Culture)!;
 
-    internal static string CsvQuoteInUnquotedField
-        => ResourceManager.GetString("CsvQuoteInUnquotedField", Culture)!;
+    internal static string CsvQuoteInUnquotedValue
+        => ResourceManager.GetString("CsvQuoteInUnquotedValue", Culture)!;
 
     internal static string CsvTextAfterClosingQuote
         => ResourceManager.GetString("CsvTextAfterClosingQuote", Culture)!;
 
-    internal static string CsvRowFieldCountShortage
-        => ResourceManager.GetString("CsvRowFieldCountShortage", Culture)!;
+    internal static string CsvRowValueCountShortage
+        => ResourceManager.GetString("CsvRowValueCountShortage", Culture)!;
 
     internal static string CsvHeaderNotFound
         => ResourceManager.GetString("CsvHeaderNotFound", Culture)!;
@@ -90,8 +90,8 @@ internal static class Messages
     internal static string ViewConstructorNotFound
         => ResourceManager.GetString("ViewConstructorNotFound", Culture)!;
 
-    internal static string ViewSetMemberMustBeNonNullable
-        => ResourceManager.GetString("ViewSetMemberMustBeNonNullable", Culture)!;
+    internal static string ViewSetParameterMustBeNonNullable
+        => ResourceManager.GetString("ViewSetParameterMustBeNonNullable", Culture)!;
 
     internal static string ViewsFailedToBuild
         => ResourceManager.GetString("ViewsFailedToBuild", Culture)!;
@@ -177,13 +177,13 @@ internal static class Messages
         internal static CompositeFormat CsvRowWithoutFile => CompositeFormat.Parse(Messages.CsvRowWithoutFile);
         internal static CompositeFormat CsvRowParseError => CompositeFormat.Parse(Messages.CsvRowParseError);
         internal static CompositeFormat CsvDuplicateHeader => CompositeFormat.Parse(Messages.CsvDuplicateHeader);
-        internal static CompositeFormat CsvRowFieldCountShortage => CompositeFormat.Parse(Messages.CsvRowFieldCountShortage);
-        internal static CompositeFormat CsvQuoteInUnquotedField => CompositeFormat.Parse(Messages.CsvQuoteInUnquotedField);
+        internal static CompositeFormat CsvRowValueCountShortage => CompositeFormat.Parse(Messages.CsvRowValueCountShortage);
+        internal static CompositeFormat CsvQuoteInUnquotedValue => CompositeFormat.Parse(Messages.CsvQuoteInUnquotedValue);
         internal static CompositeFormat CsvTextAfterClosingQuote => CompositeFormat.Parse(Messages.CsvTextAfterClosingQuote);
         internal static CompositeFormat CsvHeaderNotFound => CompositeFormat.Parse(Messages.CsvHeaderNotFound);
         internal static CompositeFormat CsvFileLabel => CompositeFormat.Parse(Messages.CsvFileLabel);
         internal static CompositeFormat ViewConstructorNotFound => CompositeFormat.Parse(Messages.ViewConstructorNotFound);
-        internal static CompositeFormat ViewSetMemberMustBeNonNullable => CompositeFormat.Parse(Messages.ViewSetMemberMustBeNonNullable);
+        internal static CompositeFormat ViewSetParameterMustBeNonNullable => CompositeFormat.Parse(Messages.ViewSetParameterMustBeNonNullable);
         internal static CompositeFormat ViewTargetsDifferentTableSet => CompositeFormat.Parse(Messages.ViewTargetsDifferentTableSet);
         internal static CompositeFormat ViewMustBePartial => CompositeFormat.Parse(Messages.ViewMustBePartial);
         internal static CompositeFormat ViewContainingTypeMustBePartial => CompositeFormat.Parse(Messages.ViewContainingTypeMustBePartial);
@@ -208,7 +208,7 @@ internal static class Messages
         internal static CompositeFormat IntervalOverlap => CompositeFormat.Parse(Messages.IntervalOverlap);
         internal static CompositeFormat IntervalGap => CompositeFormat.Parse(Messages.IntervalGap);
 #else
-        // netstandard2.1 에는 CompositeFormat 이 없어 원본 포맷 문자열을 그대로 노출한다.
+        // netstandard2.1 에는 CompositeFormat 이 없어 원본 형식 문자열을 그대로 노출한다.
         // 호출부의 string.Format 은 string 오버로드로 동일하게 동작한다.
         internal static string FkValueNotFound => Messages.FkValueNotFound;
         internal static string SwitchFkConditionValueNotMatched => Messages.SwitchFkConditionValueNotMatched;
@@ -219,13 +219,13 @@ internal static class Messages
         internal static string CsvRowWithoutFile => Messages.CsvRowWithoutFile;
         internal static string CsvRowParseError => Messages.CsvRowParseError;
         internal static string CsvDuplicateHeader => Messages.CsvDuplicateHeader;
-        internal static string CsvRowFieldCountShortage => Messages.CsvRowFieldCountShortage;
-        internal static string CsvQuoteInUnquotedField => Messages.CsvQuoteInUnquotedField;
+        internal static string CsvRowValueCountShortage => Messages.CsvRowValueCountShortage;
+        internal static string CsvQuoteInUnquotedValue => Messages.CsvQuoteInUnquotedValue;
         internal static string CsvTextAfterClosingQuote => Messages.CsvTextAfterClosingQuote;
         internal static string CsvHeaderNotFound => Messages.CsvHeaderNotFound;
         internal static string CsvFileLabel => Messages.CsvFileLabel;
         internal static string ViewConstructorNotFound => Messages.ViewConstructorNotFound;
-        internal static string ViewSetMemberMustBeNonNullable => Messages.ViewSetMemberMustBeNonNullable;
+        internal static string ViewSetParameterMustBeNonNullable => Messages.ViewSetParameterMustBeNonNullable;
         internal static string ViewTargetsDifferentTableSet => Messages.ViewTargetsDifferentTableSet;
         internal static string ViewMustBePartial => Messages.ViewMustBePartial;
         internal static string ViewContainingTypeMustBePartial => Messages.ViewContainingTypeMustBePartial;

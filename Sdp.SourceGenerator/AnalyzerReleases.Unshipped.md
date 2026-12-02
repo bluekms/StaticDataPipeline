@@ -12,8 +12,8 @@ SDP0004 | Sdp.SourceGenerator | Error | CSV mapper does not support this paramet
 SDP0005 | Sdp.SourceGenerator | Error | CountRange and Length are mutually exclusive
 SDP0006 | Sdp.SourceGenerator | Error | Record must declare a primary constructor
 SDP0007 | Sdp.SourceGenerator | Error | CountRange requires SingleColumnCollection
-SDP0008 | Sdp.SourceGenerator | Error | Collection parameter must not be nullable
-SDP0009 | Sdp.SourceGenerator | Error | SingleColumnCollection cannot be applied to FrozenDictionary
+SDP0008 | Sdp.SourceGenerator | Error | Collection parameter cannot be nullable
+SDP0009 | Sdp.SourceGenerator | Error | SingleColumnCollection cannot be used on FrozenDictionary
 SDP0010 | Sdp.SourceGenerator | Error | Range bound is out of the parameter type's range
 SDP0011 | Sdp.SourceGenerator | Error | Use the numeric [Range] form instead of the typed form
 SDP0012 | Sdp.SourceGenerator | Error | Generation target cannot be generic
@@ -25,8 +25,8 @@ SDP0017 | Sdp.SourceGenerator | Error | FrozenDictionary value record must have 
 SDP0018 | Sdp.SourceGenerator | Error | FrozenDictionary key type must match the value record's [Key] parameter
 SDP0019 | Sdp.SourceGenerator | Error | CountRange bounds must be non-negative
 SDP0020 | Sdp.SourceGenerator | Error | Attribute argument must not be null
-SDP0021 | Sdp.SourceGenerator | Error | Single-value record must wrap a non-nullable value
-SDP0022 | Sdp.SourceGenerator | Error | [Key] parameter must be non-nullable
+SDP0021 | Sdp.SourceGenerator | Error | Strongly typed wrapper cannot wrap a nullable value
+SDP0022 | Sdp.SourceGenerator | Error | [Key] parameter cannot be nullable
 SDP0023 | Sdp.SourceGenerator | Error | Compared column must be a parameter of the same record
 SDP0024 | Sdp.SourceGenerator | Error | Compared columns must have the same type
 SDP0025 | Sdp.SourceGenerator | Error | Compared column must not be a collection or an ignored parameter
@@ -34,13 +34,13 @@ SDP0026 | Sdp.SourceGenerator | Error | Column cannot be compared with itself
 SDP0027 | Sdp.SourceGenerator | Warning | Same comparison is declared on both columns
 SDP0028 | Sdp.SourceGenerator | Error | Interval column must be a parameter of the record
 SDP0029 | Sdp.SourceGenerator | Error | Interval start and end must be ordered columns of the same type
-SDP0030 | Sdp.SourceGenerator | Error | Interval GroupBy must be a non-nullable single-value column
+SDP0030 | Sdp.SourceGenerator | Error | Interval GroupBy must be a single-value column and cannot be nullable
 SDP0031 | Sdp.SourceGenerator | Error | EndInclusive with AllowGap = false requires an integer column
 SDP0032 | Sdp.SourceGenerator | Error | Interval start and end must be different columns
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial
-SDP0203 | Sdp.SourceGenerator | Error | StaticDataTable subclass must be partial
+SDP0203 | Sdp.SourceGenerator | Error | Type derived from StaticDataTable must be partial
 SDP0204 | Sdp.SourceGenerator | Error | [ForeignKey] and [SwitchForeignKey] cannot coexist
-SDP0205 | Sdp.SourceGenerator | Error | Foreign key target TableSet member not found
+SDP0205 | Sdp.SourceGenerator | Error | Foreign key target TableSet parameter not found
 SDP0206 | Sdp.SourceGenerator | Error | Foreign key target column not found
 SDP0207 | Sdp.SourceGenerator | Error | Foreign key target is SingleColumnCollection
 SDP0208 | Sdp.SourceGenerator | Error | SwitchForeignKey duplicate condition value
@@ -48,13 +48,13 @@ SDP0209 | Sdp.SourceGenerator | Error | SwitchForeignKey condition column not fo
 SDP0210 | Sdp.SourceGenerator | Error | SwitchForeignKey condition columns must be identical
 SDP0211 | Sdp.SourceGenerator | Error | Foreign key column type does not match target column type
 SDP0212 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the enum condition column
-SDP0213 | Sdp.SourceGenerator | Error | TableSet member must be a StaticDataTable subclass
+SDP0213 | Sdp.SourceGenerator | Error | TableSet parameter must be a type derived from StaticDataTable
 SDP0214 | Sdp.SourceGenerator | Error | Foreign key target column is a collection type
 SDP0215 | Sdp.SourceGenerator | Error | Table record type must have [StaticDataRecord]
-SDP0216 | Sdp.SourceGenerator | Error | TableSet must be a record declared in the current compilation
-SDP0217 | Sdp.SourceGenerator | Error | TableSet member table must be declared in the current compilation
+SDP0216 | Sdp.SourceGenerator | Error | TableSet must be a record declared in this project
+SDP0217 | Sdp.SourceGenerator | Error | TableSet parameter table must be declared in this project
 SDP0218 | Sdp.SourceGenerator | Error | StaticDataManager type arguments must be closed types
-SDP0219 | Sdp.SourceGenerator | Error | StaticDataManager subclass must be partial
+SDP0219 | Sdp.SourceGenerator | Error | Type derived from StaticDataManager must be partial
 SDP0220 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the integral condition column
 SDP0221 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the bool condition column
 SDP0222 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the char condition column
@@ -63,15 +63,15 @@ SDP0224 | Sdp.SourceGenerator | Error | SwitchForeignKey condition column must n
 SDP0225 | Sdp.SourceGenerator | Error | SwitchForeignKey equivalent condition value
 SDP0227 | Sdp.SourceGenerator | Error | SwitchForeignKey condition column must be a single-value type
 SDP0228 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value cannot be parsed as the condition column type
-SDP0229 | Sdp.SourceGenerator | Error | ForeignKey cannot be applied inside a type branding record
-SDP0230 | Sdp.SourceGenerator | Error | ForeignKey cannot be applied to an ignored parameter
-SDP0231 | Sdp.SourceGenerator | Error | TableSet member must be non-nullable
+SDP0229 | Sdp.SourceGenerator | Error | ForeignKey cannot be used inside a strongly typed wrapper
+SDP0230 | Sdp.SourceGenerator | Error | ForeignKey cannot be used on an ignored parameter
+SDP0231 | Sdp.SourceGenerator | Error | TableSet parameter cannot be nullable
 SDP0301 | Sdp.SourceGenerator | Error | ViewSet record must be partial
-SDP0302 | Sdp.SourceGenerator | Error | ViewSet member must be non-nullable
-SDP0303 | Sdp.SourceGenerator | Error | StaticDataView subclass must be partial
-SDP0304 | Sdp.SourceGenerator | Error | StaticDataView subclass must have a single constructor accepting TTableSet
-SDP0305 | Sdp.SourceGenerator | Error | ViewSet member must be a StaticDataView subclass
-SDP0306 | Sdp.SourceGenerator | Error | ViewSet must be a record declared in the current compilation
+SDP0302 | Sdp.SourceGenerator | Error | ViewSet parameter cannot be nullable
+SDP0303 | Sdp.SourceGenerator | Error | Type derived from StaticDataView must be partial
+SDP0304 | Sdp.SourceGenerator | Error | Type derived from StaticDataView must have a single constructor accepting TTableSet
+SDP0305 | Sdp.SourceGenerator | Error | ViewSet parameter must be a type derived from StaticDataView
+SDP0306 | Sdp.SourceGenerator | Error | ViewSet must be a record declared in this project
 SDP0307 | Sdp.SourceGenerator | Error | ViewSet cannot be shared by managers with different TableSets
 SDP0308 | Sdp.SourceGenerator | Error | View must target the manager's TableSet
-SDP0309 | Sdp.SourceGenerator | Error | ViewSet member view must be declared in the current compilation
+SDP0309 | Sdp.SourceGenerator | Error | ViewSet parameter view must be declared in this project

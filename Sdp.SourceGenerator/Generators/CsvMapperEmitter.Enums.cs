@@ -75,7 +75,7 @@ internal static partial class CsvMapperEmitter
 
     private static string? EnumMemberNumericLiteral(object? constantValue)
     {
-        // 컴파일 에러
+        // 컴파일 오류
         if (constantValue is null)
         {
             return null;

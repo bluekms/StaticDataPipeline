@@ -21,7 +21,7 @@ public sealed record MassNumberRange(
     [GreaterThanOrEqual(nameof(Lightest))]
     short Heaviest); // 중첩 record 안의 GreaterThanOrEqual
 
-// 주기율표. 시트 하나뿐인 워크북을 시작 셀 옵션 없이(A1) 따로 추출하는 경로의 입력이다.
+// 주기율표. 시트 하나뿐인 Excel 파일을 시작 셀 옵션 없이(A1) 따로 추출하는 경로의 입력이다.
 [StaticDataRecord("Science", "Elements")]
 public sealed partial record ElementRecord(
     [Key] [Range(1, 118)] byte Number,

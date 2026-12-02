@@ -2,7 +2,7 @@ using FluentValidation;
 
 namespace SchemaInfoScanner.Schemata.SchemaValidators;
 
-internal partial class SchemaRuleValidator : AbstractValidator<PropertySchemaBase>
+internal partial class SchemaRuleValidator : AbstractValidator<ParameterSchemaBase>
 {
     public SchemaRuleValidator()
     {

@@ -65,8 +65,8 @@ public partial class SwitchForeignKeyDuplicateConditionRuleTests(ITestOutputHelp
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
         var ex = Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Contains("Column=Id", ex.Message);
-        Assert.Contains("Value=1", ex.Message);
+        Assert.Contains("Column='Id'", ex.Message);
+        Assert.Contains("Value='1'", ex.Message);
         Assert.Single(logger.Logs);
     }
 
@@ -97,7 +97,7 @@ public partial class SwitchForeignKeyDuplicateConditionRuleTests(ITestOutputHelp
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
         var ex = Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Equal(1, CountOccurrences(ex.Message, "Column=Id"));
+        Assert.Equal(1, CountOccurrences(ex.Message, "Column='Id'"));
         Assert.Single(logger.Logs);
     }
 
@@ -129,8 +129,8 @@ public partial class SwitchForeignKeyDuplicateConditionRuleTests(ITestOutputHelp
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
         var ex = Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Contains("Value=1", ex.Message);
-        Assert.Contains("Value=2", ex.Message);
+        Assert.Contains("Value='1'", ex.Message);
+        Assert.Contains("Value='2'", ex.Message);
         Assert.Single(logger.Logs);
     }
 

@@ -138,7 +138,7 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Parse_WithQuotedFieldContainingComma_ParsesCorrectly()
+    public void Parse_WithQuotedValueContainingComma_ParsesCorrectly()
     {
         var csv = """
                   Id,Name,Score
@@ -154,7 +154,7 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Parse_WithMultiLineQuotedField_ParsesCorrectly()
+    public void Parse_WithMultiLineQuotedValue_ParsesCorrectly()
     {
         var csv = "Id,Name,Score\n1,\"Hello\nWorld\",95.5\n2,Bob,87.3";
 
@@ -175,7 +175,7 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Parse_WithComplexMultiLineField_ParsesCorrectly()
+    public void Parse_WithComplexMultiLineValue_ParsesCorrectly()
     {
         var csv = "Id,Name,Score\n1,\"Line1\nLine2\nLine3\",95.5\n2,Simple,87.3";
 
@@ -186,7 +186,7 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Parse_WithQuotedFieldContainingCommaAndNewline_ParsesCorrectly()
+    public void Parse_WithQuotedValueContainingCommaAndNewline_ParsesCorrectly()
     {
         var csv = "Id,Name,Score\n1,\"Hello, World\nGoodbye\",95.5";
 
@@ -196,7 +196,7 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Parse_WithQuotedFieldContainingCrlf_PreservesCrlf()
+    public void Parse_WithQuotedValueContainingCrlf_PreservesCrlf()
     {
         // RFC 4180: 따옴표 안의 개행은 원문 그대로 보존된다 (CRLF를 LF로 정규화하지 않는다).
         var csv = "Id,Name,Score\n1,\"Line1\r\nLine2\",95.5";
@@ -214,14 +214,14 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void Parse_WithRowFieldShortage_ThrowsWithRowContext()
+    public void Parse_WithRowValueShortage_ThrowsWithRowContext()
     {
         var csv = "Id,Name,Score\n1,Alice,95.5\n2,Bob";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, SimpleRecord.MapFromCsvRow));
 
         var expectedShortage = string.Format(
             CultureInfo.CurrentCulture,
-            Messages.Composite.CsvRowFieldCountShortage,
+            Messages.Composite.CsvRowValueCountShortage,
             2,
             3);
         var expectedLocation = string.Format(

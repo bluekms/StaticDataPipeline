@@ -60,7 +60,7 @@ public partial class CellErrorColumnMappingTests(ITestOutputHelper testOutputHel
     }
 
     [Fact]
-    public void NestedRecordMember_InvalidInteger_ReportsDottedColumn()
+    public void NestedRecordParameter_InvalidInteger_ReportsDottedColumn()
     {
         var logger = CreateLogger();
 

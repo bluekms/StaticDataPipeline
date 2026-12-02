@@ -1,44 +1,44 @@
 using System.Globalization;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.RecordTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.RecordTypes;
 
 namespace SchemaInfoScanner.TypeCheckers;
 
 internal static class SingleValueRecordChecker
 {
-    public static void CheckDirect(PropertySchemaBase property)
+    public static void CheckDirect(ParameterSchemaBase parameter)
     {
-        if (property is RecordPropertySchema recordProperty)
+        if (parameter is RecordParameterSchema recordParameter)
         {
-            CheckInnerValue(property, recordProperty);
+            CheckInnerValue(parameter, recordParameter);
         }
     }
 
-    public static void CheckElement(PropertySchemaBase property)
+    public static void CheckElement(ParameterSchemaBase parameter)
     {
-        var elementSchema = NullableSingleValueRecordChecker.FindElementSchema(property);
+        var elementSchema = NullableSingleValueRecordChecker.FindElementSchema(parameter);
         if (elementSchema is not null)
         {
-            CheckInnerValue(property, elementSchema);
+            CheckInnerValue(parameter, elementSchema);
         }
     }
 
-    private static void CheckInnerValue(PropertySchemaBase property, RecordPropertySchema recordProperty)
+    private static void CheckInnerValue(ParameterSchemaBase parameter, RecordParameterSchema recordParameter)
     {
-        if (!recordProperty.IsSingleValueRecord())
+        if (!recordParameter.IsSingleValueRecord())
         {
             return;
         }
 
-        var innerValue = recordProperty.MemberSchemata[0];
+        var innerValue = recordParameter.ParameterSchemata[0];
         if (innerValue.IsNullable())
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.SingleValueRecordInnerMustBeNonNullable,
-                property.PropertyName.FullName,
-                innerValue.PropertyName.FullName));
+                parameter.ParameterName.FullName,
+                innerValue.ParameterName.FullName));
         }
     }
 }

@@ -5,7 +5,7 @@
 ## 언제 쓰나
 
 - 두 개 이상의 테이블을 조인한 결과를 자주 조회한다.
-- FK 로 묶인 자식 행들을 부모 키로 미리 그룹핑해 두고 싶다.
+- 외래 키로 묶인 자식 행들을 부모 키로 미리 그룹핑해 두고 싶다.
 - 합계, 필터링 같은 가공이 매번 같은 입력에 대해 반복된다.
 
 뷰는 read-only 입니다. `LoadAsync` 한 번에 TableSet 과 ViewSet 이 함께 만들어지고, 한 번 생성된 뷰는 다음 `LoadAsync` 가 새 스냅샷으로 교체될 때까지 그대로 유지됩니다.
@@ -38,8 +38,8 @@ public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
 
 1. **2-제네릭 베이스 사용** — TableSet 만 다루는 경우의 베이스는 `StaticDataManager<TTableSet>` 이지만, 뷰까지 합성하려면 `StaticDataManager<TTableSet, TViewSet>` 베이스를 상속한다. `ILogger` 를 그대로 base 로 전달하는 부분은 동일.
 2. **각 뷰 파라미터는 non-nullable** — TableSet 과 마찬가지로 ViewSet 도 생성된 빌드 코드가 모든 슬롯을 항상 채운다. nullable 로 선언하면 빌드 시 `SDP0302` 오류가 난다.
-3. **`Current` 한 곳만 외부에 노출한다.** `Current` 는 `TableAndViewSet(Tables, Views)` 묶음을 가리키며, 한 묶음으로 atomic 하게 교체된다. [3.5](./05-static-data-manager.md) 에서 봤듯이 매니저 서브클래스에서 뷰별 편의 프로퍼티를 풀어 두지 않는다 — 호출부에서 `var tables = staticData.Current;` 로 한 번 받아 그 안의 `Tables` / `Views` 로 꺼낸다.
-4. **Manager, TableSet, ViewSet, 각 View 를 모두 `partial` 로 선언한다.** 소스 제너레이터가 ViewSet 에는 각 View 를 만들어 조립하는 코드를, View 에는 팩토리를 생성한다. 빠뜨리면 빌드 시 오류가 난다 — ViewSet 은 `SDP0301`, View 는 `SDP0303`, TableSet 은 `SDP0202`, Manager 는 `SDP0219`, 이들을 감싸는 바깥 타입은 `SDP0002`.
+3. **`Current` 한 곳만 외부에 노출한다.** `Current` 는 `TableAndViewSet(Tables, Views)` 묶음을 가리키며, 한 묶음으로 atomic 하게 교체된다. [3.5](./05-static-data-manager.md) 에서 봤듯이 `StaticDataManager` 를 상속한 타입에서 뷰별 편의 프로퍼티를 풀어 두지 않는다 — 호출부에서 `var tables = staticData.Current;` 로 한 번 받아 그 안의 `Tables` / `Views` 로 꺼낸다.
+4. **매니저, TableSet, ViewSet, 각 뷰를 모두 `partial` 로 선언한다.** 소스 제너레이터가 ViewSet 에는 각 뷰를 만들어 조립하는 코드를, 뷰에는 팩토리를 생성한다. 빠뜨리면 빌드 시 오류가 난다 — ViewSet 은 `SDP0301`, 뷰는 `SDP0303`, TableSet 은 `SDP0202`, 매니저는 `SDP0219`, 이들을 감싸는 바깥 타입은 `SDP0002`.
 5. **뷰가 읽는 테이블을 TableSet 에서 빼면 그 뷰도 함께 뺀다.** 뷰는 TableSet 의 테이블을 직접 읽으므로 테이블이 없으면 컴파일되지 않는다. 자세한 내용은 아래 [테이블을 뺄 때](#테이블을-뺄-때) 에서 다룬다.
 
 </br></br></br>
@@ -98,7 +98,7 @@ public sealed partial class EventBundleView(GameStaticData.TableSet tables)
 3. **TableSet 만 받는 단일 생성자** — 생성된 팩토리가 이 생성자를 호출한다. 다른 시그니처면 빌드 시 `SDP0304` 오류가 난다.
 4. **생성자 안에서 빌드를 끝낸다** — 외부에 가변 상태를 두지 않고, 조회용 인덱스 (`UniqueIndex`, `MultiIndex`) 와 사전 생성된 컬렉션만 readonly 로 보관한다.
 
-베이스 클래스 `StaticDataView<TTableSet>` 는 생성자로 받은 TableSet 을 `protected TTableSet Tables` 속성으로 보관합니다. 생성자 이후에 TableSet 이 필요한 코드 — 예를 들어 아래 절의 `Validate` — 에서는 이 속성으로 접근합니다.
+베이스 클래스 `StaticDataView<TTableSet>` 는 생성자로 받은 TableSet 을 `protected TTableSet Tables` 프로퍼티로 보관합니다. 생성자 이후에 TableSet 이 필요한 코드 — 예를 들어 아래 절의 `Validate` — 에서는 이 프로퍼티로 접근합니다.
 
 ```csharp
 protected override void Validate()
@@ -133,7 +133,7 @@ public sealed partial class EventBundleView(GameStaticData.TableSet tables)
 
 ## 테이블을 뺄 때
 
-깨진 테이블을 잠시 빼 두려고 TableSet 에서 그 테이블을 주석으로 뺐다면 ([3.5](./05-static-data-manager.md#깨진-테이블을-잠시-빼-두기)), 그 테이블을 읽는 뷰도 함께 뺍니다. 뷰는 ViewSet 의 줄뿐 아니라 **뷰 클래스 자체** 도 빼야 합니다. 뷰 클래스가 `tables.WeaponTable` 을 읽고 있으면 그 파일이 컴파일되지 않기 때문입니다. Table 클래스는 TableSet 을 읽지 않으므로 그대로 두어도 됩니다.
+깨진 테이블을 잠시 빼 두려고 TableSet 에서 그 테이블을 주석으로 뺐다면 ([3.5](./05-static-data-manager.md#깨진-테이블을-잠시-빼-두기)), 그 테이블을 읽는 뷰도 함께 뺍니다. 뷰는 ViewSet 의 줄뿐 아니라 **뷰 클래스 자체** 도 빼야 합니다. 뷰 클래스가 `tables.WeaponTable` 을 읽고 있으면 그 파일이 컴파일되지 않기 때문입니다. 테이블 클래스는 TableSet 을 읽지 않으므로 그대로 두어도 됩니다.
 
 `WeaponTable` 을 뺄 때의 예입니다. `EventAttackTotalView` 가 `WeaponTable` 을 읽는다고 하면 다음 세 곳을 고칩니다.
 
@@ -169,24 +169,24 @@ public sealed partial class EventAttackTotalView(GameStaticData.TableSet tables)
 `LoadAsync` 흐름은 [3.5](./05-static-data-manager.md) 의 단일 제네릭 StaticDataManager 와 거의 같고, **검증을 모두 통과한 뒤 ViewSet 빌드 단계가 추가** 됩니다.
 
 1. **TableSet 병렬 로드** — 테이블별 `Trace` 로그 `LoadedTable`.
-2. **FK 값 검증** — 실제 FK 값 검증.
+2. **외래 키 값 검증** — 실제 외래 키 값 검증.
 3. **StaticDataManager 검증** — (override 했다면) `Validate(TTableSet)` 호출.
 4. **ViewSet 빌드** — 생성된 `ViewSet.Build` 가 각 뷰를 차례로 빌드. 인스턴스화 직후 그 뷰의 `Validate` 도 함께 호출. 뷰별 빌드 시간은 `Trace` 레벨로 기록 (메시지 키 `BuiltView`).
 5. **스냅샷 교체** — 새로 빌드된 `(TableSet, ViewSet)` 을 `volatile` 필드에 한 번에 교체하고, 전체 완료 시간을 `Information` 레벨로 기록.
 
 뷰 빌드 도중 어느 하나라도 예외를 던지면 모든 뷰의 시도를 끝까지 모은 뒤 `AggregateException(Messages.ViewsFailedToBuild, ...)` 을 던집니다. 이 경우 `Current` 는 갱신되지 않으므로 직전 스냅샷 (또는 첫 로드라면 아직 비어 있는 상태) 이 유지됩니다.
 
-뷰의 생성자와 `Validate` 는 런타임에서만 실행됩니다. 뷰를 추가하거나 고쳤다면 [3.6 — FK 오류를 머지 전에 잡으려면](./06-foreign-keys.md#fk-오류를-머지-전에-잡으려면) 의 로드 테스트가 뷰 빌드까지 함께 거치므로, 그 테스트가 CI 에 있는지 확인해 둡니다.
+뷰의 생성자와 `Validate` 는 런타임에서만 실행됩니다. 뷰를 추가하거나 고쳤다면 [3.6 — 외래 키 오류를 머지 전에 잡으려면](./06-foreign-keys.md#외래-키-오류를-머지-전에-잡으려면) 의 로드 테스트가 뷰 빌드까지 함께 거치므로, 그 테스트가 CI 에 있는지 확인해 둡니다.
 
 ViewSet 자체에 잘못된 파라미터가 있으면 소스 제너레이터가 빌드 시점에 진단으로 보고합니다.
 
-- 파라미터 타입이 `StaticDataView<>` 서브타입이 아니면 `SDP0305`.
+- 파라미터 타입이 `StaticDataView<>` 를 상속한 타입이 아니면 `SDP0305`.
 - 파라미터가 nullable 이면 `SDP0302`.
 - TableSet 한 개만 받는 생성자가 없으면 `SDP0304`.
-- View 가 매니저와 다른 TableSet 을 대상으로 하면 `SDP0308`.
-- View 가 현재 컴파일레이션 밖 (다른 어셈블리) 에 선언되어 있으면 `SDP0309`.
+- 뷰가 매니저와 다른 TableSet 을 대상으로 하면 `SDP0308`.
+- 뷰가 매니저와 다른 프로젝트 (다른 어셈블리) 에 선언되어 있으면 `SDP0309`.
 - ViewSet record 에 주 생성자가 없으면 `SDP0006`.
-- ViewSet 이 record 가 아니거나 현재 컴파일레이션 밖에 선언되어 있으면 `SDP0306`.
+- ViewSet 이 record 가 아니거나 매니저와 다른 프로젝트에 선언되어 있으면 `SDP0306`.
 - 서로 다른 TableSet 을 쓰는 매니저들이 같은 ViewSet 을 공유하면 `SDP0307`.
 
 모두 오류 진단이라 그 자리에서 빌드가 멈춥니다. 진단을 억제해 빌드를 통과시키더라도 생성된 `Build` 는 런타임에 `AggregateException(Messages.ViewsFailedToBuild, ...)` 또는 `NotSupportedException` 을 던집니다.
@@ -211,7 +211,7 @@ var events = snapshot.Tables.EventTable.Records;
 
 ## ASP.NET Core 에서 DI 로 사용
 
-[3.5 의 등록 패턴](./05-static-data-manager.md#aspnet-core-에서-di-로-사용) 과 동일한 방식으로, Snapshot 을 Scoped 로 묶고 그 안에서 각 테이블과 뷰를 풀어 줍니다. Manager 는 Singleton.
+[3.5 의 등록 패턴](./05-static-data-manager.md#aspnet-core-에서-di-로-사용) 과 동일한 방식으로, Snapshot 을 Scoped 로 묶고 그 안에서 각 테이블과 뷰를 풀어 줍니다. 매니저는 Singleton.
 
 ```csharp
 // Program.cs
@@ -231,7 +231,7 @@ services.AddScoped<WeaponTable>(sp =>
 services.AddScoped<ArmorTable>(sp =>
     sp.GetRequiredService<GameStaticData.TableAndViewSet>().Tables.ArmorTable);
 
-// 각 View (ViewSet 멤버는 항상 non-nullable 이다)
+// 각 뷰 (ViewSet 파라미터는 항상 non-nullable 이다)
 services.AddScoped<EventBundleView>(sp =>
     sp.GetRequiredService<GameStaticData.TableAndViewSet>().Views.EventBundleView);
 
@@ -253,7 +253,7 @@ public sealed class EventController(
 }
 ```
 
-응용 측에서는 보통 `GameStaticData` 전체나 `TableSet` 전체를 받지 않고, 실제로 쓰는 테이블, View 만 골라 주입받는 편이 호출부가 깔끔합니다.
+응용 측에서는 보통 `GameStaticData` 전체나 `TableSet` 전체를 받지 않고, 실제로 쓰는 테이블, 뷰만 골라 주입받는 편이 호출부가 깔끔합니다.
 
 </br></br></br>
 

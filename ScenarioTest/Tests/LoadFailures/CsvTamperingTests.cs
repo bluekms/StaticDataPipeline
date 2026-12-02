@@ -14,10 +14,9 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Rpg(csv.Root),
             LoadAssert.TablesFailed,
-            "[Rpg.Quests.csv] CSV row 3 (QuestRecord)",
-            "'Orc' is not a defined member of",
-            "MonsterId",
-            "column 'Kill.Monster'");
+            "[Rpg.Quests.csv] CSV row 3 (record 'QuestRecord')",
+            "Value 'Orc' in column 'Kill.Monster' is not a member of enum",
+            "MonsterId");
     }
 
     [Fact]
@@ -29,8 +28,8 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Rpg(csv.Root),
             LoadAssert.TablesFailed,
-            "[Rpg.Quests.csv] CSV row 4 (QuestRecord)",
-            "'MaxBonusRarity' (Uncommon=1) must be greater than or equal to 'MinBonusRarity' (Rare=2).");
+            "[Rpg.Quests.csv] CSV row 4 (record 'QuestRecord')",
+            "Value 'Uncommon=1' in column 'MaxBonusRarity' must be greater than or equal to value 'Rare=2' in column 'MinBonusRarity'.");
     }
 
     [Fact]
@@ -44,8 +43,8 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         Assert.Equal(2, exception.InnerExceptions.Count);
         LoadAssert.ContainsAll(
             exception,
-            "[Rpg.EventPeriods.csv] Intervals overlap: EventPeriodServerRecord[Id=1] (EndDay=2026-12-03) and EventPeriodServerRecord[Id=2] (StartDay=2026-12-03).",
-            "[Rpg.EventPeriods.csv] Intervals overlap: EventPeriodClientRecord[Id=1] (EndDay=2026-12-03) and EventPeriodClientRecord[Id=2] (StartDay=2026-12-03).");
+            "[Rpg.EventPeriods.csv] Intervals overlap: 'EventPeriodServerRecord[Id=1]' ('EndDay=2026-12-03') and 'EventPeriodServerRecord[Id=2]' ('StartDay=2026-12-03')",
+            "[Rpg.EventPeriods.csv] Intervals overlap: 'EventPeriodClientRecord[Id=1]' ('EndDay=2026-12-03') and 'EventPeriodClientRecord[Id=2]' ('StartDay=2026-12-03')");
     }
 
     [Fact]
@@ -57,8 +56,8 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.School(csv.Root),
             LoadAssert.TablesFailed,
-            "[School.Calendar.csv] CSV row 5 (CalendarRecord)",
-            "'End' (2026-09-23) must be greater than or equal to 'Start' (2026-09-24).");
+            "[School.Calendar.csv] CSV row 5 (record 'CalendarRecord')",
+            "Value '2026-09-23' in column 'End' must be greater than or equal to value '2026-09-24' in column 'Start'.");
     }
 
     [Fact]
@@ -81,7 +80,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.School(csv.Root),
             LoadAssert.TablesFailed,
-            "[School.Grades.csv] Duplicate key '20260101' in GradeRecord.");
+            "[School.Grades.csv] Duplicate key '20260101' in record 'GradeRecord'.");
     }
 
     [Fact]
@@ -93,12 +92,12 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Rpg(csv.Root),
             LoadAssert.TablesFailed,
-            "[Rpg.Buffs.csv] Duplicate key '3' in BuffRecord.");
+            "[Rpg.Buffs.csv] Duplicate key '3' in record 'BuffRecord'.");
     }
 
     [Theory]
-    [InlineData("26", "BoilingPointK", "1811", "CSV row 6", "'BoilingPointK' (1811) must be greater than 'MeltingPointK' (1811).")]
-    [InlineData("79", "Isotopes.Heaviest", "21", "CSV row 7", "'Isotopes.Heaviest' (21) must be greater than or equal to 'Isotopes.Lightest' (168).")]
+    [InlineData("26", "BoilingPointK", "1811", "CSV row 6", "Value '1811' in column 'BoilingPointK' must be greater than value '1811' in column 'MeltingPointK'.")]
+    [InlineData("79", "Isotopes.Heaviest", "21", "CSV row 7", "Value '21' in column 'Isotopes.Heaviest' must be greater than or equal to value '168' in column 'Isotopes.Lightest'.")]
     public async Task ElementRangeHandEditedOutOfOrder_FailsNamingBothColumns(
         string number,
         string column,
@@ -112,7 +111,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Science(csv.Root),
             LoadAssert.TablesFailed,
-            "[Science.Elements.csv] " + expectedRow + " (ElementRecord)",
+            "[Science.Elements.csv] " + expectedRow + " (record 'ElementRecord')",
             expectedMessage);
     }
 
@@ -125,12 +124,12 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Science(csv.Root),
             LoadAssert.TablesFailed,
-            "[Science.Elements.csv] Duplicate key '26' in ElementRecord.");
+            "[Science.Elements.csv] Duplicate key '26' in record 'ElementRecord'.");
     }
 
     [Theory]
-    [InlineData("8", "3", "CSV row 5", "'CommonOxidation' (3) must be less than or equal to 'MaxOxidation' (2).")]
-    [InlineData("6", "-5", "CSV row 4", "'CommonOxidation' (-5) must be greater than or equal to 'MinOxidation' (-4).")]
+    [InlineData("8", "3", "CSV row 5", "Value '3' in column 'CommonOxidation' must be less than or equal to value '2' in column 'MaxOxidation'.")]
+    [InlineData("6", "-5", "CSV row 4", "Value '-5' in column 'CommonOxidation' must be greater than or equal to value '-4' in column 'MinOxidation'.")]
     public async Task ElementCommonOxidationHandEditedOutsideMinAndMax_FailsNamingTheBrokenSide(
         string number,
         string commonOxidation,
@@ -143,7 +142,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Science(csv.Root),
             LoadAssert.TablesFailed,
-            "[Science.Elements.csv] " + expectedRow + " (ElementRecord)",
+            "[Science.Elements.csv] " + expectedRow + " (record 'ElementRecord')",
             expectedMessage);
     }
 

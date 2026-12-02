@@ -41,7 +41,7 @@ public class Program
         }
         catch (ExtractionException)
         {
-            // Record 별 원인은 검사기가 이미 Error 로 남겼다.
+            // 레코드별 원인은 검사기가 이미 Error 로 남겼다.
             return 1;
         }
         catch (Exception e)
@@ -91,10 +91,10 @@ public class Program
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(DataBodyChecker), null);
 
         sw.Restart();
-        PrimaryKeyDuplicateChecker.Check(extractedTableMap, logger);
-        LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(PrimaryKeyDuplicateChecker), null);
+        KeyDuplicateChecker.Check(extractedTableMap, logger);
+        LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(KeyDuplicateChecker), null);
 
-        // TODO BodyChecker 결과로 FK를 체크해줄 수 있을까?
+        // TODO BodyChecker 결과로 외래 키를 체크해줄 수 있을까?
         sw.Restart();
         CsvWriter.Write(
             EnsureOutputDirectory(options),

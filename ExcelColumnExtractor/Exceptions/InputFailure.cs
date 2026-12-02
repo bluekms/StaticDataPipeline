@@ -4,8 +4,8 @@ using SchemaInfoScanner.Schemata;
 
 namespace ExcelColumnExtractor.Exceptions;
 
-// 엑셀을 읽는 단계의 실패는 기획자가 보므로 스택 트레이스 없이 문구만 로그에 남긴다. 추출기 자체의 결함은 프로그래머가 보므로 남긴다.
-// Record 를 읽는 단계와 옵션 확인에서 난 실패도 프로그래머가 보므로 Program 은 이 판정을 쓰지 않는다.
+// Excel 파일을 읽는 단계의 실패는 기획자가 보므로 스택 트레이스 없이 문구만 로그에 남긴다. 추출기 자체의 결함은 프로그래머가 보므로 남긴다.
+// 레코드를 읽는 단계와 옵션 확인에서 난 실패도 프로그래머가 보므로 Program 은 이 판정을 쓰지 않는다.
 internal static class InputFailure
 {
     private static readonly Type[] TypesThrownForInputFailure =

@@ -129,7 +129,7 @@ public sealed class CsvDocument
     {
         var records = new List<List<string>>();
         var record = new List<string>();
-        var field = new StringBuilder();
+        var sb = new StringBuilder();
         var inQuotes = false;
         for (var i = 0; i < text.Length; i++)
         {
@@ -138,14 +138,14 @@ public sealed class CsvDocument
             {
                 if (c != '"')
                 {
-                    field.Append(c);
+                    sb.Append(c);
                     continue;
                 }
 
                 var escaped = i + 1 < text.Length && text[i + 1] == '"';
                 if (escaped)
                 {
-                    field.Append('"');
+                    sb.Append('"');
                     i++;
                     continue;
                 }
@@ -160,26 +160,26 @@ public sealed class CsvDocument
                     inQuotes = true;
                     break;
                 case ',':
-                    record.Add(field.ToString());
-                    field.Clear();
+                    record.Add(sb.ToString());
+                    sb.Clear();
                     break;
                 case '\r':
                     break;
                 case '\n':
-                    record.Add(field.ToString());
-                    field.Clear();
+                    record.Add(sb.ToString());
+                    sb.Clear();
                     records.Add(record);
                     record = [];
                     break;
                 default:
-                    field.Append(c);
+                    sb.Append(c);
                     break;
             }
         }
 
-        if (field.Length > 0 || record.Count > 0)
+        if (sb.Length > 0 || record.Count > 0)
         {
-            record.Add(field.ToString());
+            record.Add(sb.ToString());
             records.Add(record);
         }
 

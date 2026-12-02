@@ -55,7 +55,7 @@ public static class RecordFlattener
     {
         var headers = new List<FlattenedHeader>();
 
-        foreach (var parameter in recordSchema.PropertySchemata)
+        foreach (var parameter in recordSchema.ParameterSchemata)
         {
             var name = HeaderNameOf(parameter);
 
@@ -142,7 +142,7 @@ public static class RecordFlattener
 
                 if (IsSingleValueRecord(innerRecordSchema))
                 {
-                    var innerParameter = innerRecordSchema.PropertySchemata[0];
+                    var innerParameter = innerRecordSchema.ParameterSchemata[0];
                     headers.Add(new(headerName, FindDateTimeFormat(innerParameter), $"{headerName}.{HeaderNameOf(innerParameter)}"));
                 }
                 else
@@ -164,12 +164,12 @@ public static class RecordFlattener
 
     private static void AddSingleValueElementHeaders(
         List<FlattenedHeader> headers,
-        PropertySchemaBase parameter,
+        ParameterSchemaBase parameter,
         string headerName,
         RecordSchema innerRecordSchema,
         IReadOnlyList<string>? sheetHeaders)
     {
-        var innerParameter = innerRecordSchema.PropertySchemata[0];
+        var innerParameter = innerRecordSchema.ParameterSchemata[0];
         var innerName = HeaderNameOf(innerParameter);
         var length = ResolveLength(parameter, headerName, sheetHeaders, ElementHeaderShape.SingleValueRecord, innerName);
         var elementDateTimeFormat = FindDateTimeFormat(innerParameter);
@@ -181,19 +181,19 @@ public static class RecordFlattener
         }
     }
 
-    private static string HeaderNameOf(PropertySchemaBase parameter)
+    private static string HeaderNameOf(ParameterSchemaBase parameter)
     {
         return parameter.TryGetAttributeValue<ColumnNameAttribute, string>(0, out var columnName)
             ? columnName
-            : parameter.PropertyName.Name;
+            : parameter.ParameterName.Name;
     }
 
     private static bool IsSingleValueRecord(RecordSchema recordSchema)
     {
-        return RecordTypeChecker.IsSingleValueRecord(recordSchema.NamedTypeSymbol, recordSchema.PropertySchemata);
+        return RecordTypeChecker.IsSingleValueRecord(recordSchema.NamedTypeSymbol, recordSchema.ParameterSchemata);
     }
 
-    private static string? FindDateTimeFormat(PropertySchemaBase parameter)
+    private static string? FindDateTimeFormat(ParameterSchemaBase parameter)
     {
         return parameter.TryGetAttributeValue<DateTimeFormatAttribute, string>(out var format)
             ? format
@@ -201,7 +201,7 @@ public static class RecordFlattener
     }
 
     private static int ResolveLength(
-        PropertySchemaBase parameter,
+        ParameterSchemaBase parameter,
         string headerName,
         IReadOnlyList<string>? sheetHeaders,
         ElementHeaderShape elementHeaderShape,

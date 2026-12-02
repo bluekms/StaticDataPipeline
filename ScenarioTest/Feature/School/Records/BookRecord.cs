@@ -4,7 +4,7 @@ namespace ScenarioTest.Records.School;
 
 public record struct BookId(int Value);
 
-// 도서. 다른 Record 와 달리 BookId 브랜딩을 Record 밖에 선언했다. Library 워크북의 독서 토론 모임과 추천 도서가 가리키는 대상이다.
+// 도서. 다른 레코드와 달리 BookId 강타입 래퍼를 레코드 밖에 선언했다. Library Excel 파일의 독서 토론 모임과 추천 도서가 가리키는 타겟이다.
 [StaticDataRecord("Library", "Books")]
 public sealed partial record BookRecord(
     [Key] BookId Id,

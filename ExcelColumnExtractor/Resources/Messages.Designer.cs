@@ -93,11 +93,11 @@ internal static class Messages
     internal static string ParseErrorCount
         => ResourceManager.GetString("ParseErrorCount", Culture)!;
 
-    internal static string PrimaryKeyDuplicateFound
-        => ResourceManager.GetString("PrimaryKeyDuplicateFound", Culture)!;
+    internal static string KeyDuplicateFound
+        => ResourceManager.GetString("KeyDuplicateFound", Culture)!;
 
-    internal static string PrimaryKeyHeaderNotFound
-        => ResourceManager.GetString("PrimaryKeyHeaderNotFound", Culture)!;
+    internal static string KeyHeaderNotFound
+        => ResourceManager.GetString("KeyHeaderNotFound", Culture)!;
 
     internal static string EmptyStartCellInAttribute
         => ResourceManager.GetString("EmptyStartCellInAttribute", Culture)!;
@@ -150,8 +150,8 @@ internal static class Messages
         internal static CompositeFormat FileOrDirectoryNotExist => CompositeFormat.Parse(Messages.FileOrDirectoryNotExist);
         internal static CompositeFormat DirectoryAlreadyHasFiles => CompositeFormat.Parse(Messages.DirectoryAlreadyHasFiles);
         internal static CompositeFormat ParseErrorCount => CompositeFormat.Parse(Messages.ParseErrorCount);
-        internal static CompositeFormat PrimaryKeyDuplicateFound => CompositeFormat.Parse(Messages.PrimaryKeyDuplicateFound);
-        internal static CompositeFormat PrimaryKeyHeaderNotFound => CompositeFormat.Parse(Messages.PrimaryKeyHeaderNotFound);
+        internal static CompositeFormat KeyDuplicateFound => CompositeFormat.Parse(Messages.KeyDuplicateFound);
+        internal static CompositeFormat KeyHeaderNotFound => CompositeFormat.Parse(Messages.KeyHeaderNotFound);
         internal static CompositeFormat EmptyStartCellInAttribute => CompositeFormat.Parse(Messages.EmptyStartCellInAttribute);
         internal static CompositeFormat OptionPathNotExist => CompositeFormat.Parse(Messages.OptionPathNotExist);
         internal static CompositeFormat StartCellOverriddenByAttribute => CompositeFormat.Parse(Messages.StartCellOverriddenByAttribute);

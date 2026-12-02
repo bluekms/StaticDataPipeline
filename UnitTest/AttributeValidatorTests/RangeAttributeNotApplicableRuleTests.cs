@@ -31,7 +31,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
                      [StaticDataRecord("Test", "TestSheet")]
                      public sealed partial record MyRecord(
                          [Range(typeof({{type}}), {{min}}, {{max}})]
-                         {{type}} Property,
+                         {{type}} Parameter,
                      );
                      """;
 
@@ -56,7 +56,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(0, 1)] bool Property,
+                       [Range(0, 1)] bool Parameter,
                    );
                    """;
 
@@ -82,7 +82,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("NULL")]
-                       [Range(0, 1)] bool? Property,
+                       [Range(0, 1)] bool? Parameter,
                    );
                    """;
 
@@ -108,7 +108,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [Range(typeof(Guid), "00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff")]
-                       Guid Property,
+                       Guid Parameter,
                    );
                    """;
 

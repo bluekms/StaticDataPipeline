@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Schemata;
 using SchemaInfoScanner.Schemata.AttributeCheckers;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 
 namespace ExcelColumnExtractor.Checkers;
 
@@ -49,12 +49,12 @@ public static class DataBodyChecker
         {
             var context = CompatibilityContext.CreateNoCollect(metadataCatalogs, row.Data);
 
-            foreach (var propertySchema in recordSchema.PropertySchemata)
+            foreach (var parameterSchema in recordSchema.ParameterSchemata)
             {
-                propertySchema.CheckCompatibility(context);
+                parameterSchema.CheckCompatibility(context);
             }
 
-            ColumnComparisonChecker.Check(recordSchema.PropertySchemata, context);
+            ColumnComparisonChecker.Check(recordSchema.ParameterSchemata, context);
             intervalRows?.Add(context);
         }
 

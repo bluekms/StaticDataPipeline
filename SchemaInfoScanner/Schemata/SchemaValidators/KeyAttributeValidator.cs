@@ -19,7 +19,7 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.KeyAttributeNotForCollection,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
 
             RuleFor(x => x)
@@ -28,7 +28,7 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.KeyAttributeMustBeNonNullable,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         x.GetType().FullName));
         });
     }

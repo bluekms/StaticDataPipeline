@@ -2,7 +2,7 @@ using Sdp.Attributes;
 
 namespace ScenarioTest.Records.Rpg;
 
-// SeasonRewards 의 새 시즌 대상. 시트 이름은 SeasonItems 이고 코드에서는 V2 로 더했다.
+// SeasonRewards 의 새 시즌 타겟. 시트 이름은 SeasonItems 이고 코드에서는 V2 로 더했다.
 [StaticDataRecord("Rpg", "SeasonItems")]
 public sealed partial record SeasonItemRecordV2(
     [Key] SeasonItemRecordV2.SeasonItemId Id,

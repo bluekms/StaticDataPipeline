@@ -107,7 +107,7 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("}");
     }
 
-    // 인라인 파싱식으로 끝나는 스칼라는 전용 헬퍼가 없으므로 맵에 들어가지 않는다.
+    // 인라인 파싱식으로 끝나는 단일 값은 전용 헬퍼가 없으므로 맵에 들어가지 않는다.
     private static Dictionary<INamedTypeSymbol, string> BuildNestedTokenMap(ImmutableArray<ParameterAnalysis> parameters)
     {
         // Roslyn 심볼은 참조 동일성이 보장되지 않아 전용 비교자가 필요 (같은 타입 다른 인스턴스 상황이나 nullable에서 문제 발생)

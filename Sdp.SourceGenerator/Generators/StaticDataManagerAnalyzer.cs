@@ -117,24 +117,24 @@ internal static class StaticDataManagerAnalyzer
 
         var tableSetOuterPartial = SymbolResolver.AreContainingTypesPartial(tableSetType, diagnostics);
 
-        var membersByName = new Dictionary<string, INamedTypeSymbol?>(StringComparer.Ordinal);
+        var recordsByTableSetParameter = new Dictionary<string, INamedTypeSymbol?>(StringComparer.Ordinal);
         foreach (var tableInfo in tableInfos)
         {
-            membersByName[tableInfo.ParameterName] = tableInfo.RecordSymbol;
+            recordsByTableSetParameter[tableInfo.ParameterName] = tableInfo.RecordSymbol;
         }
 
         var recordParameters = new Dictionary<INamedTypeSymbol, ImmutableArray<ParameterAnalysis>>(SymbolEqualityComparer.Default);
 
         var foreignKeysValid = ForeignKeyAttributeValidator.Validate(
             tableInfos,
-            membersByName,
+            recordsByTableSetParameter,
             recordParameters,
             diagnostics,
             cancellationToken);
 
         var recordFkInfos = ForeignKeyAnalyzer.CollectRecordFkInfos(
             tableInfos,
-            membersByName,
+            recordsByTableSetParameter,
             recordParameters,
             cancellationToken);
 
@@ -230,7 +230,7 @@ internal static class StaticDataManagerAnalyzer
             {
                 allParametersValid = false;
                 diagnostics.Add(Diagnostic.Create(
-                    SdpDiagnostics.TableSetMemberMustBeStaticDataTable,
+                    SdpDiagnostics.TableSetParameterMustBeStaticDataTable,
                     param.Locations.FirstOrDefault() ?? Location.None,
                     param.Name,
                     param.Type.ToDisplayString()));
@@ -242,7 +242,7 @@ internal static class StaticDataManagerAnalyzer
             {
                 allParametersValid = false;
                 diagnostics.Add(Diagnostic.Create(
-                    SdpDiagnostics.TableSetMemberMustBeNonNullable,
+                    SdpDiagnostics.TableSetParameterMustBeNonNullable,
                     param.Locations.FirstOrDefault() ?? Location.None,
                     param.Name,
                     param.Type.ToDisplayString()));

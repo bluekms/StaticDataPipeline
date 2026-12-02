@@ -3,9 +3,9 @@ using System.Globalization;
 using System.Text;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Resources;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.PrimitiveTypes;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.RecordTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.RecordTypes;
 using SchemaInfoScanner.TypeCheckers;
 
 namespace SchemaInfoScanner.Schemata.AttributeCheckers;
@@ -25,9 +25,9 @@ public static class IntervalChecker
         string? GroupByName,
         bool EndInclusive,
         bool AllowGap,
-        PropertySchemaBase? Start,
-        PropertySchemaBase? End,
-        PropertySchemaBase? GroupBy);
+        ParameterSchemaBase? Start,
+        ParameterSchemaBase? End,
+        ParameterSchemaBase? GroupBy);
 
     public static List<string> FindDeclarationDefects(RecordSchema recordSchema)
     {
@@ -62,9 +62,9 @@ public static class IntervalChecker
 
         var start = declaration.Start;
         var end = declaration.End;
-        if (start.PropertyName.Name == end.PropertyName.Name)
+        if (start.ParameterName.Name == end.ParameterName.Name)
         {
-            defects.Add(Format(Messages.Composite.IntervalColumnsMustDiffer, recordName, start.PropertyName.Name));
+            defects.Add(Format(Messages.Composite.IntervalColumnsMustDiffer, recordName, start.ParameterName.Name));
 
             return defects;
         }
@@ -74,8 +74,8 @@ public static class IntervalChecker
             defects.Add(Format(
                 Messages.Composite.IntervalColumnTypeNotSupported,
                 recordName,
-                start.PropertyName.Name,
-                end.PropertyName.Name));
+                start.ParameterName.Name,
+                end.ParameterName.Name));
         }
         else if (declaration.EndInclusive && !declaration.AllowGap && !IsInteger(start))
         {
@@ -84,7 +84,7 @@ public static class IntervalChecker
 
         if (declaration.GroupBy is { } groupBy && !IsGroupBySupported(groupBy))
         {
-            defects.Add(Format(Messages.Composite.IntervalGroupByNotSupported, recordName, groupBy.PropertyName.Name));
+            defects.Add(Format(Messages.Composite.IntervalGroupByNotSupported, recordName, groupBy.ParameterName.Name));
         }
 
         return defects;
@@ -111,20 +111,20 @@ public static class IntervalChecker
             declaration.AllowGap);
     }
 
-    // 타입 브랜딩 컬럼의 시트 헤더는 EventId 와 EventId.Value 두 꼴이 모두 된다.
-    private static List<string> GroupByHeaders(PropertySchemaBase? groupBy)
+    // 강타입 래퍼 컬럼의 시트 헤더는 EventId 와 EventId.Value 두 꼴이 모두 된다.
+    private static List<string> GroupByHeaders(ParameterSchemaBase? groupBy)
     {
         if (groupBy is null)
         {
             return [];
         }
 
-        if (groupBy is not RecordPropertySchema record)
+        if (groupBy is not RecordParameterSchema record)
         {
             return [groupBy.ColumnName];
         }
 
-        return [record.ColumnName, record.ColumnName + "." + record.MemberSchemata[0].ColumnName];
+        return [record.ColumnName, record.ColumnName + "." + record.ParameterSchemata[0].ColumnName];
     }
 
     private static Declaration? FindDeclaration(RecordSchema recordSchema)
@@ -135,7 +135,7 @@ public static class IntervalChecker
             return null;
         }
 
-        var positional = attribute.Arguments.Where(x => x.ParameterName is null).ToList();
+        var positional = attribute.Arguments.Where(x => x.ArgumentName is null).ToList();
         var startName = NamedValue(attribute, StartParameter) as string ?? PositionalText(positional, 0);
         var endName = NamedValue(attribute, EndParameter) as string ?? PositionalText(positional, 1);
         var groupByName = NamedValue(attribute, GroupByProperty) as string;
@@ -148,14 +148,14 @@ public static class IntervalChecker
             groupByName,
             endInclusive,
             allowGap,
-            FindMember(recordSchema, startName),
-            FindMember(recordSchema, endName),
-            FindMember(recordSchema, groupByName));
+            FindParameter(recordSchema, startName),
+            FindParameter(recordSchema, endName),
+            FindParameter(recordSchema, groupByName));
     }
 
     private static object? NamedValue(AttributeInfo attribute, string name)
     {
-        return attribute.Arguments.FirstOrDefault(x => x.ParameterName == name)?.Value;
+        return attribute.Arguments.FirstOrDefault(x => x.ArgumentName == name)?.Value;
     }
 
     private static string? PositionalText(List<AttributeArgumentInfo> positional, int index)
@@ -163,12 +163,12 @@ public static class IntervalChecker
         return index < positional.Count ? positional[index].Value as string : null;
     }
 
-    private static PropertySchemaBase? FindMember(RecordSchema recordSchema, string? name)
+    private static ParameterSchemaBase? FindParameter(RecordSchema recordSchema, string? name)
     {
-        return recordSchema.PropertySchemata.FirstOrDefault(x => x.PropertyName.Name == name);
+        return recordSchema.ParameterSchemata.FirstOrDefault(x => x.ParameterName.Name == name);
     }
 
-    private static bool AreBoundsSupported(PropertySchemaBase start, PropertySchemaBase end)
+    private static bool AreBoundsSupported(ParameterSchemaBase start, ParameterSchemaBase end)
     {
         if (!ColumnComparisonChecker.IsComparable(start) || !ColumnComparisonChecker.IsComparable(end))
         {
@@ -185,9 +185,9 @@ public static class IntervalChecker
         return SymbolEqualityComparer.Default.Equals(start.NamedTypeSymbol, endType);
     }
 
-    private static bool IsGroupBySupported(PropertySchemaBase groupBy)
+    private static bool IsGroupBySupported(ParameterSchemaBase groupBy)
     {
-        if (groupBy is RecordPropertySchema record)
+        if (groupBy is RecordParameterSchema record)
         {
             return record.IsSingleValueRecord() && !record.IsNullable();
         }
@@ -197,20 +197,20 @@ public static class IntervalChecker
             return false;
         }
 
-        return !groupBy.IsNullable() && !groupBy.PropertyName.IsNullableTypeSyntax;
+        return !groupBy.IsNullable() && !groupBy.ParameterName.IsNullableTypeSyntax;
     }
 
-    private static bool IsInteger(PropertySchemaBase member)
+    private static bool IsInteger(ParameterSchemaBase parameter)
     {
-        return member
-            is BytePropertySchema
-            or SBytePropertySchema
-            or Int16PropertySchema
-            or UInt16PropertySchema
-            or Int32PropertySchema
-            or UInt32PropertySchema
-            or Int64PropertySchema
-            or UInt64PropertySchema;
+        return parameter
+            is ByteParameterSchema
+            or SByteParameterSchema
+            or Int16ParameterSchema
+            or UInt16ParameterSchema
+            or Int32ParameterSchema
+            or UInt32ParameterSchema
+            or Int64ParameterSchema
+            or UInt64ParameterSchema;
     }
 
     private static string Format(CompositeFormat format, params object?[] arguments)
@@ -222,8 +222,8 @@ public static class IntervalChecker
     {
         private sealed record Row(CompatibilityContext.ParsedCell Start, CompatibilityContext.ParsedCell End);
 
-        private readonly PropertySchemaBase start;
-        private readonly PropertySchemaBase end;
+        private readonly ParameterSchemaBase start;
+        private readonly ParameterSchemaBase end;
         private readonly string startHeader;
         private readonly string endHeader;
         private readonly List<string> groupByHeaders;
@@ -233,8 +233,8 @@ public static class IntervalChecker
         private readonly List<List<Row>> groupsInOrder = new();
 
         internal IntervalRows(
-            PropertySchemaBase start,
-            PropertySchemaBase end,
+            ParameterSchemaBase start,
+            ParameterSchemaBase end,
             List<string> groupByHeaders,
             bool endInclusive,
             bool allowGap)
@@ -401,7 +401,9 @@ public static class IntervalChecker
         }
 
         // enum 셀은 글자로 기억되므로 두 컬럼 비교와 같은 변환을 거쳐야 로드와 판정이 같다.
-        private static CompatibilityContext.ParsedCell FindBound(CompatibilityContext context, PropertySchemaBase bound)
+        private static CompatibilityContext.ParsedCell FindBound(
+            CompatibilityContext context,
+            ParameterSchemaBase bound)
         {
             var parsed = FindCell(context, bound.ColumnName);
             if (parsed.Value is null)
@@ -436,7 +438,7 @@ public static class IntervalChecker
             return BoundText(end, cell);
         }
 
-        private static string BoundText(PropertySchemaBase bound, CompatibilityContext.ParsedCell cell)
+        private static string BoundText(ParameterSchemaBase bound, CompatibilityContext.ParsedCell cell)
         {
             return cell.Value is null ? cell.Cell.Value : ColumnComparisonChecker.CellTextOf(bound, cell.Cell, cell.Value);
         }

@@ -24,7 +24,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       int? Property
+                       int? Parameter
                    );
                    """;
 
@@ -51,7 +51,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
                    public sealed partial record MyRecord(
                        [NullString("-")]
                        [Length(3)]
-                       ImmutableArray<int?> Property
+                       ImmutableArray<int?> Parameter
                    );
                    """;
 
@@ -78,7 +78,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
                    public sealed partial record MyRecord(
                        [NullString("-")]
                        [Length(3)]
-                       FrozenSet<int?> Property
+                       FrozenSet<int?> Parameter
                    );
                    """;
 
@@ -103,7 +103,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       int? Property
+                       int? Parameter
                    );
                    """;
 
@@ -128,7 +128,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       ImmutableArray<int?> Property
+                       ImmutableArray<int?> Parameter
                    );
                    """;
 
@@ -153,7 +153,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       FrozenSet<int?> Property
+                       FrozenSet<int?> Parameter
                    );
                    """;
 
@@ -184,7 +184,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       FrozenDictionary<int, ValueRecord> Property
+                       FrozenDictionary<int, ValueRecord> Parameter
                    );
                    """;
 
@@ -209,7 +209,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       FrozenDictionary<int, MyRecord.ValueRecord> Property
+                       FrozenDictionary<int, MyRecord.ValueRecord> Parameter
                    )
                    {
                        public sealed partial record ValueRecord(
@@ -242,7 +242,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       int Property
+                       int Parameter
                    );
                    """;
 
@@ -268,7 +268,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       ImmutableArray<int> Property
+                       ImmutableArray<int> Parameter
                    );
                    """;
 
@@ -294,7 +294,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       FrozenSet<int> Property
+                       FrozenSet<int> Parameter
                    );
                    """;
 
@@ -326,7 +326,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       FrozenDictionary<int, ValueRecord> Property
+                       FrozenDictionary<int, ValueRecord> Parameter
                    );
                    """;
 
@@ -352,7 +352,7 @@ public partial class NullStringAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       FrozenDictionary<int, MyRecord.ValueRecord> Property
+                       FrozenDictionary<int, MyRecord.ValueRecord> Parameter
                    )
                    {
                        public sealed partial record ValueRecord(

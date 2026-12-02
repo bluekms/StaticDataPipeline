@@ -22,13 +22,13 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.ColumnNameContainsForbiddenCharacter,
-                        x.PropertyName.FullName,
+                        x.ParameterName.FullName,
                         GetColumnName(x)));
         });
     }
 
-    private static string GetColumnName(PropertySchemaBase property)
-        => property.GetAttributeValue<ColumnNameAttribute, string>(0);
+    private static string GetColumnName(ParameterSchemaBase parameter)
+        => parameter.GetAttributeValue<ColumnNameAttribute, string>(0);
 
     private static bool ContainsForbiddenCharacter(string columnName)
         => columnName.AsSpan().ContainsAny(ForbiddenColumnNameChars);

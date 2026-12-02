@@ -8,7 +8,7 @@ public enum RewardKind
     Currency,
 }
 
-// enum 조건 SwitchFK. 두 대상의 키가 서로 다른 브랜딩(ItemId, CurrencyId)이라 열은 int 로 둔다.
+// enum 조건 [SwitchForeignKey]. 두 타겟의 키가 서로 다른 강타입 래퍼(ItemId, CurrencyId)라 컬럼은 int 로 둔다.
 [StaticDataRecord("Rpg", "Rewards")]
 public sealed partial record RewardRecord(
     [Key] int Id,

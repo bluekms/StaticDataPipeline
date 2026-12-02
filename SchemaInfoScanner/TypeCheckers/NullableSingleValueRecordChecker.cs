@@ -4,55 +4,55 @@ using SchemaInfoScanner.Exceptions;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata.RecordTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.RecordTypes;
 using Sdp.Attributes;
 
 namespace SchemaInfoScanner.TypeCheckers;
 
-// 생성기의 ParameterEmittability.IsNullableBrandingEmittable 과 같은 규칙이어야 한다.
+// 소스 제너레이터의 ParameterEmittability.IsNullableBrandingEmittable 과 같은 규칙이어야 한다.
 internal static class NullableSingleValueRecordChecker
 {
-    public static void CheckDirect(PropertySchemaBase property)
+    public static void CheckDirect(ParameterSchemaBase parameter)
     {
-        if (property is not RecordPropertySchema recordProperty || !recordProperty.IsNullable())
+        if (parameter is not RecordParameterSchema recordParameter || !recordParameter.IsNullable())
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NullableRecordNotSupported,
-                property.PropertyName.FullName));
+                parameter.ParameterName.FullName));
         }
     }
 
-    public static void CheckElement(PropertySchemaBase property, CompositeFormat notSupportedMessage)
+    public static void CheckElement(ParameterSchemaBase parameter, CompositeFormat notSupportedMessage)
     {
-        var elementSchema = FindElementSchema(property);
+        var elementSchema = FindElementSchema(parameter);
         if (elementSchema is null || !elementSchema.IsNullable())
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 notSupportedMessage,
-                property.PropertyName.FullName));
+                parameter.ParameterName.FullName));
         }
 
-        if (!property.HasAttribute<NullStringAttribute>())
+        if (!parameter.HasAttribute<NullStringAttribute>())
         {
             throw new InvalidAttributeUsageException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NullStringAttributeRequiredForNullable,
-                property.PropertyName.FullName,
-                property.GetType().FullName));
+                parameter.ParameterName.FullName,
+                parameter.GetType().FullName));
         }
     }
 
-    public static RecordPropertySchema? FindElementSchema(PropertySchemaBase property)
+    public static RecordParameterSchema? FindElementSchema(ParameterSchemaBase parameter)
     {
-        var genericArgumentSchema = property switch
+        var genericArgumentSchema = parameter switch
         {
-            RecordArrayPropertySchema array => array.GenericArgumentSchema,
-            RecordSetPropertySchema set => set.GenericArgumentSchema,
+            RecordArrayParameterSchema array => array.GenericArgumentSchema,
+            RecordSetParameterSchema set => set.GenericArgumentSchema,
             _ => null,
         };
 
-        return genericArgumentSchema?.NestedSchema as RecordPropertySchema;
+        return genericArgumentSchema?.NestedSchema as RecordParameterSchema;
     }
 }

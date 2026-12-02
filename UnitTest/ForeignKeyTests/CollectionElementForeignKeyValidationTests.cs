@@ -104,8 +104,7 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("HeroRecord[Id=1].SkillIds[1](9999)", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Skill", inner.Message);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "HeroRecord[Id=1].SkillIds[1]", "9999", "Skill.Id");
         Assert.Empty(logger.Logs);
     }
 
@@ -124,8 +123,7 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("PartyRecord[Id=1].HeroIds[1](7)", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Hero", inner.Message);
+        ForeignKeyMessageAssert.MissingValue(inner.Message, "PartyRecord[Id=1].HeroIds[1]", "7", "Hero.Id");
         Assert.Empty(logger.Logs);
     }
 

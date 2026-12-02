@@ -9,7 +9,7 @@ using Xunit.Abstractions;
 namespace UnitTest.DocSampleTests;
 
 // Docs/ko/03-usage/05-complex-record.md 와 06-static-data-manager.md 의 예제를 검증한다.
-// 도큐먼트 예제의 Cooldown(TimeSpan) 필드는 현재 런타임 CsvRecordMapper 가 지원하지 않으므로
+// 도큐먼트 예제의 Cooldown(TimeSpan) 파라미터는 현재 런타임 CsvRecordMapper 가 지원하지 않으므로
 // 본 테스트에서는 제외한다 (Convert.ChangeType 이 TimeSpan IConvertible 미지원).
 public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOutputHelper)
 {

@@ -5,7 +5,7 @@ namespace Docs.SampleRecords.Excel2;
 
 /// <summary>
 /// Excel2 - 고급 기능 예제
-/// Map, nested record, 다국어 컬럼명
+/// Dictionary, 중첩 레코드, 다국어 컬럼명
 /// </summary>
 
 // 1. Map 시트 - FrozenDictionary와 Key 사용
@@ -14,7 +14,7 @@ public sealed record MapSheet(
     int Id,
     [Length(2)] FrozenDictionary<int, MapSheet.ItemData> Items)
 {
-    // 내부 정의 nested record + nullable
+    // 내부 정의 중첩 레코드 + nullable
     public sealed record ItemData(
         [Key] int ItemId,
         int Quantity,

@@ -8,7 +8,7 @@ namespace UnitTest.AttributeValidatorTests;
 public partial class ColumnNameAttributeRuleTests(ITestOutputHelper testOutputHelper)
 {
     [Fact]
-    public void PrimitiveProperty_ColumnNameUsedAsHeader()
+    public void PrimitiveParameter_ColumnNameUsedAsHeader()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         if (factory.CreateLogger<ColumnNameAttributeRuleTests>() is not TestOutputLogger<ColumnNameAttributeRuleTests> logger)
@@ -38,7 +38,7 @@ public partial class ColumnNameAttributeRuleTests(ITestOutputHelper testOutputHe
     }
 
     [Fact]
-    public void CollectionProperty_ColumnNameUsedAsHeaderPrefix()
+    public void CollectionParameter_ColumnNameUsedAsHeaderPrefix()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         if (factory.CreateLogger<ColumnNameAttributeRuleTests>() is not TestOutputLogger<ColumnNameAttributeRuleTests> logger)

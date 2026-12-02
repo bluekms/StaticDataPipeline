@@ -126,7 +126,7 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         Assert.Equal(1u, gearShop.LimitCount);
         Assert.Equal(TimeSpan.FromDays(7), gearShop.SaleDuration);
 
-        // 한 시트를 두 Record 가 나눠 읽는다. RequiredLevel, DailyLimit 은 양쪽이 같은 열을 읽는다.
+        // 한 시트를 두 레코드가 나눠 읽는다. RequiredLevel, DailyLimit 은 양쪽이 같은 컬럼을 읽는다.
         var serverStages = tables.StageServerTable;
         Assert.Equal(3, serverStages.Records.Length);
         var dragonStage = serverStages.Get(new StageServerRecord.StageId(3));

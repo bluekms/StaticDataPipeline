@@ -3,7 +3,7 @@ using SchemaInfoScanner;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Collectors;
 using SchemaInfoScanner.Exceptions;
-using SchemaInfoScanner.Schemata.TypedPropertySchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using UnitTest.Utility;
 using Xunit.Abstractions;
 
@@ -13,9 +13,9 @@ public partial class GeneratorMirrorRuleTests(ITestOutputHelper testOutputHelper
 {
     [Theory]
     [InlineData("[SingleColumnCollection(\",\")] [CountRange(3, 1)] ImmutableArray<int> Tags", "MinCount")]
-    [InlineData("[Length(0)] ImmutableArray<int> Tags", "LengthAttribute")]
-    [InlineData("[Length(2)] int Count", "LengthAttribute")]
-    [InlineData("[Key] ImmutableArray<int> Ids", "KeyAttribute")]
+    [InlineData("[Length(0)] ImmutableArray<int> Tags", "[Length]")]
+    [InlineData("[Length(2)] int Count", "[Length]")]
+    [InlineData("[Key] ImmutableArray<int> Ids", "[Key]")]
     public void DeclarationRejectedLikeTheGenerator(string parameterDeclaration, string messagePart)
     {
         var logger = CreateLogger();
@@ -50,7 +50,7 @@ public partial class GeneratorMirrorRuleTests(ITestOutputHelper testOutputHelper
     }
 
     [Fact]
-    public void MapKeyMember_NotFirstParameter_StillDetectsDuplicateKeys()
+    public void MapKeyParameter_NotFirstParameter_StillDetectsDuplicateKeys()
     {
         var logger = CreateLogger();
 
@@ -65,7 +65,7 @@ public partial class GeneratorMirrorRuleTests(ITestOutputHelper testOutputHelper
         var recordSchemaCatalog = new RecordSchemaCatalog(new RecordSchemaSet(loadResult, logger));
         RecordComplianceChecker.Check(recordSchemaCatalog, logger);
         var catalogs = new MetadataCatalogs(recordSchemaCatalog);
-        var mapSchema = Assert.Single(recordSchemaCatalog.StaticDataRecordSchemata[0].PropertySchemata);
+        var mapSchema = Assert.Single(recordSchemaCatalog.StaticDataRecordSchemata[0].ParameterSchemata);
 
         var distinct = CompatibilityContext.CreateNoCollect(catalogs, [new("A1", "1"), new("B1", "Math"), new("C1", "2"), new("D1", "Art")]);
         mapSchema.CheckCompatibility(distinct);

@@ -9,8 +9,8 @@ namespace UnitTest.StaticDataTests;
 public class ViewSetBuildHelperTests(ITestOutputHelper testOutputHelper)
 {
     [Theory]
-    [InlineData("en", "BadCtorView must have a constructor accepting TableSet.")]
-    [InlineData("ko", "BadCtorView에는 TableSet을(를) 받는 생성자가 필요합니다.")]
+    [InlineData("en", "View 'BadCtorView' must have a constructor accepting type 'TableSet'.")]
+    [InlineData("ko", "'BadCtorView' 뷰에는 'TableSet' 타입을 받는 생성자가 필요합니다.")]
     public void ViewConstructorNotFoundError_IsLocalized(string locale, string expected)
     {
         var logger = CreateLogger();
@@ -31,9 +31,9 @@ public class ViewSetBuildHelperTests(ITestOutputHelper testOutputHelper)
     }
 
     [Theory]
-    [InlineData("en", "Parameter 'Member' of type 'NullableMemberView' must be non-nullable; ViewSet members are always populated.")]
-    [InlineData("ko", "'Member' 파라미터의 타입 'NullableMemberView'은(는) non-nullable이어야 합니다. ViewSet 멤버는 항상 빌더가 채웁니다.")]
-    public void NullableViewMemberError_IsLocalized(string locale, string expected)
+    [InlineData("en", "Type 'NullableMemberView' of parameter 'Member' cannot be nullable; ViewSet parameters are always populated.")]
+    [InlineData("ko", "'Member' 파라미터의 'NullableMemberView' 타입은 nullable 일 수 없습니다. ViewSet 파라미터는 항상 빌더가 채웁니다.")]
+    public void NullableViewParameterError_IsLocalized(string locale, string expected)
     {
         var logger = CreateLogger();
 
@@ -41,7 +41,7 @@ public class ViewSetBuildHelperTests(ITestOutputHelper testOutputHelper)
         CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(locale);
         try
         {
-            var ex = ViewSetBuildHelper.NullableViewMemberError("Member", "NullableMemberView");
+            var ex = ViewSetBuildHelper.NullableViewParameterError("Member", "NullableMemberView");
             Assert.Equal(expected, ex.Message);
         }
         finally

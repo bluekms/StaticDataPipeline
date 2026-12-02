@@ -13,20 +13,20 @@ namespace SchemaInfoScanner.TypeCheckers;
 public static class SetTypeChecker
 {
     public static void Check(
-        PropertySchemaBase property,
+        ParameterSchemaBase parameter,
         RecordSchemaCatalog recordSchemaCatalog,
         HashSet<RecordName> visited,
         ILogger logger)
     {
-        if (!IsSupportedSetType(property.NamedTypeSymbol))
+        if (!IsSupportedSetType(parameter.NamedTypeSymbol))
         {
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.ExpectedHashSetType,
-                property.PropertyName.FullName));
+                parameter.ParameterName.FullName));
         }
 
-        var typeArgument = (INamedTypeSymbol)property.NamedTypeSymbol.TypeArguments.Single();
+        var typeArgument = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
 
         if (PrimitiveTypeChecker.IsSupportedPrimitiveType(typeArgument))
         {
@@ -35,19 +35,19 @@ public static class SetTypeChecker
 
         if (typeArgument.NullableAnnotation is NullableAnnotation.Annotated)
         {
-            NullableSingleValueRecordChecker.CheckElement(property, Messages.Composite.NullableRecordHashSetNotSupported);
+            NullableSingleValueRecordChecker.CheckElement(parameter, Messages.Composite.NullableRecordHashSetNotSupported);
         }
 
-        if (property.HasAttribute<SingleColumnCollectionAttribute>())
+        if (parameter.HasAttribute<SingleColumnCollectionAttribute>())
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.SingleColumnHashSetOnlyPrimitive,
-                property.PropertyName.FullName));
+                parameter.ParameterName.FullName));
         }
 
-        var innerRecordSchema = property.FindInnerRecordSchema(recordSchemaCatalog);
-        SingleValueRecordChecker.CheckElement(property);
+        var innerRecordSchema = parameter.FindInnerRecordSchema(recordSchemaCatalog);
+        SingleValueRecordChecker.CheckElement(parameter);
         RecordTypeChecker.Check(innerRecordSchema, recordSchemaCatalog, visited, logger);
     }
 

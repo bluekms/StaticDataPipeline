@@ -221,7 +221,7 @@ internal static class ViewSetBuilderPipeline
             if (isNullable)
             {
                 diagnostics.Add(Diagnostic.Create(
-                    SdpDiagnostics.ViewSetMemberMustBeNonNullable,
+                    SdpDiagnostics.ViewSetParameterMustBeNonNullable,
                     param.Locations.FirstOrDefault() ?? Location.None,
                     param.Name,
                     param.Type.ToDisplayString()));
@@ -232,7 +232,7 @@ internal static class ViewSetBuilderPipeline
             if (viewSymbol is null || viewBase is null)
             {
                 diagnostics.Add(Diagnostic.Create(
-                    SdpDiagnostics.ViewSetMemberMustBeStaticDataView,
+                    SdpDiagnostics.ViewSetParameterMustBeStaticDataView,
                     param.Locations.FirstOrDefault() ?? Location.None,
                     param.Name,
                     param.Type.ToDisplayString()));

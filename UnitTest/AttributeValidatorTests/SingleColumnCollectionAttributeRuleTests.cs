@@ -24,7 +24,7 @@ public partial class SingleColumnCollectionAttributeRuleTests(ITestOutputHelper 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -50,7 +50,7 @@ public partial class SingleColumnCollectionAttributeRuleTests(ITestOutputHelper 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       FrozenSet<int> Property,
+                       FrozenSet<int> Parameter,
                    );
                    """;
 
@@ -76,7 +76,7 @@ public partial class SingleColumnCollectionAttributeRuleTests(ITestOutputHelper 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       int Property,
+                       int Parameter,
                    );
                    """;
 
@@ -104,7 +104,7 @@ public partial class SingleColumnCollectionAttributeRuleTests(ITestOutputHelper 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       ImmutableArray<InnerRecord> Property,
+                       ImmutableArray<InnerRecord> Parameter,
                    );
                    """;
 
@@ -132,7 +132,7 @@ public partial class SingleColumnCollectionAttributeRuleTests(ITestOutputHelper 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       FrozenSet<InnerRecord> Property,
+                       FrozenSet<InnerRecord> Parameter,
                    );
                    """;
 

@@ -114,9 +114,9 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
         public QuestTripleTable QuestTripleTable => Current.QuestTriple;
     }
 
-    // 같은 condition 의 duplicate value 거부는 SG 컴파일타임 진단(SDP0208)으로 검증된다.
-    // 런타임에서는 SG-emit ValidateForeignKeys 가 첫 SwitchForeignKey attribute 만 적용하고
-    // 동일 condition 의 후속 attribute 는 무시한다. 아래 테스트가 그 동작을 검증한다.
+    // 같은 condition 의 duplicate value 거부는 소스 제너레이터의 컴파일타임 진단(SDP0208)으로 검증된다.
+    // 런타임에서는 소스 제너레이터가 방출한 ValidateForeignKeys 가 첫 [SwitchForeignKey] 만 적용하고
+    // 동일 condition 의 후속 Attribute 는 무시한다. 아래 테스트가 그 동작을 검증한다.
     [Fact]
     public async Task Load_DuplicateSwitchFkCondition_AppliesFirstAttributeOnly()
     {
@@ -126,8 +126,8 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
             throw new InvalidOperationException("Logger creation failed.");
         }
 
-        // RewardId=101 은 첫 attribute 타겟인 Item 에만 있고 둘째 타겟 Foo 에는 없다.
-        // 첫 attribute 만 적용되므로 로드가 성공한다.
+        // RewardId=101 은 첫 Attribute 타겟인 Item 에만 있고 둘째 타겟 Foo 에는 없다.
+        // 첫 Attribute 만 적용되므로 로드가 성공한다.
         using var dir = new CsvTestDirectory();
         dir.Write("Quest.Sheet1.csv", QuestCsv);
         dir.Write("Item.Sheet1.csv", ItemCsv);
@@ -149,7 +149,7 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
             throw new InvalidOperationException("Logger creation failed.");
         }
 
-        // RewardId=101 은 첫 attribute 타겟인 Item 에만 있고 Foo/Bar 에는 없다.
+        // RewardId=101 은 첫 Attribute 타겟인 Item 에만 있고 Foo/Bar 에는 없다.
         using var dir = new CsvTestDirectory();
         dir.Write("QuestTriple.Sheet1.csv", QuestTripleCsv);
         dir.Write("Item.Sheet1.csv", ItemCsv);

@@ -44,12 +44,12 @@ public static class CsvLoader
 
             try
             {
-                // 필드가 부족한 경우
+                // 값이 부족한 경우
                 if (values.Length < headerCellCount)
                 {
                     throw new InvalidOperationException(string.Format(
                         CultureInfo.CurrentCulture,
-                        Messages.Composite.CsvRowFieldCountShortage,
+                        Messages.Composite.CsvRowValueCountShortage,
                         values.Length,
                         headerCellCount));
                 }
@@ -90,7 +90,7 @@ public static class CsvLoader
         return builder.MoveToImmutable();
     }
 
-    // 추출기(BodyColumnAggregator)가 record 의 열이 모두 빈 행을 버리는 규칙과 같아야 한다.
+    // 추출기(BodyColumnAggregator)가 레코드의 컬럼이 모두 비어 있는 행을 버리는 규칙과 같아야 한다.
     public static bool IsEmptyRow(CsvHeaderIndex headers, string[] values, string[] columns, string[] columnPrefixes)
     {
         var anyColumnPresent = false;
@@ -131,10 +131,10 @@ public static class CsvLoader
     private static List<string[]> ParseCsvContent(string content, string? filePath)
     {
         var rows = new List<string[]>();
-        var fields = new List<string>();
-        var field = new StringBuilder();
+        var values = new List<string>();
+        var sb = new StringBuilder();
         var inQuotes = false;
-        var rowHasQuotedField = false;
+        var rowHasQuotedValue = false;
         var i = 0;
 
         while (i < content.Length)
@@ -147,7 +147,7 @@ public static class CsvLoader
                 {
                     if (i + 1 < content.Length && content[i + 1] == '"')
                     {
-                        field.Append('"');
+                        sb.Append('"');
                         i += 2;
                     }
                     else
@@ -166,7 +166,7 @@ public static class CsvLoader
                 else
                 {
                     // 따옴표 안의 개행(CRLF 포함)은 RFC 4180 대로 원문 그대로 보존
-                    field.Append(c);
+                    sb.Append(c);
                     i++;
                 }
             }
@@ -174,31 +174,31 @@ public static class CsvLoader
             {
                 if (c == '"')
                 {
-                    if (field.Length > 0)
+                    if (sb.Length > 0)
                     {
                         throw new InvalidOperationException(FileLabel(filePath) + string.Format(
                             CultureInfo.CurrentCulture,
-                            Messages.Composite.CsvQuoteInUnquotedField,
+                            Messages.Composite.CsvQuoteInUnquotedValue,
                             rows.Count + 1));
                     }
 
                     inQuotes = true;
-                    rowHasQuotedField = true;
+                    rowHasQuotedValue = true;
                     i++;
                 }
                 else if (c == ',')
                 {
-                    fields.Add(field.ToString());
-                    field.Clear();
+                    values.Add(sb.ToString());
+                    sb.Clear();
                     i++;
                 }
                 else if (c == '\r')
                 {
-                    fields.Add(field.ToString());
-                    rows.Add(fields.ToArray());
-                    fields.Clear();
-                    field.Clear();
-                    rowHasQuotedField = false;
+                    values.Add(sb.ToString());
+                    rows.Add(values.ToArray());
+                    values.Clear();
+                    sb.Clear();
+                    rowHasQuotedValue = false;
                     i++;
                     if (i < content.Length && content[i] == '\n')
                     {
@@ -207,16 +207,16 @@ public static class CsvLoader
                 }
                 else if (c == '\n')
                 {
-                    fields.Add(field.ToString());
-                    rows.Add(fields.ToArray());
-                    fields.Clear();
-                    field.Clear();
-                    rowHasQuotedField = false;
+                    values.Add(sb.ToString());
+                    rows.Add(values.ToArray());
+                    values.Clear();
+                    sb.Clear();
+                    rowHasQuotedValue = false;
                     i++;
                 }
                 else
                 {
-                    field.Append(c);
+                    sb.Append(c);
                     i++;
                 }
             }
@@ -228,10 +228,10 @@ public static class CsvLoader
             throw new InvalidOperationException(FileLabel(filePath) + Messages.CsvUnterminatedQuote);
         }
 
-        if (field.Length > 0 || fields.Count > 0 || rowHasQuotedField)
+        if (sb.Length > 0 || values.Count > 0 || rowHasQuotedValue)
         {
-            fields.Add(field.ToString());
-            rows.Add(fields.ToArray());
+            values.Add(sb.ToString());
+            rows.Add(values.ToArray());
         }
 
         return rows;

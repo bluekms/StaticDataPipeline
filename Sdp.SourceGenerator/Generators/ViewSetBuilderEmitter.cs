@@ -107,8 +107,8 @@ internal static class ViewSetBuilderEmitter
         string tableSetFullyQualifiedName,
         string indent)
     {
-        // 같은 메시지에 들어가는 View 쪽 TableSet(ViewTableSetName)과 컴파일 타임 진단(SDP0304/0308)이
-        // 모두 네임스페이스 포함 표기를 쓰므로 동일하게 맞춘다.
+        // 같은 메시지에 들어가는 뷰 쪽 TableSet(ViewTableSetName)과 컴파일 타임 진단(SDP0304/0308)이
+        // 모두 네임스페이스를 포함한 형식을 쓰므로 동일하게 맞춘다.
         var tableSetName = analysis.TableSetSymbol.ToDisplayString();
 
         EmitBuildSignature(sb, viewSetFullyQualifiedName, tableSetFullyQualifiedName, indent);
@@ -119,7 +119,7 @@ internal static class ViewSetBuilderEmitter
         {
             if (view.IsNullable)
             {
-                sb.Append(indent).Append("    __errors.Add(global::Sdp.View.ViewSetBuildHelper.NullableViewMemberError(")
+                sb.Append(indent).Append("    __errors.Add(global::Sdp.View.ViewSetBuildHelper.NullableViewParameterError(")
                     .Append(Literal(view.ParameterName)).Append(", ").Append(Literal(view.TypeName)).AppendLine("));");
             }
 

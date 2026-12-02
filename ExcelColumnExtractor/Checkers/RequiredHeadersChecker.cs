@@ -126,7 +126,7 @@ public static class RequiredHeadersChecker
             var standardHeader = flattenedHeader.Name;
             var index = IndexOf(sheetHeaders, standardHeader);
 
-            // Single parameter record 하위 호환: "Id" -> "Id.Value" 처럼 안쪽 파라미터 이름을 붙인 확장형도 받는다 (로더와 같은 규칙)
+            // 강타입 래퍼 하위 호환: "Id" -> "Id.Value" 처럼 안쪽 파라미터 이름을 붙인 확장형도 받는다 (로더와 같은 규칙)
             var fallbackHeader = flattenedHeader.ExpandedName;
             if (fallbackHeader is not null)
             {

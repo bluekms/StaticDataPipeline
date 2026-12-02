@@ -2,7 +2,7 @@ using Sdp.Attributes;
 
 namespace ScenarioTest.Records.Rpg;
 
-// StaticDataRecord 인 SeasonPassRecord 의 SFK IsPremium=true 쪽 대상.
+// StaticDataRecord 인 SeasonPassRecord 의 [SwitchForeignKey] IsPremium=true 쪽 타겟.
 [StaticDataRecord("Rpg", "PremiumRewards")]
 public sealed partial record PremiumRewardRecord(
     [Key] PremiumRewardRecord.PremiumRewardId Id,

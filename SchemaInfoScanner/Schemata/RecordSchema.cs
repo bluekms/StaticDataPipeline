@@ -7,7 +7,7 @@ public sealed record RecordSchema(
     RecordName RecordName,
     INamedTypeSymbol NamedTypeSymbol,
     IReadOnlyList<AttributeInfo> RecordAttributeList,
-    IReadOnlyList<PropertySchemaBase> PropertySchemata)
+    IReadOnlyList<ParameterSchemaBase> ParameterSchemata)
 {
     public override string ToString()
     {

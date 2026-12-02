@@ -17,13 +17,13 @@ internal static class SwitchForeignKeyConditionValueValidator
             return;
         }
 
-        var conditionProperty = SwitchForeignKeyConditionLiteralBuilder.FindConditionParameter(recordType, conditionColumn);
-        if (conditionProperty is null)
+        var conditionParameter = SwitchForeignKeyConditionLiteralBuilder.FindConditionParameter(recordType, conditionColumn);
+        if (conditionParameter is null)
         {
             return;
         }
 
-        var conditionType = TypeClassifier.UnwrapNullable(conditionProperty.Type);
+        var conditionType = TypeClassifier.UnwrapNullable(conditionParameter.Type);
         var conditionCollection = TypeClassifier.ClassifyCollection(conditionType);
         if (conditionCollection is not null)
         {

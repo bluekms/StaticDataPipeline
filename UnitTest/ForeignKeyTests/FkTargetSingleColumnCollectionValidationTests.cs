@@ -80,8 +80,8 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
         public SwitchFkConsumerTable SwitchFkConsumerTable => Current.SwitchFkConsumer;
     }
 
-    // FK target 이 [SingleColumnCollection] 인 구조의 거부는 SG 컴파일타임 진단(SDP0207)으로 검증된다.
-    // 런타임에서는 SG-emit ValidateForeignKeys 가 collection 타겟 분기를 만들지 않으므로 FK 검사가 일어나지 않는다.
+    // 외래 키 타겟이 [SingleColumnCollection] 인 구조의 거부는 소스 제너레이터의 컴파일타임 진단(SDP0207)으로 검증된다.
+    // 런타임에서는 소스 제너레이터가 방출한 ValidateForeignKeys 가 collection 타겟 분기를 만들지 않으므로 외래 키 검사가 일어나지 않는다.
     // 아래 테스트가 그 동작을 검증한다.
     [Fact]
     public async Task Load_FkTargetingSingleColumnCollection_SkipsFkValidation()

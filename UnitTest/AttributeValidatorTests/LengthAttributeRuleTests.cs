@@ -23,7 +23,7 @@ public partial class LengthAttributeRuleTests(ITestOutputHelper testOutputHelper
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [Length(3)]
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 
@@ -49,7 +49,7 @@ public partial class LengthAttributeRuleTests(ITestOutputHelper testOutputHelper
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [Length(3)]
-                       FrozenSet<int> Property,
+                       FrozenSet<int> Parameter,
                    );
                    """;
 
@@ -74,7 +74,7 @@ public partial class LengthAttributeRuleTests(ITestOutputHelper testOutputHelper
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       ImmutableArray<int> Property,
+                       ImmutableArray<int> Parameter,
                    );
                    """;
 

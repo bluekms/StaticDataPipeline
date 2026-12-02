@@ -10,10 +10,10 @@ namespace SchemaInfoScanner.Extensions;
 public static class ParameterSchemaInnerSchemaFinder
 {
     public static RecordSchema FindInnerRecordSchema(
-        this PropertySchemaBase property,
+        this ParameterSchemaBase parameter,
         RecordSchemaCatalog recordSchemaCatalog)
     {
-        var typeArgument = GetTypeArgument(property);
+        var typeArgument = GetTypeArgument(parameter);
         var typeArgumentSchema = recordSchemaCatalog.TryFind(typeArgument);
         if (typeArgumentSchema is null)
         {
@@ -24,30 +24,30 @@ public static class ParameterSchemaInnerSchemaFinder
             var msg = string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NotSupportedType,
-                property.PropertyName.FullName);
+                parameter.ParameterName.FullName);
             throw new NotSupportedException(msg, innerException);
         }
 
         return typeArgumentSchema;
     }
 
-    private static INamedTypeSymbol GetTypeArgument(PropertySchemaBase property)
+    private static INamedTypeSymbol GetTypeArgument(ParameterSchemaBase parameter)
     {
-        if (ArrayTypeChecker.IsSupportedArrayType(property.NamedTypeSymbol) ||
-            SetTypeChecker.IsSupportedSetType(property.NamedTypeSymbol))
+        if (ArrayTypeChecker.IsSupportedArrayType(parameter.NamedTypeSymbol) ||
+            SetTypeChecker.IsSupportedSetType(parameter.NamedTypeSymbol))
         {
-            var elementSymbol = (INamedTypeSymbol)property.NamedTypeSymbol.TypeArguments.Single();
+            var elementSymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
 
             return RecordTypeChecker.UnwrapNullable(elementSymbol);
         }
-        else if (MapTypeChecker.IsSupportedMapType(property.NamedTypeSymbol))
+        else if (MapTypeChecker.IsSupportedMapType(parameter.NamedTypeSymbol))
         {
-            return (INamedTypeSymbol)property.NamedTypeSymbol.TypeArguments.Last();
+            return (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Last();
         }
 
         throw new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.ExpectedRecordCollectionType,
-            property.PropertyName.FullName));
+            parameter.ParameterName.FullName));
     }
 }

@@ -43,7 +43,7 @@ public partial class StaticDataTableTests
     }
 
     [Fact]
-    public void BaseTable_DoesNotEnforcePrimaryKeyIndex()
+    public void BaseTable_DoesNotEnforceKeyIndex()
     {
         var duplicated = ImmutableArray.Create(
             new ItemRecord(1, "Alpha"),

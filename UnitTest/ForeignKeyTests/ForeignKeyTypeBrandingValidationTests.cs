@@ -25,7 +25,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         return logger;
     }
 
-    // 1) enum 브랜딩 — FK 가 같은 enum 타입을 양쪽에서 인식하는가
+    // 1) enum 키 — 외래 키가 같은 enum 타입을 양쪽에서 인식하는가
     private enum HeroId
     {
         Knight = 1,
@@ -74,7 +74,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         102,Archer
         """;
 
-    // Paladin 은 enum 멤버이긴 하지만 Hero 테이블에는 없음 → FK 위반
+    // Paladin 은 enum 멤버이긴 하지만 Hero 테이블에는 없음 -> 외래 키 위반
     private const string MissingHeroQuestCsv =
         """
         QuestId,AssignedTo
@@ -120,7 +120,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         Assert.Empty(logger.Logs);
     }
 
-    // 2) single-parameter record 브랜딩 — FK 가 같은 record 타입을 양쪽에서 인식하는가
+    // 2) 강타입 래퍼 — 외래 키가 같은 레코드 타입을 양쪽에서 인식하는가
     private sealed partial record CharId(int Value);
 
     [StaticDataRecord("Character", "Sheet1")]
@@ -163,7 +163,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         3,300
         """;
 
-    // 999 는 Character 테이블에 없음 → FK 위반
+    // 999 는 Character 테이블에 없음 -> 외래 키 위반
     private const string MissingCharacterQuestCsv =
         """
         QuestId,AssignedTo
@@ -209,7 +209,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         Assert.Empty(logger.Logs);
     }
 
-    // 3) SFK + enum 브랜딩 — 분기마다 다른 테이블, 같은 enum 키 타입
+    // 3) [SwitchForeignKey] + enum 키 — 분기마다 다른 테이블, 같은 enum 키 타입
     private enum FaceId
     {
         Alpha = 1,
@@ -329,7 +329,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         Assert.Empty(logger.Logs);
     }
 
-    // 4) SFK + single-parameter record 브랜딩 — 분기마다 다른 테이블, 같은 record 키 타입
+    // 4) [SwitchForeignKey] + 강타입 래퍼 — 분기마다 다른 테이블, 같은 레코드 키 타입
     private sealed partial record PartId(int Value);
 
     private enum PartKind

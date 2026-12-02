@@ -4,7 +4,7 @@ using Xunit.Abstractions;
 
 namespace UnitTest.SourceGeneratorTests;
 
-// 구조적으로 잘못된 ViewSet 에 대해 SG 가 SDP03xx 진단뿐 아니라 런타임에 던지는 Build 를 방출하는지 검증한다.
+// 구조적으로 잘못된 ViewSet 에 대해 소스 제너레이터가 SDP03xx 진단뿐 아니라 런타임에 던지는 Build 를 방출하는지 검증한다.
 // 사용자가 진단을 억제(NoWarn 등)해도 런타임에 실패가 보장되어야 한다.
 public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
 {
@@ -28,7 +28,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
         """;
 
     [Fact]
-    public void Emits_runtime_throw_for_nullable_member()
+    public void Emits_runtime_throw_for_nullable_parameter()
     {
         var logger = CreateLogger();
 
@@ -46,14 +46,14 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
             """;
 
         var generated = GeneratedViewSet(source);
-        Assert.Contains("ViewSetBuildHelper.NullableViewMemberError(", generated);
+        Assert.Contains("ViewSetBuildHelper.NullableViewParameterError(", generated);
         Assert.Contains("throw new global::System.AggregateException", generated);
         Assert.DoesNotContain("NotSupportedException", generated);
         Assert.Empty(logger.Logs);
     }
 
     [Fact]
-    public void Emits_not_supported_shell_for_non_view_member()
+    public void Emits_not_supported_shell_for_non_view_parameter()
     {
         var logger = CreateLogger();
 
@@ -119,7 +119,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
 
         var generated = GeneratedViewSet(source);
         Assert.Contains("ViewSetBuildHelper.Build<", generated);
-        Assert.DoesNotContain("NullableViewMemberError(", generated);
+        Assert.DoesNotContain("NullableViewParameterError(", generated);
         Assert.DoesNotContain("ViewConstructorNotFoundError(", generated);
         Assert.Empty(logger.Logs);
     }

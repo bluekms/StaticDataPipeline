@@ -39,15 +39,15 @@ public static class RecordComplianceChecker
             CheckColumnRelationDeclarations(recordSchema, logger);
             WarnColumnComparisons(recordSchema, logger);
 
-            foreach (var propertySchema in recordSchema.PropertySchemata)
+            foreach (var parameterSchema in recordSchema.ParameterSchemata)
             {
                 try
                 {
-                    SupportedTypeChecker.Check(propertySchema, recordSchemaCatalog, visited, logger);
+                    SupportedTypeChecker.Check(parameterSchema, recordSchemaCatalog, visited, logger);
                 }
                 catch (Exception e)
                 {
-                    LogException(logger, $"{propertySchema.PropertyName.FullName}: {e.Message}", e);
+                    LogException(logger, $"{parameterSchema.ParameterName.FullName}: {e.Message}", e);
                     throw;
                 }
             }
@@ -93,7 +93,7 @@ public static class RecordComplianceChecker
                 exceptionCount += 1;
             }
 
-            foreach (var recordParameter in recordSchema.PropertySchemata)
+            foreach (var recordParameter in recordSchema.ParameterSchemata)
             {
                 try
                 {
@@ -102,7 +102,7 @@ public static class RecordComplianceChecker
                 catch (Exception e)
                 {
                     exceptionCount += 1;
-                    LogException(logger, $"{recordParameter.PropertyName.FullName}: {e.Message}", e);
+                    LogException(logger, $"{recordParameter.ParameterName.FullName}: {e.Message}", e);
                 }
             }
         }
@@ -112,7 +112,7 @@ public static class RecordComplianceChecker
 
     private static void CheckKeyAttributeCount(RecordSchema recordSchema, ILogger logger)
     {
-        var keyCount = recordSchema.PropertySchemata.Count(p => p.HasAttribute<KeyAttribute>());
+        var keyCount = recordSchema.ParameterSchemata.Count(p => p.HasAttribute<KeyAttribute>());
         if (keyCount <= 1)
         {
             return;
@@ -128,7 +128,7 @@ public static class RecordComplianceChecker
 
     private static void CheckColumnRelationDeclarations(RecordSchema recordSchema, ILogger logger)
     {
-        var defects = ColumnComparisonChecker.FindDeclarationDefects(recordSchema.PropertySchemata);
+        var defects = ColumnComparisonChecker.FindDeclarationDefects(recordSchema.ParameterSchemata);
         defects.AddRange(IntervalChecker.FindDeclarationDefects(recordSchema));
         if (defects.Count == 0)
         {
@@ -142,7 +142,7 @@ public static class RecordComplianceChecker
 
     private static void WarnColumnComparisons(RecordSchema recordSchema, ILogger logger)
     {
-        foreach (var warning in ColumnComparisonChecker.FindDeclarationWarnings(recordSchema.PropertySchemata))
+        foreach (var warning in ColumnComparisonChecker.FindDeclarationWarnings(recordSchema.ParameterSchemata))
         {
             LogWarning(logger, warning, null);
         }

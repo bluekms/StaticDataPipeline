@@ -24,7 +24,7 @@ public partial class TimeSpanFormatAttributeRuleTests(ITestOutputHelper testOutp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
-                       TimeSpan Property,
+                       TimeSpan Parameter,
                    );
                    """;
 
@@ -49,7 +49,7 @@ public partial class TimeSpanFormatAttributeRuleTests(ITestOutputHelper testOutp
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       TimeSpan Property,
+                       TimeSpan Parameter,
                    );
                    """;
 
@@ -75,7 +75,7 @@ public partial class TimeSpanFormatAttributeRuleTests(ITestOutputHelper testOutp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
-                       int Property,
+                       int Parameter,
                    );
                    """;
 
@@ -102,7 +102,7 @@ public partial class TimeSpanFormatAttributeRuleTests(ITestOutputHelper testOutp
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
                        [Length(2)]
-                       ImmutableArray<TimeSpan> Property,
+                       ImmutableArray<TimeSpan> Parameter,
                    );
                    """;
 
@@ -128,7 +128,7 @@ public partial class TimeSpanFormatAttributeRuleTests(ITestOutputHelper testOutp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [Length(2)]
-                       ImmutableArray<TimeSpan> Property,
+                       ImmutableArray<TimeSpan> Parameter,
                    );
                    """;
 
@@ -161,7 +161,7 @@ public partial class TimeSpanFormatAttributeRuleTests(ITestOutputHelper testOutp
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
                        [Length(2)]
-                       FrozenDictionary<int, DurationInfo> Property,
+                       FrozenDictionary<int, DurationInfo> Parameter,
                    );
                    """;
 
@@ -193,7 +193,7 @@ public partial class TimeSpanFormatAttributeRuleTests(ITestOutputHelper testOutp
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
                        [Length(2)]
-                       FrozenDictionary<int, PlainInfo> Property,
+                       FrozenDictionary<int, PlainInfo> Parameter,
                    );
                    """;
 

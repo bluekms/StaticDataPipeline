@@ -122,7 +122,7 @@ public class NullableBrandingScanTests(ITestOutputHelper testOutputHelper)
 
         var ex = Assert.Throws<InvalidAttributeUsageException>(() => SimpleCordParser.Parse(code, logger));
 
-        Assert.Contains("NullStringAttribute", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("[NullString]", ex.Message, StringComparison.Ordinal);
     }
 
     [Theory]

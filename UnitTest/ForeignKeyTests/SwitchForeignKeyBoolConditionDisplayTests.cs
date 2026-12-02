@@ -37,13 +37,14 @@ public partial class SwitchForeignKeyBoolConditionDisplayTests(ITestOutputHelper
     }
 
     [Theory]
-    [InlineData("1,true,999,true,1", "PassRecord[Id=1].RewardId(999)", "IsPremium=true")]
-    [InlineData("1,false,1,true,1", "PassRecord[Id=1].RewardId", "IsPremium=false")]
-    [InlineData("1,true,1,true,999", "PassRecord[Id=1].BonusId(999)", "IsBonus=true")]
-    [InlineData("1,true,1,false,1", "PassRecord[Id=1].BonusId", "IsBonus=false")]
+    [InlineData("1,true,999,true,1", "PassRecord[Id=1].RewardId", "999", "IsPremium=true")]
+    [InlineData("1,false,1,true,1", "PassRecord[Id=1].RewardId", null, "IsPremium=false")]
+    [InlineData("1,true,1,true,999", "PassRecord[Id=1].BonusId", "999", "IsBonus=true")]
+    [InlineData("1,true,1,false,1", "PassRecord[Id=1].BonusId", null, "IsBonus=false")]
     public async Task Load_BoolConditionMismatch_ShowsConditionValueAsDeclared(
         string passRow,
         string expectedSource,
+        string? expectedMissingValue,
         string expectedCondition)
     {
         var logger = CreateLogger();
@@ -57,8 +58,15 @@ public partial class SwitchForeignKeyBoolConditionDisplayTests(ITestOutputHelper
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains(expectedSource, inner.Message, StringComparison.Ordinal);
-        Assert.Contains(expectedCondition, inner.Message, StringComparison.Ordinal);
+        if (expectedMissingValue is null)
+        {
+            ForeignKeyMessageAssert.NoMatchingCondition(inner.Message, expectedSource, expectedCondition);
+        }
+        else
+        {
+            ForeignKeyMessageAssert.MissingValue(inner.Message, expectedSource, expectedMissingValue, "Item.Id", expectedCondition);
+        }
+
         Assert.Empty(logger.Logs);
     }
 

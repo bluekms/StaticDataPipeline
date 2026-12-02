@@ -110,7 +110,7 @@ internal static class TableSetLoaderEmitter
             }
             else
             {
-                // CSV 를 읽다 난 오류는 같은 CSV 를 읽는 Table 마다 똑같이 난다. 먼저 읽은 Table 이 알린 것은 다시 담지 않는다.
+                // CSV 를 읽다 난 오류는 같은 CSV 를 읽는 테이블마다 똑같이 난다. 먼저 읽은 테이블이 알린 것은 다시 담지 않는다.
                 var readerTaskNames = sameCsvReaders.Select(static x => FormattableString.Invariant($"__t{x}"));
                 var readerTasks = string.Join(", ", readerTaskNames);
                 sb.Append(indent).Append("    if (__t").Append(i)
