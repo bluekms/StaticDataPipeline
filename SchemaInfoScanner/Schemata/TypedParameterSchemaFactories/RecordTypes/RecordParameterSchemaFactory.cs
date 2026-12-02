@@ -21,7 +21,7 @@ public static class RecordParameterSchemaFactory
         SchemaFactoryContext context,
         bool allowsNull = false)
     {
-        // 컬렉션 원소처럼TypedParameterSchemaFactory 의 같은 검사를 거치지 않고 오는 경로가 있다.
+        // 컬렉션 원소처럼 TypedParameterSchemaFactory 의 같은 검사를 거치지 않고 오는 경로가 있다.
         if (TypedParameterSchemaFactory.IsDeclaredOutsideRecordSources(parameterSymbol))
         {
             throw new NotSupportedException(string.Format(
@@ -51,7 +51,7 @@ public static class RecordParameterSchemaFactory
 
         try
         {
-            var parameterSchemata = CreateParameterSchemata(parameterSymbol, context);
+            var parameterSchemata = CreateMemberSchemata(parameterSymbol, context);
 
             return new RecordParameterSchema(parameterName, parameterSymbol, attributeList, parameterSchemata, allowsNull);
         }
@@ -61,7 +61,7 @@ public static class RecordParameterSchemaFactory
         }
     }
 
-    private static List<ParameterSchemaBase> CreateParameterSchemata(
+    private static List<ParameterSchemaBase> CreateMemberSchemata(
         INamedTypeSymbol recordSymbol,
         SchemaFactoryContext context)
     {
@@ -77,8 +77,8 @@ public static class RecordParameterSchemaFactory
         foreach (var member in memberProperties)
         {
             var syntax = member.DeclaringSyntaxReferences[0].GetSyntax();
-            var parameterAttributeList = ReadParameterAttributes(syntax, context.SemanticModel);
-            if (AttributeAccessors.HasAttribute<IgnoreAttribute>(parameterAttributeList))
+            var memberAttributeList = ReadMemberAttributes(syntax, context.SemanticModel);
+            if (AttributeAccessors.HasAttribute<IgnoreAttribute>(memberAttributeList))
             {
                 continue;
             }
@@ -87,7 +87,7 @@ public static class RecordParameterSchemaFactory
             var innerSchema = TypedParameterSchemaFactory.Create(
                 parameterName,
                 (INamedTypeSymbol)member.Type,
-                parameterAttributeList,
+                memberAttributeList,
                 recordSymbol,
                 context);
 
@@ -97,7 +97,7 @@ public static class RecordParameterSchemaFactory
         return parameterSchemata;
     }
 
-    private static IReadOnlyList<AttributeInfo> ReadParameterAttributes(SyntaxNode syntax, SemanticModel semanticModel)
+    private static IReadOnlyList<AttributeInfo> ReadMemberAttributes(SyntaxNode syntax, SemanticModel semanticModel)
     {
         return syntax switch
         {
