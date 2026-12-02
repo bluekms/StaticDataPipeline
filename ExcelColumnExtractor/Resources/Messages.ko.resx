@@ -111,6 +111,12 @@
   <data name="HeaderRowStartCellLine" xml:space="preserve">
     <value>헤더 행의 시작 셀: {0}</value>
   </data>
+  <data name="ExtractionCompleted" xml:space="preserve">
+    <value>추출 완료 ({0}ms)</value>
+  </data>
+  <data name="ExtractionFailed" xml:space="preserve">
+    <value>추출하지 못했습니다. 오류가 난 레코드 {0}개. CSV 파일은 쓰지 않았습니다.</value>
+  </data>
   <data name="FileLockedByAnotherProgram" xml:space="preserve">
     <value>'{0}' 파일을 다른 프로그램이 쓰고 있어 읽을 수 없습니다. 그 프로그램에서 파일을 닫고 다시 추출하세요.</value>
   </data>

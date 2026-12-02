@@ -111,6 +111,12 @@
   <data name="HeaderRowStartCellLine" xml:space="preserve">
     <value>Start cell of the header row: {0}</value>
   </data>
+  <data name="ExtractionCompleted" xml:space="preserve">
+    <value>Extraction completed ({0}ms)</value>
+  </data>
+  <data name="ExtractionFailed" xml:space="preserve">
+    <value>Extraction failed for {0} record(s). No CSV files were written.</value>
+  </data>
   <data name="FileLockedByAnotherProgram" xml:space="preserve">
     <value>File '{0}' is in use by another program and cannot be read. Close the file in that program and extract again.</value>
   </data>

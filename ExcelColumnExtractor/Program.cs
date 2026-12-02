@@ -39,9 +39,12 @@ public class Program
 
             return 0;
         }
-        catch (ExtractionException)
+        catch (ExtractionException e)
         {
             // 레코드별 원인은 검사기가 이미 Error 로 남겼다.
+            var failedMessage = string.Format(CultureInfo.CurrentCulture, Messages.Composite.ExtractionFailed, e.Failures.Count);
+            LogError(logger, failedMessage, null);
+
             return 1;
         }
         catch (CliInputException e)
@@ -110,7 +113,8 @@ public class Program
         FolderUpdateChecker.Check(beforeExcelState, afterExcelState, logger);
 
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(FolderStateScanner), null);
-        LogInformation(logger, totalSw.Elapsed.TotalMilliseconds, nameof(ExcelColumnExtractor), null);
+        var completedMessage = string.Format(CultureInfo.CurrentCulture, Messages.Composite.ExtractionCompleted, totalSw.ElapsedMilliseconds);
+        LogInformation(logger, completedMessage, null);
     }
 
     private static void EnsureInputPathExists(string path, string optionName)
@@ -166,8 +170,8 @@ public class Program
     private static readonly Action<ILogger, double, string, Exception?> LogTrace =
         LoggerMessage.Define<double, string>(LogLevel.Trace, new EventId(0, nameof(LogTrace)), "Complete({Ms:00.0000}ms) {Work}");
 
-    private static readonly Action<ILogger, double, string, Exception?> LogInformation =
-        LoggerMessage.Define<double, string>(LogLevel.Information, new EventId(0, nameof(LogInformation)), "Complete({Ms:00.0000}ms) {Work}");
+    private static readonly Action<ILogger, string, Exception?> LogInformation =
+        LoggerMessage.Define<string>(LogLevel.Information, new EventId(0, nameof(LogInformation)), "{Message}");
 
     private static readonly Action<ILogger, string, Exception?> LogError =
         LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");

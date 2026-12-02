@@ -129,6 +129,12 @@ internal static class Messages
     internal static string HeaderRowStartCellLine
         => ResourceManager.GetString("HeaderRowStartCellLine", Culture)!;
 
+    internal static string ExtractionCompleted
+        => ResourceManager.GetString("ExtractionCompleted", Culture)!;
+
+    internal static string ExtractionFailed
+        => ResourceManager.GetString("ExtractionFailed", Culture)!;
+
     internal static string FileLockedByAnotherProgram
         => ResourceManager.GetString("FileLockedByAnotherProgram", Culture)!;
 
@@ -167,6 +173,8 @@ internal static class Messages
         internal static CompositeFormat BrandedHeaderBothForms => CompositeFormat.Parse(Messages.BrandedHeaderBothForms);
         internal static CompositeFormat RecordErrorLine => CompositeFormat.Parse(Messages.RecordErrorLine);
         internal static CompositeFormat HeaderRowStartCellLine => CompositeFormat.Parse(Messages.HeaderRowStartCellLine);
+        internal static CompositeFormat ExtractionCompleted => CompositeFormat.Parse(Messages.ExtractionCompleted);
+        internal static CompositeFormat ExtractionFailed => CompositeFormat.Parse(Messages.ExtractionFailed);
         internal static CompositeFormat FileLockedByAnotherProgram => CompositeFormat.Parse(Messages.FileLockedByAnotherProgram);
     }
 }
