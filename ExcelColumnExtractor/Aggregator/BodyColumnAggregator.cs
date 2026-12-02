@@ -67,7 +67,8 @@ public static class BodyColumnAggregator
                     var emptyMsg = string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.SheetHasNoDataRows,
-                        excelSheetName.FullName);
+                        excelSheetName.SheetName,
+                        excelSheetName.WorkbookName);
                     LogInformation(logger, emptyMsg, null);
                 }
 
@@ -115,7 +116,8 @@ public static class BodyColumnAggregator
             throw new ArgumentException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.SheetNotFound,
-                excelSheetName.FullName));
+                excelSheetName.SheetName,
+                excelSheetName.WorkbookName));
         }
 
         var startRow = ExcelSheetProcessor.ParseStartCell(startCell).Row;
@@ -132,9 +134,10 @@ public static class BodyColumnAggregator
         var msg = string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.FormulaCellsFound,
-            excelSheetName.FullName,
+            excelSheetName.SheetName,
             string.Join(", ", formulaCells.Take(MaxReportedFormulaCells)),
-            formulaCells.Count);
+            formulaCells.Count,
+            excelSheetName.WorkbookName);
 
         throw new InvalidOperationException(msg);
     }

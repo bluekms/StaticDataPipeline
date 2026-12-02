@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <data name="FileAlreadyOpen" xml:space="preserve">
-    <value>'{0}' 파일이 열려 있어 사본을 읽습니다. 마지막으로 저장된 시간: {1}</value>
+    <value>'{0}' 파일이 다른 프로그램에서 열려 있어 사본을 읽습니다. 저장하지 않은 내용은 추출되지 않습니다. 마지막으로 저장한 시각: {1}</value>
   </data>
   <data name="FileAdded" xml:space="preserve">
     <value>파일이 추가되었습니다: {0}</value>
@@ -19,7 +19,7 @@
     <value>마지막 스캔 이후 변경된 파일: {0}</value>
   </data>
   <data name="SheetScanned" xml:space="preserve">
-    <value>'{0}' 시트에서 {1}개 행을 읽었습니다.</value>
+    <value>'{2}' Excel 파일의 '{0}' 시트에서 {1}개 행을 읽었습니다.</value>
   </data>
   <data name="FolderPathsDifferent" xml:space="preserve">
     <value>폴더 경로가 다릅니다. {0} != {1}</value>
@@ -46,7 +46,10 @@
     <value>시트에 '{0}' 헤더가 여러 번 있습니다 (컬럼 {1}). 레코드가 요구하는 헤더는 한 번만 있어야 합니다.</value>
   </data>
   <data name="SheetNotFound" xml:space="preserve">
-    <value>'{0}' 시트를 찾을 수 없습니다.</value>
+    <value>'{1}' Excel 파일에서 '{0}' 시트를 찾을 수 없습니다.</value>
+  </data>
+  <data name="WorkbookPartNotFound" xml:space="preserve">
+    <value>'{0}' Excel 파일 안에서 '{1}' 파일을 찾을 수 없습니다. xlsx 형식의 파일인지 확인하세요.</value>
   </data>
   <data name="SheetNotFoundInWorkbook" xml:space="preserve">
     <value>'{1}' Excel 파일에 '{0}' 시트가 없습니다. Excel 파일에 있는 시트: {2}</value>
@@ -61,7 +64,7 @@
     <value>'{0}' 값을 시작 셀 주소로 읽을 수 없습니다. 예: A1, B10</value>
   </data>
   <data name="UnexpectedEndOfSheetWithStartCell" xml:space="preserve">
-    <value>예상치 못한 시트 끝: '{0}'. 시작 셀: {1}</value>
+    <value>'{2}' Excel 파일의 '{0}' 시트가 시작 셀 {1} 의 행에 닿기 전에 끝납니다. 시작 셀과 시트의 행 수를 확인하세요.</value>
   </data>
   <data name="FileOrDirectoryNotExist" xml:space="preserve">
     <value>파일이나 폴더를 찾을 수 없습니다: {0}</value>
@@ -91,19 +94,19 @@
     <value>'{0}' 레코드는 [StaticDataRecord] Attribute 의 시작 셀인 '{1}' 값을 씁니다. 이 레코드에서는 --start-cell 옵션의 '{2}' 값이 무시됩니다.</value>
   </data>
   <data name="SheetIsHidden" xml:space="preserve">
-    <value>'{0}' 시트가 숨겨져 있습니다. 추출하는 시트는 모두 숨기지 마세요.</value>
+    <value>'{1}' Excel 파일의 '{0}' 시트가 숨겨져 있습니다. 추출하려면 시트 숨기기를 취소하세요.</value>
   </data>
   <data name="FormulaCellsFound" xml:space="preserve">
-    <value>'{0}' 시트의 {1} 셀에 수식이 있습니다 ({2}개). 추출기는 수식을 읽지 않습니다. 결과를 값으로 붙여 넣거나 값만 든 결과 컬럼을 따로 만들어 그 컬럼을 추출하세요.</value>
+    <value>'{3}' Excel 파일의 '{0}' 시트 {1} 셀에 수식이 있습니다 (모두 {2}개). 추출기는 수식을 읽지 않습니다. 결과를 값으로 붙여 넣거나 값만 든 결과 컬럼을 따로 만들어 그 컬럼을 추출하세요.</value>
   </data>
   <data name="CellHasSurroundingWhitespace" xml:space="preserve">
-    <value>'{0}' 시트의 {1} 셀 값 '{2}' 앞뒤에 공백이 있습니다. 값은 그대로 추출됩니다.</value>
+    <value>'{3}' Excel 파일의 '{0}' 시트 {1} 셀의 '{2}' 값 앞뒤에 공백이 있습니다. 값은 그대로 추출됩니다.</value>
   </data>
   <data name="ColumnHasNumberFormat" xml:space="preserve">
-    <value>'{0}' 시트의 {1} 셀에 '{2}' 숫자 서식이 있습니다. 추출은 저장된 '{3}' 값을 쓰므로 Excel 에 보이는 값과 다를 수 있습니다. 서식을 일반으로 바꾸거나 값을 텍스트로 입력하세요. (컬럼마다 한 번만 알립니다.)</value>
+    <value>'{4}' Excel 파일의 '{0}' 시트 {1} 셀에 '{2}' 숫자 서식이 있습니다. 추출기는 저장된 '{3}' 값을 쓰므로 Excel 에 보이는 값과 다를 수 있습니다. 서식을 일반으로 바꾸거나 값을 텍스트로 입력하세요. (컬럼마다 한 번만 알립니다.)</value>
   </data>
   <data name="SheetHasNoDataRows" xml:space="preserve">
-    <value>'{0}' 시트에 데이터 행이 없습니다.</value>
+    <value>'{1}' Excel 파일의 '{0}' 시트에 데이터 행이 없습니다.</value>
   </data>
   <data name="BrandedHeaderBothForms" xml:space="preserve">
     <value>시트에 '{0}', '{1}' 헤더가 함께 있습니다. 하나만 남기세요.</value>

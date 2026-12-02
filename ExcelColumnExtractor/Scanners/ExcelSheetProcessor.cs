@@ -66,7 +66,7 @@ public sealed class ExcelSheetProcessor
             var msg = string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FileAlreadyOpen,
-                excelSheetName.FullName,
+                Path.GetFileName(excelSheetName.ExcelPath),
                 lastWriteTime);
             LogInformation(logger, msg, null);
         }
@@ -85,7 +85,7 @@ public sealed class ExcelSheetProcessor
             var msg = string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FileAlreadyOpen,
-                excelSheetName.FullName,
+                Path.GetFileName(excelSheetName.ExcelPath),
                 lastWriteTime);
             LogInformation(logger, msg, null);
         }
@@ -118,7 +118,8 @@ public sealed class ExcelSheetProcessor
             throw new ArgumentException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.SheetNotFound,
-                excelSheetName.FullName));
+                excelSheetName.SheetName,
+                excelSheetName.WorkbookName));
         }
 
         var excelPhysicalRow = 0;
@@ -129,8 +130,9 @@ public sealed class ExcelSheetProcessor
                 throw new EndOfStreamException(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.UnexpectedEndOfSheetWithStartCell,
-                    excelSheetName.FullName,
-                    startCell));
+                    excelSheetName.SheetName,
+                    startCell,
+                    excelSheetName.WorkbookName));
             }
 
             excelPhysicalRow++;
@@ -208,9 +210,10 @@ public sealed class ExcelSheetProcessor
         var msg = string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.CellHasSurroundingWhitespace,
-            excelSheetName.FullName,
+            excelSheetName.SheetName,
             address,
-            value);
+            value,
+            excelSheetName.WorkbookName);
         LogWarning(logger, msg, null);
     }
 
@@ -241,10 +244,11 @@ public sealed class ExcelSheetProcessor
         var msg = string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.ColumnHasNumberFormat,
-            excelSheetName.FullName,
+            excelSheetName.SheetName,
             address,
             numberFormat,
-            value);
+            value,
+            excelSheetName.WorkbookName);
         LogWarning(logger, msg, null);
     }
 

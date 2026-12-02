@@ -66,6 +66,9 @@ internal static class Messages
     internal static string SheetNotFound
         => ResourceManager.GetString("SheetNotFound", Culture)!;
 
+    internal static string WorkbookPartNotFound
+        => ResourceManager.GetString("WorkbookPartNotFound", Culture)!;
+
     internal static string SheetNotFoundInWorkbook
         => ResourceManager.GetString("SheetNotFoundInWorkbook", Culture)!;
 
@@ -139,6 +142,7 @@ internal static class Messages
         internal static CompositeFormat SheetHeadersLine => CompositeFormat.Parse(Messages.SheetHeadersLine);
         internal static CompositeFormat RecordHeadersLine => CompositeFormat.Parse(Messages.RecordHeadersLine);
         internal static CompositeFormat HeaderCaseSensitivity => CompositeFormat.Parse(Messages.HeaderCaseSensitivity);
+        internal static CompositeFormat WorkbookPartNotFound => CompositeFormat.Parse(Messages.WorkbookPartNotFound);
         internal static CompositeFormat DuplicateRequiredHeader => CompositeFormat.Parse(Messages.DuplicateRequiredHeader);
         internal static CompositeFormat DuplicateSheetHeader => CompositeFormat.Parse(Messages.DuplicateSheetHeader);
         internal static CompositeFormat SheetNotFound => CompositeFormat.Parse(Messages.SheetNotFound);

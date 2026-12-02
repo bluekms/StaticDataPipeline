@@ -90,7 +90,8 @@ public static class RequiredHeadersChecker
         var msg = string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.SheetIsHidden,
-            excelSheetName.FullName);
+            excelSheetName.SheetName,
+            excelSheetName.WorkbookName);
 
         throw new ArgumentException(msg);
     }
