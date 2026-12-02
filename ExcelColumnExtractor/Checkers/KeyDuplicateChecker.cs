@@ -56,18 +56,25 @@ public static class KeyDuplicateChecker
                 columnName));
         }
 
+        var keyHeaders = columnIndexes.Select(i => table.Headers[i]).ToList();
+        var firstKeyColumnIndex = columnIndexes[0];
+
         var duplicates = new List<string>();
-        var seen = new HashSet<IReadOnlyList<string>>(KeyValueComparer.Instance);
+        var firstCellByKey = new Dictionary<IReadOnlyList<string>, string>(KeyValueComparer.Instance);
         foreach (var row in table.Rows)
         {
             var keyValues = columnIndexes.Select(i => row.Data[i].Value).ToList();
-            if (!seen.Add(keyValues))
+            var cell = row.Data[firstKeyColumnIndex].Address;
+            var isNewKey = firstCellByKey.TryAdd(keyValues, cell);
+            if (!isNewKey)
             {
                 duplicates.Add(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.KeyDuplicateFound,
-                    columnName,
-                    FormatKeyValue(keyValues)));
+                    QuoteAndJoin(keyHeaders),
+                    QuoteAndJoin(keyValues),
+                    firstCellByKey[keyValues],
+                    cell));
             }
         }
 
@@ -103,14 +110,9 @@ public static class KeyDuplicateChecker
         return indexes;
     }
 
-    private static string FormatKeyValue(List<string> keyValues)
+    private static string QuoteAndJoin(List<string> names)
     {
-        if (keyValues.Count == 1)
-        {
-            return keyValues[0];
-        }
-
-        return "(" + string.Join(", ", keyValues) + ")";
+        return string.Join(", ", names.Select(x => "'" + x + "'"));
     }
 
     private sealed class KeyValueComparer : IEqualityComparer<IReadOnlyList<string>>
