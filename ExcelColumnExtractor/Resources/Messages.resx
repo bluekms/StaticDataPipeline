@@ -28,7 +28,7 @@
     <value>File '{0}' was updated before the last capture. {1} -> {2}</value>
   </data>
   <data name="RequiredHeaderNotFound" xml:space="preserve">
-    <value>Header not found: {0}</value>
+    <value>Header '{0}' not found in the sheet.</value>
   </data>
   <data name="SheetHeadersLine" xml:space="preserve">
     <value>Sheet headers: {{ {0} }}</value>
@@ -40,10 +40,10 @@
     <value>Header case does not match. Record header: '{0}', sheet header: '{1}'</value>
   </data>
   <data name="DuplicateRequiredHeader" xml:space="preserve">
-    <value>Record headers '{0}' and '{1}' both refer to the same sheet column '{2}'. Check for duplicate [ColumnName] values.</value>
+    <value>Two parameters of the record read the same sheet column '{2}' (record headers: '{0}', '{1}'). Check that [ColumnName] values are not repeated.</value>
   </data>
   <data name="DuplicateSheetHeader" xml:space="preserve">
-    <value>Sheet header '{0}' appears more than once (columns {1}). A header required by a record must appear exactly once.</value>
+    <value>Sheet header '{0}' appears more than once (cells {1}). A header required by a record must appear exactly once.</value>
   </data>
   <data name="SheetNotFound" xml:space="preserve">
     <value>Sheet '{0}' not found in workbook '{1}'.</value>

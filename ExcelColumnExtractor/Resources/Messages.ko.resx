@@ -28,7 +28,7 @@
     <value>'{0}' 파일이 마지막 캡처 이전에 수정되었습니다. {1} -> {2}</value>
   </data>
   <data name="RequiredHeaderNotFound" xml:space="preserve">
-    <value>헤더를 찾을 수 없습니다: {0}</value>
+    <value>시트에 '{0}' 헤더가 없습니다.</value>
   </data>
   <data name="SheetHeadersLine" xml:space="preserve">
     <value>시트 헤더: {{ {0} }}</value>
@@ -40,10 +40,10 @@
     <value>헤더 대소문자가 다릅니다. 레코드 헤더: '{0}', 시트 헤더: '{1}'</value>
   </data>
   <data name="DuplicateRequiredHeader" xml:space="preserve">
-    <value>레코드 헤더 '{0}', '{1}' 둘 다 시트의 같은 '{2}' 컬럼을 가리킵니다. [ColumnName] 이 중복되지 않았는지 확인하세요.</value>
+    <value>레코드의 두 파라미터가 시트의 같은 '{2}' 컬럼을 읽습니다 (레코드 헤더: '{0}', '{1}'). [ColumnName] 에 같은 이름을 적지 않았는지 확인하세요.</value>
   </data>
   <data name="DuplicateSheetHeader" xml:space="preserve">
-    <value>시트에 '{0}' 헤더가 여러 번 있습니다 (컬럼 {1}). 레코드가 요구하는 헤더는 한 번만 있어야 합니다.</value>
+    <value>시트에 '{0}' 헤더가 여러 번 있습니다 (셀 {1}). 레코드가 요구하는 헤더는 한 번만 있어야 합니다.</value>
   </data>
   <data name="SheetNotFound" xml:space="preserve">
     <value>'{1}' Excel 파일에서 '{0}' 시트를 찾을 수 없습니다.</value>

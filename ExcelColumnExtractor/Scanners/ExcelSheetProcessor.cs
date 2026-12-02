@@ -258,12 +258,12 @@ public sealed class ExcelSheetProcessor
                string.Equals(numberFormat, "@", StringComparison.Ordinal);
     }
 
-    private static string ToAddress(int column, int row)
+    internal static string ToAddress(int column, int row)
     {
         return ToExcelColumnName(column) + row.ToString(CultureInfo.InvariantCulture);
     }
 
-    internal static string ToExcelColumnName(int columnNumber)
+    private static string ToExcelColumnName(int columnNumber)
     {
         var sb = new StringBuilder();
 

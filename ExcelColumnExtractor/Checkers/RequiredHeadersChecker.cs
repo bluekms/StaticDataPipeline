@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Text;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Extensions;
 using ExcelColumnExtractor.Mappings;
@@ -110,16 +109,17 @@ public static class RequiredHeadersChecker
             logger,
             sheetHeaders);
 
-        var startColumn = ExcelSheetProcessor.ParseStartCell(startCell).Column;
+        var startAddress = ExcelSheetProcessor.ParseStartCell(startCell);
 
-        return new(startCell, ComputeRequiredHeaders(standardHeaders, sheetHeaders, startColumn));
+        return new(startCell, ComputeRequiredHeaders(standardHeaders, sheetHeaders, startAddress));
     }
 
     private static List<RequiredHeader> ComputeRequiredHeaders(
         IReadOnlyList<RecordFlattener.FlattenedHeader> standardHeaders,
         IReadOnlyList<string> sheetHeaders,
-        int startColumn)
+        ExcelSheetProcessor.CellAddress startAddress)
     {
+        var startColumn = startAddress.Column;
         var requiredHeaders = new List<RequiredHeader>();
         var standardHeaderByIndex = new Dictionary<int, string>();
         foreach (var flattenedHeader in standardHeaders)
@@ -161,33 +161,32 @@ public static class RequiredHeadersChecker
                         caseMismatchHeader));
                 }
 
-                var sb = new StringBuilder();
-                sb.AppendLine(string.Format(
+                var notFoundLine = string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.RequiredHeaderNotFound,
-                    standardHeader));
-                sb.AppendLine(string.Format(
+                    standardHeader);
+                var sheetHeadersLine = string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.SheetHeadersLine,
-                    string.Join(", ", sheetHeaders)));
-                sb.AppendLine(string.Format(
+                    string.Join(", ", WithoutTrailingEmptyHeaders(sheetHeaders)));
+                var recordHeadersLine = string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.RecordHeadersLine,
-                    string.Join(", ", standardHeaders.Select(x => x.Name))));
+                    string.Join(", ", standardHeaders.Select(x => x.Name)));
 
-                throw new ArgumentException(sb.ToString());
+                throw new ArgumentException(string.Join(Environment.NewLine, notFoundLine, sheetHeadersLine, recordHeadersLine));
             }
 
             var sheetHeader = sheetHeaders[index];
             var sheetColumns = FindColumnsOfHeader(sheetHeaders, sheetHeader, startColumn);
             if (sheetColumns.Count > 1)
             {
-                var columnLetters = sheetColumns.Select(ExcelSheetProcessor.ToExcelColumnName);
+                var headerCells = sheetColumns.Select(column => ExcelSheetProcessor.ToAddress(column, startAddress.Row));
                 throw new ArgumentException(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.DuplicateSheetHeader,
                     sheetHeader,
-                    string.Join(", ", columnLetters)));
+                    string.Join(", ", headerCells)));
             }
 
             if (!standardHeaderByIndex.TryAdd(index, standardHeader))
@@ -204,6 +203,18 @@ public static class RequiredHeadersChecker
         }
 
         return requiredHeaders;
+    }
+
+    // 시트 헤더 행은 데이터가 있는 가장 오른쪽 컬럼까지 읽히므로 헤더가 끝난 뒤의 빈 칸이 딸려 온다.
+    private static List<string> WithoutTrailingEmptyHeaders(IReadOnlyList<string> sheetHeaders)
+    {
+        var count = sheetHeaders.Count;
+        while (count > 0 && string.IsNullOrEmpty(sheetHeaders[count - 1]))
+        {
+            count--;
+        }
+
+        return sheetHeaders.Take(count).ToList();
     }
 
     private static string? FindIgnoringCase(
