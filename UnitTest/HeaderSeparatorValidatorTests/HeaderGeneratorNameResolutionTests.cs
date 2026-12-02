@@ -69,6 +69,7 @@ public class HeaderGeneratorNameResolutionTests(ITestOutputHelper testOutputHelp
 
         Assert.Contains("A.ItemRecord", ex.Message, StringComparison.Ordinal);
         Assert.Contains("B.ItemRecord", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("--record-name", ex.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

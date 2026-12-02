@@ -109,7 +109,7 @@ public class WorkbookMistakeTests
         var expected = "Workbook name case does not match. Record workbook: 'School', file: 'school.xlsx'. "
             + "Workbook names are case-sensitive.";
         ExtractionAssert.FailsWith(result, expected);
-        Assert.Single(result.CauseErrors);
+        Assert.Single(result.ErrorsWithoutSummary);
         ExtractionAssert.HasNoStackTrace(result);
     }
 
@@ -125,7 +125,7 @@ public class WorkbookMistakeTests
         var result = workspace.RunSchool();
 
         ExtractionAssert.FailsWith(result, "Workbook 'School' not found.", "Workbook 'Library' not found.");
-        Assert.Equal(2, result.CauseErrors.Count);
+        Assert.Equal(2, result.ErrorsWithoutSummary.Count);
         ExtractionAssert.HasNoStackTrace(result);
     }
 
@@ -138,7 +138,7 @@ public class WorkbookMistakeTests
         var result = workspace.RunRpg();
 
         ExtractionAssert.FailsWith(result, "Sheet 'Items' of workbook 'Rpg'", "The sheet is hidden.");
-        Assert.Single(result.CauseErrors);
+        Assert.Single(result.ErrorsWithoutSummary);
         Assert.Empty(result.Warnings);
         Assert.False(File.Exists(Path.Combine(workspace.CsvRpg, "Rpg.Items.csv")));
     }
