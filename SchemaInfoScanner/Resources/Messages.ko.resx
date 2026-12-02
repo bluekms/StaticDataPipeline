@@ -163,7 +163,7 @@
     <value>파라미터 '{0}'(스키마 '{1}'): [Key] 를 붙인 파라미터는 nullable 일 수 없습니다.</value>
   </data>
   <data name="StaticDataRecordMustHaveAtMostOneKey" xml:space="preserve">
-    <value>레코드 '{0}': StaticDataRecord 는 [Key] 를 붙인 파라미터를 최대 하나만 가질 수 있습니다. 복합키는 지원하지 않으므로 레코드 키를 사용하세요.</value>
+    <value>레코드 '{0}': [Key] 를 붙인 파라미터는 최대 하나만 둘 수 있습니다. 복합키는 지원하지 않으므로 레코드 키를 사용하세요.</value>
   </data>
   <data name="DateTimeFormatAttributeNotApplicable" xml:space="preserve">
     <value>파라미터 '{0}'(스키마 '{1}'): DateTime / DateTimeOffset / DateOnly / TimeOnly 타입이 아니므로 [DateTimeFormat] 을 붙일 수 없습니다.</value>
@@ -301,7 +301,7 @@
     <value>파라미터 '{0}'의 '{1}' 타입은 레코드 배열이 아닙니다. 원소 타입이 기본 타입입니다.</value>
   </data>
   <data name="NotSupportedNestedCollectionType" xml:space="preserve">
-    <value>파라미터 '{0}'의 '{1}' 타입은 지원하는 중첩 컬렉션 타입이 아닙니다.</value>
+    <value>파라미터 '{0}'의 원소인 '{1}' 타입은 지원하는 중첩 컬렉션 타입이 아닙니다.</value>
   </data>
   <data name="FactoryDictionaryKeyMustBeRecordType" xml:space="preserve">
     <value>파라미터 '{0}'의 '{1}' 타입: Dictionary 의 키 타입은 지원하는 레코드 타입이어야 합니다.</value>
@@ -322,7 +322,7 @@
     <value>fullName 은 null 이거나 비어 있거나 '.'으로 끝날 수 없습니다.</value>
   </data>
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
-    <value>파라미터 '{1}'의 [{0}] 에는 null 인자를 줄 수 없습니다.</value>
+    <value>파라미터 '{1}'의 [{0}] Attribute 에는 null 인자를 줄 수 없습니다.</value>
   </data>
   <data name="ColumnNotGreaterThan" xml:space="preserve">
     <value>'{0}' 컬럼의 '{1}' 값(셀 {2})은 '{3}' 컬럼의 '{4}' 값(셀 {5})보다 커야 합니다.</value>
@@ -355,7 +355,7 @@
     <value>'{0}' 컬럼의 셀을 읽지 못해 [{1}] Attribute 를 검사할 수 없습니다.</value>
   </data>
   <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
-    <value>파라미터 '{1}'의 [{0}] Attribute 는 파라미터 '{3}'의 [{2}] Attribute 와 같은 비교입니다. 한쪽에만 붙이면 됩니다.</value>
+    <value>파라미터 '{1}'의 [{0}] Attribute 는 파라미터 '{3}'의 [{2}] Attribute 와 같은 비교입니다. 한쪽에만 붙이세요.</value>
   </data>
   <data name="IntervalStartAfterEnd" xml:space="preserve">
     <value>'{0}' 컬럼의 '{1}' 값(셀 {2})이 '{3}' 컬럼의 '{4}' 값(셀 {5})보다 뒤입니다.</value>

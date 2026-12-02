@@ -163,7 +163,7 @@
     <value>Parameter '{0}' (schema '{1}'): a parameter with [Key] cannot be nullable.</value>
   </data>
   <data name="StaticDataRecordMustHaveAtMostOneKey" xml:space="preserve">
-    <value>Record '{0}': a StaticDataRecord can have at most one parameter with [Key]. Composite key is not supported; use a record key instead.</value>
+    <value>Record '{0}': at most one parameter can have [Key]. Composite key is not supported; use a record key instead.</value>
   </data>
   <data name="DateTimeFormatAttributeNotApplicable" xml:space="preserve">
     <value>Parameter '{0}' (schema '{1}'): not a DateTime / DateTimeOffset / DateOnly / TimeOnly type, so [DateTimeFormat] cannot be used on it.</value>
@@ -301,7 +301,7 @@
     <value>Type '{1}' of parameter '{0}' is not a record array: its element type is a primitive type.</value>
   </data>
   <data name="NotSupportedNestedCollectionType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' is not a supported nested collection type.</value>
+    <value>Element type '{1}' of parameter '{0}' is not a supported nested collection type.</value>
   </data>
   <data name="FactoryDictionaryKeyMustBeRecordType" xml:space="preserve">
     <value>Type '{1}' of parameter '{0}': the key type of a dictionary must be a supported record type.</value>
