@@ -3,7 +3,7 @@ using Sdp.Attributes;
 namespace ScenarioTest.Records.Rpg;
 
 // EventPeriods 시트의 클라이언트 쪽 레코드. 유니티에는 DateOnly 가 없어 같은 컬럼을 DateTime 으로 읽는다.
-// 형식과 [Interval] 은 EventPeriodServerRecord 와 같아야 한다. 두 레코드가 CSV 한 칸의 같은 글자를 읽는다.
+// 형식과 [Interval] 은 EventPeriodServerRecord 와 같아야 한다. 두 레코드가 CSV 의 같은 값을 읽는다.
 [StaticDataRecord("Rpg", "EventPeriods")]
 [Interval(nameof(StartDay), nameof(EndDay), GroupBy = nameof(EventId), EndInclusive = true)]
 public sealed partial record EventPeriodClientRecord(

@@ -15,7 +15,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
             Load.Rpg(csv.Root),
             LoadAssert.TablesFailed,
             "[Rpg.Quests.csv] CSV row 3 (record 'QuestRecord')",
-            "Value 'Orc' in column 'Kill.Monster' is not a defined member of",
+            "Value 'Orc' in column 'Kill.Monster' is not a member of enum",
             "MonsterId");
     }
 

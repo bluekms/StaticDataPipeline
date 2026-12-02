@@ -13,7 +13,7 @@
 | 파일 | 설명 | 추출기가 말해야 하는 것 |
 |---|---|---|
 | `Science/Elements/ElementsSheetRenamed.xlsx` | 시트 이름을 Element(단수)로 바꿨다. 레코드가 가리키는 시트 이름과 같아야 한다. | `Sheet 'Elements' not found in workbook 'Science'. Sheets in the workbook: Element` |
-| `Science/Elements/ElementOxidationAboveMax.xlsx` | 산소의 흔한 산화수를 최대 산화수(2)보다 큰 3 으로 적었다. 흔한 산화수는 최대 산화수 이하여야 한다. | `'CommonOxidation'` / `must be less than or equal to 'MaxOxidation'` / `cell J5` / `cell L5` |
-| `Science/Elements/ElementOxidationBelowMin.xlsx` | 탄소의 흔한 산화수를 최소 산화수(-4)보다 작은 -5 로 적었다. 흔한 산화수는 최소 산화수 이상이어야 한다. | `'CommonOxidation'` / `must be greater than or equal to 'MinOxidation'` / `cell J4` / `cell K4` |
+| `Science/Elements/ElementOxidationAboveMax.xlsx` | 산소의 흔한 산화수를 최대 산화수(2)보다 큰 3 으로 적었다. 흔한 산화수는 최대 산화수 이하여야 한다. | `' in column 'CommonOxidation' (cell J5) must be less than or equal to value '` / `' in column 'MaxOxidation' (cell L5)` |
+| `Science/Elements/ElementOxidationBelowMin.xlsx` | 탄소의 흔한 산화수를 최소 산화수(-4)보다 작은 -5 로 적었다. 흔한 산화수는 최소 산화수 이상이어야 한다. | `' in column 'CommonOxidation' (cell J4) must be greater than or equal to value '` / `' in column 'MinOxidation' (cell K4)` |
 | `Science/Elements/ElementBoilingBelowMelting.xlsx` | 철의 끓는점 3134 의 첫 자리를 잘못 눌러 1134 로 적었다. 녹는점(1811)보다 낮다. 끓는점은 녹는점보다 높아야 한다. | `Value '1134' in column 'BoilingPointK' (cell H6) must be greater than value '1811' in column 'MeltingPointK' (cell G6)` |
 | `Science/Elements/ElementIsotopeRangeReversed.xlsx` | 금의 가장 무거운 동위원소 질량수 210 에서 0 을 빠뜨려 21 로 적었다. 가장 가벼운 것(168)보다 작다. | `Value '21' in column 'Isotopes.Heaviest' (cell P7) must be greater than or equal to value '168' in column 'Isotopes.Lightest' (cell O7)` |
