@@ -7,7 +7,7 @@ internal static class ForeignKeyTargetValidator
     public static void Validate(
         AttributeData attr,
         IParameterSymbol param,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         List<Diagnostic> diagnostics)
     {
         var args = attr.ConstructorArguments;
@@ -18,17 +18,17 @@ internal static class ForeignKeyTargetValidator
             return;
         }
 
-        ValidateColumn(tableSetName, columnName, param, parametersByName, diagnostics);
+        ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics);
     }
 
     public static void ValidateColumn(
         string tableSetName,
         string columnName,
         IParameterSymbol param,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         List<Diagnostic> diagnostics)
     {
-        if (!parametersByName.TryGetValue(tableSetName, out var targetRecord) || targetRecord is null)
+        if (!recordsByTableSetParameter.TryGetValue(tableSetName, out var targetRecord) || targetRecord is null)
         {
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.ForeignKeyTargetNotFound,

@@ -7,7 +7,7 @@ internal static class ForeignKeyAttributeValidator
 {
     public static bool Validate(
         ImmutableArray<TableInfo> tables,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         Dictionary<INamedTypeSymbol, ImmutableArray<ParameterAnalysis>> recordParameters,
         List<Diagnostic> diagnostics,
         CancellationToken cancellationToken)
@@ -36,7 +36,7 @@ internal static class ForeignKeyAttributeValidator
             allValid &= ValidateRecordTree(
                 recordSymbol,
                 parameters,
-                parametersByName,
+                recordsByTableSetParameter,
                 validatedRecords,
                 validatedBrandings,
                 diagnostics);
@@ -48,7 +48,7 @@ internal static class ForeignKeyAttributeValidator
     private static bool ValidateRecordTree(
         INamedTypeSymbol recordType,
         ImmutableArray<ParameterAnalysis> parameters,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         HashSet<INamedTypeSymbol> validatedRecords,
         HashSet<INamedTypeSymbol> validatedBrandings,
         List<Diagnostic> diagnostics)
@@ -59,7 +59,7 @@ internal static class ForeignKeyAttributeValidator
             return true;
         }
 
-        var valid = ValidateRecordForeignKeys(recordType, parametersByName, diagnostics);
+        var valid = ValidateRecordForeignKeys(recordType, recordsByTableSetParameter, diagnostics);
 
         foreach (var parameter in parameters)
         {
@@ -84,7 +84,7 @@ internal static class ForeignKeyAttributeValidator
             valid &= ValidateRecordTree(
                 nestedType,
                 position.Nested.Parameters,
-                parametersByName,
+                recordsByTableSetParameter,
                 validatedRecords,
                 validatedBrandings,
                 diagnostics);
@@ -135,7 +135,7 @@ internal static class ForeignKeyAttributeValidator
 
     private static bool ValidateRecordForeignKeys(
         INamedTypeSymbol recordType,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         List<Diagnostic> diagnostics)
     {
         var primaryCtor = SymbolResolver.FindPrimaryConstructor(recordType);
@@ -194,14 +194,14 @@ internal static class ForeignKeyAttributeValidator
 
             if (foreignKey is not null)
             {
-                ForeignKeyTargetValidator.Validate(foreignKey, param, parametersByName, diagnostics);
+                ForeignKeyTargetValidator.Validate(foreignKey, param, recordsByTableSetParameter, diagnostics);
             }
 
             if (switchFkAttrs.Count > 0)
             {
                 foreach (var attr in switchFkAttrs)
                 {
-                    SwitchForeignKeyValidator.ValidateTarget(attr, param, parametersByName, diagnostics);
+                    SwitchForeignKeyValidator.ValidateTarget(attr, param, recordsByTableSetParameter, diagnostics);
                 }
 
                 SwitchForeignKeyValidator.ValidateConditionUniqueness(recordType, param, switchFkAttrs, diagnostics);

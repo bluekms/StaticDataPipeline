@@ -15,21 +15,21 @@ internal static class FkTargetSetEmitter
 
         foreach (var fkParameter in fkParameters)
         {
-            var parameterTypeFullyQualifiedName = fkParameter.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            var valueTypeName = fkParameter.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
             foreach (var branch in fkParameter.Branches)
             {
-                if (targetSets.Contains(branch, parameterTypeFullyQualifiedName))
+                if (targetSets.Contains(branch, valueTypeName))
                 {
                     continue;
                 }
 
-                var setVariable = targetSets.Add(branch, parameterTypeFullyQualifiedName);
+                var setVariable = targetSets.Add(branch, valueTypeName);
 
                 var isSelfReference = branch.TableSetParameter == tableSetParameter;
                 var targetRecords = isSelfReference
                     ? "__records"
                     : "tableSet." + EmitHelper.EscapeIdentifier(branch.TableSetParameter) + ".Records";
-                EmitFkTargetSet(sb, branch, parameterTypeFullyQualifiedName, setVariable, targetRecords, indent);
+                EmitFkTargetSet(sb, branch, valueTypeName, setVariable, targetRecords, indent);
             }
         }
 
@@ -39,13 +39,13 @@ internal static class FkTargetSetEmitter
     private static void EmitFkTargetSet(
         StringBuilder sb,
         FkBranch branch,
-        string parameterTypeFullyQualifiedName,
+        string valueTypeName,
         string setVariable,
         string targetRecords,
         string indent)
     {
         sb.Append(indent).Append("var ").Append(setVariable)
-            .Append(" = new global::System.Collections.Generic.HashSet<").Append(parameterTypeFullyQualifiedName).AppendLine(">();");
+            .Append(" = new global::System.Collections.Generic.HashSet<").Append(valueTypeName).AppendLine(">();");
         sb.Append(indent).Append("foreach (var __t in ").Append(targetRecords).AppendLine(")");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    ").Append(setVariable).Append(".Add(")

@@ -117,24 +117,24 @@ internal static class StaticDataManagerAnalyzer
 
         var tableSetOuterPartial = SymbolResolver.AreContainingTypesPartial(tableSetType, diagnostics);
 
-        var parametersByName = new Dictionary<string, INamedTypeSymbol?>(StringComparer.Ordinal);
+        var recordsByTableSetParameter = new Dictionary<string, INamedTypeSymbol?>(StringComparer.Ordinal);
         foreach (var tableInfo in tableInfos)
         {
-            parametersByName[tableInfo.ParameterName] = tableInfo.RecordSymbol;
+            recordsByTableSetParameter[tableInfo.ParameterName] = tableInfo.RecordSymbol;
         }
 
         var recordParameters = new Dictionary<INamedTypeSymbol, ImmutableArray<ParameterAnalysis>>(SymbolEqualityComparer.Default);
 
         var foreignKeysValid = ForeignKeyAttributeValidator.Validate(
             tableInfos,
-            parametersByName,
+            recordsByTableSetParameter,
             recordParameters,
             diagnostics,
             cancellationToken);
 
         var recordFkInfos = ForeignKeyAnalyzer.CollectRecordFkInfos(
             tableInfos,
-            parametersByName,
+            recordsByTableSetParameter,
             recordParameters,
             cancellationToken);
 

@@ -7,7 +7,7 @@ internal static class SwitchForeignKeyValidator
     public static void ValidateTarget(
         AttributeData attr,
         IParameterSymbol param,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         List<Diagnostic> diagnostics)
     {
         var hasTableSetName = TryGetTargetTableSetName(attr, out var tableSetName);
@@ -17,7 +17,7 @@ internal static class SwitchForeignKeyValidator
             return;
         }
 
-        ForeignKeyTargetValidator.ValidateColumn(tableSetName, columnName, param, parametersByName, diagnostics);
+        ForeignKeyTargetValidator.ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics);
     }
 
     public static void ValidateConditionUniqueness(

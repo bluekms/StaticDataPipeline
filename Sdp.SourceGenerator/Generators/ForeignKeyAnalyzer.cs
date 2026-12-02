@@ -7,7 +7,7 @@ internal static class ForeignKeyAnalyzer
 {
     public static ImmutableArray<RecordFkInfo> CollectRecordFkInfos(
         ImmutableArray<TableInfo> tables,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         Dictionary<INamedTypeSymbol, ImmutableArray<ParameterAnalysis>> recordParameters,
         CancellationToken cancellationToken)
     {
@@ -26,7 +26,7 @@ internal static class ForeignKeyAnalyzer
             var isCached = cache.TryGetValue(table.RecordSymbol, out var scope);
             if (!isCached)
             {
-                scope = AnalyzeRootScope(table.RecordSymbol, parametersByName, recordParameters, cancellationToken);
+                scope = AnalyzeRootScope(table.RecordSymbol, recordsByTableSetParameter, recordParameters, cancellationToken);
                 cache[table.RecordSymbol] = scope;
             }
 
@@ -60,7 +60,7 @@ internal static class ForeignKeyAnalyzer
 
     private static FkScope AnalyzeRootScope(
         INamedTypeSymbol recordType,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         Dictionary<INamedTypeSymbol, ImmutableArray<ParameterAnalysis>> recordParameters,
         CancellationToken cancellationToken)
     {
@@ -73,7 +73,7 @@ internal static class ForeignKeyAnalyzer
         var parameters = CollectRecordParameters(recordType, primaryCtor, recordParameters, cancellationToken);
         var nextParameterIndex = 0;
 
-        return AnalyzeScope(recordType, primaryCtor, parameters, parametersByName, ref nextParameterIndex);
+        return AnalyzeScope(recordType, primaryCtor, parameters, recordsByTableSetParameter, ref nextParameterIndex);
     }
 
     // parameters 는 ParameterAnalyzer 가 primaryCtor.Parameters 와 같은 순서로 돌려준 것이다.
@@ -81,7 +81,7 @@ internal static class ForeignKeyAnalyzer
         INamedTypeSymbol recordType,
         IMethodSymbol primaryCtor,
         ImmutableArray<ParameterAnalysis> parameters,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         ref int nextParameterIndex)
     {
         var parameterBuilder = ImmutableArray.CreateBuilder<FkParameter>();
@@ -90,14 +90,14 @@ internal static class ForeignKeyAnalyzer
         for (var parameterIndex = 0; parameterIndex < parameters.Length; parameterIndex++)
         {
             var param = primaryCtor.Parameters[parameterIndex];
-            var fkParameter = AnalyzeFkParameter(recordType, param, parametersByName, nextParameterIndex);
+            var fkParameter = AnalyzeFkParameter(recordType, param, recordsByTableSetParameter, nextParameterIndex);
             if (fkParameter is not null)
             {
                 parameterBuilder.Add(fkParameter);
                 nextParameterIndex++;
             }
 
-            var childScope = AnalyzeChildScope(param, parameters[parameterIndex], parametersByName, ref nextParameterIndex);
+            var childScope = AnalyzeChildScope(param, parameters[parameterIndex], recordsByTableSetParameter, ref nextParameterIndex);
             if (childScope is not null)
             {
                 childBuilder.Add(childScope);
@@ -110,7 +110,7 @@ internal static class ForeignKeyAnalyzer
     private static FkChildScope? AnalyzeChildScope(
         IParameterSymbol param,
         ParameterAnalysis parameter,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         ref int nextParameterIndex)
     {
         var position = FkNestedPosition.Find(parameter);
@@ -133,7 +133,7 @@ internal static class ForeignKeyAnalyzer
             return null;
         }
 
-        var scope = AnalyzeScope(nestedType, nestedCtor, position.Nested.Parameters, parametersByName, ref nextParameterIndex);
+        var scope = AnalyzeScope(nestedType, nestedCtor, position.Nested.Parameters, recordsByTableSetParameter, ref nextParameterIndex);
         if (scope.IsEmpty)
         {
             return null;
@@ -145,7 +145,7 @@ internal static class ForeignKeyAnalyzer
     private static FkParameter? AnalyzeFkParameter(
         INamedTypeSymbol recordType,
         IParameterSymbol param,
-        Dictionary<string, INamedTypeSymbol?> parametersByName,
+        Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         int parameterIndex)
     {
         // [ForeignKey] 는 파라미터에 하나만 붙는다. 둘 이상이면 컴파일러가 CS0579 로 프로젝트 빌드를 멈춘다.
@@ -168,7 +168,7 @@ internal static class ForeignKeyAnalyzer
                 args[0].Value is string tableSetName &&
                 args[1].Value is string columnName)
             {
-                var resolution = FkTargetResolver.ResolveFkTarget(param.Type, parametersByName, tableSetName, columnName);
+                var resolution = FkTargetResolver.ResolveFkTarget(param.Type, recordsByTableSetParameter, tableSetName, columnName);
                 if (resolution is null)
                 {
                     continue;
@@ -189,7 +189,7 @@ internal static class ForeignKeyAnalyzer
                     continue;
                 }
 
-                var switchResolution = FkTargetResolver.ResolveFkTarget(param.Type, parametersByName, switchTableSetName, switchColumnName);
+                var switchResolution = FkTargetResolver.ResolveFkTarget(param.Type, recordsByTableSetParameter, switchTableSetName, switchColumnName);
                 if (switchResolution is null)
                 {
                     continue;
