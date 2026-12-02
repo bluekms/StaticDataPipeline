@@ -205,7 +205,7 @@ public static class RequiredHeadersChecker
         return requiredHeaders;
     }
 
-    // 시트 헤더 행은 데이터가 있는 가장 오른쪽 컬럼까지 읽히므로 헤더가 끝난 뒤의 빈 칸이 딸려 온다.
+    // 헤더 행은 시트에서 내용이 있는 가장 오른쪽 컬럼까지 읽히므로 헤더가 끝난 뒤의 비어 있는 셀이 딸려 온다.
     private static List<string> WithoutTrailingEmptyHeaders(IReadOnlyList<string> sheetHeaders)
     {
         var count = sheetHeaders.Count;

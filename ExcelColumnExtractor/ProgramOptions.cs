@@ -14,10 +14,10 @@ public sealed class ProgramOptions
     [Option('o', "output-path", Required = true, HelpText = "CSV 파일을 쓸 폴더의 경로")]
     public string OutputPath { get; set; } = null!;
 
-    [Option('v', "version", Required = false, HelpText = "출력 폴더 아래에 만들 하위 폴더 이름. 지정하면 CSV 파일을 그 폴더에 쓴다")]
+    [Option('v', "version", Required = false, HelpText = "출력 폴더 아래에 만들 하위 폴더 이름. 지정하면 CSV 파일을 그 폴더에 출력")]
     public string? Version { get; set; }
 
-    [Option('l', "log-path", Required = false, HelpText = "로그 파일(log.txt)을 쓸 폴더의 경로. 생략하면 콘솔에만 출력")]
+    [Option('l', "log-path", Required = false, HelpText = "로그 파일을 쓸 폴더의 경로. 생략하면 콘솔에만 출력")]
     public string? LogPath { get; set; }
 
     [Option('m', "min-log-level", Required = false, Default = LogEventLevel.Information, HelpText = "최소 로그 레벨 (Verbose, Debug, Information, Warning, Error, Fatal)")]
