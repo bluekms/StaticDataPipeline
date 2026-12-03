@@ -14,9 +14,8 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Rpg(csv.Root),
             LoadAssert.TablesFailed,
-            "[Rpg.Quests.csv] CSV row 3 (record 'QuestRecord')",
-            "Value 'Orc' in column 'Kill.Monster' is not a member of enum",
-            "MonsterId");
+            "Sheet 'Quests' of workbook 'Rpg' (record QuestRecord, CSV row 3)",
+            "Value 'Orc' in column 'Kill.Monster' must be a member of enum 'ScenarioTest.Records.Rpg.MonsterId'.");
     }
 
     [Fact]
@@ -28,7 +27,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Rpg(csv.Root),
             LoadAssert.TablesFailed,
-            "[Rpg.Quests.csv] CSV row 4 (record 'QuestRecord')",
+            "Sheet 'Quests' of workbook 'Rpg' (record QuestRecord, CSV row 4)",
             "Value 'Uncommon=1' in column 'MaxBonusRarity' must be greater than or equal to value 'Rare=2' in column 'MinBonusRarity'.");
     }
 
@@ -43,8 +42,8 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         Assert.Equal(2, exception.InnerExceptions.Count);
         LoadAssert.ContainsAll(
             exception,
-            "[Rpg.EventPeriods.csv] Intervals overlap: 'EventPeriodServerRecord[Id=1]' ('EndDay=2026-12-03') and 'EventPeriodServerRecord[Id=2]' ('StartDay=2026-12-03')",
-            "[Rpg.EventPeriods.csv] Intervals overlap: 'EventPeriodClientRecord[Id=1]' ('EndDay=2026-12-03') and 'EventPeriodClientRecord[Id=2]' ('StartDay=2026-12-03')");
+            "Sheet 'EventPeriods' of workbook 'Rpg': Intervals overlap: 'EventPeriodServerRecord[Id=1]' (value '2026-12-03' in column 'EndDay'), 'EventPeriodServerRecord[Id=2]' (value '2026-12-03' in column 'StartDay')",
+            "Sheet 'EventPeriods' of workbook 'Rpg': Intervals overlap: 'EventPeriodClientRecord[Id=1]' (value '2026-12-03' in column 'EndDay'), 'EventPeriodClientRecord[Id=2]' (value '2026-12-03' in column 'StartDay')");
     }
 
     [Fact]
@@ -56,7 +55,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.School(csv.Root),
             LoadAssert.TablesFailed,
-            "[School.Calendar.csv] CSV row 5 (record 'CalendarRecord')",
+            "Sheet 'Calendar' of workbook 'School' (record CalendarRecord, CSV row 5)",
             "Value '2026-09-23' in column 'End' must be greater than or equal to value '2026-09-24' in column 'Start'.");
     }
 
@@ -80,7 +79,19 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.School(csv.Root),
             LoadAssert.TablesFailed,
-            "[School.Grades.csv] Duplicate key '20260101' in record 'GradeRecord'.");
+            "Sheet 'Grades' of workbook 'School': Duplicate key 'StudentId' = '20260101'.");
+    }
+
+    [Fact]
+    public async Task TimetableRowCopied_FailsNamingEveryColumnOfTheCompositeKey()
+    {
+        using var csv = fixture.CopySchoolCsv();
+        csv.Edit("School.Timetable.csv", x => x.DuplicateRow("Slot.ClassRoomId", "101"));
+
+        await LoadAssert.FailsWithSingle(
+            Load.School(csv.Root),
+            LoadAssert.TablesFailed,
+            "Sheet 'Timetable' of workbook 'School': Duplicate key 'Slot.ClassRoomId', 'Slot.Day', 'Slot.Period' = '101', '");
     }
 
     [Fact]
@@ -92,7 +103,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Rpg(csv.Root),
             LoadAssert.TablesFailed,
-            "[Rpg.Buffs.csv] Duplicate key '3' in record 'BuffRecord'.");
+            "Sheet 'Buffs' of workbook 'Rpg': Duplicate key 'Id' = '3'.");
     }
 
     [Theory]
@@ -111,7 +122,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Science(csv.Root),
             LoadAssert.TablesFailed,
-            "[Science.Elements.csv] " + expectedRow + " (record 'ElementRecord')",
+            "Sheet 'Elements' of workbook 'Science' (record ElementRecord, " + expectedRow + ")",
             expectedMessage);
     }
 
@@ -124,7 +135,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Science(csv.Root),
             LoadAssert.TablesFailed,
-            "[Science.Elements.csv] Duplicate key '26' in record 'ElementRecord'.");
+            "Sheet 'Elements' of workbook 'Science': Duplicate key 'Number' = '26'.");
     }
 
     [Theory]
@@ -142,7 +153,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
         await LoadAssert.FailsWithSingle(
             Load.Science(csv.Root),
             LoadAssert.TablesFailed,
-            "[Science.Elements.csv] " + expectedRow + " (record 'ElementRecord')",
+            "Sheet 'Elements' of workbook 'Science' (record ElementRecord, " + expectedRow + ")",
             expectedMessage);
     }
 

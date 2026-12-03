@@ -49,7 +49,7 @@ public partial class ErrorHandlingMappingTests(ITestOutputHelper testOutputHelpe
 
         var csv = "Id\n1";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, SimpleRecord.MapFromCsvRow));
-        Assert.IsType<InvalidOperationException>(ex.InnerException);
+        Assert.IsAssignableFrom<InvalidOperationException>(ex.InnerException);
         Assert.Contains("'Name'", ex.Message);
         Assert.Empty(logger.Logs);
     }

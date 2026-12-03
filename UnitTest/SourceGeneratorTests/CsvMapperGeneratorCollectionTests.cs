@@ -93,11 +93,136 @@ public class CsvMapperGeneratorCollectionTests(ITestOutputHelper testOutputHelpe
         var code = mapperTree.ToString();
         Assert.Contains("__MapSet_Grades(headers, values, string.Empty)", code);
         Assert.Contains("HashSet<int>(2)", code);
-        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.DuplicateSetValue(__e0, \"Grades\")", code);
+        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.DuplicateSetValue(__e0, __base)", code);
         Assert.Contains("ToFrozenSet(set)", code);
 
         var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
         Assert.Empty(errors);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Duplicate_errors_show_inner_values_and_declared_formats_instead_of_ToString()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using System;
+            using System.Collections.Frozen;
+            using Sdp.Attributes;
+            namespace Test;
+
+            public record struct ItemId(int Value);
+
+            public sealed partial record Item(
+                [Key] ItemId Id,
+                string Name);
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(
+                int Id,
+                [Length(2)] FrozenDictionary<ItemId, Item> Items,
+                [Length(2)][DateTimeFormat("yyyy-MM-dd")] FrozenSet<DateTime> Days);
+            """;
+
+        var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
+
+        var code = SourceGeneratorTestHelper.GetSingleTree(result, "CsvMapper.g.cs").ToString();
+        Assert.Contains("DuplicateDictionaryKey(new string[] { global::System.FormattableString.Invariant($\"{__v0.Id.Value}\") }, __base)", code);
+        Assert.Contains("DuplicateSetValue(new string[] { string.Format(global::System.Globalization.CultureInfo.InvariantCulture, \"{0:yyyy-MM-dd}\", __e0) }, __base)", code);
+
+        var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
+        Assert.Empty(errors);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Key_duplicate_check_names_the_column_declared_with_ColumnName()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using System.Collections.Immutable;
+            using Sdp.Attributes;
+            using Sdp.Table;
+            namespace Test;
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(
+                [Key][ColumnName("item_id")] int Id,
+                string Name);
+
+            public sealed partial class FooTable : StaticDataTable<Foo>;
+            """;
+
+        var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
+
+        var code = SourceGeneratorTestHelper.GetSingleTree(result, "FooTable.TableFactory.g.cs").ToString();
+        Assert.Contains("__source, new string[] { \"item_id\" },", code);
+        Assert.Contains("new global::Sdp.Csv.CsvSource(\"File\", \"Sheet\")", code);
+
+        var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
+        Assert.Empty(errors);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Key_duplicate_check_writes_date_keys_in_the_declared_format()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using System;
+            using Sdp.Attributes;
+            using Sdp.Table;
+            namespace Test;
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(
+                [Key][DateTimeFormat("yyyy-MM-dd")] DateTime Day,
+                string Name);
+
+            public sealed partial class FooTable : StaticDataTable<Foo>;
+            """;
+
+        var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
+
+        var code = SourceGeneratorTestHelper.GetSingleTree(result, "FooTable.TableFactory.g.cs").ToString();
+        Assert.Contains("new string[] { string.Format(global::System.Globalization.CultureInfo.InvariantCulture, \"{0:yyyy-MM-dd}\", __r.Day) });", code);
+
+        var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
+        Assert.Empty(errors);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Key_duplicate_check_stops_expanding_a_record_that_contains_itself()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using Sdp.Attributes;
+            using Sdp.Table;
+            namespace Test;
+
+            public sealed partial record Node(int Id, Node? Parent);
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(
+                [Key] Node Key,
+                string Name);
+
+            public sealed partial class FooTable : StaticDataTable<Foo>;
+            """;
+
+        var result = SourceGeneratorTestHelper.Run(source);
+
+        var code = SourceGeneratorTestHelper.GetSingleTree(result, "FooTable.TableFactory.g.cs").ToString();
+        Assert.Contains("new string[] { \"Key.Id\", \"Key.Parent\" },", code);
         Assert.Empty(logger.Logs);
     }
 
@@ -132,7 +257,7 @@ public class CsvMapperGeneratorCollectionTests(ITestOutputHelper testOutputHelpe
         Assert.Contains("__MapNested_1_Item(headers, values, __k1)", code);
         Assert.Contains("dict.TryAdd(__v0.Id, __v0)", code);
         Assert.Contains("dict.TryAdd(__v1.Id, __v1)", code);
-        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.DuplicateDictionaryKey(__v0.Id, \"Items\")", code);
+        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.DuplicateDictionaryKey(__v0.Id, __base)", code);
         Assert.Contains("FrozenDictionary.ToFrozenDictionary(dict)", code);
 
         var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);

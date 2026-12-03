@@ -31,7 +31,7 @@ public class CsvMapperGeneratorCharRangeTests(ITestOutputHelper testOutputHelper
         Assert.Contains("private static readonly char __RangeMin_Rank = char.Parse(\"A\");", code);
         Assert.Contains("private static readonly char __RangeMax_Rank = char.Parse(\"E\");", code);
         Assert.Contains("__ValidateRange_Rank(global::Sdp.Csv.CsvMapperHelper.ParseChar(", code);
-        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.ValueOutOfRange(\"Rank\", \"A\", \"E\", value)", code);
+        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.ValueOutOfRange(column, \"A\", \"E\", value)", code);
 
         var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
         Assert.Empty(errors);

@@ -47,7 +47,7 @@ public partial class DynamicLengthCollectionMappingTests(ITestOutputHelper testO
 
         var csv = "Scores[0],Scores[2]\n10,30";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, BareIntArrayRecord.MapFromCsvRow));
-        Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.IsAssignableFrom<InvalidOperationException>(ex.InnerException);
         Assert.Empty(logger.Logs);
     }
 
@@ -164,7 +164,10 @@ public partial class DynamicLengthCollectionMappingTests(ITestOutputHelper testO
 
         var csv = "Points[0].X,Points[0].Y,Points[1].X,Points[1].Y\n1,2,1,2";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, BareRecordSetRecord.MapFromCsvRow));
-        Assert.IsType<ArgumentException>(ex.InnerException);
+        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.Contains("'1', '2'", inner.Message, StringComparison.Ordinal);
+        Assert.Contains("'Points'", inner.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("Point {", inner.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

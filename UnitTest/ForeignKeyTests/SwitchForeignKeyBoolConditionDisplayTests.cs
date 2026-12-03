@@ -85,9 +85,9 @@ public partial class SwitchForeignKeyBoolConditionDisplayTests(ITestOutputHelper
 
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("PassRecord[Id=1].BonusId", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("IsBonus=", inner.Message, StringComparison.Ordinal);
-        Assert.DoesNotContain("IsBonus=true", inner.Message, StringComparison.Ordinal);
-        Assert.DoesNotContain("IsBonus=false", inner.Message, StringComparison.Ordinal);
+        Assert.Contains("''", inner.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("'true'", inner.Message, StringComparison.Ordinal);
+        Assert.DoesNotContain("'false'", inner.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

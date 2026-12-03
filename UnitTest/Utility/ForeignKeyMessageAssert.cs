@@ -8,7 +8,7 @@ internal static class ForeignKeyMessageAssert
     {
         var record = Before(source, '.');
         var parameter = After(source, '.');
-        var expected = TableSetLoaderHelper.FkValueNotFoundError(record, parameter, value, target);
+        var expected = TableSetLoaderHelper.FkValueNotFoundError(null, record, parameter, value, target);
 
         Assert.Contains(expected.Message, message, StringComparison.Ordinal);
     }
@@ -20,6 +20,7 @@ internal static class ForeignKeyMessageAssert
         var conditionColumn = Before(condition, '=');
         var conditionValue = After(condition, '=');
         var expected = TableSetLoaderHelper.SwitchFkValueNotFoundError(
+            null,
             record,
             parameter,
             value,
@@ -37,6 +38,7 @@ internal static class ForeignKeyMessageAssert
         var conditionColumn = Before(condition, '=');
         var conditionValue = After(condition, '=');
         var expected = TableSetLoaderHelper.SwitchFkConditionNotMatchedError(
+            null,
             record,
             parameter,
             conditionColumn,

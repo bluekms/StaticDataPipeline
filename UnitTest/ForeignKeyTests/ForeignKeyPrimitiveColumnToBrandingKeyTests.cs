@@ -196,7 +196,7 @@ public partial class ForeignKeyPrimitiveColumnToBrandingKeyTests(ITestOutputHelp
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("TargetId", inner.Message, StringComparison.Ordinal);
         Assert.Contains("901", inner.Message, StringComparison.Ordinal);
-        Assert.Contains("Kind=", inner.Message, StringComparison.Ordinal);
+        Assert.Contains("'Kind'", inner.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

@@ -199,7 +199,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("QuestRecord", inner.Message);
         Assert.Contains("RewardId", inner.Message);
-        Assert.Contains("RewardType=None", inner.Message);
+        Assert.Contains("'None'", inner.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -221,7 +221,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         Assert.Equal(3, ex.InnerExceptions.Count);
-        Assert.All(ex.InnerExceptions, inner => Assert.Contains("RewardType=None", inner.Message));
+        Assert.All(ex.InnerExceptions, inner => Assert.Contains("'None'", inner.Message));
         Assert.Empty(logger.Logs);
     }
 
@@ -243,9 +243,9 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("RewardType=None", inner.Message);
-        Assert.DoesNotContain("RewardType=Item", inner.Message);
-        Assert.DoesNotContain("RewardType=Character", inner.Message);
+        Assert.Contains("'None'", inner.Message);
+        Assert.DoesNotContain("'Item'", inner.Message);
+        Assert.DoesNotContain("'Character'", inner.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -269,7 +269,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Equal(Format(SdpMessages.Composite.SwitchFkValueNotFound, "QuestRecord", "RewardId", "5", "Item.Id", "RewardType", "Item"), inner.Message);
+        Assert.EndsWith(Format(SdpMessages.Composite.SwitchFkValueNotFound, "QuestRecord", "RewardId", "5", "Item.Id", "RewardType", "Item", string.Empty), inner.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

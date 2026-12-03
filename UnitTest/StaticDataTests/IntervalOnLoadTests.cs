@@ -165,9 +165,11 @@ public partial class IntervalOnLoadTests
             SdpMessages.Composite.IntervalOverlap,
             BandsFile,
             "BandRecord[Id=1]",
-            "To=B=2",
+            "To",
+            "B=2",
             "BandRecord[Id=2]",
-            "From=A=1");
+            "From",
+            "A=1");
         Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
     }
 
@@ -185,7 +187,7 @@ public partial class IntervalOnLoadTests
 
         var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
-        var expected = Message(SdpMessages.Composite.IntervalStartAfterEnd, BandsFile, "BandRecord[Id=1]", "From=B=2", "To=S=0");
+        var expected = Message(SdpMessages.Composite.IntervalStartAfterEnd, BandsFile, "BandRecord[Id=1]", "From", "B=2", "To", "S=0");
         Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
     }
 
@@ -208,12 +210,13 @@ public partial class IntervalOnLoadTests
         {
             var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
             var expected = Message(
-                SdpMessages.Composite.IntervalOverlap,
+                SdpMessages.Composite.IntervalOverlapAfterOpenEnd,
                 TiersFile,
                 "TierRecord[Id=1]",
-                "To=",
+                "To",
                 "TierRecord[Id=2]",
-                "From=High=2");
+                "From",
+                "High=2");
             Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
         }
     }
@@ -235,9 +238,11 @@ public partial class IntervalOnLoadTests
                 SdpMessages.Composite.IntervalOverlap,
                 PeriodsFile,
                 "PeriodRecord[Id=1]",
-                "End=10",
+                "End",
+                "10",
                 "PeriodRecord[Id=2]",
-                "Start=5");
+                "Start",
+                "5");
             Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
         }
         else
@@ -297,9 +302,11 @@ public partial class IntervalOnLoadTests
             SdpMessages.Composite.IntervalOverlap,
             EventsFile,
             "EventRecord[Id=1]",
-            "EndAt=2026-02-01",
+            "EndAt",
+            "2026-02-01",
             "EventRecord[Id=2]",
-            "StartAt=2026-01-15");
+            "StartAt",
+            "2026-01-15");
         Assert.Equal(expected, message);
     }
 
@@ -316,12 +323,13 @@ public partial class IntervalOnLoadTests
         var message = await LoadEventsFailure(csv);
 
         var expected = Message(
-            SdpMessages.Composite.IntervalOverlap,
+            SdpMessages.Composite.IntervalOverlapAfterOpenEnd,
             EventsFile,
             "EventRecord[Id=1]",
-            "EndAt=",
+            "EndAt",
             "EventRecord[Id=2]",
-            "StartAt=2026-03-01");
+            "StartAt",
+            "2026-03-01");
         Assert.Equal(expected, message);
     }
 
@@ -340,8 +348,10 @@ public partial class IntervalOnLoadTests
             SdpMessages.Composite.IntervalStartAfterEnd,
             EventsFile,
             "EventRecord[Id=1]",
-            "StartAt=2026-02-01",
-            "EndAt=2026-01-01");
+            "StartAt",
+            "2026-02-01",
+            "EndAt",
+            "2026-01-01");
         Assert.Equal(expected, message);
     }
 
@@ -361,9 +371,11 @@ public partial class IntervalOnLoadTests
             SdpMessages.Composite.IntervalOverlap,
             EventsFile,
             "EventRecord[Id=1]",
-            "EndAt=2026-02-01",
+            "EndAt",
+            "2026-02-01",
             "EventRecord[Id=2]",
-            "StartAt=2026-01-15");
+            "StartAt",
+            "2026-01-15");
         Assert.Equal(expected, message);
     }
 
@@ -398,7 +410,7 @@ public partial class IntervalOnLoadTests
         var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var format = isOverlap ? SdpMessages.Composite.IntervalOverlap : SdpMessages.Composite.IntervalGap;
-        var expected = Message(format, ExpFile, "ExpRecord[Level=1]", "MaxExp=100", "ExpRecord[Level=2]", "StartExp=" + nextStart);
+        var expected = Message(format, ExpFile, "ExpRecord[Level=1]", "MaxExp", "100", "ExpRecord[Level=2]", "StartExp", nextStart);
         Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
     }
 
@@ -417,7 +429,7 @@ public partial class IntervalOnLoadTests
 
         var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
-        var expected = Message(SdpMessages.Composite.IntervalGap, ScoreFile, "ScoreRecord", "To=60", "ScoreRecord", "From=70");
+        var expected = Message(SdpMessages.Composite.IntervalGap, ScoreFile, "ScoreRecord", "To", "60", "ScoreRecord", "From", "70");
         Assert.Equal(expected, Assert.Single(exception.InnerExceptions).Message);
     }
 
@@ -443,8 +455,12 @@ public partial class IntervalOnLoadTests
         return Assert.Single(exception.InnerExceptions).Message;
     }
 
+    // 첫 인자는 "Events.Sheet1.csv" 같은 CSV 파일 이름이다. 문구는 그 이름을 이루는 Excel 파일과 시트로 시작한다.
     private static string Message(System.Text.CompositeFormat format, params object[] arguments)
     {
+        var fileNameParts = ((string)arguments[0]).Split('.');
+        arguments[0] = string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.SourceLabel, fileNameParts[0], fileNameParts[1]);
+
         return string.Format(CultureInfo.CurrentCulture, format, arguments);
     }
 }

@@ -30,7 +30,7 @@ public class CsvMapperGeneratorValidationTests(ITestOutputHelper testOutputHelpe
         Assert.Contains("__ValidateRange_Price(global::Sdp.Csv.CsvMapperHelper.ParseInt32(", code);
         Assert.Contains("value < 0", code);
         Assert.Contains("value > 1000000", code);
-        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.ValueOutOfRange(\"Price\", \"0\", \"1000000\", value)", code);
+        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.ValueOutOfRange(column, \"0\", \"1000000\", value)", code);
 
         var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
         Assert.Empty(errors);
@@ -58,7 +58,7 @@ public class CsvMapperGeneratorValidationTests(ITestOutputHelper testOutputHelpe
         var mapperTree = SourceGeneratorTestHelper.GetSingleTree(result, "CsvMapper.g.cs");
         var code = mapperTree.ToString();
         Assert.Contains("__ValidateRange_Ratio", code);
-        Assert.Contains("private static double __ValidateRange_Ratio(double value)", code);
+        Assert.Contains("private static double __ValidateRange_Ratio(double value, string column)", code);
 
         var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
         Assert.Empty(errors);
