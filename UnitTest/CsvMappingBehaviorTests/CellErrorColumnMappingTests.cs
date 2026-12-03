@@ -100,8 +100,8 @@ public partial class CellErrorColumnMappingTests(ITestOutputHelper testOutputHel
         var inner = ParseFailure<ArgumentException, EnumRecord>("Id,Rank\n1,C", EnumRecord.MapFromCsvRow);
 
         var enumName = typeof(CellErrorColumnMappingTests).FullName + ".Grade";
-        Assert.StartsWith(Format(SdpMessages.Composite.CellEnumMemberUndefined, "C", enumName, "Rank"), inner.Message, StringComparison.Ordinal);
-        Assert.Equal("value", inner.ParamName);
+        Assert.Equal(Format(SdpMessages.Composite.CellEnumMemberUndefined, "C", enumName, "Rank"), inner.Message);
+        Assert.Null(inner.ParamName);
         Assert.Empty(logger.Logs);
     }
 
@@ -123,19 +123,18 @@ public partial class CellErrorColumnMappingTests(ITestOutputHelper testOutputHel
 
         var inner = ParseFailure<FormatException, DateRecord>("Id,Start\n1,2024/01/02", DateRecord.MapFromCsvRow);
 
-        Assert.Equal(Format(SdpMessages.Composite.CellValueInvalidFormat, "2024/01/02", "DateTime", "yyyy-MM-dd", "Start"), inner.Message);
+        Assert.Equal(Format(SdpMessages.Composite.CellValueInvalidFormatExample, "2024/01/02", "DateTime", "yyyy-MM-dd", "Start", "2026-01-02"), inner.Message);
         Assert.Empty(logger.Logs);
     }
 
     [Fact]
-    public void Range_OutOfBounds_ReportsNameBoundsAndValue()
+    public void Range_OutOfBounds_ReportsColumnBoundsAndValue()
     {
         var logger = CreateLogger();
 
         var inner = ParseFailure<ArgumentOutOfRangeException, RangeRecord>("Id,Level\n1,10", RangeRecord.MapFromCsvRow);
 
-        Assert.StartsWith(Format(SdpMessages.Composite.MappedValueOutOfRange, "Level", "1", "9"), inner.Message, StringComparison.Ordinal);
-        Assert.Equal(10, inner.ActualValue);
+        Assert.Equal(Format(SdpMessages.Composite.MappedValueOutOfRange, "Level", "1", "9", "10"), inner.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -146,7 +145,7 @@ public partial class CellErrorColumnMappingTests(ITestOutputHelper testOutputHel
 
         var inner = ParseFailure<ArgumentException, SetRecord>("Id,Slots[0],Slots[1]\n1,3,3", SetRecord.MapFromCsvRow);
 
-        Assert.Equal(Format(SdpMessages.Composite.MappedDuplicateSetValue, "3", "Slots"), inner.Message);
+        Assert.Equal(Format(SdpMessages.Composite.MappedDuplicateSetValue, "'3'", "Slots"), inner.Message);
         Assert.Empty(logger.Logs);
     }
 

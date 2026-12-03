@@ -8,16 +8,16 @@ namespace ScenarioTest.Tests.LoadFailures;
 public class ForeignKeyMistakeTests(ExtractedCsvFixture fixture)
 {
     [Theory]
-    [InlineData("School.Students.csv", "Id", "20260101", "ClassRoomId", "399", "Value '399' of 'StudentRecord[Id=20260101].ClassRoomId'", "'ClassRoomTable.Id'")]
+    [InlineData("School.Students.csv", "Id", "20260101", "ClassRoomId", "399", "Sheet 'Students' of workbook 'School': Value '399' of 'StudentRecord[Id=20260101].ClassRoomId'", "'ClassRoomTable.Id'")]
     [InlineData("Rpg.Gacha.csv", "Grade", "SSR", "PickupItemIds[1]", "19999", "GachaRecord", "PickupItemIds", "19999", "ItemTable.Id")]
     [InlineData("Rpg.Monsters.csv", "Id", "Slime", "Drops[1].ItemId", "19999", "Value '19999' of 'MonsterRecord[Id=Slime].Drops[1].ItemId'", "'ItemTable.Id'")]
-    [InlineData("Rpg.Shop.csv", "Id", "1", "Prices[1].Key.Currency", "999", "Value '999' of 'ShopRecord[Id=1].Prices[Key=", "Kind = Sale", "].Key.Currency'", "'CurrencyTable.Id'")]
-    [InlineData("Rpg.Rewards.csv", "Id", "3", "TargetId", "10001", "Value '10001' of 'RewardRecord[Id=3]", ".TargetId'", "(when 'Kind=Currency')")]
-    [InlineData("Rpg.Rewards.csv", "Id", "1", "TargetId", "77777", "Value '77777' of 'RewardRecord[Id=1].TargetId'", "'ItemTable.Id'", "(when 'Kind=Item')")]
-    [InlineData("Rpg.SeasonPass.csv", "Id", "2", "RewardId", "99", "Value '99' of 'SeasonPassRecord[Id=2].RewardId'", "'PremiumRewardTable.Id'", "(when 'IsPremium=true')")]
-    [InlineData("Rpg.SeasonRewards.csv", "Id", "1", "SeasonStartDay", "2026-07-01", "has no matching condition for 'SeasonStartDay=2026-07-01'")]
-    [InlineData("Rpg.SeasonRewards.csv", "Id", "1", "ItemId", "29999", "SeasonRewardRecord", "ItemId", "29999", "SeasonItemTable.Id", "SeasonStartDay=2026-06-01")]
-    [InlineData("Rpg.SeasonRewards.csv", "Id", "2", "ItemId", "39999", "SeasonRewardRecord", "ItemId", "39999", "SeasonItemTableV2.Id", "SeasonStartDay=2026-11-01")]
+    [InlineData("Rpg.Shop.csv", "Id", "1", "Prices[1].Key.Currency", "999", "Value '999' of 'ShopRecord[Id=1].Prices[Key.Currency=999, Key.Kind=Sale].Key.Currency'", "'CurrencyTable.Id'")]
+    [InlineData("Rpg.Rewards.csv", "Id", "3", "TargetId", "10001", "Value '10001' of 'RewardRecord[Id=3]", ".TargetId'", "(when column 'Kind' is 'Currency')")]
+    [InlineData("Rpg.Rewards.csv", "Id", "1", "TargetId", "77777", "Value '77777' of 'RewardRecord[Id=1].TargetId'", "'ItemTable.Id'", "(when column 'Kind' is 'Item')")]
+    [InlineData("Rpg.SeasonPass.csv", "Id", "2", "RewardId", "99", "Value '99' of 'SeasonPassRecord[Id=2].RewardId'", "'PremiumRewardTable.Id'", "(when column 'IsPremium' is 'true')")]
+    [InlineData("Rpg.SeasonRewards.csv", "Id", "1", "SeasonStartDay", "2026-07-01", "no [SwitchForeignKey] condition matches value '2026-07-01' in column 'SeasonStartDay'")]
+    [InlineData("Rpg.SeasonRewards.csv", "Id", "1", "ItemId", "29999", "SeasonRewardRecord", "ItemId", "29999", "SeasonItemTable.Id", "(when column 'SeasonStartDay' is '2026-06-01')")]
+    [InlineData("Rpg.SeasonRewards.csv", "Id", "2", "ItemId", "39999", "SeasonRewardRecord", "ItemId", "39999", "SeasonItemTableV2.Id", "(when column 'SeasonStartDay' is '2026-11-01')")]
     [InlineData("Rpg.PremiumRewards.csv", "Id", "1", "ItemId", "19999", "PremiumRewardRecord", "ItemId", "19999", "ItemTable.Id")]
     [InlineData("Rpg.Quests.csv", "Id", "3", "PrevQuestId", "99", "Value '99' of 'QuestRecord[Id=3].PrevQuestId'", "'QuestTable.Id'")]
     [InlineData("Rpg.Quests.csv", "Id", "2", "Collect.Item", "19999", "Value '19999' of 'QuestRecord[Id=2].Collect.Item'", "'ItemTable.Id'")]
@@ -82,7 +82,7 @@ public class ForeignKeyMistakeTests(ExtractedCsvFixture fixture)
 
     [Theory]
     [InlineData("de-DE", "not found in 'ClassRoomTable.Id'")]
-    [InlineData("ko-KR", "'ClassRoomTable.Id'에 없습니다")]
+    [InlineData("ko-KR", "'School' Excel 파일의 'Students' 시트: 'StudentRecord[Id=20260101].ClassRoomId'의 '399' 값이 'ClassRoomTable.Id'에 없습니다.")]
     public async Task FkMessageLanguage_FollowsUICultureWithEnglishFallback(string cultureName, string expected)
     {
         using var culture = CultureScope.Of(cultureName);

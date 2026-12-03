@@ -240,7 +240,9 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         var csv = $"Id,Rank\n1,{cell}";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, CharRangeRecord.MapFromCsvRow));
         var inner = Assert.IsType<ArgumentOutOfRangeException>(ex.InnerException);
-        Assert.Contains("[A, E]", inner.Message);
+        Assert.Contains("'A'", inner.Message, StringComparison.Ordinal);
+        Assert.Contains("'E'", inner.Message, StringComparison.Ordinal);
+        Assert.Contains("'" + cell + "'", inner.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

@@ -325,7 +325,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Equal(Format(SdpMessages.Composite.SwitchFkValueNotFound, "FaceLookupRecord", "FaceId", "Omega", "NpcFace.Id", "Category", "Npc"), inner.Message);
+        Assert.EndsWith(Format(SdpMessages.Composite.SwitchFkValueNotFound, "FaceLookupRecord", "FaceId", "Omega", "NpcFace.Id", "Category", "Npc", string.Empty), inner.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 
@@ -439,7 +439,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Equal(Format(SdpMessages.Composite.SwitchFkValueNotFound, "PartLookupRecord", "PartId", "999", "WoodPart.Id", "Kind", "Wood"), inner.Message);
+        Assert.EndsWith(Format(SdpMessages.Composite.SwitchFkValueNotFound, "PartLookupRecord", "PartId", "999", "WoodPart.Id", "Kind", "Wood", string.Empty), inner.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

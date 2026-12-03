@@ -9,7 +9,7 @@ public sealed class CsvHeaderIndex
 {
     private readonly FrozenDictionary<string, int> indexByName;
 
-    public CsvHeaderIndex(IReadOnlyList<string> headerRow, string? filePath = null)
+    public CsvHeaderIndex(IReadOnlyList<string> headerRow, string? filePath = null, CsvSource? source = null)
     {
         var builder = new Dictionary<string, int>(headerRow.Count);
         for (var i = 0; i < headerRow.Count; i++)
@@ -22,13 +22,7 @@ public sealed class CsvHeaderIndex
             if (!builder.TryAdd(headerRow[i], i))
             {
                 var firstIndex = builder[headerRow[i]];
-                var fileLabel = filePath is not null
-                    ? string.Format(
-                        CultureInfo.CurrentCulture,
-                        Messages.Composite.CsvFileLabel,
-                        Path.GetFileName(filePath))
-                    : string.Empty;
-                throw new InvalidOperationException(fileLabel + string.Format(
+                throw new InvalidOperationException(CsvLoader.LocationLabel(filePath, source) + string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.CsvDuplicateHeader,
                     headerRow[i],
@@ -47,7 +41,7 @@ public sealed class CsvHeaderIndex
             var found = indexByName.TryGetValue(columnName, out var index);
             if (!found)
             {
-                throw new InvalidOperationException(string.Format(
+                throw new CsvHeaderException(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.CsvHeaderNotFound,
                     columnName));

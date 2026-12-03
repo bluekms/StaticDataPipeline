@@ -51,6 +51,9 @@ internal static class Messages
     internal static string CsvRowWithoutFile
         => ResourceManager.GetString("CsvRowWithoutFile", Culture)!;
 
+    internal static string CsvRowWithSource
+        => ResourceManager.GetString("CsvRowWithSource", Culture)!;
+
     internal static string CsvRowParseError
         => ResourceManager.GetString("CsvRowParseError", Culture)!;
 
@@ -72,8 +75,17 @@ internal static class Messages
     internal static string CsvHeaderNotFound
         => ResourceManager.GetString("CsvHeaderNotFound", Culture)!;
 
+    internal static string CsvHeaderError
+        => ResourceManager.GetString("CsvHeaderError", Culture)!;
+
+    internal static string CsvHeaderErrorWithSource
+        => ResourceManager.GetString("CsvHeaderErrorWithSource", Culture)!;
+
     internal static string CsvFileLabel
         => ResourceManager.GetString("CsvFileLabel", Culture)!;
+
+    internal static string SourceLabel
+        => ResourceManager.GetString("SourceLabel", Culture)!;
 
     internal static string LoadedTable
         => ResourceManager.GetString("LoadedTable", Culture)!;
@@ -114,6 +126,9 @@ internal static class Messages
     internal static string CellValueInvalidFormat
         => ResourceManager.GetString("CellValueInvalidFormat", Culture)!;
 
+    internal static string CellValueInvalidFormatExample
+        => ResourceManager.GetString("CellValueInvalidFormatExample", Culture)!;
+
     internal static string CellEnumMemberUndefined
         => ResourceManager.GetString("CellEnumMemberUndefined", Culture)!;
 
@@ -125,6 +140,9 @@ internal static class Messages
 
     internal static string MappedCountOutOfRange
         => ResourceManager.GetString("MappedCountOutOfRange", Culture)!;
+
+    internal static string MappedCountNotExact
+        => ResourceManager.GetString("MappedCountNotExact", Culture)!;
 
     internal static string MappedDuplicateSetValue
         => ResourceManager.GetString("MappedDuplicateSetValue", Culture)!;
@@ -162,6 +180,9 @@ internal static class Messages
     internal static string IntervalOverlap
         => ResourceManager.GetString("IntervalOverlap", Culture)!;
 
+    internal static string IntervalOverlapAfterOpenEnd
+        => ResourceManager.GetString("IntervalOverlapAfterOpenEnd", Culture)!;
+
     internal static string IntervalGap
         => ResourceManager.GetString("IntervalGap", Culture)!;
 
@@ -175,13 +196,17 @@ internal static class Messages
         internal static CompositeFormat KeyNotFound => CompositeFormat.Parse(Messages.KeyNotFound);
         internal static CompositeFormat CsvRowWithFile => CompositeFormat.Parse(Messages.CsvRowWithFile);
         internal static CompositeFormat CsvRowWithoutFile => CompositeFormat.Parse(Messages.CsvRowWithoutFile);
+        internal static CompositeFormat CsvRowWithSource => CompositeFormat.Parse(Messages.CsvRowWithSource);
         internal static CompositeFormat CsvRowParseError => CompositeFormat.Parse(Messages.CsvRowParseError);
         internal static CompositeFormat CsvDuplicateHeader => CompositeFormat.Parse(Messages.CsvDuplicateHeader);
         internal static CompositeFormat CsvRowValueCountShortage => CompositeFormat.Parse(Messages.CsvRowValueCountShortage);
         internal static CompositeFormat CsvQuoteInUnquotedValue => CompositeFormat.Parse(Messages.CsvQuoteInUnquotedValue);
         internal static CompositeFormat CsvTextAfterClosingQuote => CompositeFormat.Parse(Messages.CsvTextAfterClosingQuote);
         internal static CompositeFormat CsvHeaderNotFound => CompositeFormat.Parse(Messages.CsvHeaderNotFound);
+        internal static CompositeFormat CsvHeaderError => CompositeFormat.Parse(Messages.CsvHeaderError);
+        internal static CompositeFormat CsvHeaderErrorWithSource => CompositeFormat.Parse(Messages.CsvHeaderErrorWithSource);
         internal static CompositeFormat CsvFileLabel => CompositeFormat.Parse(Messages.CsvFileLabel);
+        internal static CompositeFormat SourceLabel => CompositeFormat.Parse(Messages.SourceLabel);
         internal static CompositeFormat ViewConstructorNotFound => CompositeFormat.Parse(Messages.ViewConstructorNotFound);
         internal static CompositeFormat ViewSetParameterMustBeNonNullable => CompositeFormat.Parse(Messages.ViewSetParameterMustBeNonNullable);
         internal static CompositeFormat ViewTargetsDifferentTableSet => CompositeFormat.Parse(Messages.ViewTargetsDifferentTableSet);
@@ -190,10 +215,12 @@ internal static class Messages
         internal static CompositeFormat CannotEmitDueToDiagnostics => CompositeFormat.Parse(Messages.CannotEmitDueToDiagnostics);
         internal static CompositeFormat CellValueInvalid => CompositeFormat.Parse(Messages.CellValueInvalid);
         internal static CompositeFormat CellValueInvalidFormat => CompositeFormat.Parse(Messages.CellValueInvalidFormat);
+        internal static CompositeFormat CellValueInvalidFormatExample => CompositeFormat.Parse(Messages.CellValueInvalidFormatExample);
         internal static CompositeFormat CellEnumMemberUndefined => CompositeFormat.Parse(Messages.CellEnumMemberUndefined);
         internal static CompositeFormat MappedValueOutOfRange => CompositeFormat.Parse(Messages.MappedValueOutOfRange);
         internal static CompositeFormat MappedValuePatternMismatch => CompositeFormat.Parse(Messages.MappedValuePatternMismatch);
         internal static CompositeFormat MappedCountOutOfRange => CompositeFormat.Parse(Messages.MappedCountOutOfRange);
+        internal static CompositeFormat MappedCountNotExact => CompositeFormat.Parse(Messages.MappedCountNotExact);
         internal static CompositeFormat MappedDuplicateSetValue => CompositeFormat.Parse(Messages.MappedDuplicateSetValue);
         internal static CompositeFormat MappedDuplicateDictionaryKey => CompositeFormat.Parse(Messages.MappedDuplicateDictionaryKey);
         internal static CompositeFormat MappedNonContiguousIndex => CompositeFormat.Parse(Messages.MappedNonContiguousIndex);
@@ -206,6 +233,7 @@ internal static class Messages
         internal static CompositeFormat MappedNotLessThanOrEqual => CompositeFormat.Parse(Messages.MappedNotLessThanOrEqual);
         internal static CompositeFormat IntervalStartAfterEnd => CompositeFormat.Parse(Messages.IntervalStartAfterEnd);
         internal static CompositeFormat IntervalOverlap => CompositeFormat.Parse(Messages.IntervalOverlap);
+        internal static CompositeFormat IntervalOverlapAfterOpenEnd => CompositeFormat.Parse(Messages.IntervalOverlapAfterOpenEnd);
         internal static CompositeFormat IntervalGap => CompositeFormat.Parse(Messages.IntervalGap);
 #else
         // netstandard2.1 에는 CompositeFormat 이 없어 원본 형식 문자열을 그대로 노출한다.
@@ -217,13 +245,17 @@ internal static class Messages
         internal static string KeyNotFound => Messages.KeyNotFound;
         internal static string CsvRowWithFile => Messages.CsvRowWithFile;
         internal static string CsvRowWithoutFile => Messages.CsvRowWithoutFile;
+        internal static string CsvRowWithSource => Messages.CsvRowWithSource;
         internal static string CsvRowParseError => Messages.CsvRowParseError;
         internal static string CsvDuplicateHeader => Messages.CsvDuplicateHeader;
         internal static string CsvRowValueCountShortage => Messages.CsvRowValueCountShortage;
         internal static string CsvQuoteInUnquotedValue => Messages.CsvQuoteInUnquotedValue;
         internal static string CsvTextAfterClosingQuote => Messages.CsvTextAfterClosingQuote;
         internal static string CsvHeaderNotFound => Messages.CsvHeaderNotFound;
+        internal static string CsvHeaderError => Messages.CsvHeaderError;
+        internal static string CsvHeaderErrorWithSource => Messages.CsvHeaderErrorWithSource;
         internal static string CsvFileLabel => Messages.CsvFileLabel;
+        internal static string SourceLabel => Messages.SourceLabel;
         internal static string ViewConstructorNotFound => Messages.ViewConstructorNotFound;
         internal static string ViewSetParameterMustBeNonNullable => Messages.ViewSetParameterMustBeNonNullable;
         internal static string ViewTargetsDifferentTableSet => Messages.ViewTargetsDifferentTableSet;
@@ -232,10 +264,12 @@ internal static class Messages
         internal static string CannotEmitDueToDiagnostics => Messages.CannotEmitDueToDiagnostics;
         internal static string CellValueInvalid => Messages.CellValueInvalid;
         internal static string CellValueInvalidFormat => Messages.CellValueInvalidFormat;
+        internal static string CellValueInvalidFormatExample => Messages.CellValueInvalidFormatExample;
         internal static string CellEnumMemberUndefined => Messages.CellEnumMemberUndefined;
         internal static string MappedValueOutOfRange => Messages.MappedValueOutOfRange;
         internal static string MappedValuePatternMismatch => Messages.MappedValuePatternMismatch;
         internal static string MappedCountOutOfRange => Messages.MappedCountOutOfRange;
+        internal static string MappedCountNotExact => Messages.MappedCountNotExact;
         internal static string MappedDuplicateSetValue => Messages.MappedDuplicateSetValue;
         internal static string MappedDuplicateDictionaryKey => Messages.MappedDuplicateDictionaryKey;
         internal static string MappedNonContiguousIndex => Messages.MappedNonContiguousIndex;
@@ -248,6 +282,7 @@ internal static class Messages
         internal static string MappedNotLessThanOrEqual => Messages.MappedNotLessThanOrEqual;
         internal static string IntervalStartAfterEnd => Messages.IntervalStartAfterEnd;
         internal static string IntervalOverlap => Messages.IntervalOverlap;
+        internal static string IntervalOverlapAfterOpenEnd => Messages.IntervalOverlapAfterOpenEnd;
         internal static string IntervalGap => Messages.IntervalGap;
 #endif
     }

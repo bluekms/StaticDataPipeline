@@ -10,26 +10,29 @@ public static class CsvLoader
     public static async Task<ImmutableArray<TRecord>> LoadAsync<TRecord>(
         string filePath,
         Func<CsvHeaderIndex, string[], TRecord> mapFromCsvRow,
-        Func<CsvHeaderIndex, string[], bool>? isEmptyRow = null)
+        Func<CsvHeaderIndex, string[], bool>? isEmptyRow = null,
+        CsvSource? source = null)
     {
         var content = await File.ReadAllTextAsync(filePath).ConfigureAwait(false);
 
-        return Parse(content, mapFromCsvRow, filePath, isEmptyRow);
+        return Parse(content, mapFromCsvRow, filePath, isEmptyRow, source);
     }
 
     public static ImmutableArray<TRecord> Parse<TRecord>(
         string csvContent,
         Func<CsvHeaderIndex, string[], TRecord> mapFromCsvRow,
         string? filePath = null,
-        Func<CsvHeaderIndex, string[], bool>? isEmptyRow = null)
+        Func<CsvHeaderIndex, string[], bool>? isEmptyRow = null,
+        CsvSource? source = null)
     {
-        var rows = ParseCsvContent(csvContent, filePath);
+        var locationLabel = LocationLabel(filePath, source);
+        var rows = ParseCsvContent(csvContent, locationLabel);
         if (rows.Count == 0)
         {
             return [];
         }
 
-        var headers = new CsvHeaderIndex(rows[0], filePath);
+        var headers = new CsvHeaderIndex(rows[0], filePath, source);
         var headerCellCount = rows[0].Length;
 
         var builder = ImmutableArray.CreateBuilder<TRecord>(rows.Count - 1);
@@ -61,20 +64,26 @@ public static class CsvLoader
 
                 builder.Add(mapFromCsvRow(headers, values));
             }
+            catch (CsvHeaderException ex)
+            {
+                var recordName = typeof(TRecord).Name;
+                var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.CsvHeaderError, locationLabel, recordName, ex.Message);
+                if (source is not null)
+                {
+                    message = string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.CsvHeaderErrorWithSource,
+                        source.ExcelFileName,
+                        source.SheetName,
+                        recordName,
+                        ex.Message);
+                }
+
+                throw new InvalidOperationException(message, ex);
+            }
             catch (Exception ex)
             {
-                var location = filePath is not null
-                    ? string.Format(
-                        CultureInfo.CurrentCulture,
-                        Messages.Composite.CsvRowWithFile,
-                        Path.GetFileName(filePath),
-                        i + 1,
-                        typeof(TRecord).Name)
-                    : string.Format(
-                        CultureInfo.CurrentCulture,
-                        Messages.Composite.CsvRowWithoutFile,
-                        i + 1,
-                        typeof(TRecord).Name);
+                var location = RowLocation(filePath, source, i + 1, typeof(TRecord).Name);
                 throw new InvalidOperationException(
                     string.Format(
                         CultureInfo.CurrentCulture,
@@ -128,7 +137,7 @@ public static class CsvLoader
         return anyColumnPresent;
     }
 
-    private static List<string[]> ParseCsvContent(string content, string? filePath)
+    private static List<string[]> ParseCsvContent(string content, string locationLabel)
     {
         var rows = new List<string[]>();
         var values = new List<string>();
@@ -156,7 +165,7 @@ public static class CsvLoader
                         i++;
                         if (i < content.Length && content[i] is not (',' or '\r' or '\n'))
                         {
-                            throw new InvalidOperationException(FileLabel(filePath) + string.Format(
+                            throw new InvalidOperationException(locationLabel + string.Format(
                                 CultureInfo.CurrentCulture,
                                 Messages.Composite.CsvTextAfterClosingQuote,
                                 rows.Count + 1));
@@ -176,7 +185,7 @@ public static class CsvLoader
                 {
                     if (sb.Length > 0)
                     {
-                        throw new InvalidOperationException(FileLabel(filePath) + string.Format(
+                        throw new InvalidOperationException(locationLabel + string.Format(
                             CultureInfo.CurrentCulture,
                             Messages.Composite.CsvQuoteInUnquotedValue,
                             rows.Count + 1));
@@ -225,7 +234,7 @@ public static class CsvLoader
         // 따옴표가 닫히지 않은 채 끝난 경우
         if (inQuotes)
         {
-            throw new InvalidOperationException(FileLabel(filePath) + Messages.CsvUnterminatedQuote);
+            throw new InvalidOperationException(locationLabel + Messages.CsvUnterminatedQuote);
         }
 
         if (sb.Length > 0 || values.Count > 0 || rowHasQuotedValue)
@@ -237,13 +246,45 @@ public static class CsvLoader
         return rows;
     }
 
-    private static string FileLabel(string? filePath)
+    // Excel 파일과 시트를 알면 그것으로, 모르면(CsvLoader 를 직접 부른 경우) CSV 파일 이름으로 가리킨다.
+    internal static string LocationLabel(string? filePath, CsvSource? source)
     {
+        if (source is not null)
+        {
+            return CsvSource.LabelOf(source);
+        }
+
         if (filePath is null)
         {
             return string.Empty;
         }
 
         return string.Format(CultureInfo.CurrentCulture, Messages.Composite.CsvFileLabel, Path.GetFileName(filePath));
+    }
+
+    private static string RowLocation(string? filePath, CsvSource? source, int row, string recordName)
+    {
+        if (source is not null)
+        {
+            return string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.CsvRowWithSource,
+                source.ExcelFileName,
+                source.SheetName,
+                recordName,
+                row);
+        }
+
+        if (filePath is not null)
+        {
+            return string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.CsvRowWithFile,
+                Path.GetFileName(filePath),
+                row,
+                recordName);
+        }
+
+        return string.Format(CultureInfo.CurrentCulture, Messages.Composite.CsvRowWithoutFile, row, recordName);
     }
 }

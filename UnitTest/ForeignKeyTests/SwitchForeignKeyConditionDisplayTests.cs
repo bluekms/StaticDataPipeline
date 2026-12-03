@@ -107,7 +107,7 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("Season=2026-07-01", inner.Message);
+        Assert.Contains("'2026-07-01'", inner.Message);
         Assert.DoesNotContain("07/01/2026", inner.Message);
         Assert.Empty(logger.Logs);
     }
@@ -128,7 +128,7 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("Season=2026-06-01", inner.Message);
+        Assert.Contains("'2026-06-01'", inner.Message);
         Assert.DoesNotContain("06/01/2026", inner.Message);
         Assert.Empty(logger.Logs);
     }
@@ -149,8 +149,8 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("At=12:30", inner.Message);
-        Assert.DoesNotContain("At=12:30:00", inner.Message);
+        Assert.Contains("'12:30'", inner.Message);
+        Assert.DoesNotContain("'12:30:00'", inner.Message);
         Assert.Empty(logger.Logs);
     }
 

@@ -5,6 +5,11 @@ namespace Sdp.Csv;
 
 public static class CsvMapperHelper
 {
+    // 형식 오류에 보이는 예. 추출기(CellValueErrors)가 쓰는 예와 같은 값이어야 한다.
+    private static readonly DateTime SampleDateTime = new(2026, 1, 2, 13, 4, 5);
+    private static readonly DateTimeOffset SampleDateTimeOffset = new(2026, 1, 2, 13, 4, 5, TimeSpan.FromHours(9));
+    private static readonly TimeSpan SampleTimeSpan = new(3, 4, 5, 6);
+
     public static bool ParseBool(string value, string column)
     {
         var parsed = bool.TryParse(value, out var result);
@@ -164,7 +169,7 @@ public static class CsvMapperHelper
         var parsed = DateTime.TryParseExact(value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var result);
         if (!parsed)
         {
-            throw InvalidFormattedCell(value, "DateTime", format, column);
+            throw InvalidFormattedCell(value, "DateTime", format, column, SampleDateTime);
         }
 
         return result;
@@ -175,7 +180,7 @@ public static class CsvMapperHelper
         var parsed = DateTimeOffset.TryParseExact(value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var result);
         if (!parsed)
         {
-            throw InvalidFormattedCell(value, "DateTimeOffset", format, column);
+            throw InvalidFormattedCell(value, "DateTimeOffset", format, column, SampleDateTimeOffset);
         }
 
         return result;
@@ -186,7 +191,7 @@ public static class CsvMapperHelper
         var parsed = TimeSpan.TryParseExact(value, format, CultureInfo.InvariantCulture, out var result);
         if (!parsed)
         {
-            throw InvalidFormattedCell(value, "TimeSpan", format, column);
+            throw InvalidFormattedCell(value, "TimeSpan", format, column, SampleTimeSpan);
         }
 
         return result;
@@ -198,7 +203,7 @@ public static class CsvMapperHelper
         var parsed = DateOnly.TryParseExact(value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var result);
         if (!parsed)
         {
-            throw InvalidFormattedCell(value, "DateOnly", format, column);
+            throw InvalidFormattedCell(value, "DateOnly", format, column, DateOnly.FromDateTime(SampleDateTime));
         }
 
         return result;
@@ -209,7 +214,7 @@ public static class CsvMapperHelper
         var parsed = TimeOnly.TryParseExact(value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var result);
         if (!parsed)
         {
-            throw InvalidFormattedCell(value, "TimeOnly", format, column);
+            throw InvalidFormattedCell(value, "TimeOnly", format, column, TimeOnly.FromDateTime(SampleDateTime));
         }
 
         return result;
@@ -220,21 +225,22 @@ public static class CsvMapperHelper
     {
         var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.CellEnumMemberUndefined, value, enumName, column);
 
-        return new ArgumentException(message, nameof(value));
+        return new ArgumentException(message);
     }
 
-    public static Exception ValueOutOfRange(string name, string min, string max, object value)
+    // 런타임이 문구 뒤에 붙이는 Parameter, Actual value 줄이 나오지 않도록 파라미터 이름과 값을 예외에 넘기지 않는다.
+    public static Exception ValueOutOfRange(string column, string min, string max, object value)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedValueOutOfRange, name, min, max);
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedValueOutOfRange, column, min, max, Display(value));
 
-        return new ArgumentOutOfRangeException(nameof(value), value, message);
+        return new ArgumentOutOfRangeException(message, (Exception?)null);
     }
 
-    public static Exception PatternMismatch(string value, string name)
+    public static Exception PatternMismatch(string value, string column, string pattern)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedValuePatternMismatch, value, name);
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedValuePatternMismatch, value, column, pattern);
 
-        return new ArgumentException(message, nameof(value));
+        return new ArgumentException(message);
     }
 
     public static Exception NotGreaterThan(string column, string value, string otherColumn, string otherValue)
@@ -273,37 +279,57 @@ public static class CsvMapperHelper
 
     public static Exception CountOutOfRange(string name, int min, int max, int actualCount)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedCountOutOfRange, name, min, max, actualCount);
+        var format = min == max
+            ? Messages.Composite.MappedCountNotExact
+            : Messages.Composite.MappedCountOutOfRange;
+        var message = string.Format(CultureInfo.CurrentCulture, format, name, min, max, actualCount);
 
         return new ArgumentException(message);
     }
 
     public static Exception DuplicateSetValue(object? value, string name)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedDuplicateSetValue, Display(value), name);
+        return DuplicateSetValue([Display(value)], name);
+    }
+
+    // 원소가 강타입 래퍼나 중첩 레코드면 생성 코드가 안쪽 값을 하나씩 풀어 넘긴다.
+    public static Exception DuplicateSetValue(string[] values, string name)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedDuplicateSetValue, Quoted(values), name);
 
         return new ArgumentException(message);
     }
 
     public static Exception DuplicateDictionaryKey(object? key, string name)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedDuplicateDictionaryKey, Display(key), name);
+        return DuplicateDictionaryKey([Display(key)], name);
+    }
+
+    public static Exception DuplicateDictionaryKey(string[] keyValues, string name)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedDuplicateDictionaryKey, Quoted(keyValues), name);
 
         return new ArgumentException(message);
+    }
+
+    // 'a', 'b' 꼴. 추출기가 복합 키의 컬럼과 값을 적는 모양과 같다.
+    internal static string Quoted(string[] values)
+    {
+        return string.Join(", ", values.Select(static value => "'" + value + "'"));
     }
 
     public static Exception NonContiguousIndex(int index, int maxIndex, string name)
     {
         var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedNonContiguousIndex, index, maxIndex, name);
 
-        return new ArgumentException(message);
+        return new CsvHeaderException(message);
     }
 
     public static Exception ColumnExceedsLength(string column, int length, string name)
     {
         var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.MappedColumnExceedsLength, column, length, name);
 
-        return new ArgumentException(message);
+        return new CsvHeaderException(message);
     }
 
     public static Exception MapperNotSupported(string typeName)
@@ -320,11 +346,31 @@ public static class CsvMapperHelper
         return new FormatException(message);
     }
 
-    private static FormatException InvalidFormattedCell(string value, string typeName, string format, string column)
+    private static FormatException InvalidFormattedCell(string value, string typeName, string format, string column, IFormattable sample)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.CellValueInvalidFormat, value, typeName, format, column);
+        var example = ExampleOf(sample, format);
+        if (example is null)
+        {
+            var messageWithoutExample = string.Format(CultureInfo.CurrentCulture, Messages.Composite.CellValueInvalidFormat, value, typeName, format, column);
+
+            return new FormatException(messageWithoutExample);
+        }
+
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.CellValueInvalidFormatExample, value, typeName, format, column, example);
 
         return new FormatException(message);
+    }
+
+    private static string? ExampleOf(IFormattable sample, string format)
+    {
+        try
+        {
+            return sample.ToString(format, CultureInfo.InvariantCulture);
+        }
+        catch (FormatException)
+        {
+            return null;
+        }
     }
 
     private static string Display(object? value)

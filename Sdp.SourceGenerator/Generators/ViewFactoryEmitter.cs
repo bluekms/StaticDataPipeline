@@ -34,7 +34,7 @@ internal static class ViewFactoryEmitter
                 break;
             case StaticDataViewAnalysis.NotSupportedFactory:
                 sb.Append(indent).Append("        => throw global::Sdp.View.ViewSetBuildHelper.CannotEmitError(\"")
-                    .Append(viewFullyQualifiedName).AppendLine("\");");
+                    .Append(EmitHelper.WithoutGlobalQualifier(viewFullyQualifiedName)).AppendLine("\");");
                 break;
             default:
                 throw new InvalidOperationException(FormattableString.Invariant(

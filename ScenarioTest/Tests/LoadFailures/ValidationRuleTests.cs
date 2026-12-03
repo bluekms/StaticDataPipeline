@@ -41,10 +41,8 @@ public class ValidationRuleTests(ExtractedCsvFixture fixture)
 
         var messages = exception.InnerExceptions.Select(x => x.Message).ToList();
         Assert.Equal(2, messages.Count);
-        var clientMessage = "[Rpg.Stages.csv] CSV row 2 (record 'StageClientRecord'): 'RequiredLevel' must be within [1, 99].";
-        var serverMessage = "[Rpg.Stages.csv] CSV row 2 (record 'StageServerRecord'): 'RequiredLevel' must be within [1, 99].";
-        Assert.Contains(messages, x => x.StartsWith(clientMessage, StringComparison.Ordinal));
-        Assert.Contains(messages, x => x.StartsWith(serverMessage, StringComparison.Ordinal));
+        Assert.Contains("Sheet 'Stages' of workbook 'Rpg' (record StageClientRecord, CSV row 2): Value '0' in column 'RequiredLevel' must be between '1' and '99'.", messages);
+        Assert.Contains("Sheet 'Stages' of workbook 'Rpg' (record StageServerRecord, CSV row 2): Value '0' in column 'RequiredLevel' must be between '1' and '99'.", messages);
     }
 
     [Fact]

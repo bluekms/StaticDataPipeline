@@ -78,10 +78,13 @@ public partial class KeyDuplicateOnLoadTests
         public sealed partial record TableSet(VisibleTable Visible);
     }
 
-    private static string DuplicateKeyMessage(string fileName, string key, string recordName)
+    private static string DuplicateKeyMessage(string fileName, string key, string keyColumn)
     {
+        var fileNameParts = fileName.Split('.');
+        var source = string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.SourceLabel, fileNameParts[0], fileNameParts[1]);
         var format = SdpMessages.Composite.CsvDuplicateKey;
-        return string.Format(CultureInfo.CurrentCulture, format, fileName, key, recordName);
+
+        return string.Format(CultureInfo.CurrentCulture, format, source, "'" + key + "'", "'" + keyColumn + "'");
     }
 
     [Fact]
@@ -94,7 +97,7 @@ public partial class KeyDuplicateOnLoadTests
         var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(exception.InnerExceptions);
-        Assert.Equal(DuplicateKeyMessage("Keyed.Sheet1.csv", "1", nameof(KeyedRecord)), inner.Message);
+        Assert.Equal(DuplicateKeyMessage("Keyed.Sheet1.csv", "1", "Id"), inner.Message);
     }
 
     [Fact]
@@ -107,7 +110,7 @@ public partial class KeyDuplicateOnLoadTests
         var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(exception.InnerExceptions);
-        Assert.Equal(DuplicateKeyMessage("Branded.Sheet1.csv", "1", nameof(BrandedRecord)), inner.Message);
+        Assert.Equal(DuplicateKeyMessage("Branded.Sheet1.csv", "1", "Id"), inner.Message);
     }
 
     [Fact]
@@ -132,6 +135,6 @@ public partial class KeyDuplicateOnLoadTests
         var exception = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
         var inner = Assert.Single(exception.InnerExceptions);
-        Assert.Equal(DuplicateKeyMessage("Filtered.Sheet1.csv", "1", nameof(FilteredRecord)), inner.Message);
+        Assert.Equal(DuplicateKeyMessage("Filtered.Sheet1.csv", "1", "Id"), inner.Message);
     }
 }

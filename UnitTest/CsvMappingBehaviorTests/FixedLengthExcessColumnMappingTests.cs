@@ -36,7 +36,7 @@ public partial class FixedLengthExcessColumnMappingTests(ITestOutputHelper testO
 
         var csv = "Id,Ids[0],Ids[1],Ids[2]\n1,10,20,30";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, FixedArrayRecord.MapFromCsvRow));
-        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        var inner = Assert.IsAssignableFrom<InvalidOperationException>(ex.InnerException);
         Assert.Equal(Format(SdpMessages.Composite.MappedColumnExceedsLength, "Ids[2]", 2, "Ids"), inner.Message);
         Assert.Empty(logger.Logs);
     }
@@ -62,7 +62,7 @@ public partial class FixedLengthExcessColumnMappingTests(ITestOutputHelper testO
 
         var csv = "Id,Ids[0],Ids[1],Ids[2]\n1,10,20,30";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, FixedSetRecord.MapFromCsvRow));
-        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        var inner = Assert.IsAssignableFrom<InvalidOperationException>(ex.InnerException);
         Assert.Equal(Format(SdpMessages.Composite.MappedColumnExceedsLength, "Ids[2]", 2, "Ids"), inner.Message);
         Assert.Empty(logger.Logs);
     }
@@ -80,7 +80,7 @@ public partial class FixedLengthExcessColumnMappingTests(ITestOutputHelper testO
         var csv = "Id,Items[0].Key,Items[0].Name,Items[1].Key,Items[1].Name,Items[2].Key,Items[2].Name\n"
                 + "1,1,A,2,B,3,C";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, FixedDictRecord.MapFromCsvRow));
-        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        var inner = Assert.IsAssignableFrom<InvalidOperationException>(ex.InnerException);
         Assert.Equal(Format(SdpMessages.Composite.MappedColumnExceedsLength, "Items[2].Key", 2, "Items"), inner.Message);
         Assert.Empty(logger.Logs);
     }

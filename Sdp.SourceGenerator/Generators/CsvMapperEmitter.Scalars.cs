@@ -72,19 +72,19 @@ internal static partial class CsvMapperEmitter
 
         var baseConversion = EmitBaseConversion(param, valueExpr, columnExpr, ownerToken);
 
-        return WrapValidations(param, baseConversion, ownerToken);
+        return WrapValidations(param, baseConversion, columnExpr, ownerToken);
     }
 
-    private static string WrapValidations(ParameterAnalysis param, string inner, string ownerToken)
+    private static string WrapValidations(ParameterAnalysis param, string inner, string columnExpr, string ownerToken)
     {
         if (param.Range is not null)
         {
-            inner = $"{HelperName("__ValidateRange_", ownerToken, param.Name)}({inner})";
+            inner = $"{HelperName("__ValidateRange_", ownerToken, param.Name)}({inner}, {columnExpr})";
         }
 
         if (param.RegexPattern is not null)
         {
-            inner = $"{HelperName("__ValidatePattern_", ownerToken, param.Name)}({inner})";
+            inner = $"{HelperName("__ValidatePattern_", ownerToken, param.Name)}({inner}, {columnExpr})";
         }
 
         return inner;
@@ -186,7 +186,7 @@ internal static partial class CsvMapperEmitter
     {
         var returnType = NullableScalarTypeName(param);
         var nullLiteral = SymbolDisplay.FormatLiteral(param.NullString!, quote: true);
-        var conversion = WrapValidations(param, EmitBaseConversion(param, "value", "column", ownerToken), ownerToken);
+        var conversion = WrapValidations(param, EmitBaseConversion(param, "value", "column", ownerToken), "column", ownerToken);
 
         sb.Append(indent).Append("private static ").Append(returnType).Append(' ')
             .Append(HelperName("__MapNullable_", ownerToken, param.Name)).AppendLine("(string value, string column)");

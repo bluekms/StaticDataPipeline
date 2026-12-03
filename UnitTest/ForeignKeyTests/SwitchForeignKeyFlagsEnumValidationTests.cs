@@ -120,7 +120,7 @@ public partial class SwitchForeignKeyFlagsEnumValidationTests(ITestOutputHelper 
         var staticData = new FlagsStaticData(logger);
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
         var inner = Assert.Single(ex.InnerExceptions);
-        Assert.Contains("Access=Write", inner.Message);
+        Assert.Contains("'Write'", inner.Message);
         Assert.Empty(logger.Logs);
     }
 

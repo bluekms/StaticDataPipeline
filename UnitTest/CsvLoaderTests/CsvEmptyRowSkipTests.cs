@@ -47,7 +47,7 @@ public class CsvEmptyRowSkipTests(ITestOutputHelper testOutputHelper)
             null,
             (headers, values) => CsvLoader.IsEmptyRow(headers, values, ["Grade"], [])));
 
-        var inner = Assert.IsType<InvalidOperationException>(ex.InnerException);
+        var inner = Assert.IsAssignableFrom<InvalidOperationException>(ex.InnerException);
         Assert.Contains("'Grade'", inner.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
