@@ -198,6 +198,36 @@ public class CsvMapperGeneratorCollectionTests(ITestOutputHelper testOutputHelpe
         Assert.Empty(logger.Logs);
     }
 
+    [Theory]
+    [InlineData("[DateTimeFormat(\"yyyy-MM-dd\")] System.DateTime", "{__r.At:yyyy-MM-dd}")]
+    [InlineData("[TimeSpanFormat(@\"hh\\:mm\")] System.TimeSpan", "{__r.At:hh\\\\:mm}")]
+    public void Row_display_writes_date_and_time_keys_in_the_declared_format(string keyDeclaration, string expectedHole)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using Sdp.Attributes;
+            namespace Test;
+
+            [StaticDataRecord("File", "Sheet")]
+            [Interval(nameof(Start), nameof(End))]
+            public sealed partial record Foo(
+                [Key] KEY At,
+                int Start,
+                int End);
+            """;
+
+        var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source.Replace("KEY", keyDeclaration, StringComparison.Ordinal));
+
+        var code = SourceGeneratorTestHelper.GetSingleTree(result, "CsvMapper.g.cs").ToString();
+        Assert.Contains("Foo[At=" + expectedHole + "]", code);
+
+        var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
+        Assert.Empty(errors);
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void Key_duplicate_check_stops_expanding_a_record_that_contains_itself()
     {

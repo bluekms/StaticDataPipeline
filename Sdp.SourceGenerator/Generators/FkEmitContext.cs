@@ -32,9 +32,27 @@ internal sealed record FkEmitContext(
         }
 
         var parts = KeyParameterResolver.FlattenKey(keyParameter, instanceVariable);
-        var clauses = parts.Select(static part => part.Path + "={" + part.Access + "}");
+        var clauses = parts.Select(static part => part.Path + "={" + part.Access + FormatClause(part.Format) + "}");
 
         return "[" + string.Join(", ", clauses) + "]";
+    }
+
+    // 날짜와 시각 키는 선언한 형식으로 적어야 시트에 적힌 글자와 같아진다.
+    // 이 글자는 생성 코드의 보간 문자열 안에 그대로 들어가므로 문자열 리터럴과 보간이 특별하게 읽는 글자를 이스케이프한다.
+    private static string FormatClause(string? format)
+    {
+        if (format is null)
+        {
+            return string.Empty;
+        }
+
+        var escaped = format
+            .Replace("\\", "\\\\")
+            .Replace("\"", "\\\"")
+            .Replace("{", "{{")
+            .Replace("}", "}}");
+
+        return ":" + escaped;
     }
 
     public FkEmitContext Enter(string parameterName, string instanceVariable)
