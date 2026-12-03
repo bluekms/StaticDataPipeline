@@ -72,12 +72,6 @@
   <data name="ValueOutOfRange" xml:space="preserve">
     <value>Value '{0}' must be between '{1}' and '{2}'.</value>
   </data>
-  <data name="DuplicateKeyInContext" xml:space="preserve">
-    <value>Parameter '{0}' has duplicate key '{1}'. Context: {2}</value>
-  </data>
-  <data name="InvalidDataLength" xml:space="preserve">
-    <value>Data length does not match: {0}</value>
-  </data>
   <data name="InvalidCellValue" xml:space="preserve">
     <value>Value '{0}' in cell {1} cannot be read.</value>
   </data>
@@ -243,9 +237,6 @@
   <data name="TimeSpanFormatAttributeRequired" xml:space="preserve">
     <value>Parameter '{0}' (schema '{1}'): a TimeSpan type must have [TimeSpanFormat].</value>
   </data>
-  <data name="FileSchemaNotFound" xml:space="preserve">
-    <value>'{0}': the type is not supported.</value>
-  </data>
   <data name="InvalidCellValueForEnum" xml:space="preserve">
     <value>Value '{0}' in cell {1} must be a member of enum '{2}'.</value>
   </data>
@@ -263,9 +254,6 @@
   </data>
   <data name="NotSupportedRecordType" xml:space="preserve">
     <value>'{0}': the record type is not supported.</value>
-  </data>
-  <data name="NotSupportedRecordTypeWithMessage" xml:space="preserve">
-    <value>'{0}': the record type is not supported. {1}</value>
   </data>
   <data name="NotFoundInRecordSchemaDictionary" xml:space="preserve">
     <value>Type '{0}' not found in the record schema dictionary.</value>

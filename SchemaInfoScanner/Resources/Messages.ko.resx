@@ -72,12 +72,6 @@
   <data name="ValueOutOfRange" xml:space="preserve">
     <value>'{0}' 값은 '{1}'에서 '{2}' 사이여야 합니다.</value>
   </data>
-  <data name="DuplicateKeyInContext" xml:space="preserve">
-    <value>'{0}' 파라미터에 중복된 '{1}' 키가 있습니다. 컨텍스트: {2}</value>
-  </data>
-  <data name="InvalidDataLength" xml:space="preserve">
-    <value>데이터 길이가 맞지 않습니다: {0}</value>
-  </data>
   <data name="InvalidCellValue" xml:space="preserve">
     <value>셀 {1}의 '{0}' 값을 읽을 수 없습니다.</value>
   </data>
@@ -243,9 +237,6 @@
   <data name="TimeSpanFormatAttributeRequired" xml:space="preserve">
     <value>파라미터 '{0}'(스키마 '{1}'): TimeSpan 타입에는 [TimeSpanFormat] 을 붙여야 합니다.</value>
   </data>
-  <data name="FileSchemaNotFound" xml:space="preserve">
-    <value>'{0}': 지원하지 않는 타입입니다.</value>
-  </data>
   <data name="InvalidCellValueForEnum" xml:space="preserve">
     <value>셀 {1}의 '{0}' 값은 enum '{2}'의 멤버여야 합니다.</value>
   </data>
@@ -263,9 +254,6 @@
   </data>
   <data name="NotSupportedRecordType" xml:space="preserve">
     <value>'{0}': 지원하지 않는 레코드 타입입니다.</value>
-  </data>
-  <data name="NotSupportedRecordTypeWithMessage" xml:space="preserve">
-    <value>'{0}': 지원하지 않는 레코드 타입입니다. {1}</value>
   </data>
   <data name="NotFoundInRecordSchemaDictionary" xml:space="preserve">
     <value>'{0}' 타입을 레코드 스키마 Dictionary 에서 찾을 수 없습니다.</value>

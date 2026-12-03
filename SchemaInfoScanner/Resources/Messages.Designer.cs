@@ -90,12 +90,6 @@ internal static class Messages
     internal static string ValueOutOfRange
         => ResourceManager.GetString("ValueOutOfRange", Culture)!;
 
-    internal static string DuplicateKeyInContext
-        => ResourceManager.GetString("DuplicateKeyInContext", Culture)!;
-
-    internal static string InvalidDataLength
-        => ResourceManager.GetString("InvalidDataLength", Culture)!;
-
     internal static string InvalidCellValue
         => ResourceManager.GetString("InvalidCellValue", Culture)!;
 
@@ -279,9 +273,6 @@ internal static class Messages
     internal static string NotSupportedRecordType
         => ResourceManager.GetString("NotSupportedRecordType", Culture)!;
 
-    internal static string NotSupportedRecordTypeWithMessage
-        => ResourceManager.GetString("NotSupportedRecordTypeWithMessage", Culture)!;
-
     internal static string NotFoundInRecordSchemaDictionary
         => ResourceManager.GetString("NotFoundInRecordSchemaDictionary", Culture)!;
 
@@ -423,8 +414,6 @@ internal static class Messages
         internal static CompositeFormat ValueOutOfRange => CompositeFormat.Parse(Messages.ValueOutOfRange);
         internal static CompositeFormat EnumMemberNotFound => CompositeFormat.Parse(Messages.EnumMemberNotFound);
         internal static CompositeFormat EnumMemberValueNotConstant => CompositeFormat.Parse(Messages.EnumMemberValueNotConstant);
-        internal static CompositeFormat DuplicateKeyInContext => CompositeFormat.Parse(Messages.DuplicateKeyInContext);
-        internal static CompositeFormat InvalidDataLength => CompositeFormat.Parse(Messages.InvalidDataLength);
         internal static CompositeFormat InvalidCellValue => CompositeFormat.Parse(Messages.InvalidCellValue);
         internal static CompositeFormat InvalidCellValueWithPattern => CompositeFormat.Parse(Messages.InvalidCellValueWithPattern);
         internal static CompositeFormat ValueTypeMustBeRecordParameterSchema => CompositeFormat.Parse(Messages.ValueTypeMustBeRecordParameterSchema);
@@ -476,7 +465,6 @@ internal static class Messages
         internal static CompositeFormat IndexedHeadersNotContiguous => CompositeFormat.Parse(Messages.IndexedHeadersNotContiguous);
         internal static CompositeFormat CompileErrorsOccurred => CompositeFormat.Parse(Messages.CompileErrorsOccurred);
         internal static CompositeFormat NotSupportedRecordType => CompositeFormat.Parse(Messages.NotSupportedRecordType);
-        internal static CompositeFormat NotSupportedRecordTypeWithMessage => CompositeFormat.Parse(Messages.NotSupportedRecordTypeWithMessage);
         internal static CompositeFormat NotFoundInRecordSchemaDictionary => CompositeFormat.Parse(Messages.NotFoundInRecordSchemaDictionary);
         internal static CompositeFormat NotSupportedCollectionType => CompositeFormat.Parse(Messages.NotSupportedCollectionType);
         internal static CompositeFormat NotSupportedPrimitiveType => CompositeFormat.Parse(Messages.NotSupportedPrimitiveType);
