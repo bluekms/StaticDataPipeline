@@ -7,12 +7,12 @@
     <value>2.0</value>
   </resheader>
   <data name="ExceptionCount" xml:space="preserve">
-    <value>{0} exception(s) found while checking records.</value>
+    <value>{0} error(s) found in record declarations.</value>
   </data>
   <data name="LogPathRequired" xml:space="preserve">
     <value>logPath is required.</value>
   </data>
   <data name="NoStaticDataRecordInPath" xml:space="preserve">
-    <value>No record with [StaticDataRecord] found in '{0}'.</value>
+    <value>No record with [StaticDataRecord] found in '{0}', or all of them have [Ignore].</value>
   </data>
 </root>

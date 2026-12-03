@@ -1,3 +1,4 @@
+using System.Data;
 using System.Globalization;
 using CLICommonLibrary.Resources;
 using Microsoft.Extensions.Logging;
@@ -11,46 +12,64 @@ public static class RecordScanner
 {
     public static MetadataCatalogs Scan(string csPath, ILogger logger)
     {
-        var loadResults = RecordSchemaLoader.Load(csPath, logger);
-        var recordSchemaSet = new RecordSchemaSet(loadResults, logger);
+        try
+        {
+            var loadResults = RecordSchemaLoader.Load(csPath, logger);
 
+            return Check(loadResults, csPath, logger);
+        }
+        catch (SyntaxErrorException e)
+        {
+            throw new CliInputException(e.Message, e);
+        }
+    }
+
+    public static async Task<MetadataCatalogs> ScanAsync(string csPath, ILogger logger, CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            var loadResults = await RecordSchemaLoader.LoadAsync(csPath, logger, cancellationToken);
+
+            return Check(loadResults, csPath, logger);
+        }
+        catch (SyntaxErrorException e)
+        {
+            throw new CliInputException(e.Message, e);
+        }
+    }
+
+    // 선언 오류는 스캐너가 위반마다 한 줄씩 남긴다. 여기서는 개수만 알리고 스택 트레이스 없이 끝낸다.
+    private static MetadataCatalogs Check(
+        IReadOnlyList<RecordSchemaLoader.Result> loadResults,
+        string csPath,
+        ILogger logger)
+    {
+        var recordSchemaSet = Collect(loadResults, logger);
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
         EnsureHasStaticDataRecord(recordSchemaCatalog, csPath);
-        RecordComplianceChecker.Check(recordSchemaCatalog, logger);
 
-        var exceptionCount = RecordComplianceChecker.TryCheck(recordSchemaCatalog, logger);
-        if (exceptionCount > 0)
+        var errorCount = RecordComplianceChecker.TryCheck(recordSchemaCatalog, logger);
+        if (errorCount > 0)
         {
-            var msg = string.Format(
+            throw new CliInputException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.ExceptionCount,
-                exceptionCount);
-            LogError(logger, msg, null);
+                errorCount));
         }
 
         return new(recordSchemaCatalog);
     }
 
-    public static async Task<MetadataCatalogs> ScanAsync(string csPath, ILogger logger, CancellationToken cancellationToken = default)
+    private static RecordSchemaSet Collect(IReadOnlyList<RecordSchemaLoader.Result> loadResults, ILogger logger)
     {
-        var loadResults = await RecordSchemaLoader.LoadAsync(csPath, logger, cancellationToken);
-        var recordSchemaSet = new RecordSchemaSet(loadResults, logger);
-
-        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
-        EnsureHasStaticDataRecord(recordSchemaCatalog, csPath);
-        RecordComplianceChecker.Check(recordSchemaCatalog, logger);
-
-        var exceptionCount = RecordComplianceChecker.TryCheck(recordSchemaCatalog, logger);
-        if (exceptionCount > 0)
+        try
         {
-            var msg = string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.ExceptionCount,
-                exceptionCount);
-            LogError(logger, msg, null);
+            return new RecordSchemaSet(loadResults, logger);
         }
-
-        return new(recordSchemaCatalog);
+        catch (AggregateException e)
+        {
+            throw new CliInputException(e.Message, e);
+        }
     }
 
     private static void EnsureHasStaticDataRecord(RecordSchemaCatalog recordSchemaCatalog, string csPath)
@@ -65,7 +84,4 @@ public static class RecordScanner
             Messages.Composite.NoStaticDataRecordInPath,
             Path.GetFullPath(csPath)));
     }
-
-    private static readonly Action<ILogger, string, Exception?> LogError =
-        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
 }

@@ -22,7 +22,7 @@
     <value>Record '{0}' finished.</value>
   </data>
   <data name="CodeNotCompilable" xml:space="preserve">
-    <value>Code is not compilable: {0}</value>
+    <value>Record sources cannot be compiled: {0}</value>
   </data>
   <data name="NoStaticDataRecordFound" xml:space="preserve">
     <value>No record with [StaticDataRecord] found.</value>
@@ -31,7 +31,7 @@
     <value>Record schema not found: {0}</value>
   </data>
   <data name="ExceptionCountWhileCollecting" xml:space="preserve">
-    <value>There are {0} exceptions while collecting record schema set.</value>
+    <value>Record declarations could not be read: {0} error(s).</value>
   </data>
   <data name="RecordNotNamedTypeSymbol" xml:space="preserve">
     <value>Record '{0}' is not a named type symbol.</value>
@@ -256,7 +256,7 @@
     <value>Indexed headers for '{0}' must run contiguously from [0]: only {1} contiguous group(s) found, but column '{2}' exists.</value>
   </data>
   <data name="CompileErrorsOccurred" xml:space="preserve">
-    <value>{0} compile errors occurred.</value>
+    <value>{0} compile error(s) found in record sources.</value>
   </data>
   <data name="NotSupportedRecordType" xml:space="preserve">
     <value>'{0}': the record type is not supported.</value>
