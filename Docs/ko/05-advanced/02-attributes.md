@@ -473,14 +473,20 @@ Nullable 변형 (`int?`, `DateTime?`, `string?`, `Tier?` 등) 도 그대로 지�
 
 |항목|내용|
 |-|-|
-|대상|`string` 또는 `string?` 파라미터|
+|대상|`string` 또는 `string?` 파라미터. 원소가 `string` / `string?` 인 `ImmutableArray<T>`, `FrozenSet<T>` 에 붙이면 원소마다 검사|
 |인자|`pattern` — [.NET 정규식 패턴](https://learn.microsoft.com/dotnet/standard/base-types/regular-expression-language-quick-reference)|
 |다중 허용|X|
 |검증 시점|스캐너 (타입 확인), 추출 / 로드 (`Regex.IsMatch`)|
 |누락 시|정규식 검사 없이 진행|
-|오사용|`string` / `string?` 외의 타입에 붙이면 스캐너가 `RegularExpressionAttributeOnlyForString` 예외를 발생. 빌드 시 `SDP0016`|
+|오사용|`string` / `string?` 이나 그 컬렉션이 아닌 타입에 붙이면 스캐너가 `RegularExpressionAttributeOnlyForString` 예외를 발생. 빌드 시 `SDP0016`|
 
 패턴과 일치하지 않는 값이 있으면 `ExcelColumnExtractor` 의 셀 호환성 검사와 런타임 로드 양쪽에서 실패합니다. `string?` 에 붙은 경우, 셀 값이 `[NullString]` 으로 매칭되면 `null` 로 해석되어 패턴 검사를 건너뜁니다.
+
+컬렉션에 붙이면 원소 하나하나가 패턴과 일치해야 합니다. 단일 컬럼 모드에서는 구분자로 나눈 조각마다 검사하므로, `[RegularExpression(".+")]` 를 붙이면 비어 있는 원소(`a,,b`)를 막을 수 있습니다.
+
+```csharp
+[SingleColumnCollection(",")][RegularExpression(".+")] ImmutableArray<string> Tags
+```
 
 ```csharp
 [StaticDataRecord("GameItems", "Items")]
