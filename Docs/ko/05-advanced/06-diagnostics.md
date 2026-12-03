@@ -37,6 +37,7 @@
 |`SDP0030`|`[Interval]` 의 `GroupBy` 파라미터가 nullable 이거나 컬렉션, 값이 여럿인 레코드다|nullable 이 아닌 단일 값 파라미터를 가리킨다|
 |`SDP0031`|정수가 아닌 타입에 `EndInclusive = true` 와 `AllowGap = false` 를 함께 썼다|끝을 포함하지 않는 구간으로 바꾸거나 정수 타입을 쓴다|
 |`SDP0032`|`[Interval]` 의 시작과 끝이 같은 파라미터다|서로 다른 파라미터를 가리킨다|
+|`SDP0033`|파라미터 타입으로 쓴 레코드에 `[Ignore]` 가 아닌 파라미터가 없다 (컬렉션의 원소, `FrozenDictionary` 의 value 로 쓴 경우 포함)|그 레코드에 읽을 파라미터를 선언하거나 그 레코드를 쓰는 파라미터를 지운다|
 
 </br></br></br>
 

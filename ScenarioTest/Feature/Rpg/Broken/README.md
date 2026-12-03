@@ -12,14 +12,14 @@
 
 | 파일 | 설명 | 추출기가 말해야 하는 것 |
 |---|---|---|
-| `Rpg/EventPeriods/EventPeriodOverlapsInSameEvent.xlsx` | 이벤트 100 의 둘째 기간 시작일을 첫째 기간의 종료일과 같은 12-03 으로 적었다. 종료일은 기간에 들어가므로 두 기간이 겹친다. | `Intervals overlap: value '2026-12-03' in column 'EndDay' (cell E4), value '2026-12-03' in column 'StartDay' (cell D5)` |
+| `Rpg/EventPeriods/EventPeriodOverlapsInSameEvent.xlsx` | 이벤트 100 의 둘째 기간 시작일을 첫째 기간의 종료일과 같은 12-03 으로 적었다. 종료일은 기간에 들어가므로 두 기간이 겹친다. | `Intervals overlap: value '2026-12-03' in cell E4 ('EndDay'), value '2026-12-03' in cell D5 ('StartDay')` |
 | `Rpg/EventPeriods/EventPeriodEndWithTime.xlsx` | 첫째 기간의 종료일에 시각 18:00 을 함께 적었다. 이 컬럼의 형식은 yyyy-MM-dd 라 서버(DateOnly)와 클라이언트(DateTime) 모두 시각이 든 셀을 받지 않는다. | `'2026-12-03 18:00:00'` |
 | `Rpg/Items/ItemPriceThousandsText.xlsx` | 가격을 1,000 처럼 천 단위 구분자가 든 텍스트로 적었다. 숫자만 받는다. | `'1,000'` |
 | `Rpg/Items/ItemPriceDecimalText.xlsx` | 정수 컬럼(Price)에 150.0 을 적었다. 소수점은 받지 않는다. | `'150.0'` |
-| `Rpg/Items/ItemIdOutsideBand.xlsx` | 아이템 Id 대역은 10000~19999 인데 99999 를 적었다. | `Value '99999' in cell B6 must be between '10000' and '19999'` |
+| `Rpg/Items/ItemIdOutsideBand.xlsx` | 아이템 Id 대역은 10000~19999 인데 99999 를 적었다. | `Value '99999' in cell B6 ('Id') must be between '10000' and '19999'` |
 | `Rpg/Monsters/MonsterSkillUndeclared.xlsx` | 스킬 목록에 선언되지 않은 Lightning 이 들어갔다. SkillId enum 의 이름만 받는다. | `'Lightning'` |
-| `Rpg/Quests/QuestBonusRarityReversed.xlsx` | 고블린 소탕의 보너스 최대 등급을 최소 등급(Uncommon)보다 낮은 Common 으로 적었다. 등급의 순서는 Rarity enum 의 선언 순서다. | `Value 'Common=0' in column 'MaxBonusRarity' (cell P5)` / `must be greater than or equal to value 'Uncommon=1' in column 'MinBonusRarity' (cell O5)` |
-| `Rpg/Skills/SkillIdUndeclaredName.xlsx` | 스킬 Id 셀에 SkillId enum 에 없는 이름 Lightning 을 적었다. enum 키 셀은 enum 의 이름이나 정수만 받는다. | `Value 'Lightning' in cell B6 must be a member of enum` / `or an integer of its underlying type` |
+| `Rpg/Quests/QuestBonusRarityReversed.xlsx` | 고블린 소탕의 보너스 최대 등급을 최소 등급(Uncommon)보다 낮은 Common 으로 적었다. 등급의 순서는 Rarity enum 의 선언 순서다. | `Value 'Common=0' in cell P5 ('MaxBonusRarity')` / `must be greater than or equal to value 'Uncommon=1' in cell O5 ('MinBonusRarity')` |
+| `Rpg/Skills/SkillIdUndeclaredName.xlsx` | 스킬 Id 셀에 SkillId enum 에 없는 이름 Lightning 을 적었다. enum 키 셀은 enum 의 이름이나 정수만 받는다. | `Value 'Lightning' in cell B6 ('Id') must be a member of enum` / `or an integer of its underlying type` |
 | `Rpg/Shop/ShopSaleStartWithoutOffset.xlsx` | 판매 시작 시각에 시간대 오프셋(+09:00)이 없다. 이 컬럼의 형식은 yyyy-MM-dd HH:mm:ss zzz 다. | `'2026-03-01 00:00:00'` |
 | `Rpg/Shop/ShopSaleDurationWithoutUnit.xlsx` | 판매 기간에 단위 '일' 을 빼고 숫자 7 만 적었다. 이 컬럼의 형식은 d'일' 이라 7일 처럼 적어야 한다. | `'7'` |
 | `Rpg/Items/TagsFirstColumnDeleted.xlsx` | 배열 컬럼 Tags[0] 을 지워 Tags[1], Tags[2] 만 남았다. 인덱스 헤더는 [0] 부터 이어져야 한다. | `Indexed headers for 'Tags' must run contiguously from [0]` |

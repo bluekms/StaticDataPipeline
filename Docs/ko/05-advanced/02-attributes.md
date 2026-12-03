@@ -215,6 +215,7 @@ public sealed partial record ScheduleRecord(
 - 추출기는 시트에 그 컬럼이 없어도 통과하고, 있어도 값을 검사하지 않고 CSV 에 싣지 않습니다.
 - 로드 매퍼는 그 컬럼을 읽지 않고 파라미터에 `default` (`0`, `null` 등) 를 넣습니다. CSV 에 컬럼이 있든 없든 값은 무시됩니다.
 - 읽는 값이 없으므로 `[ForeignKey]` / `[SwitchForeignKey]` 를 함께 붙이면 빌드 시 `SDP0230` 입니다.
+- 파라미터가 모두 `[Ignore]` 인 레코드는 읽을 컬럼이 없으므로 다른 레코드의 파라미터 타입, 컬렉션의 원소, `FrozenDictionary` 의 value 로 쓸 수 없습니다. 스캐너는 `RecordParameterTypeHasNoParameters`, 빌드는 `SDP0033` 입니다.
 
 ```csharp
 [Ignore]
@@ -530,7 +531,7 @@ public sealed partial record ItemRecord(
 |인자|`excelFileName` (확장자 제외), `sheetName`, `startCell` (선택, 기본 `null`)|
 |다중 허용|X|
 |검증 시점|스캐너 / 추출 / 로드 각 단계에서 요구됨|
-|누락 시|`ExcelColumnExtractor` 는 추출 대상 레코드가 하나도 없을 때 `NoStaticDataRecordFound` 로 종료. `StaticDataTable<TRecord>` 의 레코드에 없으면 빌드 시 `SDP0215`.|
+|누락 시|`ExcelColumnExtractor` 는 추출 대상 레코드가 하나도 없을 때 그 경로에 `[StaticDataRecord]` 를 붙인 레코드가 없다는 오류로 종료. `StaticDataTable<TRecord>` 의 레코드에 없으면 빌드 시 `SDP0215`.|
 |`startCell` 이 빈 문자열 / 공백|`ExcelColumnExtractor` 가 `EmptyStartCellInAttribute` 예외를 발생|
 |이 Attribute 를 붙인 레코드가 `partial` 이 아님|빌드 시 `SDP0001` (감싸는 타입이 `partial` 이 아니면 `SDP0002`)|
 |이 Attribute 를 붙인 레코드가 제네릭|빌드 시 `SDP0012`|
