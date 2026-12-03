@@ -213,6 +213,9 @@
   <data name="NotSupportedParameterType" xml:space="preserve">
     <value>Type '{1}' of parameter '{0}' of record '{2}' is not supported.</value>
   </data>
+  <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
+    <value>Parameter '{0}' of record '{2}': record '{1}' has no parameters without [Ignore].</value>
+  </data>
   <data name="FactoryNotSupportedPrimitiveType" xml:space="preserve">
     <value>Type '{1}' of parameter '{0}' of record '{2}' is not a supported primitive type.</value>
   </data>

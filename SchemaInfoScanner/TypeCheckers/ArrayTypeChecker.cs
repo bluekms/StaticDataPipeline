@@ -49,6 +49,7 @@ internal static class ArrayTypeChecker
         }
 
         var innerRecordSchema = parameter.FindInnerRecordSchema(recordSchemaCatalog);
+        RecordTypeChecker.CheckHasParameters(parameter, innerRecordSchema);
         SingleValueRecordChecker.CheckElement(parameter);
         RecordTypeChecker.Check(innerRecordSchema, recordSchemaCatalog, visited, logger);
     }

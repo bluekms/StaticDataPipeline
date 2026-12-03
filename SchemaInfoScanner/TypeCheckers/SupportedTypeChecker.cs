@@ -62,6 +62,8 @@ internal static class SupportedTypeChecker
             throw new NotSupportedException(msg, innerException);
         }
 
+        RecordTypeChecker.CheckHasParameters(parameter, recordSchema);
+
         var isDeclaredNullable = parameter.ParameterName.IsNullableTypeSyntax ||
                                  parameter is RecordParameterSchema { AllowsNull: true };
         if (isDeclaredNullable)

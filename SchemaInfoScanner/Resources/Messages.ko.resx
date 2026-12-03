@@ -213,6 +213,9 @@
   <data name="NotSupportedParameterType" xml:space="preserve">
     <value>레코드 '{2}'의 '{0}' 파라미터에 적은 '{1}' 타입은 지원하지 않습니다.</value>
   </data>
+  <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
+    <value>레코드 '{2}'의 파라미터 '{0}': '{1}' 레코드에 [Ignore] 가 아닌 파라미터가 없습니다.</value>
+  </data>
   <data name="FactoryNotSupportedPrimitiveType" xml:space="preserve">
     <value>레코드 '{2}'의 '{0}' 파라미터에 적은 '{1}' 타입은 지원하는 기본 타입이 아닙니다.</value>
   </data>

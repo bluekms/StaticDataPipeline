@@ -161,9 +161,26 @@ internal static class RecordTypeChecker
             throw new NotSupportedException(msg, innerException);
         }
 
+        CheckHasParameters(parameter, recordSchema);
         Check(recordSchema, recordSchemaCatalog, visited, logger);
 
         return recordSchema;
+    }
+
+    // 소스 제너레이터의 SDP0033 과 같은 기준이어야 한다. ParameterSchemata 에는 [Ignore] 파라미터가 없다.
+    public static void CheckHasParameters(ParameterSchemaBase parameter, RecordSchema recordSchema)
+    {
+        if (recordSchema.ParameterSchemata.Count > 0)
+        {
+            return;
+        }
+
+        throw new NotSupportedException(string.Format(
+            CultureInfo.CurrentCulture,
+            Messages.Composite.RecordParameterTypeHasNoParameters,
+            parameter.ParameterName.Name,
+            recordSchema.RecordName.FullName,
+            parameter.ParameterName.RecordName.FullName));
     }
 
     private static readonly string[] RecordMethodNames = [

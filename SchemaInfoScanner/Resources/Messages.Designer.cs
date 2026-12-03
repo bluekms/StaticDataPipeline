@@ -225,6 +225,9 @@ internal static class Messages
     internal static string NotSupportedParameterType
         => ResourceManager.GetString("NotSupportedParameterType", Culture)!;
 
+    internal static string RecordParameterTypeHasNoParameters
+        => ResourceManager.GetString("RecordParameterTypeHasNoParameters", Culture)!;
+
     internal static string FactoryNotSupportedPrimitiveType
         => ResourceManager.GetString("FactoryNotSupportedPrimitiveType", Culture)!;
 
@@ -450,6 +453,7 @@ internal static class Messages
         internal static CompositeFormat NotSupportedRecordType => CompositeFormat.Parse(Messages.NotSupportedRecordType);
         internal static CompositeFormat NotSupportedCollectionType => CompositeFormat.Parse(Messages.NotSupportedCollectionType);
         internal static CompositeFormat NotSupportedParameterType => CompositeFormat.Parse(Messages.NotSupportedParameterType);
+        internal static CompositeFormat RecordParameterTypeHasNoParameters => CompositeFormat.Parse(Messages.RecordParameterTypeHasNoParameters);
         internal static CompositeFormat FactoryNotSupportedPrimitiveType => CompositeFormat.Parse(Messages.FactoryNotSupportedPrimitiveType);
         internal static CompositeFormat NotSupportedHashSetType => CompositeFormat.Parse(Messages.NotSupportedHashSetType);
         internal static CompositeFormat FactoryNotSupportedArrayType => CompositeFormat.Parse(Messages.FactoryNotSupportedArrayType);
