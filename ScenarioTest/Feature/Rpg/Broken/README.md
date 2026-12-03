@@ -16,7 +16,7 @@
 | `Rpg/EventPeriods/EventPeriodEndWithTime.xlsx` | 첫째 기간의 종료일에 시각 18:00 을 함께 적었다. 이 컬럼의 형식은 yyyy-MM-dd 라 서버(DateOnly)와 클라이언트(DateTime) 모두 시각이 든 셀을 받지 않는다. | `'2026-12-03 18:00:00'` |
 | `Rpg/Items/ItemPriceThousandsText.xlsx` | 가격을 1,000 처럼 천 단위 구분자가 든 텍스트로 적었다. 숫자만 받는다. | `'1,000'` |
 | `Rpg/Items/ItemPriceDecimalText.xlsx` | 정수 컬럼(Price)에 150.0 을 적었다. 소수점은 받지 않는다. | `'150.0'` |
-| `Rpg/Items/ItemIdOutsideBand.xlsx` | 아이템 Id 대역은 10000~19999 인데 99999 를 적었다. | `Value '99999' must be between '10000' and '19999'` |
+| `Rpg/Items/ItemIdOutsideBand.xlsx` | 아이템 Id 대역은 10000~19999 인데 99999 를 적었다. | `Value '99999' in cell B6 must be between '10000' and '19999'` |
 | `Rpg/Monsters/MonsterSkillUndeclared.xlsx` | 스킬 목록에 선언되지 않은 Lightning 이 들어갔다. SkillId enum 의 이름만 받는다. | `'Lightning'` |
 | `Rpg/Quests/QuestBonusRarityReversed.xlsx` | 고블린 소탕의 보너스 최대 등급을 최소 등급(Uncommon)보다 낮은 Common 으로 적었다. 등급의 순서는 Rarity enum 의 선언 순서다. | `Value 'Common=0' in column 'MaxBonusRarity' (cell P5)` / `must be greater than or equal to value 'Uncommon=1' in column 'MinBonusRarity' (cell O5)` |
 | `Rpg/Skills/SkillIdUndeclaredName.xlsx` | 스킬 Id 셀에 SkillId enum 에 없는 이름 Lightning 을 적었다. enum 키 셀은 enum 의 이름이나 정수만 받는다. | `Value 'Lightning' in cell B6 must be a member of enum` / `or an integer of its underlying type` |

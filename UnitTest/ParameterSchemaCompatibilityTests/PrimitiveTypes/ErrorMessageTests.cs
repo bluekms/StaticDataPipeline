@@ -61,7 +61,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith($"Value 'invalid_value' in cell A1 cannot be read.", ex.Message);
+        Assert.StartsWith($"Value 'invalid_value' in cell A1 cannot be read as {type}.", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -191,7 +191,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith($"Value 'invalid_value' in cell A1 cannot be read.", ex.Message);
+        Assert.StartsWith("Value 'invalid_value' in cell A1 cannot be read as DateTime. It must be written in the format 'yyyy-MM-dd HH:mm:ss.fff'.", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -236,7 +236,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith($"Value '{argument}' in cell A1 cannot be read.", ex.Message);
+        Assert.StartsWith($"Value '{argument}' in cell A1 cannot be read as {type}. It must be written in the format '{format}'.", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -278,7 +278,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith($"Value '{argument}' in cell A1 cannot be read.", ex.Message);
+        Assert.StartsWith($"Value '{argument}' in cell A1 cannot be read as Guid.", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -321,7 +321,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith($"Value 'invalid_value' in cell A1 cannot be read.", ex.Message);
+        Assert.StartsWith("Value 'invalid_value' in cell A1 cannot be read as TimeSpan. It must be written in the format 'c'.", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
