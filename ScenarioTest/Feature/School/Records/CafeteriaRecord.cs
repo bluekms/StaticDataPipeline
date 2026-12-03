@@ -11,6 +11,7 @@ public sealed partial record CafeteriaRecord(
 
     [SingleColumnCollection(",")]
     [CountRange(1, 8)]
+    [RegularExpression(".+")] // 이름이 빈 메뉴를 막는다.
     ImmutableArray<string> Menu,
 
     // Allergens 는 식단표에 적는 알레르기 유발 식품 번호(1 난류 ~ 19 잣)
