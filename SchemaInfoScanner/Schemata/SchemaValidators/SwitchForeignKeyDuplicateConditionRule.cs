@@ -22,9 +22,10 @@ internal partial class SchemaRuleValidator
                         context.AddFailure(string.Format(
                             CultureInfo.CurrentCulture,
                             Messages.Composite.SwitchForeignKeyDuplicateCondition,
-                            parameter.ParameterName.FullName,
+                            parameter.ParameterName.Name,
                             dup.Column,
-                            dup.Value));
+                            dup.Value,
+                            parameter.ParameterName.RecordName.FullName));
                     }
                 });
         });

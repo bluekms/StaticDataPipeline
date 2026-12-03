@@ -22,8 +22,9 @@ public static class RecordKeyAndValueMapParameterSchemaFactory
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FactoryDictionaryKeyMustBeRecordType,
-                parameterName,
-                parameterSymbol.Name));
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var valueSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments[1];
@@ -32,8 +33,9 @@ public static class RecordKeyAndValueMapParameterSchemaFactory
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FactoryDictionaryValueMustBeRecordType,
-                parameterName,
-                parameterSymbol.Name));
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var keySchema = new RecordTypeGenericArgumentSchema(

@@ -17,8 +17,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullableCollectionNotSupported,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
     }
 }

@@ -21,8 +21,9 @@ public static class RecordArrayParameterSchemaFactory
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FactoryNotSupportedArrayType,
-                parameterName,
-                parameterSymbol.Name));
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         if (ArrayTypeChecker.IsPrimitiveArrayType(parameterSymbol))
@@ -30,8 +31,9 @@ public static class RecordArrayParameterSchemaFactory
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NotRecordArrayType,
-                parameterName,
-                parameterSymbol.Name));
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var typeArgumentSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments.Single();
@@ -40,8 +42,9 @@ public static class RecordArrayParameterSchemaFactory
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NotSupportedNestedCollectionType,
-                parameterName,
-                typeArgumentSymbol.Name));
+                parameterName.Name,
+                typeArgumentSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var allowsNull = typeArgumentSymbol.NullableAnnotation is NullableAnnotation.Annotated;

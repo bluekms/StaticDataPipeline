@@ -18,7 +18,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.FkSwitchFkConflict,
-                        x.ParameterName.FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
     }
 }

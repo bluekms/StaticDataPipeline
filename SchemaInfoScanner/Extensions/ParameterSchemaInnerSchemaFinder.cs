@@ -19,12 +19,14 @@ public static class ParameterSchemaInnerSchemaFinder
         {
             var innerException = new KeyNotFoundException(string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.RecordSchemaTypeArgNotFound,
-                typeArgument.Name));
+                Messages.Composite.RecordSchemaNotFound,
+                typeArgument.DisplayName()));
             var msg = string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.NotSupportedType,
-                parameter.ParameterName.FullName);
+                Messages.Composite.NotSupportedParameterType,
+                parameter.ParameterName.Name,
+                parameter.NamedTypeSymbol.DisplayName(),
+                parameter.ParameterName.RecordName.FullName);
             throw new NotSupportedException(msg, innerException);
         }
 

@@ -42,12 +42,12 @@ public static class IntervalChecker
 
         if (declaration.Start is null)
         {
-            defects.Add(Format(Messages.Composite.IntervalColumnNotFound, recordName, declaration.StartName ?? "null"));
+            defects.Add(MissingColumn(recordName, declaration.StartName, StartParameter));
         }
 
         if (declaration.End is null)
         {
-            defects.Add(Format(Messages.Composite.IntervalColumnNotFound, recordName, declaration.EndName ?? "null"));
+            defects.Add(MissingColumn(recordName, declaration.EndName, EndParameter));
         }
 
         if (declaration.GroupByName is not null && declaration.GroupBy is null)
@@ -211,6 +211,16 @@ public static class IntervalChecker
             or UInt32ParameterSchema
             or Int64ParameterSchema
             or UInt64ParameterSchema;
+    }
+
+    private static string MissingColumn(string recordName, string? columnName, string argumentName)
+    {
+        if (columnName is null)
+        {
+            return Format(Messages.Composite.IntervalColumnNameIsNull, recordName, argumentName);
+        }
+
+        return Format(Messages.Composite.IntervalColumnNotFound, recordName, columnName);
     }
 
     private static string Format(CompositeFormat format, params object?[] arguments)

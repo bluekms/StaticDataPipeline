@@ -13,8 +13,10 @@ internal static class PrimitiveTypeChecker
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.NotSupportedPrimitiveType,
-                parameter.ParameterName.FullName));
+                Messages.Composite.FactoryNotSupportedPrimitiveType,
+                parameter.ParameterName.Name,
+                parameter.NamedTypeSymbol.DisplayName(),
+                parameter.ParameterName.RecordName.FullName));
         }
     }
 

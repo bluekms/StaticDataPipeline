@@ -138,6 +138,7 @@ internal static class RecordTypeChecker
     }
 
     public static RecordSchema CheckAndGetSchema(
+        ParameterSchemaBase parameter,
         INamedTypeSymbol symbol,
         RecordSchemaCatalog recordSchemaCatalog,
         HashSet<RecordName> visited,
@@ -149,12 +150,14 @@ internal static class RecordTypeChecker
             var innerException = new KeyNotFoundException(
                 string.Format(
                     CultureInfo.CurrentCulture,
-                    Messages.Composite.RecordSchemaTypeArgNotFound,
-                    symbol.Name));
+                    Messages.Composite.RecordSchemaNotFound,
+                    symbol.DisplayName()));
             var msg = string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.NotSupportedType,
-                symbol.Name);
+                Messages.Composite.NotSupportedParameterType,
+                parameter.ParameterName.Name,
+                symbol.DisplayName(),
+                parameter.ParameterName.RecordName.FullName);
             throw new NotSupportedException(msg, innerException);
         }
 

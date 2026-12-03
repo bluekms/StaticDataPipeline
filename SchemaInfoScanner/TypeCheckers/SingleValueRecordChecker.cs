@@ -37,8 +37,10 @@ internal static class SingleValueRecordChecker
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.SingleValueRecordInnerMustBeNonNullable,
-                parameter.ParameterName.FullName,
-                innerValue.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                innerValue.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName,
+                innerValue.ParameterName.RecordName.FullName));
         }
     }
 }

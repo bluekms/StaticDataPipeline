@@ -1,3 +1,4 @@
+using System.Globalization;
 using FluentValidation;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
@@ -13,19 +14,39 @@ internal partial class SchemaRuleValidator
         {
             RuleFor(x => x)
                 .Must(x => x.HasAttribute<SingleColumnCollectionAttribute>())
-                .WithMessage(_ => Messages.CountRangeAttributeOnlyForSingleColumnCollection);
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.CountRangeAttributeOnlyForSingleColumnCollection,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
 
             RuleFor(x => x)
                 .Must(x => !x.HasAttribute<LengthAttribute>())
-                .WithMessage(_ => Messages.CountRangeAndLengthMutuallyExclusive);
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.CountRangeAndLengthMutuallyExclusive,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
 
             RuleFor(x => x)
                 .Must(HasNonNegativeMinCount)
-                .WithMessage(_ => Messages.CountRangeMinMustBeNonNegative);
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.CountRangeMinMustBeNonNegative,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
 
             RuleFor(x => x)
                 .Must(HasOrderedBounds)
-                .WithMessage(_ => Messages.CountRangeMinMustNotExceedMax);
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.CountRangeMinMustNotExceedMax,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
     }
 

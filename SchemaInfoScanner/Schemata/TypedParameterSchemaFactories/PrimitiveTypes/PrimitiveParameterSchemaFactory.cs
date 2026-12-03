@@ -20,8 +20,9 @@ public static class PrimitiveParameterSchemaFactory
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FactoryNotSupportedPrimitiveType,
-                parameterName,
-                parameterSymbol.Name));
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var isNullable = PrimitiveTypeChecker.IsNullablePrimitiveType(parameterSymbol);
@@ -102,8 +103,10 @@ public static class PrimitiveParameterSchemaFactory
                     _ => throw new NotSupportedException(
                         string.Format(
                             CultureInfo.CurrentCulture,
-                            Messages.Composite.NotSupportedPrimitiveType,
-                            parameterSymbol.Name))
+                            Messages.Composite.FactoryNotSupportedPrimitiveType,
+                            parameterName.Name,
+                            parameterSymbol.DisplayName(),
+                            parameterName.RecordName.FullName))
                 };
             }
             else
@@ -127,8 +130,10 @@ public static class PrimitiveParameterSchemaFactory
                     _ => throw new NotSupportedException(
                         string.Format(
                             CultureInfo.CurrentCulture,
-                            Messages.Composite.NotSupportedPrimitiveType,
-                            parameterSymbol.Name))
+                            Messages.Composite.FactoryNotSupportedPrimitiveType,
+                            parameterName.Name,
+                            parameterSymbol.DisplayName(),
+                            parameterName.RecordName.FullName))
                 };
             }
         }
@@ -154,8 +159,10 @@ public static class PrimitiveParameterSchemaFactory
                 _ => throw new NotSupportedException(
                     string.Format(
                         CultureInfo.CurrentCulture,
-                        Messages.Composite.NotSupportedPrimitiveType,
-                        parameterSymbol.Name))
+                        Messages.Composite.FactoryNotSupportedPrimitiveType,
+                        parameterName.Name,
+                        parameterSymbol.DisplayName(),
+                        parameterName.RecordName.FullName))
             };
         }
         else
@@ -179,8 +186,10 @@ public static class PrimitiveParameterSchemaFactory
                 _ => throw new NotSupportedException(
                     string.Format(
                         CultureInfo.CurrentCulture,
-                        Messages.Composite.NotSupportedPrimitiveType,
-                        parameterSymbol.Name))
+                        Messages.Composite.FactoryNotSupportedPrimitiveType,
+                        parameterName.Name,
+                        parameterSymbol.DisplayName(),
+                        parameterName.RecordName.FullName))
             };
         }
     }

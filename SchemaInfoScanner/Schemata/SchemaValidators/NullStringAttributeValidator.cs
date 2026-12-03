@@ -21,7 +21,8 @@ internal partial class SchemaRuleValidator
                         CultureInfo.CurrentCulture,
                         Messages.Composite.AttributeArgumentMustNotBeNull,
                         "NullString",
-                        x.ParameterName.FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
 
         // nullable 타입이면 반드시 있어야 한다.
@@ -33,8 +34,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeRequiredForNullable,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
 
         // nullable 타입이 사용된 배열이면 반드시 있어야 한다.
@@ -46,8 +47,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeRequiredForNullableArray,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
 
         // nullable 타입이 사용된 Set 이라면 반드시 있어야 한다.
@@ -59,8 +60,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeRequiredForNullableSet,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
 
         // nullable 타입이 사용된 Dictionary 라면 반드시 있어야 한다.
@@ -72,8 +73,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeRequiredForNullableMap,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
 
         When(IsDisallowType, () =>
@@ -84,8 +85,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.NullStringAttributeNotAllowed,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
     }
 

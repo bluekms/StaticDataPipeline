@@ -108,15 +108,17 @@ public static class TypedParameterSchemaFactory
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.TypeNotDeclaredInRecordSources,
-                parameterName.FullName,
-                parameterSymbol.ToDisplayString()));
+                parameterName.Name,
+                parameterSymbol.ToDisplayString(),
+                parameterName.RecordName.FullName));
         }
 
         throw new NotSupportedException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.NotSupportedParameterType,
-            parameterName,
-            parameterSymbol.Name));
+            parameterName.Name,
+            parameterSymbol.DisplayName(),
+            parameterName.RecordName.FullName));
     }
 
     internal static bool IsDeclaredOutsideRecordSources(INamedTypeSymbol symbol)

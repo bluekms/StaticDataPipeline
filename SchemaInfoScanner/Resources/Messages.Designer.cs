@@ -45,41 +45,8 @@ internal static class Messages
     internal static string NoStaticDataRecordFound
         => ResourceManager.GetString("NoStaticDataRecordFound", Culture)!;
 
-    internal static string RecordSchemaNotFound
-        => ResourceManager.GetString("RecordSchemaNotFound", Culture)!;
-
     internal static string ExceptionCountWhileCollecting
         => ResourceManager.GetString("ExceptionCountWhileCollecting", Culture)!;
-
-    internal static string RecordNotNamedTypeSymbol
-        => ResourceManager.GetString("RecordNotNamedTypeSymbol", Culture)!;
-
-    internal static string ParseResultCountMismatch
-        => ResourceManager.GetString("ParseResultCountMismatch", Culture)!;
-
-    internal static string ParseResultParameterNotFound
-        => ResourceManager.GetString("ParseResultParameterNotFound", Culture)!;
-
-    internal static string AttributeHasNoProperty
-        => ResourceManager.GetString("AttributeHasNoProperty", Culture)!;
-
-    internal static string UnsupportedExpressionType
-        => ResourceManager.GetString("UnsupportedExpressionType", Culture)!;
-
-    internal static string ExpectedRecordCollectionType
-        => ResourceManager.GetString("ExpectedRecordCollectionType", Culture)!;
-
-    internal static string NotSupportedType
-        => ResourceManager.GetString("NotSupportedType", Culture)!;
-
-    internal static string RecordSchemaTypeArgNotFound
-        => ResourceManager.GetString("RecordSchemaTypeArgNotFound", Culture)!;
-
-    internal static string NullStringAttributeNotFound
-        => ResourceManager.GetString("NullStringAttributeNotFound", Culture)!;
-
-    internal static string RangeAttributeMustHaveTwoValues
-        => ResourceManager.GetString("RangeAttributeMustHaveTwoValues", Culture)!;
 
     internal static string EnumMemberNotFound
         => ResourceManager.GetString("EnumMemberNotFound", Culture)!;
@@ -96,41 +63,14 @@ internal static class Messages
     internal static string InvalidCellValueFormat
         => ResourceManager.GetString("InvalidCellValueFormat", Culture)!;
 
+    internal static string InvalidCellValueFormatExample
+        => ResourceManager.GetString("InvalidCellValueFormatExample", Culture)!;
+
     internal static string InvalidCellValueWithPattern
         => ResourceManager.GetString("InvalidCellValueWithPattern", Culture)!;
 
-    internal static string ValueTypeMustBeRecordParameterSchema
-        => ResourceManager.GetString("ValueTypeMustBeRecordParameterSchema", Culture)!;
-
-    internal static string ValueRecordMustHaveOneKeyParameter
-        => ResourceManager.GetString("ValueRecordMustHaveOneKeyParameter", Culture)!;
-
-    internal static string StartIndexOutOfRange
-        => ResourceManager.GetString("StartIndexOutOfRange", Culture)!;
-
-    internal static string UnreachableCodeInCollect
-        => ResourceManager.GetString("UnreachableCodeInCollect", Culture)!;
-
-    internal static string CannotValidateDuplicatesInNoneMode
-        => ResourceManager.GetString("CannotValidateDuplicatesInNoneMode", Culture)!;
-
     internal static string DuplicateValuesInArgument
         => ResourceManager.GetString("DuplicateValuesInArgument", Culture)!;
-
-    internal static string BeginKeyScopeOnlyInKeyOnlyMode
-        => ResourceManager.GetString("BeginKeyScopeOnlyInKeyOnlyMode", Culture)!;
-
-    internal static string NestedKeyScopesNotAllowed
-        => ResourceManager.GetString("NestedKeyScopesNotAllowed", Culture)!;
-
-    internal static string EndKeyScopeOnlyInKeyOnlyMode
-        => ResourceManager.GetString("EndKeyScopeOnlyInKeyOnlyMode", Culture)!;
-
-    internal static string EndKeyScopeWithoutBeginKeyScope
-        => ResourceManager.GetString("EndKeyScopeWithoutBeginKeyScope", Culture)!;
-
-    internal static string NoComponentsInKeyScope
-        => ResourceManager.GetString("NoComponentsInKeyScope", Culture)!;
 
     internal static string ExpectedArrayType
         => ResourceManager.GetString("ExpectedArrayType", Culture)!;
@@ -279,23 +219,14 @@ internal static class Messages
     internal static string NotSupportedRecordType
         => ResourceManager.GetString("NotSupportedRecordType", Culture)!;
 
-    internal static string NotFoundInRecordSchemaDictionary
-        => ResourceManager.GetString("NotFoundInRecordSchemaDictionary", Culture)!;
-
     internal static string NotSupportedCollectionType
         => ResourceManager.GetString("NotSupportedCollectionType", Culture)!;
-
-    internal static string NotSupportedPrimitiveType
-        => ResourceManager.GetString("NotSupportedPrimitiveType", Culture)!;
 
     internal static string NotSupportedParameterType
         => ResourceManager.GetString("NotSupportedParameterType", Culture)!;
 
     internal static string FactoryNotSupportedPrimitiveType
         => ResourceManager.GetString("FactoryNotSupportedPrimitiveType", Culture)!;
-
-    internal static string NotSupportedListType
-        => ResourceManager.GetString("NotSupportedListType", Culture)!;
 
     internal static string NotSupportedHashSetType
         => ResourceManager.GetString("NotSupportedHashSetType", Culture)!;
@@ -323,9 +254,6 @@ internal static class Messages
 
     internal static string NotRecordHashSetType
         => ResourceManager.GetString("NotRecordHashSetType", Culture)!;
-
-    internal static string InvalidFullName
-        => ResourceManager.GetString("InvalidFullName", Culture)!;
 
     internal static string AttributeArgumentMustNotBeNull
         => ResourceManager.GetString("AttributeArgumentMustNotBeNull", Culture)!;
@@ -384,6 +312,9 @@ internal static class Messages
     internal static string IntervalColumnNotFound
         => ResourceManager.GetString("IntervalColumnNotFound", Culture)!;
 
+    internal static string IntervalColumnNameIsNull
+        => ResourceManager.GetString("IntervalColumnNameIsNull", Culture)!;
+
     internal static string IntervalColumnsMustDiffer
         => ResourceManager.GetString("IntervalColumnsMustDiffer", Culture)!;
 
@@ -399,6 +330,66 @@ internal static class Messages
     internal static string IntervalCellNotFound
         => ResourceManager.GetString("IntervalCellNotFound", Culture)!;
 
+    internal static string ParseResultCountMismatch
+        => ResourceManager.GetString("ParseResultCountMismatch", Culture)!;
+
+    internal static string ParseResultParameterNotFound
+        => ResourceManager.GetString("ParseResultParameterNotFound", Culture)!;
+
+    internal static string RecordNotNamedTypeSymbol
+        => ResourceManager.GetString("RecordNotNamedTypeSymbol", Culture)!;
+
+    internal static string RecordSchemaNotFound
+        => ResourceManager.GetString("RecordSchemaNotFound", Culture)!;
+
+    internal static string ExpectedRecordCollectionType
+        => ResourceManager.GetString("ExpectedRecordCollectionType", Culture)!;
+
+    internal static string NullStringAttributeNotFound
+        => ResourceManager.GetString("NullStringAttributeNotFound", Culture)!;
+
+    internal static string ValueTypeMustBeRecordParameterSchema
+        => ResourceManager.GetString("ValueTypeMustBeRecordParameterSchema", Culture)!;
+
+    internal static string ValueRecordMustHaveOneKeyParameter
+        => ResourceManager.GetString("ValueRecordMustHaveOneKeyParameter", Culture)!;
+
+    internal static string StartIndexOutOfRange
+        => ResourceManager.GetString("StartIndexOutOfRange", Culture)!;
+
+    internal static string UnreachableCodeInCollect
+        => ResourceManager.GetString("UnreachableCodeInCollect", Culture)!;
+
+    internal static string CannotValidateDuplicatesInNoneMode
+        => ResourceManager.GetString("CannotValidateDuplicatesInNoneMode", Culture)!;
+
+    internal static string BeginKeyScopeOnlyInKeyOnlyMode
+        => ResourceManager.GetString("BeginKeyScopeOnlyInKeyOnlyMode", Culture)!;
+
+    internal static string NestedKeyScopesNotAllowed
+        => ResourceManager.GetString("NestedKeyScopesNotAllowed", Culture)!;
+
+    internal static string EndKeyScopeOnlyInKeyOnlyMode
+        => ResourceManager.GetString("EndKeyScopeOnlyInKeyOnlyMode", Culture)!;
+
+    internal static string EndKeyScopeWithoutBeginKeyScope
+        => ResourceManager.GetString("EndKeyScopeWithoutBeginKeyScope", Culture)!;
+
+    internal static string NoComponentsInKeyScope
+        => ResourceManager.GetString("NoComponentsInKeyScope", Culture)!;
+
+    internal static string InvalidFullName
+        => ResourceManager.GetString("InvalidFullName", Culture)!;
+
+    internal static string RangeAttributeMustHaveTwoValues
+        => ResourceManager.GetString("RangeAttributeMustHaveTwoValues", Culture)!;
+
+    internal static string UnsupportedExpressionType
+        => ResourceManager.GetString("UnsupportedExpressionType", Culture)!;
+
+    internal static string AttributeHasNoProperty
+        => ResourceManager.GetString("AttributeHasNoProperty", Culture)!;
+
     internal static class Composite
     {
         internal static CompositeFormat AlreadyVisited => CompositeFormat.Parse(Messages.AlreadyVisited);
@@ -408,31 +399,15 @@ internal static class Messages
         internal static CompositeFormat RecordStarted => CompositeFormat.Parse(Messages.RecordStarted);
         internal static CompositeFormat RecordFinished => CompositeFormat.Parse(Messages.RecordFinished);
         internal static CompositeFormat CodeNotCompilable => CompositeFormat.Parse(Messages.CodeNotCompilable);
-        internal static CompositeFormat RecordSchemaNotFound => CompositeFormat.Parse(Messages.RecordSchemaNotFound);
         internal static CompositeFormat ExceptionCountWhileCollecting => CompositeFormat.Parse(Messages.ExceptionCountWhileCollecting);
-        internal static CompositeFormat RecordNotNamedTypeSymbol => CompositeFormat.Parse(Messages.RecordNotNamedTypeSymbol);
-        internal static CompositeFormat ParseResultParameterNotFound => CompositeFormat.Parse(Messages.ParseResultParameterNotFound);
-        internal static CompositeFormat AttributeHasNoProperty => CompositeFormat.Parse(Messages.AttributeHasNoProperty);
-        internal static CompositeFormat ExpectedRecordCollectionType => CompositeFormat.Parse(Messages.ExpectedRecordCollectionType);
-        internal static CompositeFormat NotSupportedType => CompositeFormat.Parse(Messages.NotSupportedType);
-        internal static CompositeFormat RecordSchemaTypeArgNotFound => CompositeFormat.Parse(Messages.RecordSchemaTypeArgNotFound);
-        internal static CompositeFormat NullStringAttributeNotFound => CompositeFormat.Parse(Messages.NullStringAttributeNotFound);
         internal static CompositeFormat ValueOutOfRange => CompositeFormat.Parse(Messages.ValueOutOfRange);
         internal static CompositeFormat EnumMemberNotFound => CompositeFormat.Parse(Messages.EnumMemberNotFound);
         internal static CompositeFormat EnumMemberValueNotConstant => CompositeFormat.Parse(Messages.EnumMemberValueNotConstant);
         internal static CompositeFormat InvalidCellValue => CompositeFormat.Parse(Messages.InvalidCellValue);
         internal static CompositeFormat InvalidCellValueFormat => CompositeFormat.Parse(Messages.InvalidCellValueFormat);
+        internal static CompositeFormat InvalidCellValueFormatExample => CompositeFormat.Parse(Messages.InvalidCellValueFormatExample);
         internal static CompositeFormat InvalidCellValueWithPattern => CompositeFormat.Parse(Messages.InvalidCellValueWithPattern);
-        internal static CompositeFormat ValueTypeMustBeRecordParameterSchema => CompositeFormat.Parse(Messages.ValueTypeMustBeRecordParameterSchema);
-        internal static CompositeFormat ValueRecordMustHaveOneKeyParameter => CompositeFormat.Parse(Messages.ValueRecordMustHaveOneKeyParameter);
-        internal static CompositeFormat StartIndexOutOfRange => CompositeFormat.Parse(Messages.StartIndexOutOfRange);
-        internal static CompositeFormat CannotValidateDuplicatesInNoneMode => CompositeFormat.Parse(Messages.CannotValidateDuplicatesInNoneMode);
         internal static CompositeFormat DuplicateValuesInArgument => CompositeFormat.Parse(Messages.DuplicateValuesInArgument);
-        internal static CompositeFormat BeginKeyScopeOnlyInKeyOnlyMode => CompositeFormat.Parse(Messages.BeginKeyScopeOnlyInKeyOnlyMode);
-        internal static CompositeFormat NestedKeyScopesNotAllowed => CompositeFormat.Parse(Messages.NestedKeyScopesNotAllowed);
-        internal static CompositeFormat EndKeyScopeOnlyInKeyOnlyMode => CompositeFormat.Parse(Messages.EndKeyScopeOnlyInKeyOnlyMode);
-        internal static CompositeFormat EndKeyScopeWithoutBeginKeyScope => CompositeFormat.Parse(Messages.EndKeyScopeWithoutBeginKeyScope);
-        internal static CompositeFormat NoComponentsInKeyScope => CompositeFormat.Parse(Messages.NoComponentsInKeyScope);
         internal static CompositeFormat ExpectedArrayType => CompositeFormat.Parse(Messages.ExpectedArrayType);
         internal static CompositeFormat NullableRecordArrayNotSupported => CompositeFormat.Parse(Messages.NullableRecordArrayNotSupported);
         internal static CompositeFormat SingleColumnArrayOnlyPrimitive => CompositeFormat.Parse(Messages.SingleColumnArrayOnlyPrimitive);
@@ -473,12 +448,9 @@ internal static class Messages
         internal static CompositeFormat IndexedHeadersNotContiguous => CompositeFormat.Parse(Messages.IndexedHeadersNotContiguous);
         internal static CompositeFormat CompileErrorsOccurred => CompositeFormat.Parse(Messages.CompileErrorsOccurred);
         internal static CompositeFormat NotSupportedRecordType => CompositeFormat.Parse(Messages.NotSupportedRecordType);
-        internal static CompositeFormat NotFoundInRecordSchemaDictionary => CompositeFormat.Parse(Messages.NotFoundInRecordSchemaDictionary);
         internal static CompositeFormat NotSupportedCollectionType => CompositeFormat.Parse(Messages.NotSupportedCollectionType);
-        internal static CompositeFormat NotSupportedPrimitiveType => CompositeFormat.Parse(Messages.NotSupportedPrimitiveType);
         internal static CompositeFormat NotSupportedParameterType => CompositeFormat.Parse(Messages.NotSupportedParameterType);
         internal static CompositeFormat FactoryNotSupportedPrimitiveType => CompositeFormat.Parse(Messages.FactoryNotSupportedPrimitiveType);
-        internal static CompositeFormat NotSupportedListType => CompositeFormat.Parse(Messages.NotSupportedListType);
         internal static CompositeFormat NotSupportedHashSetType => CompositeFormat.Parse(Messages.NotSupportedHashSetType);
         internal static CompositeFormat FactoryNotSupportedArrayType => CompositeFormat.Parse(Messages.FactoryNotSupportedArrayType);
         internal static CompositeFormat NotRecordArrayType => CompositeFormat.Parse(Messages.NotRecordArrayType);
@@ -490,6 +462,7 @@ internal static class Messages
         internal static CompositeFormat NotRecordHashSetType => CompositeFormat.Parse(Messages.NotRecordHashSetType);
         internal static CompositeFormat DictionaryKeyMustBeNonNullable => CompositeFormat.Parse(Messages.DictionaryKeyMustBeNonNullable);
         internal static CompositeFormat DictionaryValueMustBeNonNullable => CompositeFormat.Parse(Messages.DictionaryValueMustBeNonNullable);
+        internal static CompositeFormat DictionaryKeyValueMustBeSameType => CompositeFormat.Parse(Messages.DictionaryKeyValueMustBeSameType);
         internal static CompositeFormat AttributeArgumentMustNotBeNull => CompositeFormat.Parse(Messages.AttributeArgumentMustNotBeNull);
         internal static CompositeFormat TypeNotDeclaredInRecordSources => CompositeFormat.Parse(Messages.TypeNotDeclaredInRecordSources);
         internal static CompositeFormat ColumnNotGreaterThan => CompositeFormat.Parse(Messages.ColumnNotGreaterThan);
@@ -508,10 +481,31 @@ internal static class Messages
         internal static CompositeFormat IntervalOverlapAfterOpenEnd => CompositeFormat.Parse(Messages.IntervalOverlapAfterOpenEnd);
         internal static CompositeFormat IntervalGap => CompositeFormat.Parse(Messages.IntervalGap);
         internal static CompositeFormat IntervalColumnNotFound => CompositeFormat.Parse(Messages.IntervalColumnNotFound);
+        internal static CompositeFormat IntervalColumnNameIsNull => CompositeFormat.Parse(Messages.IntervalColumnNameIsNull);
         internal static CompositeFormat IntervalColumnsMustDiffer => CompositeFormat.Parse(Messages.IntervalColumnsMustDiffer);
         internal static CompositeFormat IntervalColumnTypeNotSupported => CompositeFormat.Parse(Messages.IntervalColumnTypeNotSupported);
         internal static CompositeFormat IntervalGroupByNotSupported => CompositeFormat.Parse(Messages.IntervalGroupByNotSupported);
         internal static CompositeFormat IntervalInclusiveGapRequiresInteger => CompositeFormat.Parse(Messages.IntervalInclusiveGapRequiresInteger);
         internal static CompositeFormat IntervalCellNotFound => CompositeFormat.Parse(Messages.IntervalCellNotFound);
+        internal static CompositeFormat ParseResultParameterNotFound => CompositeFormat.Parse(Messages.ParseResultParameterNotFound);
+        internal static CompositeFormat RecordNotNamedTypeSymbol => CompositeFormat.Parse(Messages.RecordNotNamedTypeSymbol);
+        internal static CompositeFormat RecordSchemaNotFound => CompositeFormat.Parse(Messages.RecordSchemaNotFound);
+        internal static CompositeFormat ExpectedRecordCollectionType => CompositeFormat.Parse(Messages.ExpectedRecordCollectionType);
+        internal static CompositeFormat NullStringAttributeNotFound => CompositeFormat.Parse(Messages.NullStringAttributeNotFound);
+        internal static CompositeFormat ValueTypeMustBeRecordParameterSchema => CompositeFormat.Parse(Messages.ValueTypeMustBeRecordParameterSchema);
+        internal static CompositeFormat ValueRecordMustHaveOneKeyParameter => CompositeFormat.Parse(Messages.ValueRecordMustHaveOneKeyParameter);
+        internal static CompositeFormat StartIndexOutOfRange => CompositeFormat.Parse(Messages.StartIndexOutOfRange);
+        internal static CompositeFormat CannotValidateDuplicatesInNoneMode => CompositeFormat.Parse(Messages.CannotValidateDuplicatesInNoneMode);
+        internal static CompositeFormat BeginKeyScopeOnlyInKeyOnlyMode => CompositeFormat.Parse(Messages.BeginKeyScopeOnlyInKeyOnlyMode);
+        internal static CompositeFormat NestedKeyScopesNotAllowed => CompositeFormat.Parse(Messages.NestedKeyScopesNotAllowed);
+        internal static CompositeFormat EndKeyScopeOnlyInKeyOnlyMode => CompositeFormat.Parse(Messages.EndKeyScopeOnlyInKeyOnlyMode);
+        internal static CompositeFormat EndKeyScopeWithoutBeginKeyScope => CompositeFormat.Parse(Messages.EndKeyScopeWithoutBeginKeyScope);
+        internal static CompositeFormat NoComponentsInKeyScope => CompositeFormat.Parse(Messages.NoComponentsInKeyScope);
+        internal static CompositeFormat AttributeHasNoProperty => CompositeFormat.Parse(Messages.AttributeHasNoProperty);
+        internal static CompositeFormat CountRangeAndLengthMutuallyExclusive => CompositeFormat.Parse(Messages.CountRangeAndLengthMutuallyExclusive);
+        internal static CompositeFormat CountRangeMinMustBeNonNegative => CompositeFormat.Parse(Messages.CountRangeMinMustBeNonNegative);
+        internal static CompositeFormat CountRangeMinMustNotExceedMax => CompositeFormat.Parse(Messages.CountRangeMinMustNotExceedMax);
+        internal static CompositeFormat LengthAndSingleColumnCollectionMutuallyExclusive => CompositeFormat.Parse(Messages.LengthAndSingleColumnCollectionMutuallyExclusive);
+        internal static CompositeFormat LengthMustBePositive => CompositeFormat.Parse(Messages.LengthMustBePositive);
     }
 }

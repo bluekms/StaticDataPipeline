@@ -23,7 +23,8 @@ public static class SetTypeChecker
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.ExpectedHashSetType,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
 
         var typeArgument = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
@@ -43,7 +44,8 @@ public static class SetTypeChecker
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.SingleColumnHashSetOnlyPrimitive,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
 
         var innerRecordSchema = parameter.FindInnerRecordSchema(recordSchemaCatalog);

@@ -19,12 +19,17 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.LengthAttributeNotApplicable,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
 
             RuleFor(x => x)
                 .Must(x => x.GetAttributeValue<LengthAttribute, int>(0) >= 1)
-                .WithMessage(_ => Messages.LengthMustBePositive);
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.LengthMustBePositive,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
     }
 }

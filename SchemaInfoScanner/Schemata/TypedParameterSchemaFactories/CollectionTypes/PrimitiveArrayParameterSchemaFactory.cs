@@ -22,9 +22,10 @@ public static class PrimitiveArrayParameterSchemaFactory
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.NotSupportedListType,
-                parameterName,
-                parameterSymbol.Name));
+                Messages.Composite.FactoryNotSupportedArrayType,
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var typeArgumentSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments.Single();
@@ -61,19 +62,21 @@ public static class PrimitiveArrayParameterSchemaFactory
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.NotSupportedListType,
-                parameterName,
-                parameterSymbol.Name));
+                Messages.Composite.FactoryNotSupportedArrayType,
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var hasSeparator = AttributeAccessors.TryGetAttributeValue<SingleColumnCollectionAttribute, string>(attributeList, out var separator);
         if (!hasSeparator)
         {
-            throw new InvalidOperationException(string.Format(
+            throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.AttributeArgumentMustNotBeNull,
                 "SingleColumnCollection",
-                parameterName));
+                parameterName.Name,
+                parameterName.RecordName.FullName));
         }
 
         var typeArgumentSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments.Single();
