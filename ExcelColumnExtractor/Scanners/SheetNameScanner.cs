@@ -1,4 +1,5 @@
 using System.Globalization;
+using CLICommonLibrary;
 using ExcelColumnExtractor.Mappings;
 using ExcelColumnExtractor.NameObjects;
 using ExcelColumnExtractor.Resources;
@@ -9,6 +10,8 @@ namespace ExcelColumnExtractor.Scanners;
 
 public static class SheetNameScanner
 {
+    private static readonly byte[] ZipSignature = [0x50, 0x4B, 0x03, 0x04];
+
     public static ExcelSheetNameMap Scan(string excelPath, ILogger logger)
     {
         var sheetNames = new Dictionary<string, ExcelSheetName>();
@@ -69,6 +72,8 @@ public static class SheetNameScanner
             LogInformation(logger, msg, null);
         }
 
+        EnsureZipContent(filePath, loader.Stream);
+
         using var reader = ExcelReaderFactory.CreateReader(loader.Stream);
         do
         {
@@ -79,6 +84,24 @@ public static class SheetNameScanner
         while (reader.NextResult());
 
         return sheetNames;
+    }
+
+    // xlsx 는 zip 이다. 이름만 xlsx 인 xls 는 ExcelDataReader 가 읽어 버려, 수식 검사가 zip 으로 열 때에야 레코드마다 예외로 드러난다.
+    // 암호가 걸린 xlsx 도 zip 이 아니라 xls 와 같은 컨테이너로 저장된다.
+    private static void EnsureZipContent(string filePath, Stream stream)
+    {
+        var header = new byte[ZipSignature.Length];
+        var readCount = stream.ReadAtLeast(header, header.Length, throwOnEndOfStream: false);
+        stream.Position = 0;
+        if (readCount == header.Length && header.AsSpan().SequenceEqual(ZipSignature))
+        {
+            return;
+        }
+
+        var fileName = Path.GetFileName(filePath);
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.ExcelFileContentNotXlsx, fileName);
+
+        throw new CliInputException(message);
     }
 
     private static readonly Action<ILogger, string, Exception?> LogInformation =
