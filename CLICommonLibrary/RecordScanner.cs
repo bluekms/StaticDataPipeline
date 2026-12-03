@@ -15,6 +15,7 @@ public static class RecordScanner
         var recordSchemaSet = new RecordSchemaSet(loadResults, logger);
 
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+        EnsureHasStaticDataRecord(recordSchemaCatalog, csPath);
         RecordComplianceChecker.Check(recordSchemaCatalog, logger);
 
         var exceptionCount = RecordComplianceChecker.TryCheck(recordSchemaCatalog, logger);
@@ -36,6 +37,7 @@ public static class RecordScanner
         var recordSchemaSet = new RecordSchemaSet(loadResults, logger);
 
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+        EnsureHasStaticDataRecord(recordSchemaCatalog, csPath);
         RecordComplianceChecker.Check(recordSchemaCatalog, logger);
 
         var exceptionCount = RecordComplianceChecker.TryCheck(recordSchemaCatalog, logger);
@@ -49,6 +51,19 @@ public static class RecordScanner
         }
 
         return new(recordSchemaCatalog);
+    }
+
+    private static void EnsureHasStaticDataRecord(RecordSchemaCatalog recordSchemaCatalog, string csPath)
+    {
+        if (recordSchemaCatalog.StaticDataRecordSchemata.Count > 0)
+        {
+            return;
+        }
+
+        throw new CliInputException(string.Format(
+            CultureInfo.CurrentCulture,
+            Messages.Composite.NoStaticDataRecordInPath,
+            Path.GetFullPath(csPath)));
     }
 
     private static readonly Action<ILogger, string, Exception?> LogError =

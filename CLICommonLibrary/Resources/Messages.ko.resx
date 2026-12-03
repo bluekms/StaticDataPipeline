@@ -12,4 +12,7 @@
   <data name="LogPathRequired" xml:space="preserve">
     <value>logPath가 필요합니다.</value>
   </data>
+  <data name="NoStaticDataRecordInPath" xml:space="preserve">
+    <value>'{0}' 경로에 [StaticDataRecord] 를 붙인 레코드가 없습니다.</value>
+  </data>
 </root>

@@ -12,4 +12,7 @@
   <data name="LogPathRequired" xml:space="preserve">
     <value>logPath is required.</value>
   </data>
+  <data name="NoStaticDataRecordInPath" xml:space="preserve">
+    <value>No record with [StaticDataRecord] found in '{0}'.</value>
+  </data>
 </root>

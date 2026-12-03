@@ -30,8 +30,12 @@ internal static class Messages
     internal static string LogPathRequired
         => ResourceManager.GetString("LogPathRequired", Culture)!;
 
+    internal static string NoStaticDataRecordInPath
+        => ResourceManager.GetString("NoStaticDataRecordInPath", Culture)!;
+
     internal static class Composite
     {
+        internal static CompositeFormat NoStaticDataRecordInPath => CompositeFormat.Parse(Messages.NoStaticDataRecordInPath);
         internal static CompositeFormat ExceptionCount => CompositeFormat.Parse(Messages.ExceptionCount);
     }
 }
