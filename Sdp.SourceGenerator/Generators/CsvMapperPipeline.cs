@@ -118,7 +118,7 @@ internal static class CsvMapperPipeline
             .Where(param => !specificallyRejected.Contains(param.Name))
             .Where(param => !specificallyRejected.Any(
                 path => path.StartsWith(param.Name + ".", StringComparison.Ordinal)))
-            .Select(static param => param.Name)
+            .Select(static param => "'" + param.Name + "' (" + param.Type.ToDisplayString() + ")")
             .ToList();
         if (unsupportedParameterNames.Count > 0)
         {
@@ -403,7 +403,7 @@ internal static class CsvMapperPipeline
                 syntax.Identifier.GetLocation(),
                 symbol.ToDisplayString(),
                 qualified.Path,
-                singleValueRecord.Symbol.Name,
+                EmitHelper.DisplayNameWithoutNullable(singleValueRecord.Symbol),
                 innerValue.Name));
             rejected.Add(qualified.Path);
         }
@@ -424,7 +424,13 @@ internal static class CsvMapperPipeline
         {
             var param = qualified.Parameter;
             var nested = param.Nested ?? param.Collection?.ElementNested ?? param.Collection?.ValueNested;
-            if (nested is null || nested.Parameters.Any(static nestedParameter => !nestedParameter.IsIgnored))
+            var recordWithoutParameters = FindRecordWithoutPrimaryConstructor(param.EffectiveType);
+            if (nested is not null && nested.Parameters.All(static nestedParameter => nestedParameter.IsIgnored))
+            {
+                recordWithoutParameters = nested.Symbol;
+            }
+
+            if (recordWithoutParameters is null)
             {
                 continue;
             }
@@ -434,11 +440,35 @@ internal static class CsvMapperPipeline
                 syntax.Identifier.GetLocation(),
                 symbol.ToDisplayString(),
                 qualified.Path,
-                nested.Symbol.ToDisplayString()));
+                EmitHelper.DisplayNameWithoutNullable(recordWithoutParameters)));
             rejected.Add(qualified.Path);
         }
 
         return rejected;
+    }
+
+    // record Slot; 처럼 괄호 없이 선언한 레코드는 primary 생성자가 없어 중첩 레코드로 분석되지 않는다.
+    // 생성자는 구문으로 찾으므로 이 프로젝트에 선언한 레코드만 본다. 참조한 어셈블리의 레코드는 구문이 없다.
+    private static INamedTypeSymbol? FindRecordWithoutPrimaryConstructor(ITypeSymbol type)
+    {
+        var unwrapped = TypeClassifier.UnwrapNullable(type);
+        if (unwrapped is not INamedTypeSymbol { IsRecord: true } record)
+        {
+            return null;
+        }
+
+        if (record.DeclaringSyntaxReferences.Length == 0)
+        {
+            return null;
+        }
+
+        var primaryConstructor = SymbolResolver.FindPrimaryConstructor(record);
+        if (primaryConstructor is not null)
+        {
+            return null;
+        }
+
+        return record;
     }
 
     private static HashSet<string> ValidateFrozenDictionaryKeys(

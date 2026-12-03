@@ -46,7 +46,7 @@ internal static class SwitchForeignKeyValidator
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.SwitchForeignKeyDuplicateConditionValue,
                     ParameterLocation(param),
-                    recordType.Name,
+                    EmitHelper.DisplayNameWithoutNullable(recordType),
                     param.Name,
                     conditionColumn,
                     conditionValue));
@@ -111,7 +111,7 @@ internal static class SwitchForeignKeyValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyEquivalentConditionValue,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 param.Name,
                 conditionColumn,
                 conditionValue,
@@ -149,7 +149,8 @@ internal static class SwitchForeignKeyValidator
                 SdpDiagnostics.SwitchForeignKeyConditionColumnNotFound,
                 ParameterLocation(param),
                 conditionColumn,
-                recordType.Name));
+                EmitHelper.DisplayNameWithoutNullable(recordType),
+                param.Name));
         }
     }
 
@@ -179,7 +180,7 @@ internal static class SwitchForeignKeyValidator
         diagnostics.Add(Diagnostic.Create(
             SdpDiagnostics.SwitchForeignKeyConditionColumnMismatch,
             ParameterLocation(param),
-            recordType.Name,
+            EmitHelper.DisplayNameWithoutNullable(recordType),
             param.Name));
 
         return false;

@@ -36,6 +36,12 @@ internal static class EmitHelper
         return name;
     }
 
+    // nullable 로 선언한 자리에서 얻은 심볼은 이름 끝에 ? 가 붙는다. 진단은 선언된 타입 자체를 가리키므로 뗀다.
+    public static string DisplayNameWithoutNullable(ITypeSymbol type)
+    {
+        return type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString();
+    }
+
     // 제네릭 인자에도 global:: 이 붙으므로 맨 앞만이 아니라 모두 뗀다.
     public static string WithoutGlobalQualifier(string fullyQualifiedName)
     {
