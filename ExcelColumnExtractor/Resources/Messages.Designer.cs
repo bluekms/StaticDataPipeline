@@ -102,6 +102,9 @@ internal static class Messages
     internal static string OptionPathNotExist
         => ResourceManager.GetString("OptionPathNotExist", Culture)!;
 
+    internal static string ExcelFileMustBeXlsx
+        => ResourceManager.GetString("ExcelFileMustBeXlsx", Culture)!;
+
     internal static string StartCellOverriddenByAttribute
         => ResourceManager.GetString("StartCellOverriddenByAttribute", Culture)!;
 
@@ -165,6 +168,7 @@ internal static class Messages
         internal static CompositeFormat KeyHeaderNotFound => CompositeFormat.Parse(Messages.KeyHeaderNotFound);
         internal static CompositeFormat EmptyStartCellInAttribute => CompositeFormat.Parse(Messages.EmptyStartCellInAttribute);
         internal static CompositeFormat OptionPathNotExist => CompositeFormat.Parse(Messages.OptionPathNotExist);
+        internal static CompositeFormat ExcelFileMustBeXlsx => CompositeFormat.Parse(Messages.ExcelFileMustBeXlsx);
         internal static CompositeFormat StartCellOverriddenByAttribute => CompositeFormat.Parse(Messages.StartCellOverriddenByAttribute);
         internal static CompositeFormat FormulaCellsFound => CompositeFormat.Parse(Messages.FormulaCellsFound);
         internal static CompositeFormat CellHasSurroundingWhitespace => CompositeFormat.Parse(Messages.CellHasSurroundingWhitespace);

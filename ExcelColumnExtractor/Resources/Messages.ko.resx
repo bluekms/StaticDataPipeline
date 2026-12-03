@@ -84,6 +84,9 @@
   <data name="OptionPathNotExist" xml:space="preserve">
     <value>--{0} 에 지정한 경로를 찾을 수 없습니다: {1}</value>
   </data>
+  <data name="ExcelFileMustBeXlsx" xml:space="preserve">
+    <value>--excel-path 에 지정한 파일은 xlsx 파일이어야 합니다: {0}</value>
+  </data>
   <data name="StartCellOverriddenByAttribute" xml:space="preserve">
     <value>'{0}' 레코드는 [StaticDataRecord] Attribute 의 시작 셀인 '{1}' 값을 씁니다. 이 레코드에서는 --start-cell 옵션의 '{2}' 값이 무시됩니다.</value>
   </data>

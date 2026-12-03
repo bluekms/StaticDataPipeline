@@ -65,6 +65,7 @@ public class Program
     {
         EnsureInputPathExists(options.RecordCsPath, "record-path");
         EnsureInputPathExists(options.ExcelPath, "excel-path");
+        EnsureExcelFileIsXlsx(options.ExcelPath);
 
         var beforeCsState = FolderStateScanner.Scan(options.RecordCsPath, ".cs");
         var beforeExcelState = FolderStateScanner.Scan(options.ExcelPath, ".xls", ".xlsx");
@@ -125,6 +126,25 @@ public class Program
         }
 
         var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.OptionPathNotExist, optionName, Path.GetFullPath(path));
+
+        throw new CliInputException(message);
+    }
+
+    // 수식 검사가 xlsx 안의 XML 을 직접 읽어 xls 는 검사할 수 없다. 폴더를 줄 때도 SheetNameScanner 가 같은 규칙으로 고른다.
+    private static void EnsureExcelFileIsXlsx(string excelPath)
+    {
+        if (!File.Exists(excelPath))
+        {
+            return;
+        }
+
+        var fullPath = Path.GetFullPath(excelPath);
+        if (SheetNameScanner.HasXlsxExtension(fullPath))
+        {
+            return;
+        }
+
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.ExcelFileMustBeXlsx, fullPath);
 
         throw new CliInputException(message);
     }

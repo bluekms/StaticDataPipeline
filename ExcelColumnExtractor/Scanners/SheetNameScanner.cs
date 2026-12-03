@@ -22,7 +22,8 @@ public static class SheetNameScanner
         }
         else if (Directory.Exists(excelPath))
         {
-            var files = Directory.GetFiles(excelPath, "*.xlsx")
+            var files = Directory.GetFiles(excelPath)
+                .Where(HasXlsxExtension)
                 .Where(x => !Path.GetFileName(x).StartsWith("~$", StringComparison.Ordinal));
 
             foreach (var file in files)
@@ -42,6 +43,14 @@ public static class SheetNameScanner
         }
 
         return new(sheetNames);
+    }
+
+    // Directory.GetFiles 의 "*.xlsx" 패턴은 Linux 에서 대소문자를 가려 .XLSX 를 건너뛴다.
+    public static bool HasXlsxExtension(string filePath)
+    {
+        var extension = Path.GetExtension(filePath);
+
+        return string.Equals(extension, ".xlsx", StringComparison.OrdinalIgnoreCase);
     }
 
     private static List<ExcelSheetName> OnScan(string filePath, ILogger logger)
