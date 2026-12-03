@@ -5,6 +5,7 @@ namespace Sdp.SourceGenerator.Generators;
 
 // DisplayBody 는 오류 메시지에 찍는 인스턴스 경로의 보간 문자열 본문이다(MonsterRecord[Id={__r.Id}].Drops[{__i1}]).
 internal sealed record FkEmitContext(
+    string SourceExpression,
     string InstanceVariable,
     string DisplayBody,
     bool DisplayHasInterpolation,
@@ -15,6 +16,7 @@ internal sealed record FkEmitContext(
         var keyClause = BuildKeyClause(recordSymbol, "__r");
 
         return new FkEmitContext(
+            CsvSourceExpression.BuildFor(recordSymbol),
             "__r",
             recordSymbol.Name + keyClause,
             keyClause.Length > 0,
@@ -29,12 +31,16 @@ internal sealed record FkEmitContext(
             return string.Empty;
         }
 
-        return "[" + keyParameter.Name + "=" + KeyParameterResolver.BuildValueDisplay(keyParameter, instanceVariable) + "]";
+        var parts = KeyParameterResolver.FlattenKey(keyParameter, instanceVariable);
+        var clauses = parts.Select(static part => part.Path + "={" + part.Access + "}");
+
+        return "[" + string.Join(", ", clauses) + "]";
     }
 
     public FkEmitContext Enter(string parameterName, string instanceVariable)
     {
         return new FkEmitContext(
+            SourceExpression,
             instanceVariable,
             DisplayBody + "." + parameterName,
             DisplayHasInterpolation,

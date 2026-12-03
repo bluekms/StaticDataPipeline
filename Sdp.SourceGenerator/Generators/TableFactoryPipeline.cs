@@ -131,7 +131,7 @@ internal static class TableFactoryPipeline
         return null;
     }
 
-    private static StaticDataRecordSource? ExtractStaticDataRecordAttribute(INamedTypeSymbol recordType)
+    internal static StaticDataRecordSource? ExtractStaticDataRecordAttribute(INamedTypeSymbol recordType)
     {
         foreach (var attr in recordType.GetAttributes())
         {
@@ -159,5 +159,5 @@ internal static class TableFactoryPipeline
         return null;
     }
 
-    private sealed record StaticDataRecordSource(string ExcelFileName, string SheetName);
+    internal sealed record StaticDataRecordSource(string ExcelFileName, string SheetName);
 }

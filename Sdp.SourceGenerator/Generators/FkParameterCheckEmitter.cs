@@ -145,7 +145,8 @@ internal sealed class FkParameterCheckEmitter(
         sb.Append(body).AppendLine("    if (!__matched)");
         sb.Append(body).AppendLine("    {");
         sb.Append(body).AppendLine("        __errors.Add(global::Sdp.Manager.TableSetLoaderHelper.SwitchFkConditionNotMatchedError(");
-        sb.Append(body).Append("            ").Append(recordDisplayExpression).Append(", ").Append(parameterNameLiteral).AppendLine(",");
+        sb.Append(body).Append("            ").Append(context.SourceExpression).Append(", ")
+            .Append(recordDisplayExpression).Append(", ").Append(parameterNameLiteral).AppendLine(",");
         sb.Append(body).Append("            ").Append(conditionColumnLiteral)
             .Append(", global::System.FormattableString.Invariant($\"").Append(conditionDisplay).AppendLine("\")));");
         sb.Append(body).AppendLine("    }");
@@ -156,7 +157,8 @@ internal sealed class FkParameterCheckEmitter(
         var targetLiteral = SymbolDisplay.FormatLiteral(target, quote: true);
         sb.Append(lineIndent).Append("__errors.Add(global::Sdp.Manager.TableSetLoaderHelper.FkValueNotFoundError(")
             .AppendLine();
-        sb.Append(lineIndent).Append("    ").Append(recordDisplayExpression).Append(", ").Append(elementNameExpression).AppendLine(",");
+        sb.Append(lineIndent).Append("    ").Append(context.SourceExpression).Append(", ")
+            .Append(recordDisplayExpression).Append(", ").Append(elementNameExpression).AppendLine(",");
         sb.Append(lineIndent).Append("    global::System.FormattableString.Invariant($\"").Append(valueDisplay).Append("\"), ")
             .Append(targetLiteral).AppendLine("));");
     }
@@ -169,7 +171,8 @@ internal sealed class FkParameterCheckEmitter(
     {
         var targetLiteral = SymbolDisplay.FormatLiteral(branch.TableSetParameter + "." + branch.TargetColumn, quote: true);
         sb.Append(lineIndent).AppendLine("__errors.Add(global::Sdp.Manager.TableSetLoaderHelper.SwitchFkValueNotFoundError(");
-        sb.Append(lineIndent).Append("    ").Append(recordDisplayExpression).Append(", ").Append(elementNameExpression).AppendLine(",");
+        sb.Append(lineIndent).Append("    ").Append(context.SourceExpression).Append(", ")
+            .Append(recordDisplayExpression).Append(", ").Append(elementNameExpression).AppendLine(",");
         sb.Append(lineIndent).Append("    global::System.FormattableString.Invariant($\"").Append(valueDisplay).Append("\"), ")
             .Append(targetLiteral).AppendLine(",");
         sb.Append(lineIndent).Append("    ").Append(conditionColumnLiteral)

@@ -10,22 +10,22 @@
     <value>One or more tables failed to load.</value>
   </data>
   <data name="FkValueNotFound" xml:space="preserve">
-    <value>Value '{2}' of '{0}.{1}' not found in '{3}'.</value>
+    <value>{4}Value '{2}' of '{0}.{1}' not found in '{3}'.</value>
   </data>
   <data name="FkValidationFailed" xml:space="preserve">
     <value>FK validation failed.</value>
   </data>
   <data name="SwitchFkConditionValueNotMatched" xml:space="preserve">
-    <value>[SwitchForeignKey] on '{0}.{1}' has no matching condition for '{2}={3}'.</value>
+    <value>{4}'{0}.{1}': no [SwitchForeignKey] condition matches value '{3}' in column '{2}'.</value>
   </data>
   <data name="DuplicateKey" xml:space="preserve">
-    <value>Duplicate key '{0}' in record '{1}'.</value>
+    <value>Duplicate key '{0}' in '{1}'.</value>
   </data>
   <data name="CsvDuplicateKey" xml:space="preserve">
-    <value>[{0}] Duplicate key '{1}' in record '{2}'.</value>
+    <value>{0}Duplicate key {2} = {1}.</value>
   </data>
   <data name="KeyNotFound" xml:space="preserve">
-    <value>Key '{0}' not found in record '{1}'.</value>
+    <value>Key '{0}' not found in '{1}'.</value>
   </data>
   <data name="CsvRowWithFile" xml:space="preserve">
     <value>[{0}] CSV row {1} (record '{2}')</value>
@@ -33,11 +33,14 @@
   <data name="CsvRowWithoutFile" xml:space="preserve">
     <value>CSV row {0} (record '{1}')</value>
   </data>
+  <data name="CsvRowWithSource" xml:space="preserve">
+    <value>Sheet '{1}' of workbook '{0}' (record {2}, CSV row {3})</value>
+  </data>
   <data name="CsvRowParseError" xml:space="preserve">
     <value>{0}: {1}</value>
   </data>
   <data name="CsvDuplicateHeader" xml:space="preserve">
-    <value>Duplicate CSV header '{0}' at column {1} (already defined at column {2}).</value>
+    <value>CSV header '{0}' appears more than once (columns {2} and {1}).</value>
   </data>
   <data name="CsvUnterminatedQuote" xml:space="preserve">
     <value>CSV ends inside a quoted value (unterminated quote).</value>
@@ -52,10 +55,19 @@
     <value>Row has {0} values but the header defines {1}.</value>
   </data>
   <data name="CsvHeaderNotFound" xml:space="preserve">
-    <value>Header '{0}' not found in CSV.</value>
+    <value>Column '{0}' not found in the CSV header.</value>
+  </data>
+  <data name="CsvHeaderError" xml:space="preserve">
+    <value>{0}Record '{1}': {2}</value>
+  </data>
+  <data name="CsvHeaderErrorWithSource" xml:space="preserve">
+    <value>Sheet '{1}' of workbook '{0}' (record {2}): {3}</value>
   </data>
   <data name="CsvFileLabel" xml:space="preserve">
     <value>[{0}] </value>
+  </data>
+  <data name="SourceLabel" xml:space="preserve">
+    <value>Sheet '{1}' of workbook '{0}': </value>
   </data>
   <data name="LoadedTable" xml:space="preserve">
     <value>Loaded table '{Name}' in {ElapsedMs} ms</value>
@@ -88,43 +100,49 @@
     <value>All containing types of view '{0}' must be declared partial.</value>
   </data>
   <data name="CannotEmitDueToDiagnostics" xml:space="preserve">
-    <value>Sdp.SourceGenerator: '{0}' cannot be built due to SDP diagnostics. Check the SDP diagnostics in the project build output.</value>
+    <value>The source generator could not generate code for '{0}'. Check the SDP diagnostics in the project build output.</value>
   </data>
   <data name="CellValueInvalid" xml:space="preserve">
     <value>Value '{0}' in column '{2}' cannot be read as {1}.</value>
   </data>
   <data name="CellValueInvalidFormat" xml:space="preserve">
-    <value>Value '{0}' in column '{3}' cannot be read as {1} in format '{2}'.</value>
+    <value>Value '{0}' in column '{3}' cannot be read as {1}. Format: {2}</value>
+  </data>
+  <data name="CellValueInvalidFormatExample" xml:space="preserve">
+    <value>Value '{0}' in column '{3}' cannot be read as {1}. Format: {2} (e.g. {4})</value>
   </data>
   <data name="CellEnumMemberUndefined" xml:space="preserve">
-    <value>Value '{0}' in column '{2}' is not a member of enum '{1}'.</value>
+    <value>Value '{0}' in column '{2}' must be a member of enum '{1}'.</value>
   </data>
   <data name="MappedValueOutOfRange" xml:space="preserve">
-    <value>'{0}' must be within [{1}, {2}].</value>
+    <value>Value '{3}' in column '{0}' must be between '{1}' and '{2}'.</value>
   </data>
   <data name="MappedValuePatternMismatch" xml:space="preserve">
-    <value>Value '{0}' does not match the pattern for '{1}'.</value>
+    <value>Value '{0}' in column '{1}' must match pattern '{2}'.</value>
   </data>
   <data name="MappedCountOutOfRange" xml:space="preserve">
-    <value>Element count of '{0}' must be within [{1}, {2}] but was {3}.</value>
+    <value>Column '{0}' contains {3} element(s), but it takes between {1} and {2}.</value>
+  </data>
+  <data name="MappedCountNotExact" xml:space="preserve">
+    <value>Column '{0}' contains {3} element(s), but it takes exactly {1}.</value>
   </data>
   <data name="MappedDuplicateSetValue" xml:space="preserve">
-    <value>Duplicate value '{0}' in set '{1}'.</value>
+    <value>Duplicate value {0} in column '{1}'.</value>
   </data>
   <data name="MappedDuplicateDictionaryKey" xml:space="preserve">
-    <value>Duplicate key '{0}' in dictionary '{1}'.</value>
+    <value>Duplicate key {0} in column '{1}'.</value>
   </data>
   <data name="MappedNonContiguousIndex" xml:space="preserve">
-    <value>Non-contiguous index {0} (max found index {1}) in collection '{2}'.</value>
+    <value>Column '{2}[{0}]' not found in the CSV header. Columns '{2}[0]' through '{2}[{1}]' must all be present.</value>
   </data>
   <data name="MappedColumnExceedsLength" xml:space="preserve">
     <value>Column '{0}' exceeds declared length {1} in collection '{2}'.</value>
   </data>
   <data name="MapperNotSupported" xml:space="preserve">
-    <value>Sdp.SourceGenerator: '{0}' has parameter type(s) not yet supported by the CSV mapper.</value>
+    <value>The source generator could not generate the CSV mapper for record '{0}' because it has a parameter type that is not supported. Check the SDP diagnostics in the project build output.</value>
   </data>
   <data name="SwitchFkValueNotFound" xml:space="preserve">
-    <value>Value '{2}' of '{0}.{1}' not found in '{3}' (when '{4}={5}').</value>
+    <value>{6}Value '{2}' of '{0}.{1}' not found in '{3}' (when column '{4}' is '{5}').</value>
   </data>
   <data name="MappedNotGreaterThan" xml:space="preserve">
     <value>Value '{1}' in column '{0}' must be greater than value '{3}' in column '{2}'.</value>
@@ -139,12 +157,15 @@
     <value>Value '{1}' in column '{0}' must be less than or equal to value '{3}' in column '{2}'.</value>
   </data>
   <data name="IntervalStartAfterEnd" xml:space="preserve">
-    <value>[{0}] '{1}': start is after end: '{2}', '{3}'</value>
+    <value>{0}'{1}': value '{3}' in column '{2}' is after value '{5}' in column '{4}'.</value>
   </data>
   <data name="IntervalOverlap" xml:space="preserve">
-    <value>[{0}] Intervals overlap: '{1}' ('{2}') and '{3}' ('{4}')</value>
+    <value>{0}Intervals overlap: '{1}' (value '{3}' in column '{2}'), '{4}' (value '{6}' in column '{5}')</value>
+  </data>
+  <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
+    <value>{0}Intervals overlap: column '{2}' of '{1}' has no value, so no interval can start after it, but column '{4}' of '{3}' is '{5}'.</value>
   </data>
   <data name="IntervalGap" xml:space="preserve">
-    <value>[{0}] Intervals have a gap: '{1}' ('{2}') and '{3}' ('{4}')</value>
+    <value>{0}Intervals have a gap: '{1}' (value '{3}' in column '{2}'), '{4}' (value '{6}' in column '{5}')</value>
   </data>
 </root>

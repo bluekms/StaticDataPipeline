@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
+using Sdp.Csv;
 using Sdp.Resources;
 
 namespace Sdp.Manager;
@@ -31,19 +32,21 @@ public static class TableSetLoaderHelper
     public static string ForeignKeyValidationFailedMessage
         => Messages.FkValidationFailed;
 
-    public static Exception FkValueNotFoundError(string source, string parameterName, string value, string target)
+    public static Exception FkValueNotFoundError(CsvSource? source, string record, string parameterName, string value, string target)
     {
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.FkValueNotFound,
-            source,
+            record,
             parameterName,
             value,
-            target));
+            target,
+            CsvSource.LabelOf(source)));
     }
 
     public static Exception SwitchFkValueNotFoundError(
-        string source,
+        CsvSource? source,
+        string record,
         string parameterName,
         string value,
         string target,
@@ -53,61 +56,103 @@ public static class TableSetLoaderHelper
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.SwitchFkValueNotFound,
-            source,
+            record,
             parameterName,
             value,
             target,
             conditionColumn,
-            conditionValue));
+            conditionValue,
+            CsvSource.LabelOf(source)));
     }
 
-    public static Exception IntervalStartAfterEndError(string fileName, string row, string start, string end)
+    public static Exception IntervalStartAfterEndError(
+        CsvSource? source,
+        string row,
+        string startColumn,
+        string start,
+        string endColumn,
+        string? end)
     {
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.IntervalStartAfterEnd,
-            fileName,
+            CsvSource.LabelOf(source),
             row,
+            startColumn,
             start,
+            endColumn,
             end));
     }
 
-    public static Exception IntervalOverlapError(string fileName, string previousRow, string previousEnd, string nextRow, string nextStart)
+    // 끝이 null 인 구간은 끝없이 이어지므로 그 뒤에 시작하는 구간과 겹친다. 끝에 적을 값이 없어 문구를 따로 둔다.
+    public static Exception IntervalOverlapError(
+        CsvSource? source,
+        string previousRow,
+        string endColumn,
+        string? previousEnd,
+        string nextRow,
+        string startColumn,
+        string nextStart)
     {
+        if (previousEnd is null)
+        {
+            return new InvalidOperationException(string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.IntervalOverlapAfterOpenEnd,
+                CsvSource.LabelOf(source),
+                previousRow,
+                endColumn,
+                nextRow,
+                startColumn,
+                nextStart));
+        }
+
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.IntervalOverlap,
-            fileName,
+            CsvSource.LabelOf(source),
             previousRow,
+            endColumn,
             previousEnd,
             nextRow,
+            startColumn,
             nextStart));
     }
 
-    public static Exception IntervalGapError(string fileName, string previousRow, string previousEnd, string nextRow, string nextStart)
+    public static Exception IntervalGapError(
+        CsvSource? source,
+        string previousRow,
+        string endColumn,
+        string? previousEnd,
+        string nextRow,
+        string startColumn,
+        string nextStart)
     {
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.IntervalGap,
-            fileName,
+            CsvSource.LabelOf(source),
             previousRow,
+            endColumn,
             previousEnd,
             nextRow,
+            startColumn,
             nextStart));
     }
 
-    public static Exception DuplicateKeyError(string fileName, string recordName, string key)
+    public static Exception DuplicateKeyError(CsvSource? source, string[] keyColumns, string[] keyValues)
     {
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.CsvDuplicateKey,
-            fileName,
-            key,
-            recordName));
+            CsvSource.LabelOf(source),
+            CsvMapperHelper.Quoted(keyValues),
+            CsvMapperHelper.Quoted(keyColumns)));
     }
 
     public static Exception SwitchFkConditionNotMatchedError(
-        string source,
+        CsvSource? source,
+        string record,
         string parameterName,
         string conditionColumn,
         string conditionValue)
@@ -115,10 +160,11 @@ public static class TableSetLoaderHelper
         return new InvalidOperationException(string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.SwitchFkConditionValueNotMatched,
-            source,
+            record,
             parameterName,
             conditionColumn,
-            conditionValue));
+            conditionValue,
+            CsvSource.LabelOf(source)));
     }
 
     public static void AddErrorsNotReportedBy(

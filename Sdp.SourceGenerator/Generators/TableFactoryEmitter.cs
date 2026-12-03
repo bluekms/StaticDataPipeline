@@ -95,6 +95,8 @@ internal static class TableFactoryEmitter
         sb.Append(indent).AppendLine("    global::Microsoft.Extensions.Logging.ILogger logger)");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    var path = global::System.IO.Path.Combine(csvDir, ").Append(fileNameLit).AppendLine(");");
+        sb.Append(indent).Append("    var __source = ")
+            .Append(CsvSourceExpression.Build(analysis.ExcelFileName, analysis.SheetName)).AppendLine(";");
         sb.Append(indent).Append("    global::System.Collections.Immutable.ImmutableArray<")
             .Append(analysis.FullyQualifiedRecordName).AppendLine("> records;");
 
@@ -104,12 +106,12 @@ internal static class TableFactoryEmitter
         sb.Append(indent).Append("        records = await global::Sdp.Csv.CsvLoader.LoadAsync<")
             .Append(analysis.FullyQualifiedRecordName).Append(">(path, ")
             .Append(analysis.FullyQualifiedRecordName).Append(".MapFromCsvRow, ")
-            .Append(analysis.FullyQualifiedRecordName).AppendLine(".IsEmptyCsvRow).ConfigureAwait(false);");
-        KeyDuplicateCheckEmitter.Emit(sb, analysis.RecordSymbol, fileNameLit, indent + "        ");
+            .Append(analysis.FullyQualifiedRecordName).AppendLine(".IsEmptyCsvRow, __source).ConfigureAwait(false);");
+        KeyDuplicateCheckEmitter.Emit(sb, analysis.RecordSymbol, "__source", indent + "        ");
         if (IntervalAnalyzer.HasIntervalAttribute(analysis.RecordSymbol))
         {
             sb.Append(indent).Append("        ").Append(analysis.FullyQualifiedRecordName).Append('.')
-                .Append(CsvMapperEmitter.ValidateIntervalsMethod).Append("(records, ").Append(fileNameLit).AppendLine(");");
+                .Append(CsvMapperEmitter.ValidateIntervalsMethod).AppendLine("(records, __source);");
         }
 
         sb.Append(indent).AppendLine("    }");

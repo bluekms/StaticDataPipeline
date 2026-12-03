@@ -60,7 +60,7 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("    string[] values)");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    throw global::Sdp.Csv.CsvMapperHelper.MapperNotSupported(")
-            .Append(SymbolDisplay.FormatLiteral(analysis.FullyQualifiedTypeName, quote: true)).AppendLine(");");
+            .Append(SymbolDisplay.FormatLiteral(analysis.Symbol.ToDisplayString(), quote: true)).AppendLine(");");
         sb.Append(indent).AppendLine("}");
         sb.AppendLine();
         sb.Append(indent).AppendLine("internal static bool IsEmptyCsvRow(global::Sdp.Csv.CsvHeaderIndex headers, string[] values)");

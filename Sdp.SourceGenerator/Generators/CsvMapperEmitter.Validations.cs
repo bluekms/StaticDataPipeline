@@ -28,14 +28,11 @@ internal static partial class CsvMapperEmitter
         var upperBound = rawMax + suffix;
 
         sb.Append(indent).Append("private static ").Append(typeKeyword).Append(' ')
-            .Append(HelperName("__ValidateRange_", ownerToken, param.Name)).Append('(').Append(typeKeyword).AppendLine(" value)");
+            .Append(HelperName("__ValidateRange_", ownerToken, param.Name)).Append('(').Append(typeKeyword).AppendLine(" value, string column)");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    if (value < ").Append(lowerBound).Append(" || value > ").Append(upperBound).AppendLine(")");
         sb.Append(indent).AppendLine("    {");
-        sb.Append(indent).Append("        throw global::Sdp.Csv.CsvMapperHelper.ValueOutOfRange(")
-            .Append(SymbolDisplay.FormatLiteral(param.Name, quote: true)).Append(", ")
-            .Append(SymbolDisplay.FormatLiteral(rawMin, quote: true)).Append(", ")
-            .Append(SymbolDisplay.FormatLiteral(rawMax, quote: true)).AppendLine(", value);");
+        AppendRangeMessage(sb, indent, param, rawMin, rawMax);
         sb.Append(indent).AppendLine("    }");
         sb.AppendLine();
         sb.Append(indent).AppendLine("    return value;");
@@ -88,7 +85,7 @@ internal static partial class CsvMapperEmitter
             .Append(" = ").Append(maxExpr).AppendLine(";");
         sb.AppendLine();
         sb.Append(indent).Append("private static ").Append(typeKeyword).Append(' ')
-            .Append(HelperName("__ValidateRange_", ownerToken, param.Name)).Append('(').Append(typeKeyword).AppendLine(" value)");
+            .Append(HelperName("__ValidateRange_", ownerToken, param.Name)).Append('(').Append(typeKeyword).AppendLine(" value, string column)");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    if (value < ").Append(minField).Append(" || value > ").Append(maxField).AppendLine(")");
         sb.Append(indent).AppendLine("    {");
@@ -111,7 +108,7 @@ internal static partial class CsvMapperEmitter
         var maxLiteral = SymbolDisplay.FormatLiteral(maxText, quote: true);
 
         sb.Append(indent).Append("private static string ")
-            .Append(HelperName("__ValidateRange_", ownerToken, param.Name)).AppendLine("(string value)");
+            .Append(HelperName("__ValidateRange_", ownerToken, param.Name)).AppendLine("(string value, string column)");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    if (string.CompareOrdinal(value, ").Append(minLiteral)
             .Append(") < 0 || string.CompareOrdinal(value, ").Append(maxLiteral).AppendLine(") > 0)");
@@ -141,7 +138,7 @@ internal static partial class CsvMapperEmitter
         var maxText = param.Range!.Maximum?.ToString() ?? string.Empty;
 
         sb.Append(indent).Append("private static ").Append(enumFullName).Append(' ')
-            .Append(HelperName("__ValidateRange_", ownerToken, param.Name)).Append('(').Append(enumFullName).AppendLine(" value)");
+            .Append(HelperName("__ValidateRange_", ownerToken, param.Name)).Append('(').Append(enumFullName).AppendLine(" value, string column)");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    var __v = (").Append(accumulatorKeyword).AppendLine(")value;");
         sb.Append(indent).Append("    if (__v < ").Append(minExpr).Append(" || __v > ").Append(maxExpr).AppendLine(")");
@@ -160,10 +157,23 @@ internal static partial class CsvMapperEmitter
         string minText,
         string maxText)
     {
-        sb.Append(indent).Append("        throw global::Sdp.Csv.CsvMapperHelper.ValueOutOfRange(")
-            .Append(SymbolDisplay.FormatLiteral(param.Name, quote: true)).Append(", ")
+        sb.Append(indent).Append("        throw global::Sdp.Csv.CsvMapperHelper.ValueOutOfRange(column, ")
             .Append(SymbolDisplay.FormatLiteral(minText, quote: true)).Append(", ")
-            .Append(SymbolDisplay.FormatLiteral(maxText, quote: true)).AppendLine(", value);");
+            .Append(SymbolDisplay.FormatLiteral(maxText, quote: true)).Append(", ")
+            .Append(RangeValueText(param)).AppendLine(");");
+    }
+
+    // 날짜와 시각은 선언한 형식으로 적어야 CSV 에 적힌 글자와 같아진다. 그 밖의 타입은 런타임 도우미가 문화권 없이 적는다.
+    private static string RangeValueText(ParameterAnalysis param)
+    {
+        var format = param.DateTimeFormat ?? param.TimeSpanFormat;
+        if (format is null)
+        {
+            return "value";
+        }
+
+        return "value.ToString(" + SymbolDisplay.FormatLiteral(format, quote: true)
+            + ", global::System.Globalization.CultureInfo.InvariantCulture)";
     }
 
     private static string EnumBoundExpr(
@@ -196,12 +206,12 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).Append("private static readonly global::System.Text.RegularExpressions.Regex ").Append(patternField).AppendLine(" =");
         sb.Append(indent).Append("    new global::System.Text.RegularExpressions.Regex(").Append(patternLiteral).AppendLine(");");
         sb.AppendLine();
-        sb.Append(indent).Append("private static string ").Append(HelperName("__ValidatePattern_", ownerToken, param.Name)).AppendLine("(string value)");
+        sb.Append(indent).Append("private static string ").Append(HelperName("__ValidatePattern_", ownerToken, param.Name)).AppendLine("(string value, string column)");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    if (!").Append(patternField).AppendLine(".IsMatch(value))");
         sb.Append(indent).AppendLine("    {");
-        sb.Append(indent).Append("        throw global::Sdp.Csv.CsvMapperHelper.PatternMismatch(value, ")
-            .Append(SymbolDisplay.FormatLiteral(param.Name, quote: true)).AppendLine(");");
+        sb.Append(indent).Append("        throw global::Sdp.Csv.CsvMapperHelper.PatternMismatch(value, column, ")
+            .Append(patternLiteral).AppendLine(");");
         sb.Append(indent).AppendLine("    }");
         sb.AppendLine();
         sb.Append(indent).AppendLine("    return value;");

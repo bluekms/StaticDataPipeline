@@ -19,7 +19,7 @@ internal static partial class CsvMapperEmitter
         sb.AppendLine();
         sb.Append(indent).Append("internal static void ").Append(ValidateIntervalsMethod).AppendLine("(");
         sb.Append(indent).Append("    global::System.Collections.Immutable.ImmutableArray<").Append(recordName).AppendLine("> records,");
-        sb.Append(indent).AppendLine("    string fileName)");
+        sb.Append(indent).AppendLine("    global::Sdp.Csv.CsvSource source)");
         sb.Append(indent).AppendLine("{");
 
         if (analysis is not RecordAnalysis.CsvMapper { Interval: { } interval })
@@ -36,7 +36,7 @@ internal static partial class CsvMapperEmitter
         else
         {
             sb.Append(indent).Append("    __ValidateIntervalGroup(new ").Append(ListType).Append('<').Append(recordName)
-                .AppendLine(">(records), fileName);");
+                .AppendLine(">(records), source);");
         }
 
         sb.Append(indent).AppendLine("}");
@@ -72,7 +72,7 @@ internal static partial class CsvMapperEmitter
         sb.AppendLine();
         sb.Append(indent).AppendLine("    foreach (var __rows in __groupsInOrder)");
         sb.Append(indent).AppendLine("    {");
-        sb.Append(indent).AppendLine("        __ValidateIntervalGroup(__rows, fileName);");
+        sb.Append(indent).AppendLine("        __ValidateIntervalGroup(__rows, source);");
         sb.Append(indent).AppendLine("    }");
     }
 
@@ -82,19 +82,22 @@ internal static partial class CsvMapperEmitter
         var start = EmitHelper.EscapeIdentifier(interval.Start.Name);
         var end = EmitHelper.EscapeIdentifier(interval.End.Name);
         var isEndNullable = interval.End.IsNullable;
+        var startColumn = SymbolDisplay.FormatLiteral(interval.Start.ColumnName, quote: true);
+        var endColumn = SymbolDisplay.FormatLiteral(interval.End.ColumnName, quote: true);
         var previousRow = RowDisplayExpression(recordSymbol, "__previous");
         var nextRow = RowDisplayExpression(recordSymbol, "__next");
 
         sb.Append(indent).Append("private static void __ValidateIntervalGroup(").Append(ListType).Append('<').Append(recordName)
-            .AppendLine("> rows, string fileName)");
+            .AppendLine("> rows, global::Sdp.Csv.CsvSource source)");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).AppendLine("    foreach (var __r in rows)");
         sb.Append(indent).AppendLine("    {");
         sb.Append(indent).Append("        if (__r.").Append(start).Append(" > __r.").Append(end).AppendLine(")");
         sb.Append(indent).AppendLine("        {");
         sb.Append(indent).Append("            throw ").Append(LoaderHelper).AppendLine(".IntervalStartAfterEndError(");
-        sb.Append(indent).Append("                fileName, ").Append(RowDisplayExpression(recordSymbol, "__r"))
-            .AppendLine(", __IntervalStartText(__r), __IntervalEndText(__r));");
+        sb.Append(indent).Append("                source, ").Append(RowDisplayExpression(recordSymbol, "__r"))
+            .Append(", ").Append(startColumn).Append(", __IntervalStartText(__r), ")
+            .Append(endColumn).AppendLine(", __IntervalEndText(__r));");
         sb.Append(indent).AppendLine("        }");
         sb.Append(indent).AppendLine("    }");
         sb.AppendLine();
@@ -119,7 +122,7 @@ internal static partial class CsvMapperEmitter
 
         sb.Append(indent).Append("        if (").Append(overlapCondition).AppendLine(")");
         sb.Append(indent).AppendLine("        {");
-        EmitAdjacentError(sb, "IntervalOverlapError", previousRow, nextRow, indent + "            ");
+        EmitAdjacentError(sb, "IntervalOverlapError", previousRow, endColumn, nextRow, startColumn, indent + "            ");
         sb.Append(indent).AppendLine("        }");
 
         if (!interval.AllowGap)
@@ -131,7 +134,7 @@ internal static partial class CsvMapperEmitter
             sb.AppendLine();
             sb.Append(indent).Append("        if (").Append(gapCondition).AppendLine(")");
             sb.Append(indent).AppendLine("        {");
-            EmitAdjacentError(sb, "IntervalGapError", previousRow, nextRow, indent + "            ");
+            EmitAdjacentError(sb, "IntervalGapError", previousRow, endColumn, nextRow, startColumn, indent + "            ");
             sb.Append(indent).AppendLine("        }");
         }
 
@@ -199,32 +202,39 @@ internal static partial class CsvMapperEmitter
         return enumType.EnumUnderlyingType!.ToDisplayString();
     }
 
-    private static void EmitAdjacentError(StringBuilder sb, string errorMethod, string previousRow, string nextRow, string indent)
+    private static void EmitAdjacentError(
+        StringBuilder sb,
+        string errorMethod,
+        string previousRow,
+        string endColumn,
+        string nextRow,
+        string startColumn,
+        string indent)
     {
         sb.Append(indent).Append("throw ").Append(LoaderHelper).Append('.').Append(errorMethod).AppendLine("(");
-        sb.Append(indent).Append("    fileName, ").Append(previousRow).Append(", __IntervalEndText(__previous), ")
-            .Append(nextRow).AppendLine(", __IntervalStartText(__next));");
+        sb.Append(indent).Append("    source, ").Append(previousRow).Append(", ").Append(endColumn).Append(", __IntervalEndText(__previous), ")
+            .Append(nextRow).Append(", ").Append(startColumn).AppendLine(", __IntervalStartText(__next));");
     }
 
     private static void EmitBoundText(StringBuilder sb, string recordName, string methodName, ParameterAnalysis bound, string indent)
     {
         var access = "__r." + EmitHelper.EscapeIdentifier(bound.Name);
-        var label = SymbolDisplay.FormatLiteral(bound.Name + "=", quote: true);
+        var returnType = bound.IsNullable ? "string?" : "string";
 
-        sb.Append(indent).Append("private static string ").Append(methodName).Append('(').Append(recordName).AppendLine(" __r)");
+        sb.Append(indent).Append("private static ").Append(returnType).Append(' ').Append(methodName).Append('(').Append(recordName).AppendLine(" __r)");
         sb.Append(indent).AppendLine("{");
 
         if (bound.IsNullable)
         {
             sb.Append(indent).Append("    if (").Append(access).AppendLine(" is null)");
             sb.Append(indent).AppendLine("    {");
-            sb.Append(indent).Append("        return ").Append(label).AppendLine(";");
+            sb.Append(indent).AppendLine("        return null;");
             sb.Append(indent).AppendLine("    }");
             sb.AppendLine();
             access += ".Value";
         }
 
-        sb.Append(indent).Append("    return ").Append(label).Append(" + ").Append(BoundValueText(bound, access)).AppendLine(";");
+        sb.Append(indent).Append("    return ").Append(BoundValueText(bound, access)).AppendLine(";");
         sb.Append(indent).AppendLine("}");
     }
 

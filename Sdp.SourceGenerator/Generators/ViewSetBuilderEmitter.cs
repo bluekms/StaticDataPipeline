@@ -161,7 +161,7 @@ internal static class ViewSetBuilderEmitter
         EmitBuildSignature(sb, viewSetFullyQualifiedName, tableSetFullyQualifiedName, indent);
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    throw global::Sdp.View.ViewSetBuildHelper.CannotEmitError(\"")
-            .Append(viewSetFullyQualifiedName).AppendLine("\");");
+            .Append(EmitHelper.WithoutGlobalQualifier(viewSetFullyQualifiedName)).AppendLine("\");");
         sb.Append(indent).AppendLine("}");
     }
 
