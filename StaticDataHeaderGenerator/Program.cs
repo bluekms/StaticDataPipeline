@@ -1,8 +1,6 @@
-using System.Globalization;
 using CommandLine;
 using StaticDataHeaderGenerator.OptionHandlers;
 using StaticDataHeaderGenerator.ProgramOptions;
-using StaticDataHeaderGenerator.Resources;
 
 namespace StaticDataHeaderGenerator;
 
@@ -32,16 +30,6 @@ public class Program
         if (errorList.All(error => error is HelpRequestedError or HelpVerbRequestedError or VersionRequestedError))
         {
             return 0;
-        }
-
-        Console.WriteLine(string.Format(
-            CultureInfo.CurrentCulture,
-            Messages.Composite.ParseErrorCount,
-            errorList.Count));
-
-        foreach (var error in errorList)
-        {
-            Console.WriteLine(error.ToString());
         }
 
         return 1;

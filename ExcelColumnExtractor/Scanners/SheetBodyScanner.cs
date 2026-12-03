@@ -30,8 +30,9 @@ public class SheetBodyScanner
         var msg = string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.SheetScanned,
-            excelSheetName.FullName,
-            rows.Count);
+            excelSheetName.SheetName,
+            rows.Count,
+            excelSheetName.WorkbookName);
         LogTrace(logger, msg, null);
 
         return new(rows.AsReadOnly());

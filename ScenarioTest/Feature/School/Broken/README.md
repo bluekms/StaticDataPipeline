@@ -32,10 +32,10 @@
 | `School/Teachers/TeacherSubjectWithSpaces.xlsx` | 담당 과목 앞뒤에 공백이 있다. 공백은 경고로 알리고, 그 값은 enum 이름과 달라 실패한다. | `Value ' Math ' in cell E4 must be a member of enum` |
 | `School/Students/PhoneHeaderLowercase.xlsx` | 헤더 Phone 을 phone 으로 적었다. 헤더는 레코드의 파라미터 이름과 대소문자까지 같아야 한다. | `Record header: 'Phone', sheet header: 'phone'` |
 | `School/Grades/GradesBothStudentIdForms.xlsx` | StudentId.Value 컬럼을 복사해 StudentId 헤더를 하나 더 두었다. 강타입 래퍼 키 헤더는 둘 중 한 꼴만 있어야 한다. | `Both 'StudentId' and 'StudentId.Value' exist` |
-| `School/Students/PhoneColumnCopiedTwice.xlsx` | Phone 컬럼을 복사해 같은 헤더가 둘이 됐다. | `Sheet header 'Phone' appears more than once (columns K, O)` |
-| `School/Students/PhoneColumnDeleted.xlsx` | Phone 컬럼을 통째로 지웠다. 레코드에 선언한 파라미터의 컬럼은 시트에 있어야 한다. | `Header not found: Phone` |
-| `School/Students/StudentIdCopied.xlsx` | 다른 학생의 학번을 그대로 복사해 Id 가 둘이 같다. | `Key 'Id' has duplicate value '20260101'` |
-| `School/Timetable/TimetableSlotDuplicated.xlsx` | 같은 반, 같은 요일의 교시를 다른 행과 같게 적어 복합 키(Slot)가 중복됐다. | `Key 'Slot' has duplicate value` |
+| `School/Students/PhoneColumnCopiedTwice.xlsx` | Phone 컬럼을 복사해 같은 헤더가 둘이 됐다. | `Sheet header 'Phone' appears more than once (cells K3, O3)` |
+| `School/Students/PhoneColumnDeleted.xlsx` | Phone 컬럼을 통째로 지웠다. 레코드에 선언한 파라미터의 컬럼은 시트에 있어야 한다. | `Header 'Phone' not found in the sheet.` |
+| `School/Students/StudentIdCopied.xlsx` | 다른 학생의 학번을 그대로 복사해 Id 가 둘이 같다. | `Duplicate key 'Id' = '20260101' (rows 7, 10).` |
+| `School/Timetable/TimetableSlotDuplicated.xlsx` | 같은 반, 같은 요일의 교시를 다른 행과 같게 적어 복합 키(Slot)가 중복됐다. | `Duplicate key 'Slot.ClassRoomId', 'Slot.Day', 'Slot.Period' = '102', 'Mon', '1' (rows 6, 7).` |
 | `School/Students/MemoColumnFormulaAndPercent.xlsx` | 레코드에 없는 메모 컬럼(비고)에 수식과 퍼센트 서식을 넣었다. 레코드 밖의 컬럼은 검사하지 않으므로 아무 말도 없어야 한다. | 실패하지 않는다(경고만 남기거나 다음 단계에서 걸린다) |
 | `School/Students/NicknameWithSpaces.xlsx` | 별명 앞뒤에 공백이 있다. 문자열 컬럼은 공백을 경고로 알리되 값은 그대로 둔다. | 실패하지 않는다(경고만 남기거나 다음 단계에서 걸린다) |
 | `Library/Recommendations/RecommendationRowsBackgroundOnly.xlsx` | 데이터 행 없이 B4:E12 에 배경색만 칠했다. 서식만 있는 행은 데이터로 보지 않는다. | 실패하지 않는다(경고만 남기거나 다음 단계에서 걸린다) |

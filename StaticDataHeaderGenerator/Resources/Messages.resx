@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <data name="GeneratingHeaderFile" xml:space="preserve">
-    <value>Generating header file...</value>
+    <value>Generating headers...</value>
   </data>
   <data name="HeadersGenerated" xml:space="preserve">
     <value>Headers generated: {0}</value>
@@ -16,15 +16,12 @@
     <value>Header file saved: {0}</value>
   </data>
   <data name="RecordNameNotFound" xml:space="preserve">
-    <value>Record '{0}' not found.</value>
+    <value>No record with [StaticDataRecord] is named '{0}'.</value>
   </data>
   <data name="RecordNameAmbiguous" xml:space="preserve">
-    <value>Name '{0}' matches more than one record: {1}. Use the full name.</value>
-  </data>
-  <data name="ParseErrorCount" xml:space="preserve">
-    <value>Parse errors: {0}</value>
+    <value>Name '{0}' matches more than one record: {1}. Pass the full name including the namespace to --record-name.</value>
   </data>
   <data name="HeaderContainsSeparator" xml:space="preserve">
-    <value>Header(s) of record '{0}' contain the separator '{1}' and cannot be safely joined: [{2}]. Change the [ColumnName] value or pick a different --separator.</value>
+    <value>Headers of record '{0}' contain the separator '{1}' and cannot be joined into one line: {2}. Pick a different --separator or change the [ColumnName] value.</value>
   </data>
 </root>

@@ -51,7 +51,8 @@ public class NormalExtractionTests(ExtractedCsvFixture fixture)
         Assert.Empty(result.Warnings);
         Assert.Contains(
             result.InformationLines,
-            x => x.Contains("'Library.Recommendations' has no data rows", StringComparison.Ordinal));
+            x => x.Contains("Sheet 'Recommendations' of workbook 'Library' has no data rows.", StringComparison.Ordinal));
+        Assert.Contains(result.InformationLines, x => x.Contains("Extraction completed (", StringComparison.Ordinal));
         AssertCsvMatchesGolden("School", SchoolCsvFiles, fixture.CsvSchool);
     }
 
@@ -100,7 +101,10 @@ public class NormalExtractionTests(ExtractedCsvFixture fixture)
 
         ExtractionAssert.Succeeded(first);
         Assert.Equal(1, second.ExitCode);
-        Assert.Contains(second.Errors, x => x.Contains("already exists and contains", StringComparison.Ordinal));
+        var versionFolder = Path.Combine(workspace.CsvSchool, "2026-1");
+        var expected = FormattableString.Invariant($"Output folder '{versionFolder}' already contains ");
+        Assert.Contains(second.Errors, x => x.Contains(expected, StringComparison.Ordinal));
+        Assert.Contains(second.Errors, x => x.Contains("file(s). Use --force to overwrite.", StringComparison.Ordinal));
         ExtractionAssert.Succeeded(forced);
     }
 

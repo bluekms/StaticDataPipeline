@@ -3,6 +3,7 @@ using ExcelColumnExtractor.Aggregator;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Mappings;
 using ExcelColumnExtractor.Resources;
+using ExcelColumnExtractor.Scanners;
 using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Schemata;
@@ -26,7 +27,7 @@ public static class KeyDuplicateChecker
             {
                 failures.Add(new(recordSchema, e));
                 var exceptionForLog = InputFailure.ExceptionForLog(e);
-                LogError(logger, recordSchema, e.Message, exceptionForLog);
+                LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
             }
         }
 
@@ -56,19 +57,31 @@ public static class KeyDuplicateChecker
                 columnName));
         }
 
+        var keyHeaders = columnIndexes.Select(i => table.Headers[i]).ToList();
+        var quotedKeyHeaders = QuoteAndJoin(keyHeaders);
+        var firstKeyColumnIndex = columnIndexes[0];
+
         var duplicates = new List<string>();
-        var seen = new HashSet<IReadOnlyList<string>>(KeyValueComparer.Instance);
+        var firstRowByKey = new Dictionary<IReadOnlyList<string>, int>(KeyValueComparer.Instance);
         foreach (var row in table.Rows)
         {
             var keyValues = columnIndexes.Select(i => row.Data[i].Value).ToList();
-            if (!seen.Add(keyValues))
+            var keyCellAddress = row.Data[firstKeyColumnIndex].Address.ToUpperInvariant();
+            var sheetRow = ExcelSheetProcessor.ParseCellAddress(keyCellAddress).Row;
+            var isDuplicate = firstRowByKey.TryGetValue(keyValues, out var firstRow);
+            if (!isDuplicate)
             {
-                duplicates.Add(string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.KeyDuplicateFound,
-                    columnName,
-                    FormatKeyValue(keyValues)));
+                firstRowByKey.Add(keyValues, sheetRow);
+                continue;
             }
+
+            duplicates.Add(string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.KeyDuplicateFound,
+                quotedKeyHeaders,
+                QuoteAndJoin(keyValues),
+                firstRow,
+                sheetRow));
         }
 
         if (duplicates.Count > 0)
@@ -103,14 +116,9 @@ public static class KeyDuplicateChecker
         return indexes;
     }
 
-    private static string FormatKeyValue(List<string> keyValues)
+    private static string QuoteAndJoin(List<string> names)
     {
-        if (keyValues.Count == 1)
-        {
-            return keyValues[0];
-        }
-
-        return "(" + string.Join(", ", keyValues) + ")";
+        return string.Join(", ", names.Select(x => "'" + x + "'"));
     }
 
     private sealed class KeyValueComparer : IEqualityComparer<IReadOnlyList<string>>
@@ -139,6 +147,6 @@ public static class KeyDuplicateChecker
         }
     }
 
-    private static readonly Action<ILogger, RecordSchema, string, Exception?> LogError =
-        LoggerMessage.Define<RecordSchema, string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{RecordSchema}: {ErrorMessage}");
+    private static readonly Action<ILogger, string, Exception?> LogError =
+        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
 }

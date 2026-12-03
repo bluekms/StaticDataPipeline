@@ -55,7 +55,7 @@ public partial class CompositeKeyAndSharedSheetTests(ITestOutputHelper testOutpu
         var duplicate = BuildMap(recordSchema, ["Pos.X", "Pos.Y", "Name"], [["1", "2", "A"], ["1", "2", "B"]]);
         var ex = Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(duplicate, programLogger));
 
-        Assert.Contains("(1, 2)", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("'1', '2'", ex.Message, StringComparison.Ordinal);
         Assert.Single(ex.Failures);
         Assert.Empty(logger.Logs);
     }

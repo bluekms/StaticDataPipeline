@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <data name="ExceptionCount" xml:space="preserve">
-    <value>예외 {0}개가 발생했습니다.</value>
+    <value>레코드를 검사하는 동안 예외 {0}개가 발생했습니다.</value>
   </data>
   <data name="LogPathRequired" xml:space="preserve">
     <value>logPath가 필요합니다.</value>

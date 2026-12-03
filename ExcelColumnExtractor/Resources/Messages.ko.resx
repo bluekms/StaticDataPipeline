@@ -7,28 +7,28 @@
     <value>2.0</value>
   </resheader>
   <data name="FileAlreadyOpen" xml:space="preserve">
-    <value>'{0}' 파일이 열려 있어 사본을 읽습니다. 마지막으로 저장된 시간: {1}</value>
+    <value>'{0}' 파일이 다른 프로그램에서 열려 있어 사본을 읽습니다. 저장하지 않은 내용은 추출되지 않습니다. 마지막으로 저장한 시각: {1}</value>
   </data>
   <data name="FileAdded" xml:space="preserve">
-    <value>파일이 추가되었습니다: {0}</value>
+    <value>추출하는 동안 파일이 추가되었습니다: {0}</value>
   </data>
   <data name="FileRemoved" xml:space="preserve">
-    <value>파일이 삭제되었습니다: {0}</value>
+    <value>추출하는 동안 파일이 삭제되었습니다: {0}</value>
   </data>
   <data name="FileUpdated" xml:space="preserve">
-    <value>마지막 스캔 이후 변경된 파일: {0}</value>
+    <value>추출하는 동안 파일이 수정되었습니다: {0}</value>
   </data>
   <data name="SheetScanned" xml:space="preserve">
-    <value>'{0}' 시트에서 {1}개 행을 읽었습니다.</value>
+    <value>'{2}' Excel 파일의 '{0}' 시트에서 {1}개 행을 읽었습니다.</value>
   </data>
   <data name="FolderPathsDifferent" xml:space="preserve">
     <value>폴더 경로가 다릅니다. {0} != {1}</value>
   </data>
   <data name="FileUpdatedBeforeCapture" xml:space="preserve">
-    <value>'{0}' 파일이 마지막 캡처 이전에 수정되었습니다. {1} -> {2}</value>
+    <value>추출하는 동안 '{0}' 파일의 수정 시각이 더 이른 시각으로 바뀌었습니다 ({1} -> {2}). 파일이 이전 버전으로 되돌려졌는지 확인하고 다시 추출하세요.</value>
   </data>
   <data name="RequiredHeaderNotFound" xml:space="preserve">
-    <value>헤더를 찾을 수 없습니다: {0}</value>
+    <value>시트에 '{0}' 헤더가 없습니다.</value>
   </data>
   <data name="SheetHeadersLine" xml:space="preserve">
     <value>시트 헤더: {{ {0} }}</value>
@@ -40,13 +40,16 @@
     <value>헤더 대소문자가 다릅니다. 레코드 헤더: '{0}', 시트 헤더: '{1}'</value>
   </data>
   <data name="DuplicateRequiredHeader" xml:space="preserve">
-    <value>레코드 헤더 '{0}', '{1}' 둘 다 시트의 같은 '{2}' 컬럼을 가리킵니다. [ColumnName] 이 중복되지 않았는지 확인하세요.</value>
+    <value>레코드의 두 파라미터가 시트의 같은 '{2}' 컬럼을 읽습니다 (레코드 헤더: '{0}', '{1}'). [ColumnName] 에 같은 이름을 적지 않았는지 확인하세요.</value>
   </data>
   <data name="DuplicateSheetHeader" xml:space="preserve">
-    <value>시트에 '{0}' 헤더가 여러 번 있습니다 (컬럼 {1}). 레코드가 요구하는 헤더는 한 번만 있어야 합니다.</value>
+    <value>시트에 '{0}' 헤더가 여러 번 있습니다 (셀 {1}). 레코드가 요구하는 헤더는 한 번만 있어야 합니다.</value>
   </data>
   <data name="SheetNotFound" xml:space="preserve">
-    <value>'{0}' 시트를 찾을 수 없습니다.</value>
+    <value>시트를 찾을 수 없습니다.</value>
+  </data>
+  <data name="WorkbookPartNotFound" xml:space="preserve">
+    <value>'{0}' Excel 파일 안에서 '{1}' 파일을 찾을 수 없습니다. xlsx 형식의 파일인지 확인하세요.</value>
   </data>
   <data name="SheetNotFoundInWorkbook" xml:space="preserve">
     <value>'{1}' Excel 파일에 '{0}' 시트가 없습니다. Excel 파일에 있는 시트: {2}</value>
@@ -61,22 +64,16 @@
     <value>'{0}' 값을 시작 셀 주소로 읽을 수 없습니다. 예: A1, B10</value>
   </data>
   <data name="UnexpectedEndOfSheetWithStartCell" xml:space="preserve">
-    <value>예상치 못한 시트 끝: '{0}'. 시작 셀: {1}</value>
+    <value>시트가 시작 셀 {0}의 행에 닿기 전에 끝납니다. 시작 셀과 시트의 행 수를 확인하세요.</value>
   </data>
   <data name="FileOrDirectoryNotExist" xml:space="preserve">
     <value>파일이나 폴더를 찾을 수 없습니다: {0}</value>
   </data>
-  <data name="StaticDataRecordAttributeNotFound" xml:space="preserve">
-    <value>[StaticDataRecord] 를 찾을 수 없습니다.</value>
-  </data>
   <data name="DirectoryAlreadyHasFiles" xml:space="preserve">
-    <value>폴더가 이미 있으며 {0}개의 파일이 있습니다.</value>
-  </data>
-  <data name="ParseErrorCount" xml:space="preserve">
-    <value>파싱 오류: {0}개</value>
+    <value>'{1}' 출력 폴더에 이미 파일이 {0}개 있습니다. 덮어쓰려면 --force 를 지정하세요.</value>
   </data>
   <data name="KeyDuplicateFound" xml:space="preserve">
-    <value>'{0}' 키에 중복된 '{1}' 값이 있습니다.</value>
+    <value>{0} 키 컬럼의 {1} 값이 {2}행과 {3}행에 중복되어 있습니다.</value>
   </data>
   <data name="KeyHeaderNotFound" xml:space="preserve">
     <value>'{0}' 키 컬럼을 시트 헤더에서 찾을 수 없습니다.</value>
@@ -91,21 +88,36 @@
     <value>'{0}' 레코드는 [StaticDataRecord] Attribute 의 시작 셀인 '{1}' 값을 씁니다. 이 레코드에서는 --start-cell 옵션의 '{2}' 값이 무시됩니다.</value>
   </data>
   <data name="SheetIsHidden" xml:space="preserve">
-    <value>'{0}' 시트가 숨겨져 있습니다. 추출하는 시트는 모두 숨기지 마세요.</value>
+    <value>시트가 숨겨져 있습니다. 추출하려면 시트 숨기기를 취소하세요.</value>
   </data>
   <data name="FormulaCellsFound" xml:space="preserve">
-    <value>'{0}' 시트의 {1} 셀에 수식이 있습니다 ({2}개). 추출기는 수식을 읽지 않습니다. 결과를 값으로 붙여 넣거나 값만 든 결과 컬럼을 따로 만들어 그 컬럼을 추출하세요.</value>
+    <value>셀 {0}에 수식이 있습니다 (모두 {1}개). 추출기는 수식을 읽지 않습니다. 결과를 값으로 붙여 넣거나 값만 든 결과 컬럼을 따로 만들어 그 컬럼을 추출하세요.</value>
   </data>
   <data name="CellHasSurroundingWhitespace" xml:space="preserve">
-    <value>'{0}' 시트의 {1} 셀 값 '{2}' 앞뒤에 공백이 있습니다. 값은 그대로 추출됩니다.</value>
+    <value>'{3}' Excel 파일의 '{0}' 시트에서 셀 {1}의 '{2}' 값 앞뒤에 공백이 있습니다. 값은 그대로 추출됩니다.</value>
   </data>
   <data name="ColumnHasNumberFormat" xml:space="preserve">
-    <value>'{0}' 시트의 {1} 셀에 '{2}' 숫자 서식이 있습니다. 추출은 저장된 '{3}' 값을 쓰므로 Excel 에 보이는 값과 다를 수 있습니다. 서식을 일반으로 바꾸거나 값을 텍스트로 입력하세요. (컬럼마다 한 번만 알립니다.)</value>
+    <value>'{4}' Excel 파일의 '{0}' 시트의 셀 {1}에 '{2}' 숫자 서식이 있습니다. 추출기는 저장된 '{3}' 값을 쓰므로 Excel 에 보이는 값과 다를 수 있습니다. 서식을 일반으로 바꾸거나 값을 텍스트로 입력하세요. (컬럼마다 한 번만 알립니다.)</value>
   </data>
   <data name="SheetHasNoDataRows" xml:space="preserve">
-    <value>'{0}' 시트에 데이터 행이 없습니다.</value>
+    <value>'{1}' Excel 파일의 '{0}' 시트에 데이터 행이 없습니다.</value>
   </data>
   <data name="BrandedHeaderBothForms" xml:space="preserve">
     <value>시트에 '{0}', '{1}' 헤더가 함께 있습니다. 하나만 남기세요.</value>
+  </data>
+  <data name="RecordErrorLine" xml:space="preserve">
+    <value>'{0}' Excel 파일의 '{1}' 시트 (레코드 {2}): {3}</value>
+  </data>
+  <data name="HeaderRowStartCellLine" xml:space="preserve">
+    <value>헤더 행의 시작 셀: {0}</value>
+  </data>
+  <data name="ExtractionCompleted" xml:space="preserve">
+    <value>추출 완료 ({0}ms)</value>
+  </data>
+  <data name="ExtractionFailed" xml:space="preserve">
+    <value>추출하지 못했습니다. 오류가 난 레코드 {0}개. CSV 파일은 쓰지 않았습니다.</value>
+  </data>
+  <data name="FileLockedByAnotherProgram" xml:space="preserve">
+    <value>'{0}' 파일을 다른 프로그램이 쓰고 있어 읽을 수 없습니다. 그 프로그램에서 파일을 닫고 다시 추출하세요.</value>
   </data>
 </root>

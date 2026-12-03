@@ -135,8 +135,9 @@ public static class SheetFormulaScanner
         {
             throw new ArgumentException(string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.SheetNotFound,
-                workbookName));
+                Messages.Composite.WorkbookPartNotFound,
+                workbookName,
+                entryName));
         }
 
         using var stream = entry.Open();

@@ -47,8 +47,8 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         });
 
         Assert.DoesNotContain(logger.Logs, log => log.LogLevel == LogLevel.Warning);
-        Assert.Single(logger.Logs, log => log.LogLevel == LogLevel.Error && log.Message.Contains("State.Items", StringComparison.Ordinal));
-        Assert.Contains("State.Items", exception.Message, StringComparison.Ordinal);
+        Assert.Single(logger.Logs, log => log.LogLevel == LogLevel.Error && NamesSheetAndWorkbook(log.Message));
+        Assert.True(NamesSheetAndWorkbook(exception.Message), exception.Message);
     }
 
     [Fact]
@@ -166,7 +166,7 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         });
 
         Assert.Empty(table.Rows);
-        Assert.Contains(logger.Logs, log => log.LogLevel == LogLevel.Information && log.Message.Contains("State.Items", StringComparison.Ordinal));
+        Assert.Contains(logger.Logs, log => log.LogLevel == LogLevel.Information && NamesSheetAndWorkbook(log.Message));
         Assert.DoesNotContain(logger.Logs, log => log.LogLevel == LogLevel.Warning);
     }
 
@@ -180,7 +180,7 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         });
 
         Assert.Empty(table.Rows);
-        Assert.Contains(logger.Logs, log => log.LogLevel == LogLevel.Information && log.Message.Contains("State.Items", StringComparison.Ordinal));
+        Assert.Contains(logger.Logs, log => log.LogLevel == LogLevel.Information && NamesSheetAndWorkbook(log.Message));
     }
 
     [Fact]
@@ -218,6 +218,12 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         Assert.DoesNotContain(logger.Logs, log => log.LogLevel == LogLevel.Warning);
         Assert.Single(logger.Logs, log => log.LogLevel == LogLevel.Error && log.Message.Contains("Id.Value", StringComparison.Ordinal));
         Assert.Contains("Id.Value", exception.Message, StringComparison.Ordinal);
+    }
+
+    private static bool NamesSheetAndWorkbook(string message)
+    {
+        return message.Contains("'Items'", StringComparison.Ordinal) &&
+               message.Contains("'State'", StringComparison.Ordinal);
     }
 
     private static void WriteRows(IXLWorksheet sheet, string[] headers, string[][] rows, int startRow = 1)

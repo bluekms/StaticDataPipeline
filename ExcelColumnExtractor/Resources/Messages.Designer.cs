@@ -66,6 +66,9 @@ internal static class Messages
     internal static string SheetNotFound
         => ResourceManager.GetString("SheetNotFound", Culture)!;
 
+    internal static string WorkbookPartNotFound
+        => ResourceManager.GetString("WorkbookPartNotFound", Culture)!;
+
     internal static string SheetNotFoundInWorkbook
         => ResourceManager.GetString("SheetNotFoundInWorkbook", Culture)!;
 
@@ -84,14 +87,8 @@ internal static class Messages
     internal static string FileOrDirectoryNotExist
         => ResourceManager.GetString("FileOrDirectoryNotExist", Culture)!;
 
-    internal static string StaticDataRecordAttributeNotFound
-        => ResourceManager.GetString("StaticDataRecordAttributeNotFound", Culture)!;
-
     internal static string DirectoryAlreadyHasFiles
         => ResourceManager.GetString("DirectoryAlreadyHasFiles", Culture)!;
-
-    internal static string ParseErrorCount
-        => ResourceManager.GetString("ParseErrorCount", Culture)!;
 
     internal static string KeyDuplicateFound
         => ResourceManager.GetString("KeyDuplicateFound", Culture)!;
@@ -126,6 +123,21 @@ internal static class Messages
     internal static string BrandedHeaderBothForms
         => ResourceManager.GetString("BrandedHeaderBothForms", Culture)!;
 
+    internal static string RecordErrorLine
+        => ResourceManager.GetString("RecordErrorLine", Culture)!;
+
+    internal static string HeaderRowStartCellLine
+        => ResourceManager.GetString("HeaderRowStartCellLine", Culture)!;
+
+    internal static string ExtractionCompleted
+        => ResourceManager.GetString("ExtractionCompleted", Culture)!;
+
+    internal static string ExtractionFailed
+        => ResourceManager.GetString("ExtractionFailed", Culture)!;
+
+    internal static string FileLockedByAnotherProgram
+        => ResourceManager.GetString("FileLockedByAnotherProgram", Culture)!;
+
     internal static class Composite
     {
         internal static CompositeFormat FileAlreadyOpen => CompositeFormat.Parse(Messages.FileAlreadyOpen);
@@ -141,7 +153,7 @@ internal static class Messages
         internal static CompositeFormat HeaderCaseSensitivity => CompositeFormat.Parse(Messages.HeaderCaseSensitivity);
         internal static CompositeFormat DuplicateRequiredHeader => CompositeFormat.Parse(Messages.DuplicateRequiredHeader);
         internal static CompositeFormat DuplicateSheetHeader => CompositeFormat.Parse(Messages.DuplicateSheetHeader);
-        internal static CompositeFormat SheetNotFound => CompositeFormat.Parse(Messages.SheetNotFound);
+        internal static CompositeFormat WorkbookPartNotFound => CompositeFormat.Parse(Messages.WorkbookPartNotFound);
         internal static CompositeFormat SheetNotFoundInWorkbook => CompositeFormat.Parse(Messages.SheetNotFoundInWorkbook);
         internal static CompositeFormat WorkbookNotFound => CompositeFormat.Parse(Messages.WorkbookNotFound);
         internal static CompositeFormat WorkbookNameCaseMismatch => CompositeFormat.Parse(Messages.WorkbookNameCaseMismatch);
@@ -149,17 +161,20 @@ internal static class Messages
         internal static CompositeFormat UnexpectedEndOfSheetWithStartCell => CompositeFormat.Parse(Messages.UnexpectedEndOfSheetWithStartCell);
         internal static CompositeFormat FileOrDirectoryNotExist => CompositeFormat.Parse(Messages.FileOrDirectoryNotExist);
         internal static CompositeFormat DirectoryAlreadyHasFiles => CompositeFormat.Parse(Messages.DirectoryAlreadyHasFiles);
-        internal static CompositeFormat ParseErrorCount => CompositeFormat.Parse(Messages.ParseErrorCount);
         internal static CompositeFormat KeyDuplicateFound => CompositeFormat.Parse(Messages.KeyDuplicateFound);
         internal static CompositeFormat KeyHeaderNotFound => CompositeFormat.Parse(Messages.KeyHeaderNotFound);
         internal static CompositeFormat EmptyStartCellInAttribute => CompositeFormat.Parse(Messages.EmptyStartCellInAttribute);
         internal static CompositeFormat OptionPathNotExist => CompositeFormat.Parse(Messages.OptionPathNotExist);
         internal static CompositeFormat StartCellOverriddenByAttribute => CompositeFormat.Parse(Messages.StartCellOverriddenByAttribute);
-        internal static CompositeFormat SheetIsHidden => CompositeFormat.Parse(Messages.SheetIsHidden);
         internal static CompositeFormat FormulaCellsFound => CompositeFormat.Parse(Messages.FormulaCellsFound);
         internal static CompositeFormat CellHasSurroundingWhitespace => CompositeFormat.Parse(Messages.CellHasSurroundingWhitespace);
         internal static CompositeFormat ColumnHasNumberFormat => CompositeFormat.Parse(Messages.ColumnHasNumberFormat);
         internal static CompositeFormat SheetHasNoDataRows => CompositeFormat.Parse(Messages.SheetHasNoDataRows);
         internal static CompositeFormat BrandedHeaderBothForms => CompositeFormat.Parse(Messages.BrandedHeaderBothForms);
+        internal static CompositeFormat RecordErrorLine => CompositeFormat.Parse(Messages.RecordErrorLine);
+        internal static CompositeFormat HeaderRowStartCellLine => CompositeFormat.Parse(Messages.HeaderRowStartCellLine);
+        internal static CompositeFormat ExtractionCompleted => CompositeFormat.Parse(Messages.ExtractionCompleted);
+        internal static CompositeFormat ExtractionFailed => CompositeFormat.Parse(Messages.ExtractionFailed);
+        internal static CompositeFormat FileLockedByAnotherProgram => CompositeFormat.Parse(Messages.FileLockedByAnotherProgram);
     }
 }

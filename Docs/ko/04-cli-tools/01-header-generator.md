@@ -33,7 +33,7 @@ StaticDataHeaderGenerator.exe all-header [옵션...]
 |옵션|의미|기본값|
 |-|-|-|
 |`-r`, `--record-path`|레코드 `.cs` 파일 또는 폴더 경로|필수|
-|`-n`, `--record-name`|대상 레코드 이름 (네임스페이스 없는 클래스 이름, 예: `StudentRecord`). `A.ItemRecord` 처럼 네임스페이스를 붙이면 찾지 못해 실패하고, 같은 이름의 레코드가 두 네임스페이스에 있으면 `Sequence contains more than one matching element` 로 실패합니다|필수|
+|`-n`, `--record-name`|대상 레코드 이름. 타입 이름만 적거나 (예: `StudentRecord`) 네임스페이스를 포함한 전체 이름을 적습니다 (예: `A.ItemRecord`). `[StaticDataRecord]` 를 붙인 레코드 중에 그 이름이 없으면 실패하고, 같은 타입 이름의 레코드가 두 네임스페이스에 있으면 후보를 알려 주며 실패하므로 전체 이름을 적어야 합니다|필수|
 |`-s`, `--separator`|Code block 안 헤더 사이에 들어갈 구분자|`\t` (탭)|
 |`-o`, `--output-file`|출력 파일 경로 (없으면 콘솔)|없음|
 |`-l`, `--log-path`|로그 폴더 경로 (그 아래 일자별 `log<날짜>.txt` 가 생성됨)|없음|

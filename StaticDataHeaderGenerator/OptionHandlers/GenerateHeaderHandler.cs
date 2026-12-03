@@ -26,6 +26,12 @@ public static class GenerateHeaderHandler
 
             return 0;
         }
+        catch (CliInputException e)
+        {
+            LogError(logger, e.Message, null);
+
+            return 1;
+        }
         catch (Exception e)
         {
             LogError(logger, e.Message, e);
@@ -87,6 +93,12 @@ public static class GenerateHeaderHandler
             await RunAsync(options, logger, cancellationToken);
 
             return 0;
+        }
+        catch (CliInputException e)
+        {
+            LogError(logger, e.Message, null);
+
+            return 1;
         }
         catch (Exception e)
         {
@@ -163,7 +175,7 @@ public static class GenerateHeaderHandler
                 recordName,
                 string.Join(", ", candidates.Select(x => x.RecordName.FullName)));
 
-        throw new ArgumentException(message);
+        throw new CliInputException(message);
     }
 
     internal static string ResolveSeparator(string separator)

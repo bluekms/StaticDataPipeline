@@ -7,28 +7,28 @@
     <value>2.0</value>
   </resheader>
   <data name="FileAlreadyOpen" xml:space="preserve">
-    <value>'{0}' is open. Reading from a copy. Last saved: {1}</value>
+    <value>'{0}' is open in another program. Reading from a copy; unsaved changes are not extracted. Last saved: {1}</value>
   </data>
   <data name="FileAdded" xml:space="preserve">
-    <value>File added: {0}</value>
+    <value>File added during extraction: {0}</value>
   </data>
   <data name="FileRemoved" xml:space="preserve">
-    <value>File removed: {0}</value>
+    <value>File removed during extraction: {0}</value>
   </data>
   <data name="FileUpdated" xml:space="preserve">
-    <value>File changed since last scan: {0}</value>
+    <value>File changed during extraction: {0}</value>
   </data>
   <data name="SheetScanned" xml:space="preserve">
-    <value>{1} row(s) read from sheet '{0}'.</value>
+    <value>{1} row(s) read from sheet '{0}' of workbook '{2}'.</value>
   </data>
   <data name="FolderPathsDifferent" xml:space="preserve">
     <value>The folder paths are different. {0} != {1}</value>
   </data>
   <data name="FileUpdatedBeforeCapture" xml:space="preserve">
-    <value>File '{0}' was updated before the last capture. {1} -> {2}</value>
+    <value>The modified time of file '{0}' moved backward during extraction ({1} -> {2}). Check whether the file was reverted to an older version, then extract again.</value>
   </data>
   <data name="RequiredHeaderNotFound" xml:space="preserve">
-    <value>Header not found: {0}</value>
+    <value>Header '{0}' not found in the sheet.</value>
   </data>
   <data name="SheetHeadersLine" xml:space="preserve">
     <value>Sheet headers: {{ {0} }}</value>
@@ -40,13 +40,16 @@
     <value>Header case does not match. Record header: '{0}', sheet header: '{1}'</value>
   </data>
   <data name="DuplicateRequiredHeader" xml:space="preserve">
-    <value>Record headers '{0}' and '{1}' both refer to the same sheet column '{2}'. Check for duplicate [ColumnName] values.</value>
+    <value>Two parameters of the record read the same sheet column '{2}' (record headers: '{0}', '{1}'). Check that [ColumnName] values are not repeated.</value>
   </data>
   <data name="DuplicateSheetHeader" xml:space="preserve">
-    <value>Sheet header '{0}' appears more than once (columns {1}). A header required by a record must appear exactly once.</value>
+    <value>Sheet header '{0}' appears more than once (cells {1}). A header required by a record must appear exactly once.</value>
   </data>
   <data name="SheetNotFound" xml:space="preserve">
-    <value>Sheet '{0}' not found.</value>
+    <value>Sheet not found.</value>
+  </data>
+  <data name="WorkbookPartNotFound" xml:space="preserve">
+    <value>Part '{1}' not found inside workbook '{0}'. Check that the file is in xlsx format.</value>
   </data>
   <data name="SheetNotFoundInWorkbook" xml:space="preserve">
     <value>Sheet '{0}' not found in workbook '{1}'. Sheets in the workbook: {2}</value>
@@ -61,22 +64,16 @@
     <value>Value '{0}' cannot be read as a start cell address. Example: A1, B10</value>
   </data>
   <data name="UnexpectedEndOfSheetWithStartCell" xml:space="preserve">
-    <value>Unexpected end of sheet: '{0}'. Start cell: {1}</value>
+    <value>The sheet ends before the row of start cell {0}. Check the start cell and the number of rows in the sheet.</value>
   </data>
   <data name="FileOrDirectoryNotExist" xml:space="preserve">
     <value>File or folder not found: {0}</value>
   </data>
-  <data name="StaticDataRecordAttributeNotFound" xml:space="preserve">
-    <value>[StaticDataRecord] not found.</value>
-  </data>
   <data name="DirectoryAlreadyHasFiles" xml:space="preserve">
-    <value>The folder already exists and contains {0} files.</value>
-  </data>
-  <data name="ParseErrorCount" xml:space="preserve">
-    <value>Parse errors: {0}</value>
+    <value>Output folder '{1}' already contains {0} file(s). Use --force to overwrite.</value>
   </data>
   <data name="KeyDuplicateFound" xml:space="preserve">
-    <value>Key '{0}' has duplicate value '{1}'.</value>
+    <value>Duplicate key {0} = {1} (rows {2}, {3}).</value>
   </data>
   <data name="KeyHeaderNotFound" xml:space="preserve">
     <value>Key column '{0}' not found in sheet headers.</value>
@@ -91,21 +88,36 @@
     <value>Record '{0}' uses the StartCell '{1}' from its [StaticDataRecord] attribute; the --start-cell option '{2}' is ignored for this record.</value>
   </data>
   <data name="SheetIsHidden" xml:space="preserve">
-    <value>Sheet '{0}' is hidden. Unhide every sheet that is extracted.</value>
+    <value>The sheet is hidden. Unhide the sheet to extract it.</value>
   </data>
   <data name="FormulaCellsFound" xml:space="preserve">
-    <value>Sheet '{0}' has formulas in cells {1} ({2} cells). The extractor does not read formulas; paste the results as values (or keep a value-only result column) and extract that column instead.</value>
+    <value>Cells {0} have formulas ({1} cells in total). The extractor does not read formulas; paste the results as values (or keep a value-only result column) and extract that column instead.</value>
   </data>
   <data name="CellHasSurroundingWhitespace" xml:space="preserve">
-    <value>Cell {1} of sheet '{0}' has leading or trailing whitespace: '{2}'. The value is extracted as is.</value>
+    <value>Cell {1} in sheet '{0}' of workbook '{3}' has leading or trailing whitespace: '{2}'. The value is extracted as is.</value>
   </data>
   <data name="ColumnHasNumberFormat" xml:space="preserve">
-    <value>Cell {1} of sheet '{0}' has the number format '{2}'. The extractor uses the stored value '{3}', which may differ from what Excel shows. Set the format to General or enter the value as text. (Reported once per column.)</value>
+    <value>Cell {1} in sheet '{0}' of workbook '{4}' has the number format '{2}'. The extractor uses the stored value '{3}', which may differ from what Excel shows. Set the format to General or enter the value as text. (Reported once per column.)</value>
   </data>
   <data name="SheetHasNoDataRows" xml:space="preserve">
-    <value>Sheet '{0}' has no data rows.</value>
+    <value>Sheet '{0}' of workbook '{1}' has no data rows.</value>
   </data>
   <data name="BrandedHeaderBothForms" xml:space="preserve">
     <value>Both '{0}' and '{1}' exist in the sheet headers. Keep only one of them.</value>
+  </data>
+  <data name="RecordErrorLine" xml:space="preserve">
+    <value>Sheet '{1}' of workbook '{0}' (record {2}): {3}</value>
+  </data>
+  <data name="HeaderRowStartCellLine" xml:space="preserve">
+    <value>Start cell of the header row: {0}</value>
+  </data>
+  <data name="ExtractionCompleted" xml:space="preserve">
+    <value>Extraction completed ({0}ms)</value>
+  </data>
+  <data name="ExtractionFailed" xml:space="preserve">
+    <value>Extraction failed for {0} record(s). No CSV files were written.</value>
+  </data>
+  <data name="FileLockedByAnotherProgram" xml:space="preserve">
+    <value>File '{0}' is in use by another program and cannot be read. Close the file in that program and extract again.</value>
   </data>
 </root>

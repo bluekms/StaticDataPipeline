@@ -9,8 +9,8 @@ public class HeaderMistakeTests
     [InlineData("School/Students/PhoneHeaderLowercase", "Record header: 'Phone', sheet header: 'phone'")]
     [InlineData("Rpg/Items/TagsFirstColumnDeleted", "Indexed headers for 'Tags' must run contiguously from [0]")]
     [InlineData("School/Grades/GradesBothStudentIdForms", "Both 'StudentId' and 'StudentId.Value' exist")]
-    [InlineData("Rpg/Monsters/SpawnMapHeaderShortened", "Header not found: Spawn.Map")]
-    [InlineData("School/Students/PhoneColumnCopiedTwice", "Sheet header 'Phone' appears more than once (columns K, O)")]
+    [InlineData("Rpg/Monsters/SpawnMapHeaderShortened", "Header 'Spawn.Map' not found in the sheet.")]
+    [InlineData("School/Students/PhoneColumnCopiedTwice", "Sheet header 'Phone' appears more than once (cells K3, O3)")]
     public void WrongHeader_FailsExtraction(string brokenWorkbook, params string[] expected)
     {
         using var workspace = new ScenarioWorkspace();
@@ -25,7 +25,13 @@ public class HeaderMistakeTests
 
         var result = workspace.RunSchool();
 
-        ExtractionAssert.FailsWith(result, "Header not found: Phone");
+        ExtractionAssert.FailsWith(
+            result,
+            "Sheet 'Students' of workbook 'School' (record ScenarioTest.Records.School.StudentRecord): Header 'Phone' not found in the sheet.",
+            "Extraction failed for 1 record(s). No CSV files were written.");
+        Assert.Contains("Start cell of the header row: B3", result.LogLines);
+        Assert.Contains(result.LogLines, x => x.EndsWith("IsDormitory, 비고 }", StringComparison.Ordinal));
+        Assert.DoesNotContain(result.Errors, x => x.Contains('"', StringComparison.Ordinal));
         ExtractionAssert.HasNoStackTrace(result);
         Assert.False(File.Exists(Path.Combine(workspace.CsvSchool, "School.Students.csv")));
     }

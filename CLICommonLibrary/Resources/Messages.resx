@@ -7,7 +7,7 @@
     <value>2.0</value>
   </resheader>
   <data name="ExceptionCount" xml:space="preserve">
-    <value>{0} exception(s) found.</value>
+    <value>{0} exception(s) found while checking records.</value>
   </data>
   <data name="LogPathRequired" xml:space="preserve">
     <value>logPath is required.</value>

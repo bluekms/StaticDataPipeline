@@ -42,7 +42,7 @@ public class NestedRecordParameterExtractionTests(ITestOutputHelper testOutputHe
         var extraction = Assert.IsType<ExtractionException>(ex);
         var failure = Assert.Single(extraction.Failures);
         Assert.Equal("Nested.HeroRecord", failure.RecordSchema.RecordName.FullName);
-        Assert.StartsWith("Nested.HeroRecord: ", extraction.Message, StringComparison.Ordinal);
+        Assert.Contains("Nested.HeroRecord): ", extraction.Message, StringComparison.Ordinal);
         Assert.Same(failure.Cause, extraction.InnerException);
     }
 

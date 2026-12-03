@@ -47,7 +47,7 @@ public class WarningOnlyTests
         Assert.Empty(result.Warnings);
         Assert.Contains(
             result.InformationLines,
-            x => x.Contains("'Library.Recommendations' has no data rows", StringComparison.Ordinal));
+            x => x.Contains("Sheet 'Recommendations' of workbook 'Library' has no data rows.", StringComparison.Ordinal));
         var recommendations = CsvDocument.Load(Path.Combine(workspace.CsvSchool, "Library.Recommendations.csv"));
         Assert.Empty(recommendations.Rows);
     }

@@ -21,6 +21,51 @@ public class WorkbookMistakeTests
     }
 
     [Fact]
+    public void StartCellBelowLastRowOfSheet_FailsNamingSheetAndStartCell()
+    {
+        using var workspace = new ScenarioWorkspace();
+
+        var result = workspace.RunScience("-s", "B999");
+
+        ExtractionAssert.FailsWith(
+            result,
+            "Sheet 'Elements' of workbook 'Science' (record ",
+            "The sheet ends before the row of start cell B999.");
+        ExtractionAssert.HasNoStackTrace(result);
+    }
+
+    [Fact]
+    public void MissingRecordPath_FailsWithMessageOnly()
+    {
+        using var workspace = new ScenarioWorkspace();
+        var missing = Path.Combine(workspace.Root, "nowhere");
+
+        var result = workspace.RunExtractor("-r", missing, "-e", workspace.ExcelScience, "-o", workspace.CsvScience);
+
+        ExtractionAssert.FailsWith(result, "Path given to --record-path not found: " + missing);
+        Assert.Single(result.Errors);
+        ExtractionAssert.HasNoStackTrace(result);
+    }
+
+    [Fact]
+    public void WorkbookLockedWithoutSharing_FailsNamingFile_WithoutStackTrace()
+    {
+        // 다른 프로세스가 쥔 파일을 열지 못하는 것은 Windows 의 공유 잠금에서만 재현된다.
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        using var workspace = new ScenarioWorkspace();
+        using var locked = new FileStream(workspace.WorkbookPath("Science"), FileMode.Open, FileAccess.ReadWrite, FileShare.None);
+
+        var result = workspace.RunScience();
+
+        ExtractionAssert.FailsWith(result, "File 'Science.xlsx' is in use by another program and cannot be read.");
+        ExtractionAssert.HasNoStackTrace(result);
+    }
+
+    [Fact]
     public void ScienceWorkbookMissingFromFolder_FailsNamingWorkbook_WithoutCsv()
     {
         using var workspace = new ScenarioWorkspace();
@@ -64,7 +109,7 @@ public class WorkbookMistakeTests
         var expected = "Workbook name case does not match. Record workbook: 'School', file: 'school.xlsx'. "
             + "Workbook names are case-sensitive.";
         ExtractionAssert.FailsWith(result, expected);
-        Assert.Single(result.Errors);
+        Assert.Single(result.ErrorsWithoutSummary);
         ExtractionAssert.HasNoStackTrace(result);
     }
 
@@ -80,7 +125,7 @@ public class WorkbookMistakeTests
         var result = workspace.RunSchool();
 
         ExtractionAssert.FailsWith(result, "Workbook 'School' not found.", "Workbook 'Library' not found.");
-        Assert.Equal(2, result.Errors.Count);
+        Assert.Equal(2, result.ErrorsWithoutSummary.Count);
         ExtractionAssert.HasNoStackTrace(result);
     }
 
@@ -92,8 +137,8 @@ public class WorkbookMistakeTests
 
         var result = workspace.RunRpg();
 
-        ExtractionAssert.FailsWith(result, "is hidden", "Items");
-        Assert.Single(result.Errors);
+        ExtractionAssert.FailsWith(result, "Sheet 'Items' of workbook 'Rpg'", "The sheet is hidden.");
+        Assert.Single(result.ErrorsWithoutSummary);
         Assert.Empty(result.Warnings);
         Assert.False(File.Exists(Path.Combine(workspace.CsvRpg, "Rpg.Items.csv")));
     }
@@ -106,10 +151,10 @@ public class WorkbookMistakeTests
 
         var result = workspace.RunRpg();
 
-        ExtractionAssert.FailsWith(result, "has formulas in cells", "(12 cells)");
-        var error = Assert.Single(result.Errors, x => x.Contains("has formulas in cells", StringComparison.Ordinal));
-        var start = error.IndexOf("in cells ", StringComparison.Ordinal) + "in cells ".Length;
-        var end = error.IndexOf(" (12 cells)", StringComparison.Ordinal);
+        ExtractionAssert.FailsWith(result, "Sheet 'Items' of workbook 'Rpg'", " have formulas (12 cells in total).");
+        var error = Assert.Single(result.Errors, x => x.Contains(" have formulas (", StringComparison.Ordinal));
+        var start = error.IndexOf("): Cells ", StringComparison.Ordinal) + "): Cells ".Length;
+        var end = error.IndexOf(" have formulas (12 cells in total)", StringComparison.Ordinal);
         Assert.True(end > start, error);
         var addresses = error[start..end];
         Assert.Equal(10, addresses.Split(',').Length);

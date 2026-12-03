@@ -91,6 +91,7 @@ public class HeaderGeneratorTests(ExtractedCsvFixture fixture)
 
         Assert.Equal(1, result.ExitCode);
         Assert.Contains(result.Errors, x => x.Contains("SubjectScore", StringComparison.Ordinal));
+        ExtractionAssert.HasNoStackTrace(result);
     }
 
     private HashSet<string> ReadSheetHeaders(HeaderSection section)
