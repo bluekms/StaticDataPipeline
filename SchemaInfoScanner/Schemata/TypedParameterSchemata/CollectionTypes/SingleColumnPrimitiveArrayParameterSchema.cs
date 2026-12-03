@@ -24,15 +24,9 @@ public sealed record SingleColumnPrimitiveArrayParameterSchema(
             }
         }
 
-        foreach (var rawPart in parts)
+        foreach (var part in parts)
         {
-            var part = rawPart.Trim();
-            if (string.IsNullOrWhiteSpace(part))
-            {
-                throw CellValueErrors.EmptyElement(cell, ColumnNameOf(cell));
-            }
-
-            var nestedCells = new[] { new CellData(cell.Address, part, cell.Header) };
+            var nestedCells = new[] { new CellData(cell.Address, part.Trim(), cell.Header) };
             var nestedContext = CompatibilityContext.CreateNoCollect(context.MetadataCatalogs, nestedCells);
 
             GenericArgumentSchema.CheckCompatibility(nestedContext);

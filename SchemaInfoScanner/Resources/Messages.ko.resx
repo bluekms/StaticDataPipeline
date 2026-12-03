@@ -189,9 +189,6 @@
   <data name="InvalidCellValueForKeyEnum" xml:space="preserve">
     <value>셀 {1}('{3}')의 '{0}' 값은 enum '{2}'의 멤버이거나 그 기반 타입의 정수여야 합니다.</value>
   </data>
-  <data name="SingleColumnCellEmptyValue" xml:space="preserve">
-    <value>셀 {0}('{1}')의 값에 비어 있는 원소가 있습니다.</value>
-  </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>'{0}'의 번호 컬럼은 [0]부터 빠짐없이 이어져야 합니다. 이어지는 묶음은 {1}개뿐인데 '{2}' 컬럼이 있습니다.</value>
   </data>

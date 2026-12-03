@@ -80,15 +80,6 @@ internal static class CellValueErrors
             columnName));
     }
 
-    public static InvalidOperationException EmptyElement(CellData cell, string columnName)
-    {
-        return new InvalidOperationException(string.Format(
-            CultureInfo.CurrentCulture,
-            Messages.Composite.SingleColumnCellEmptyValue,
-            cell.Address,
-            columnName));
-    }
-
     // 파라미터 이름과 실제 값을 넘기면 런타임이 문구 뒤에 "(Parameter '...')" 와 "Actual value was ..." 를 덧붙이므로 문구만 넘긴다.
     public static ArgumentOutOfRangeException ValueOutOfRange(
         CellData cell,
