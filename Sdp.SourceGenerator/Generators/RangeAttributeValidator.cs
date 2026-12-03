@@ -160,7 +160,7 @@ internal sealed class RangeAttributeValidator(
         return rejected;
     }
 
-    // long, Decimal은 정말도 문제로 typed 형태가 필요
+    // long, Decimal은 정밀도 문제로 typed 형태가 필요
     private static bool IsNumericRangeLiteralExpressible(ScalarKind kind)
     {
         return kind
