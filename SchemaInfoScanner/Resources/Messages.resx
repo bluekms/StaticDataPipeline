@@ -100,7 +100,7 @@
     <value>Cannot validate duplicates when CollectMode is None: {0}</value>
   </data>
   <data name="DuplicateValuesInArgument" xml:space="preserve">
-    <value>Duplicate values found in the argument: {0}</value>
+    <value>Duplicate values in cell(s) {0}: {1}</value>
   </data>
   <data name="BeginKeyScopeOnlyInKeyOnlyMode" xml:space="preserve">
     <value>BeginKeyScope can only be called in KeyOnly collect mode: {0}</value>

@@ -100,7 +100,7 @@
     <value>CollectMode가 None일 때는 중복 검사를 할 수 없습니다: {0}</value>
   </data>
   <data name="DuplicateValuesInArgument" xml:space="preserve">
-    <value>인자에 중복된 값이 있습니다: {0}</value>
+    <value>셀 {0}에 중복된 값이 있습니다: {1}</value>
   </data>
   <data name="BeginKeyScopeOnlyInKeyOnlyMode" xml:space="preserve">
     <value>BeginKeyScope는 KeyOnly 모드에서만 호출할 수 있습니다: {0}</value>

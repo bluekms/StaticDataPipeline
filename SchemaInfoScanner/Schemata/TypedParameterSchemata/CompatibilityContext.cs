@@ -63,13 +63,16 @@ public sealed class CompatibilityContext
     }
 
     private readonly CollectMode collectMode;
-    private readonly List<object?> duplicateCandidates = new();
+    private readonly List<KeyCandidate> duplicateCandidates = new();
     private readonly List<object?> keyScopeComponents = new();
+    private readonly List<CellData> keyScopeCells = new();
     private readonly Dictionary<string, ParsedCell> parsedCellsByHeader = new(StringComparer.Ordinal);
     private bool isKeyScope;
     private CellData? lastConsumedCell;
 
     public sealed record ParsedCell(CellData Cell, object? Value);
+
+    private sealed record KeyCandidate(object? Key, IReadOnlyList<CellData> Cells);
 
     public CellData Current => Cells[Position];
 
@@ -128,6 +131,10 @@ public sealed class CompatibilityContext
             if (isKeyScope)
             {
                 keyScopeComponents.Add(key);
+                if (lastConsumedCell is not null)
+                {
+                    keyScopeCells.Add(lastConsumedCell);
+                }
             }
 
             return;
@@ -146,12 +153,24 @@ public sealed class CompatibilityContext
                 this));
         }
 
-        if (duplicateCandidates.Count != duplicateCandidates.Distinct().Count())
+        var duplicatedGroups = duplicateCandidates
+            .GroupBy(x => x.Key)
+            .Where(x => x.Count() > 1)
+            .ToList();
+        if (duplicatedGroups.Count > 0)
         {
+            var addresses = duplicatedGroups
+                .SelectMany(x => x)
+                .SelectMany(x => x.Cells)
+                .Select(x => x.Address);
+            var values = duplicatedGroups
+                .Select(x => x.First().Cells.Select(cell => cell.Value))
+                .Select(x => "'" + string.Join(", ", x) + "'");
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.DuplicateValuesInArgument,
-                this));
+                string.Join(", ", addresses),
+                string.Join(", ", values)));
         }
     }
 
@@ -187,6 +206,7 @@ public sealed class CompatibilityContext
 
         isKeyScope = true;
         keyScopeComponents.Clear();
+        keyScopeCells.Clear();
     }
 
     public void EndKeyScope()
@@ -226,8 +246,9 @@ public sealed class CompatibilityContext
             keyObject = new RecordKey(keyScopeComponents.ToArray());
         }
 
-        duplicateCandidates.Add(keyObject);
+        duplicateCandidates.Add(new KeyCandidate(keyObject, keyScopeCells.ToList()));
         keyScopeComponents.Clear();
+        keyScopeCells.Clear();
         isKeyScope = false;
     }
 
