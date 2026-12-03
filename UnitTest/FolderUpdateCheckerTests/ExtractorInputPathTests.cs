@@ -62,6 +62,60 @@ public class ExtractorInputPathTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    [Theory]
+    [InlineData("Old.xls")]
+    [InlineData("Macro.xlsm")]
+    [InlineData("Table.csv")]
+    [InlineData("NoExtension")]
+    public void Main_ExcelPathIsFileOtherThanXlsx_ReportsThePath(string fileName)
+    {
+        using var directory = new CsvTestDirectory();
+        directory.Write(fileName, string.Empty);
+        var file = Path.Combine(directory.Path, fileName);
+
+        var options = new ProgramOptions
+        {
+            RecordCsPath = directory.Path,
+            ExcelPath = file,
+            OutputPath = directory.Path,
+        };
+        var ex = Assert.Throws<CliInputException>(() => Program.Run(options, CreateProgramLogger()));
+
+        var fullPath = Path.GetFullPath(file);
+        var expected = string.Format(CultureInfo.CurrentCulture, ExtractorMessages.Composite.ExcelFileMustBeXlsx, fullPath);
+        Assert.Equal(expected, ex.Message);
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void SheetNameScanner_XlsxFileWithoutZipContent_ReportsTheFileName(bool passFolder)
+    {
+        using var directory = new CsvTestDirectory();
+        directory.Write("Renamed.xlsx", "not a zip");
+        var excelPath = passFolder ? directory.Path : Path.Combine(directory.Path, "Renamed.xlsx");
+
+        var logger = CreateProgramLogger();
+
+        var ex = Assert.Throws<CliInputException>(() => SheetNameScanner.Scan(excelPath, logger));
+
+        var expected = string.Format(CultureInfo.CurrentCulture, ExtractorMessages.Composite.ExcelFileContentNotXlsx, "Renamed.xlsx");
+        Assert.Equal(expected, ex.Message);
+    }
+
+    [Theory]
+    [InlineData("School.xlsx", true)]
+    [InlineData("School.XLSX", true)]
+    [InlineData("School.Xlsx", true)]
+    [InlineData("School.xls", false)]
+    [InlineData("School.xlsm", false)]
+    [InlineData("School.xlsx.bak", false)]
+    [InlineData("xlsx", false)]
+    public void SheetNameScanner_HasXlsxExtension_IgnoresCase(string fileName, bool expected)
+    {
+        Assert.Equal(expected, SheetNameScanner.HasXlsxExtension(fileName));
+    }
+
     [Fact]
     public void FolderStateScanner_FilePath_TracksThatFileOnly()
     {

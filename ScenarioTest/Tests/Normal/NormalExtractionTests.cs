@@ -109,6 +109,58 @@ public class NormalExtractionTests(ExtractedCsvFixture fixture)
     }
 
     [Fact]
+    public void SingleExcelFile_UppercaseExtension_IsExtracted()
+    {
+        using var workspace = new ScenarioWorkspace();
+        var upper = Path.Combine(workspace.ExcelScience, "Science.XLSX");
+        File.Move(workspace.WorkbookPath("Science"), upper);
+
+        var result = workspace.RunExtractor("-r", workspace.ScienceRecord, "-e", upper, "-o", workspace.CsvScience);
+
+        ExtractionAssert.Succeeded(result);
+    }
+
+    [Fact]
+    public void ExcelFolder_UppercaseExtension_IsRead()
+    {
+        using var workspace = new ScenarioWorkspace();
+        File.Move(workspace.WorkbookPath("Science"), Path.Combine(workspace.ExcelScience, "Science.XLSX"));
+
+        var result = workspace.RunScience();
+
+        ExtractionAssert.Succeeded(result);
+    }
+
+    [Fact]
+    public void XlsRenamedToXlsx_IsRejectedOnceNamingTheFile()
+    {
+        using var workspace = new ScenarioWorkspace();
+        byte[] xlsHeader = [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1];
+        File.WriteAllBytes(workspace.WorkbookPath("School"), xlsHeader);
+
+        var result = workspace.RunSchool();
+
+        ExtractionAssert.FailsWith(result, "File 'School.xlsx' is not in xlsx format.");
+        ExtractionAssert.HasNoStackTrace(result);
+        Assert.Single(result.Errors);
+    }
+
+    [Fact]
+    public void SingleXlsFile_IsRejectedBeforeReading()
+    {
+        using var workspace = new ScenarioWorkspace();
+        var xls = Path.Combine(workspace.ExcelSchool, "School.xls");
+        File.Copy(workspace.WorkbookPath("School"), xls);
+
+        var result = workspace.RunExtractor("-r", workspace.RecordsSchool, "-e", xls, "-o", workspace.CsvSchool, "-s", "B3");
+
+        var fullPath = Path.GetFullPath(xls);
+        var expected = FormattableString.Invariant($"File given to --excel-path must be an xlsx file: {fullPath}");
+        ExtractionAssert.FailsWith(result, expected);
+        ExtractionAssert.HasNoStackTrace(result);
+    }
+
+    [Fact]
     public void ExcelLockFileOldXlsAndBackupSubfolder_AreIgnored()
     {
         using var workspace = new ScenarioWorkspace();
