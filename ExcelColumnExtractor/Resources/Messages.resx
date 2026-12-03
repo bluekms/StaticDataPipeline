@@ -84,6 +84,12 @@
   <data name="OptionPathNotExist" xml:space="preserve">
     <value>Path given to --{0} not found: {1}</value>
   </data>
+  <data name="ExcelFileMustBeXlsx" xml:space="preserve">
+    <value>File given to --excel-path must be an xlsx file: {0}</value>
+  </data>
+  <data name="ExcelFileContentNotXlsx" xml:space="preserve">
+    <value>File '{0}' is not in xlsx format. If it is a renamed xls or a password-protected file, save it again in Excel as xlsx without a password.</value>
+  </data>
   <data name="StartCellOverriddenByAttribute" xml:space="preserve">
     <value>Record '{0}' uses the StartCell '{1}' from its [StaticDataRecord] attribute; the --start-cell option '{2}' is ignored for this record.</value>
   </data>

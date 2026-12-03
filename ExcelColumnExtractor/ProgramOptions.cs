@@ -8,7 +8,7 @@ public sealed class ProgramOptions
     [Option('r', "record-path", Required = true, HelpText = "레코드를 선언한 C# 파일이나 그 파일이 든 폴더의 경로")]
     public string RecordCsPath { get; set; } = null!;
 
-    [Option('e', "excel-path", Required = true, HelpText = "Excel 파일이나 Excel 파일이 든 폴더의 경로")]
+    [Option('e', "excel-path", Required = true, HelpText = "xlsx 파일이나 xlsx 파일이 든 폴더의 경로")]
     public string ExcelPath { get; set; } = null!;
 
     [Option('o', "output-path", Required = true, HelpText = "CSV 파일을 쓸 폴더의 경로")]

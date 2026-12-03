@@ -55,7 +55,7 @@ ExcelColumnExtractor.exe ^
 |옵션|의미|기본값|
 |-|-|-|
 |`-r`, `--record-path`|레코드 `.cs` 폴더 또는 파일 경로. 폴더면 최상위의 `*.cs` 를 모두 읽습니다|필수|
-|`-e`, `--excel-path`|Excel 파일이 있는 폴더 경로|필수|
+|`-e`, `--excel-path`|`.xlsx` 파일이 있는 폴더 또는 `.xlsx` 파일 경로. 폴더면 최상위의 `*.xlsx` 를 모두 읽습니다|필수|
 |`-o`, `--output-path`|CSV 출력 폴더 경로|필수|
 |`-s`, `--start-cell`|헤더 시작 셀 주소 (예: `A1`, `B3`, `C7`). 컬럼 문자는 대소문자를 가리지 않고(`b2` 는 `B2`), 행은 1 이상이어야 합니다|`A1`|
 |`-v`, `--version`|출력 버전 — 지정하면 `output-path/version` 하위 폴더에 산출|없음|
@@ -63,7 +63,9 @@ ExcelColumnExtractor.exe ^
 |`-l`, `--log-path`|로그 폴더 경로 (그 아래 일자별 `log<날짜>.txt` 가 생성됨)|없음|
 |`-m`, `--min-log-level`|최소 로그 레벨 (Verbose, Debug, Information, Warning, Error, Fatal)|Information|
 
-`--record-path` 와 `--excel-path` 에 폴더를 주면 각 폴더 최상위의 `*.cs`, `*.xlsx` 만 읽습니다. 하위 폴더, `~$` 로 시작하는 Excel 임시 파일, `.xls` 파일은 읽지 않습니다.
+`--record-path` 와 `--excel-path` 에 폴더를 주면 각 폴더 최상위의 `*.cs`, `*.xlsx` 만 읽습니다 (`.xlsx` 확장자의 대소문자는 가리지 않습니다). 하위 폴더, `~$` 로 시작하는 Excel 임시 파일, `.xls` 파일은 읽지 않습니다.
+
+`--excel-path` 에 파일 하나를 줄 때도 `.xlsx` 파일만 받습니다 (확장자의 대소문자는 가리지 않습니다). `.xls`, `.xlsm` 같은 다른 파일을 주면 읽기 전에 실패하고 그 경로를 알립니다. `.xls` 는 Excel 에서 `.xlsx` 로 다시 저장해서 씁니다. 파일 이름만 `.xlsx` 로 바꾼 `.xls` 나 암호가 걸린 `.xlsx` 처럼 속이 xlsx 형식이 아닌 파일은 폴더로 주든 파일로 주든 읽기 전에 실패하고 그 파일 이름을 알립니다. 폴더에 그런 파일이 있으면 레코드가 읽지 않는 파일이어도 실패합니다. Excel 에서 암호 없이 `.xlsx` 로 다시 저장합니다.
 
 `.cs` 파일들은 하나의 컴파일로 묶어 읽으므로 enum 이나 중첩 레코드를 다른 파일에 선언해도 참조할 수 있습니다. 추출기가 아는 타입은 레코드 소스 폴더에 선언된 것과 .NET 기본 라이브러리 (BCL, 예: `System.DayOfWeek`) 의 타입입니다. 소비 프로젝트의 다른 어셈블리에 선언한 타입은 알 수 없으니 레코드 소스 폴더로 옮깁니다. 추출기와 헤더 생성기는 프로젝트의 `ImplicitUsings` 를 모릅니다. BCL enum 은 `System.DayOfWeek` 처럼 전체 이름으로 적거나, 그 파일에 `using System;` 을 두거나, 레코드 소스 폴더에 `global using System;` 을 적은 파일을 둡니다. IDE 가 `System.` 이나 `using System;` 을 필요 없다고 표시해도 지우면 빌드는 되지만 추출이 실패합니다. 같은 이름의 타입을 두 파일에 선언하면 컴파일 오류로 추출이 멈춥니다.
 
