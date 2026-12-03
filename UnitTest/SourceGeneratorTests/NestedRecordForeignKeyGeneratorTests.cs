@@ -195,7 +195,7 @@ public class NestedRecordForeignKeyGeneratorTests(ITestOutputHelper testOutputHe
         var diagnostic = Assert.Single(RunDiagnostics(source), d => d.Id == "SDP0229");
         Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
         var message = diagnostic.GetMessage(System.Globalization.CultureInfo.InvariantCulture);
-        Assert.Contains("'ItemId'", message, StringComparison.Ordinal);
+        Assert.Contains("'Test.ItemId'", message, StringComparison.Ordinal);
         Assert.Contains("'Value'", message, StringComparison.Ordinal);
         Assert.Contains(expectedName, message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
@@ -221,7 +221,7 @@ public class NestedRecordForeignKeyGeneratorTests(ITestOutputHelper testOutputHe
         var diagnostic = Assert.Single(RunDiagnostics(source), d => d.Id == "SDP0230");
         Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
         var message = diagnostic.GetMessage(System.Globalization.CultureInfo.InvariantCulture);
-        Assert.Contains("'MonsterRec'", message, StringComparison.Ordinal);
+        Assert.Contains("'Test.MonsterRec'", message, StringComparison.Ordinal);
         Assert.Contains("'LegacyItemId'", message, StringComparison.Ordinal);
         Assert.Contains(expectedName, message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
@@ -243,7 +243,7 @@ public class NestedRecordForeignKeyGeneratorTests(ITestOutputHelper testOutputHe
 
         var diagnostic = Assert.Single(RunDiagnostics(source), d => d.Id == "SDP0230");
         var message = diagnostic.GetMessage(System.Globalization.CultureInfo.InvariantCulture);
-        Assert.Contains("'Drop'", message, StringComparison.Ordinal);
+        Assert.Contains("'Test.Drop'", message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 
