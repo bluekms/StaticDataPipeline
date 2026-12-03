@@ -28,12 +28,15 @@ internal static class ForeignKeyTargetValidator
         Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
         List<Diagnostic> diagnostics)
     {
+        var declaringRecord = param.ContainingType.ToDisplayString();
         if (!recordsByTableSetParameter.TryGetValue(tableSetName, out var targetRecord) || targetRecord is null)
         {
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.ForeignKeyTargetNotFound,
                 ParameterLocation(param),
-                tableSetName));
+                tableSetName,
+                declaringRecord,
+                param.Name));
 
             return;
         }
@@ -52,7 +55,9 @@ internal static class ForeignKeyTargetValidator
                 SdpDiagnostics.ForeignKeyTargetColumnNotFound,
                 ParameterLocation(param),
                 columnName,
-                targetRecord.Name));
+                targetRecord.ToDisplayString(),
+                declaringRecord,
+                param.Name));
 
             return;
         }
@@ -65,7 +70,9 @@ internal static class ForeignKeyTargetValidator
                 SdpDiagnostics.ForeignKeyTargetIsSingleColumnCollection,
                 ParameterLocation(param),
                 columnName,
-                targetRecord.Name));
+                targetRecord.ToDisplayString(),
+                declaringRecord,
+                param.Name));
 
             return;
         }
@@ -80,7 +87,9 @@ internal static class ForeignKeyTargetValidator
                 SdpDiagnostics.ForeignKeyTargetColumnIsCollection,
                 ParameterLocation(param),
                 columnName,
-                targetRecord.Name));
+                targetRecord.ToDisplayString(),
+                declaringRecord,
+                param.Name));
 
             return;
         }
@@ -94,8 +103,9 @@ internal static class ForeignKeyTargetValidator
                 param.Name,
                 fkType.ToDisplayString(),
                 columnName,
-                targetRecord.Name,
-                targetType.ToDisplayString()));
+                targetRecord.ToDisplayString(),
+                targetType.ToDisplayString(),
+                declaringRecord));
 
             return;
         }
@@ -120,8 +130,9 @@ internal static class ForeignKeyTargetValidator
                 param.Name,
                 fkValueType.ToDisplayString(),
                 columnName,
-                targetRecord.Name,
-                targetTypeDisplay));
+                targetRecord.ToDisplayString(),
+                targetTypeDisplay,
+                declaringRecord));
         }
     }
 

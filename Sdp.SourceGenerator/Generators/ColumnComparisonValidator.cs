@@ -117,7 +117,7 @@ internal sealed class ColumnComparisonValidator(
         var isApplicable = isSingleValue && ColumnComparisonNames.IsComparableKind(param.Kind);
         if (!isApplicable)
         {
-            Report(SdpDiagnostics.AttributeNotApplicable, path, attributeName);
+            Report(SdpDiagnostics.AttributeNotApplicable, path, attributeName, param.Type.ToDisplayString());
 
             return;
         }

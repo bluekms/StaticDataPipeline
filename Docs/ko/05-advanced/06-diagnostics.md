@@ -25,6 +25,7 @@
 |`SDP0017`|`FrozenDictionary` value 레코드에 `[Key]` 가 정확히 하나가 아니다|value 레코드에 `[Key]` 하나를 둔다|
 |`SDP0018`|`FrozenDictionary` 키 타입이 value 레코드의 `[Key]` 타입과 다르다|키 타입을 맞춘다|
 |`SDP0019`|`[CountRange]` 경계값이 음수다|0 이상으로 고친다|
+|`SDP0020`|Attribute 의 인자에 `null` 을 적었다 (`[NullString(null)]`, `[GreaterThan(null)]` 등)|`null` 대신 실제 값을 적는다|
 |`SDP0021`|강타입 래퍼의 내부 파라미터가 nullable 이다|내부 파라미터의 `?` 를 지우고, 값이 없을 수 있는 자리에 강타입 래퍼의 `?` 와 `[NullString]` 을 붙인다 ([5.3 강타입 래퍼와 enum 키](./03-type-branding.md))|
 |`SDP0022`|`[Key]` 가 붙은 파라미터가 nullable 이다|타입의 `?` 를 지운다|
 |`SDP0023`|`[GreaterThan]` 등 비교 Attribute 가 가리킨 이름이 같은 레코드의 파라미터가 아니다|같은 레코드의 파라미터 이름을 `nameof` 로 적는다|
@@ -37,7 +38,7 @@
 |`SDP0030`|`[Interval]` 의 `GroupBy` 파라미터가 nullable 이거나 컬렉션, 값이 여럿인 레코드다|nullable 이 아닌 단일 값 파라미터를 가리킨다|
 |`SDP0031`|정수가 아닌 타입에 `EndInclusive = true` 와 `AllowGap = false` 를 함께 썼다|끝을 포함하지 않는 구간으로 바꾸거나 정수 타입을 쓴다|
 |`SDP0032`|`[Interval]` 의 시작과 끝이 같은 파라미터다|서로 다른 파라미터를 가리킨다|
-|`SDP0033`|파라미터 타입으로 쓴 레코드에 `[Ignore]` 가 아닌 파라미터가 없다 (컬렉션의 원소, `FrozenDictionary` 의 value 로 쓴 경우 포함)|그 레코드에 읽을 파라미터를 선언하거나 그 레코드를 쓰는 파라미터를 지운다|
+|`SDP0033`|파라미터 타입으로 쓴 레코드에 `[Ignore]` 가 아닌 파라미터가 없다 (컬렉션의 원소, `FrozenDictionary` 의 value 로 쓴 경우와 `record Slot;` 처럼 괄호 없이 선언한 레코드 포함)|그 레코드에 읽을 파라미터를 선언하거나 그 레코드를 쓰는 파라미터를 지운다|
 
 </br></br></br>
 

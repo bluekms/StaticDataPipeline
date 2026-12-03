@@ -10,11 +10,11 @@ SDP0002 | Sdp.SourceGenerator | Error | Containing type must be partial
 SDP0003 | Sdp.SourceGenerator | Error | Only one [Key] attribute is allowed per record
 SDP0004 | Sdp.SourceGenerator | Error | CSV mapper does not support this parameter
 SDP0005 | Sdp.SourceGenerator | Error | CountRange and Length are mutually exclusive
-SDP0006 | Sdp.SourceGenerator | Error | Record must declare a primary constructor
+SDP0006 | Sdp.SourceGenerator | Error | Type must declare a primary constructor
 SDP0007 | Sdp.SourceGenerator | Error | CountRange requires SingleColumnCollection
 SDP0008 | Sdp.SourceGenerator | Error | Collection parameter cannot be nullable
 SDP0009 | Sdp.SourceGenerator | Error | SingleColumnCollection cannot be used on FrozenDictionary
-SDP0010 | Sdp.SourceGenerator | Error | Range bound is out of the parameter type's range
+SDP0010 | Sdp.SourceGenerator | Error | Range bound cannot be read as the parameter type or is out of its range
 SDP0011 | Sdp.SourceGenerator | Error | Use the numeric [Range] form instead of the typed form
 SDP0012 | Sdp.SourceGenerator | Error | Generation target cannot be generic
 SDP0013 | Sdp.SourceGenerator | Error | Length and SingleColumnCollection are mutually exclusive
@@ -48,7 +48,7 @@ SDP0208 | Sdp.SourceGenerator | Error | SwitchForeignKey duplicate condition val
 SDP0209 | Sdp.SourceGenerator | Error | SwitchForeignKey condition column not found
 SDP0210 | Sdp.SourceGenerator | Error | SwitchForeignKey condition columns must be identical
 SDP0211 | Sdp.SourceGenerator | Error | Foreign key column type does not match target column type
-SDP0212 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the enum condition column
+SDP0212 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value never matches the enum condition column at load
 SDP0213 | Sdp.SourceGenerator | Error | TableSet parameter must be a type derived from StaticDataTable
 SDP0214 | Sdp.SourceGenerator | Error | Foreign key target column is a collection type
 SDP0215 | Sdp.SourceGenerator | Error | Table record type must have [StaticDataRecord]
@@ -56,10 +56,10 @@ SDP0216 | Sdp.SourceGenerator | Error | TableSet must be a record declared in th
 SDP0217 | Sdp.SourceGenerator | Error | TableSet parameter table must be declared in this project
 SDP0218 | Sdp.SourceGenerator | Error | StaticDataManager type arguments must be closed types
 SDP0219 | Sdp.SourceGenerator | Error | Type derived from StaticDataManager must be partial
-SDP0220 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the integral condition column
-SDP0221 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the bool condition column
-SDP0222 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the char condition column
-SDP0223 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value can never match the Guid condition column
+SDP0220 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value never matches the integral condition column at load
+SDP0221 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value never matches the bool condition column at load
+SDP0222 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value never matches the char condition column at load
+SDP0223 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value never matches the Guid condition column at load
 SDP0224 | Sdp.SourceGenerator | Error | SwitchForeignKey condition column must not be a collection
 SDP0225 | Sdp.SourceGenerator | Error | SwitchForeignKey equivalent condition value
 SDP0227 | Sdp.SourceGenerator | Error | SwitchForeignKey condition column must be a single-value type

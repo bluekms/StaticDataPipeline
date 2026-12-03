@@ -30,9 +30,10 @@ internal static class SwitchForeignKeyConditionValueValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyConditionColumnIsCollection,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 conditionColumn,
-                conditionType.ToDisplayString()));
+                conditionType.ToDisplayString(),
+                param.Name));
 
             return;
         }
@@ -42,9 +43,10 @@ internal static class SwitchForeignKeyConditionValueValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyConditionColumnTypeNotSupported,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 conditionColumn,
-                conditionType.ToDisplayString()));
+                conditionType.ToDisplayString(),
+                param.Name));
 
             return;
         }
@@ -104,10 +106,11 @@ internal static class SwitchForeignKeyConditionValueValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyConditionValueNotParsable,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 conditionValue,
                 conditionColumn,
-                conditionType.ToDisplayString()));
+                conditionType.ToDisplayString(),
+                param.Name));
         }
     }
 
@@ -144,10 +147,11 @@ internal static class SwitchForeignKeyConditionValueValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyConditionValueInvalid,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 conditionValue,
                 conditionColumn,
-                enumType.ToDisplayString()));
+                enumType.ToDisplayString(),
+                param.Name));
         }
     }
 
@@ -194,10 +198,11 @@ internal static class SwitchForeignKeyConditionValueValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyIntegralConditionValueInvalid,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 conditionValue,
                 conditionColumn,
-                conditionType.ToDisplayString()));
+                conditionType.ToDisplayString(),
+                param.Name));
         }
     }
 
@@ -224,9 +229,10 @@ internal static class SwitchForeignKeyConditionValueValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyBoolConditionValueInvalid,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 conditionValue,
-                conditionColumn));
+                conditionColumn,
+                param.Name));
         }
     }
 
@@ -253,9 +259,10 @@ internal static class SwitchForeignKeyConditionValueValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyCharConditionValueInvalid,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 conditionValue,
-                conditionColumn));
+                conditionColumn,
+                param.Name));
         }
     }
 
@@ -282,9 +289,10 @@ internal static class SwitchForeignKeyConditionValueValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SwitchForeignKeyGuidConditionValueInvalid,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 conditionValue,
-                conditionColumn));
+                conditionColumn,
+                param.Name));
         }
     }
 

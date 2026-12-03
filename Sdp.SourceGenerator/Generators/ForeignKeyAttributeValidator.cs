@@ -125,7 +125,7 @@ internal static class ForeignKeyAttributeValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.ForeignKeyInsideTypeBrandingRecord,
                 ParameterLocation(valueParam),
-                brandingType.Name,
+                EmitHelper.DisplayNameWithoutNullable(brandingType),
                 valueParam.Name,
                 attributeName.Substring(0, attributeName.Length - "Attribute".Length)));
         }
@@ -186,7 +186,7 @@ internal static class ForeignKeyAttributeValidator
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.ForeignKeySwitchConflict,
                     ParameterLocation(param),
-                    recordType.Name,
+                    EmitHelper.DisplayNameWithoutNullable(recordType),
                     param.Name));
 
                 valid = false;
@@ -239,7 +239,7 @@ internal static class ForeignKeyAttributeValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.ForeignKeyOnIgnoredParameter,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 param.Name,
                 "ForeignKey"));
 
@@ -251,7 +251,7 @@ internal static class ForeignKeyAttributeValidator
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.ForeignKeyOnIgnoredParameter,
                 ParameterLocation(param),
-                recordType.Name,
+                EmitHelper.DisplayNameWithoutNullable(recordType),
                 param.Name,
                 "SwitchForeignKey"));
 

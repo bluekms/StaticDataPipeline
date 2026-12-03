@@ -150,19 +150,19 @@ public class ColumnComparisonDiagnosticsTests(ITestOutputHelper testOutputHelper
     }
 
     [Theory]
-    [InlineData("string Min, [GreaterThan(nameof(Min))] string Max")]
-    [InlineData("bool Min, [GreaterThan(nameof(Min))] bool Max")]
-    [InlineData("System.Guid Min, [GreaterThan(nameof(Min))] System.Guid Max")]
-    [InlineData("MapId Min, [GreaterThan(nameof(Min))] MapId Max")]
-    [InlineData("Span Min, [GreaterThan(nameof(Min))] Span Max")]
-    [InlineData("int Min, [SingleColumnCollection(\",\")] [GreaterThan(nameof(Min))] System.Collections.Immutable.ImmutableArray<int> Max")]
-    public void Reports_SDP0016_when_attribute_is_on_unordered_or_collection_type(string parameters)
+    [InlineData("string Min, [GreaterThan(nameof(Min))] string Max", "string")]
+    [InlineData("bool Min, [GreaterThan(nameof(Min))] bool Max", "bool")]
+    [InlineData("System.Guid Min, [GreaterThan(nameof(Min))] System.Guid Max", "System.Guid")]
+    [InlineData("MapId Min, [GreaterThan(nameof(Min))] MapId Max", "Test.MapId")]
+    [InlineData("Span Min, [GreaterThan(nameof(Min))] Span Max", "Test.Span")]
+    [InlineData("int Min, [SingleColumnCollection(\",\")] [GreaterThan(nameof(Min))] System.Collections.Immutable.ImmutableArray<int> Max", "System.Collections.Immutable.ImmutableArray<int>")]
+    public void Reports_SDP0016_when_attribute_is_on_unordered_or_collection_type(string parameters, string expectedType)
     {
         var logger = CreateLogger();
 
         var diagnostics = RunWithParameters(parameters);
 
-        AssertSingle(diagnostics, SdpDiagnostics.AttributeNotApplicable, "Test.Foo", "Max", "GreaterThan");
+        AssertSingle(diagnostics, SdpDiagnostics.AttributeNotApplicable, "Test.Foo", "Max", "GreaterThan", expectedType);
         Assert.Empty(logger.Logs);
     }
 

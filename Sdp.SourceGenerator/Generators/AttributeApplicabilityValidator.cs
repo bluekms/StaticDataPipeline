@@ -81,7 +81,8 @@ internal sealed class AttributeApplicabilityValidator(
             syntax.Identifier.GetLocation(),
             symbol.ToDisplayString(),
             qualified.Path,
-            attributeName));
+            attributeName,
+            qualified.Parameter.Type.ToDisplayString()));
         rejected.Add(qualified.Path);
     }
 

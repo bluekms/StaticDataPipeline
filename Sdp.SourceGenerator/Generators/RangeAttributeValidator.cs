@@ -58,7 +58,10 @@ internal sealed class RangeAttributeValidator(
                     SdpDiagnostics.RangeBoundOutOfTypeRange,
                     syntax.Identifier.GetLocation(),
                     symbol.ToDisplayString(),
-                    qualified.Path));
+                    qualified.Path,
+                    Convert.ToString(range.Minimum, CultureInfo.InvariantCulture),
+                    Convert.ToString(range.Maximum, CultureInfo.InvariantCulture),
+                    param.EffectiveType.ToDisplayString()));
                 rejected.Add(qualified.Path);
             }
         }
@@ -87,7 +90,10 @@ internal sealed class RangeAttributeValidator(
                     SdpDiagnostics.RangeBoundOutOfTypeRange,
                     syntax.Identifier.GetLocation(),
                     symbol.ToDisplayString(),
-                    qualified.Path));
+                    qualified.Path,
+                    QuotedBound(range.Minimum),
+                    QuotedBound(range.Maximum),
+                    scalarType.ToDisplayString()));
                 rejected.Add(qualified.Path);
             }
         }
@@ -368,5 +374,16 @@ internal sealed class RangeAttributeValidator(
             default:
                 return false;
         }
+    }
+
+    // typeof 형태의 경계는 문자열이라 따옴표로 감싼다. null 은 빈 문자열과 구분되도록 null 로 적는다.
+    private static string QuotedBound(object? bound)
+    {
+        if (bound is null)
+        {
+            return "null";
+        }
+
+        return "'" + bound + "'";
     }
 }

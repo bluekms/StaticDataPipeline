@@ -33,7 +33,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor UnsupportedMapperParameter = new(
         id: "SDP0004",
         title: "CSV mapper does not support this parameter",
-        messageFormat: "레코드 '{0}'의 파라미터 [{1}]: CSV 매퍼가 이 타입이나 구성을 지원하지 않습니다",
+        messageFormat: "레코드 '{0}'의 파라미터 {1}: CSV 매퍼가 이 타입이나 구성을 지원하지 않습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -48,8 +48,8 @@ internal static class SdpDiagnostics
 
     public static readonly DiagnosticDescriptor RecordMustHaveSinglePrimaryConstructor = new(
         id: "SDP0006",
-        title: "Record must declare a primary constructor",
-        messageFormat: "record '{0}'에는 primary 생성자를 선언해야 합니다",
+        title: "Type must declare a primary constructor",
+        messageFormat: "'{0}' 타입에는 primary 생성자를 선언해야 합니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -80,8 +80,8 @@ internal static class SdpDiagnostics
 
     public static readonly DiagnosticDescriptor RangeBoundOutOfTypeRange = new(
         id: "SDP0010",
-        title: "Range bound is out of the parameter type's range",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}'의 [Range] 경계값이 파라미터 타입의 표현 가능 범위를 벗어났습니다",
+        title: "Range bound cannot be read as the parameter type or is out of its range",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}': [Range] 의 경계({2}, {3})를 '{4}' 타입의 값으로 읽을 수 없거나 그 타입의 범위를 벗어납니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -129,7 +129,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor AttributeNotApplicable = new(
         id: "SDP0016",
         title: "Attribute is not applicable to this parameter type",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}'의 타입에는 [{2}] Attribute 를 붙일 수 없습니다",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}': '{3}' 타입에는 [{2}] Attribute 를 붙일 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -145,7 +145,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor FrozenDictionaryKeyTypeMismatch = new(
         id: "SDP0018",
         title: "FrozenDictionary key type must match the value record's [Key] parameter",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}': FrozenDictionary 의 키인 '{2}' 타입은 값 레코드 '{3}'의 non-nullable [Key] 파라미터 '{4}'의 '{5}' 타입과 일치해야 합니다",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}': FrozenDictionary 의 키인 '{2}' 타입은 값 레코드 '{3}'의 [Key] 파라미터 '{4}'의 '{5}' 타입과 일치해야 합니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -297,7 +297,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor ForeignKeyTargetNotFound = new(
         id: "SDP0205",
         title: "Foreign key target TableSet parameter not found",
-        messageFormat: "외래 키 타겟인 '{0}' 파라미터를 TableSet 에서 찾을 수 없습니다",
+        messageFormat: "레코드 '{1}'의 파라미터 '{2}': 외래 키 타겟인 '{0}' 파라미터를 TableSet 에서 찾을 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -305,7 +305,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor ForeignKeyTargetColumnNotFound = new(
         id: "SDP0206",
         title: "Foreign key target column not found",
-        messageFormat: "외래 키 타겟인 '{0}' 컬럼을 '{1}' 레코드에서 찾을 수 없습니다",
+        messageFormat: "레코드 '{2}'의 파라미터 '{3}': 외래 키 타겟인 '{0}' 컬럼을 '{1}' 레코드에서 찾을 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -313,7 +313,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor ForeignKeyTargetIsSingleColumnCollection = new(
         id: "SDP0207",
         title: "Foreign key target is SingleColumnCollection",
-        messageFormat: "'{1}' 레코드의 '{0}' 컬럼은 [SingleColumnCollection] 이라 외래 키 타겟이 될 수 없습니다",
+        messageFormat: "레코드 '{2}'의 파라미터 '{3}': '{1}' 레코드의 '{0}' 컬럼은 [SingleColumnCollection] 이라 외래 키 타겟이 될 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -321,7 +321,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor SwitchForeignKeyDuplicateConditionValue = new(
         id: "SDP0208",
         title: "SwitchForeignKey duplicate condition value",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}'에서 (ConditionColumn='{2}', ConditionValue='{3}') 조합이 중복됩니다",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}': [SwitchForeignKey] 에 중복된 조건이 있습니다 (Column='{2}', Value='{3}')",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -329,7 +329,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor SwitchForeignKeyConditionColumnNotFound = new(
         id: "SDP0209",
         title: "SwitchForeignKey condition column not found",
-        messageFormat: "[SwitchForeignKey] 의 조건 컬럼인 '{0}' 컬럼을 '{1}' 레코드에서 찾을 수 없습니다",
+        messageFormat: "레코드 '{1}'의 파라미터 '{2}': [SwitchForeignKey] 의 조건 컬럼인 '{0}' 컬럼을 이 레코드에서 찾을 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -345,15 +345,15 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor ForeignKeyColumnTypeMismatch = new(
         id: "SDP0211",
         title: "Foreign key column type does not match target column type",
-        messageFormat: "외래 키 파라미터 '{0}'의 '{1}' 타입이 타겟인 '{3}' 레코드의 '{2}' 컬럼의 '{4}' 타입과 일치하지 않습니다",
+        messageFormat: "레코드 '{5}'의 파라미터 '{0}': 외래 키의 '{1}' 타입이 타겟인 '{3}' 레코드의 '{2}' 컬럼의 '{4}' 타입과 일치하지 않습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
     public static readonly DiagnosticDescriptor SwitchForeignKeyConditionValueInvalid = new(
         id: "SDP0212",
-        title: "SwitchForeignKey condition value can never match the enum condition column",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] ConditionValue '{1}' 값은 조건 컬럼 '{2}' (enum '{3}')의 멤버 이름, 숫자 값과 일치하지 않아 로드할 때 어느 조건과도 맞지 않습니다",
+        title: "SwitchForeignKey condition value never matches the enum condition column at load",
+        messageFormat: "레코드 '{0}'의 파라미터 '{4}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 조건 컬럼 '{2}' (enum '{3}')의 멤버 이름, 숫자 값과 일치하지 않아 로드할 때 어느 조건과도 맞지 않습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -369,7 +369,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor ForeignKeyTargetColumnIsCollection = new(
         id: "SDP0214",
         title: "Foreign key target column is a collection type",
-        messageFormat: "'{1}' 레코드의 '{0}' 컬럼은 컬렉션 타입이라 외래 키 타겟이 될 수 없습니다",
+        messageFormat: "레코드 '{2}'의 파라미터 '{3}': '{1}' 레코드의 '{0}' 컬럼은 컬렉션 타입이라 외래 키 타겟이 될 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -416,32 +416,32 @@ internal static class SdpDiagnostics
 
     public static readonly DiagnosticDescriptor SwitchForeignKeyIntegralConditionValueInvalid = new(
         id: "SDP0220",
-        title: "SwitchForeignKey condition value can never match the integral condition column",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] ConditionValue '{1}' 값은 조건 컬럼 '{2}' (정수 타입 '{3}')의 값으로 읽을 수 없어 로드할 때 어느 조건과도 맞지 않습니다",
+        title: "SwitchForeignKey condition value never matches the integral condition column at load",
+        messageFormat: "레코드 '{0}'의 파라미터 '{4}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 조건 컬럼 '{2}' (정수 타입 '{3}')의 값으로 읽을 수 없어 로드할 때 어느 조건과도 맞지 않습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
     public static readonly DiagnosticDescriptor SwitchForeignKeyBoolConditionValueInvalid = new(
         id: "SDP0221",
-        title: "SwitchForeignKey condition value can never match the bool condition column",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] ConditionValue '{1}' 값은 bool 타입으로 읽을 수 없어 로드할 때 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다",
+        title: "SwitchForeignKey condition value never matches the bool condition column at load",
+        messageFormat: "레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 bool 타입으로 읽을 수 없어 로드할 때 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
     public static readonly DiagnosticDescriptor SwitchForeignKeyCharConditionValueInvalid = new(
         id: "SDP0222",
-        title: "SwitchForeignKey condition value can never match the char condition column",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] ConditionValue '{1}' 값은 한 글자가 아니라서 로드할 때 char 타입인 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다",
+        title: "SwitchForeignKey condition value never matches the char condition column at load",
+        messageFormat: "레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 한 글자가 아니라서 로드할 때 char 타입인 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
     public static readonly DiagnosticDescriptor SwitchForeignKeyGuidConditionValueInvalid = new(
         id: "SDP0223",
-        title: "SwitchForeignKey condition value can never match the Guid condition column",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] ConditionValue '{1}' 값은 Guid 타입으로 읽을 수 없어 로드할 때 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다",
+        title: "SwitchForeignKey condition value never matches the Guid condition column at load",
+        messageFormat: "레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 Guid 타입으로 읽을 수 없어 로드할 때 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -449,7 +449,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor SwitchForeignKeyConditionColumnIsCollection = new(
         id: "SDP0224",
         title: "SwitchForeignKey condition column must not be a collection",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] 조건 컬럼 '{1}': '{2}' 타입은 컬렉션 타입이라 조건으로 쓸 수 없습니다",
+        messageFormat: "레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 조건 컬럼인 '{1}' 컬럼의 '{2}' 타입은 컬렉션 타입이라 조건으로 쓸 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -465,7 +465,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor SwitchForeignKeyConditionColumnTypeNotSupported = new(
         id: "SDP0227",
         title: "SwitchForeignKey condition column must be a single-value type",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] 조건 컬럼 '{1}': '{2}' 타입은 단일 값이 아니라서 조건으로 쓸 수 없습니다",
+        messageFormat: "레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 조건 컬럼인 '{1}' 컬럼의 '{2}' 타입은 단일 값이 아니라서 조건으로 쓸 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -473,7 +473,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor SwitchForeignKeyConditionValueNotParsable = new(
         id: "SDP0228",
         title: "SwitchForeignKey condition value cannot be parsed as the condition column type",
-        messageFormat: "레코드 '{0}'의 [SwitchForeignKey] ConditionValue '{1}' 값은 조건 컬럼 '{2}' (타입 '{3}')의 값으로 읽을 수 없어 로드할 때 어느 조건과도 맞지 않습니다. 날짜, 시간은 조건 컬럼의 형식 Attribute 와 같은 형식으로 적으세요.",
+        messageFormat: "레코드 '{0}'의 파라미터 '{4}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 조건 컬럼 '{2}' (타입 '{3}')의 값으로 읽을 수 없어 로드할 때 어느 조건과도 맞지 않습니다. 날짜, 시간은 조건 컬럼의 형식 Attribute 와 같은 형식으로 적으세요.",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -497,7 +497,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor TableSetParameterMustBeNonNullable = new(
         id: "SDP0231",
         title: "TableSet parameter cannot be nullable",
-        messageFormat: "TableSet 파라미터 '{0}'의 '{1}' 타입은 nullable 일 수 없습니다",
+        messageFormat: "TableSet 의 '{0}' 파라미터는 nullable 일 수 없습니다. '{1}' 타입의 ? 를 지우세요.",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -513,7 +513,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor ViewSetParameterMustBeNonNullable = new(
         id: "SDP0302",
         title: "ViewSet parameter cannot be nullable",
-        messageFormat: "ViewSet 파라미터 '{0}'의 '{1}' 타입은 nullable 일 수 없습니다",
+        messageFormat: "ViewSet 의 '{0}' 파라미터는 nullable 일 수 없습니다. '{1}' 타입의 ? 를 지우세요.",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
