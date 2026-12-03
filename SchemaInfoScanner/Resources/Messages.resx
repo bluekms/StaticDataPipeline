@@ -70,10 +70,13 @@
     <value>The value of member '{0}' of enum '{1}' cannot be read as an integer constant. [{2}] compares enum values, so member values must be integer constants.</value>
   </data>
   <data name="ValueOutOfRange" xml:space="preserve">
-    <value>Value '{0}' must be between '{1}' and '{2}'.</value>
+    <value>Value '{0}' in cell {3} must be between '{1}' and '{2}'.</value>
   </data>
   <data name="InvalidCellValue" xml:space="preserve">
-    <value>Value '{0}' in cell {1} cannot be read.</value>
+    <value>Value '{0}' in cell {1} cannot be read as {2}.</value>
+  </data>
+  <data name="InvalidCellValueFormat" xml:space="preserve">
+    <value>Value '{0}' in cell {1} cannot be read as {2}. It must be written in the format '{3}'.</value>
   </data>
   <data name="InvalidCellValueWithPattern" xml:space="preserve">
     <value>Value '{0}' in cell {1} must match pattern '{2}'.</value>
@@ -217,7 +220,10 @@
     <value>Parameter '{0}' (schema '{1}'): [Key] cannot be used on a collection.</value>
   </data>
   <data name="CountOutOfRange" xml:space="preserve">
-    <value>Cell {0} contains {1} element(s), but parameter '{2}' expects between {3} and {4}.</value>
+    <value>Cell {0} contains {1} element(s), but column '{2}' takes between {3} and {4}.</value>
+  </data>
+  <data name="CountNotExact" xml:space="preserve">
+    <value>Cell {0} contains {1} element(s), but column '{2}' takes exactly {3}.</value>
   </data>
   <data name="SingleColumnCollectionNotForUnsupportedCollection" xml:space="preserve">
     <value>Parameter '{0}' (schema '{1}'): not a supported collection, so [SingleColumnCollection] cannot be used on it.</value>
@@ -244,7 +250,7 @@
     <value>Value '{0}' in cell {1} must be a member of enum '{2}' or an integer of its underlying type.</value>
   </data>
   <data name="SingleColumnCellEmptyValue" xml:space="preserve">
-    <value>Cell {0} contains an empty element for parameter '{1}'.</value>
+    <value>Cell {0} contains an empty element for column '{1}'.</value>
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>Indexed headers for '{0}' must run contiguously from [0]: only {1} contiguous group(s) found, but column '{2}' exists.</value>

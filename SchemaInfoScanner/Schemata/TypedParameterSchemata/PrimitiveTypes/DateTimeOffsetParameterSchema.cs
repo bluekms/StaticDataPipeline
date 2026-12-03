@@ -2,7 +2,6 @@ using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.AttributeCheckers;
 using Sdp.Attributes;
 
@@ -22,17 +21,12 @@ public sealed record DateTimeOffsetParameterSchema(
 
         if (!DateTimeOffset.TryParseExact(cell.Value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var value))
         {
-            throw new InvalidOperationException(
-                string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.InvalidCellValue,
-                    cell.Value,
-                    cell.Address));
+            throw CellValueErrors.CannotReadInFormat(cell, "DateTimeOffset", format);
         }
 
         if (this.HasAttribute<RangeAttribute>())
         {
-            RangeAttributeChecker.Check(this, value);
+            RangeAttributeChecker.Check(this, value, cell);
         }
 
         context.Collect(value);

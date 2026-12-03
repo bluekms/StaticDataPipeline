@@ -3,6 +3,7 @@ using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Collectors;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
 using Sdp.Attributes;
 
@@ -12,7 +13,7 @@ public static class RangeAttributeChecker
 {
     private const string AttributeName = "Range";
 
-    public static void Check<T>(ParameterSchemaBase parameterSchema, T value)
+    public static void Check<T>(ParameterSchemaBase parameterSchema, T value, CellData cell)
         where T : IComparable<T>
     {
         var attributeValues = parameterSchema.GetAttributeValueList<RangeAttribute>();
@@ -28,19 +29,15 @@ public static class RangeAttributeChecker
 
         if (CompareValues(value, min) < 0 || CompareValues(value, max) > 0)
         {
-            throw new ArgumentOutOfRangeException(parameterSchema.ParameterName.FullName, value, string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.ValueOutOfRange,
-                value,
-                min,
-                max));
+            throw CellValueErrors.ValueOutOfRange(cell, cell.Value, minRaw, maxRaw);
         }
     }
 
     public static void CheckEnum(
         ParameterSchemaBase parameterSchema,
         string memberName,
-        INamedTypeSymbol enumType)
+        INamedTypeSymbol enumType,
+        CellData cell)
     {
         var attributeValues = parameterSchema.GetAttributeValueList<RangeAttribute>();
         if (attributeValues.Count is 0)
@@ -56,12 +53,7 @@ public static class RangeAttributeChecker
 
         if (valueUnderlying < minUnderlying || valueUnderlying > maxUnderlying)
         {
-            throw new ArgumentOutOfRangeException(parameterSchema.ParameterName.FullName, memberName, string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.ValueOutOfRange,
-                memberName,
-                minName,
-                maxName));
+            throw CellValueErrors.ValueOutOfRange(cell, memberName, minName, maxName);
         }
     }
 

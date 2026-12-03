@@ -1,7 +1,5 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 
 namespace SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
 
@@ -17,12 +15,7 @@ public sealed record GuidParameterSchema(
 
         if (!Guid.TryParse(cell.Value, out var value))
         {
-            throw new InvalidOperationException(
-                string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.InvalidCellValue,
-                    cell.Value,
-                    cell.Address));
+            throw CellValueErrors.CannotRead(cell, "Guid");
         }
 
         context.Collect(value);

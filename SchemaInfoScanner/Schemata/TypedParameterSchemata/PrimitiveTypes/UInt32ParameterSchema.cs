@@ -1,8 +1,6 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.AttributeCheckers;
 using Sdp.Attributes;
 
@@ -20,17 +18,12 @@ public sealed record UInt32ParameterSchema(
 
         if (!IntegerCell.TryParse<uint>(cell.Value, out var value))
         {
-            throw new InvalidOperationException(
-                string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.InvalidCellValue,
-                    cell.Value,
-                    cell.Address));
+            throw CellValueErrors.CannotRead(cell, "uint");
         }
 
         if (this.HasAttribute<RangeAttribute>())
         {
-            RangeAttributeChecker.Check(this, value);
+            RangeAttributeChecker.Check(this, value, cell);
         }
 
         context.Collect(value);

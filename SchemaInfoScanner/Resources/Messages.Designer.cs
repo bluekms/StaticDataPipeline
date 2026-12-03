@@ -93,6 +93,9 @@ internal static class Messages
     internal static string InvalidCellValue
         => ResourceManager.GetString("InvalidCellValue", Culture)!;
 
+    internal static string InvalidCellValueFormat
+        => ResourceManager.GetString("InvalidCellValueFormat", Culture)!;
+
     internal static string InvalidCellValueWithPattern
         => ResourceManager.GetString("InvalidCellValueWithPattern", Culture)!;
 
@@ -236,6 +239,9 @@ internal static class Messages
 
     internal static string CountOutOfRange
         => ResourceManager.GetString("CountOutOfRange", Culture)!;
+
+    internal static string CountNotExact
+        => ResourceManager.GetString("CountNotExact", Culture)!;
 
     internal static string SingleColumnCollectionNotForUnsupportedCollection
         => ResourceManager.GetString("SingleColumnCollectionNotForUnsupportedCollection", Culture)!;
@@ -415,6 +421,7 @@ internal static class Messages
         internal static CompositeFormat EnumMemberNotFound => CompositeFormat.Parse(Messages.EnumMemberNotFound);
         internal static CompositeFormat EnumMemberValueNotConstant => CompositeFormat.Parse(Messages.EnumMemberValueNotConstant);
         internal static CompositeFormat InvalidCellValue => CompositeFormat.Parse(Messages.InvalidCellValue);
+        internal static CompositeFormat InvalidCellValueFormat => CompositeFormat.Parse(Messages.InvalidCellValueFormat);
         internal static CompositeFormat InvalidCellValueWithPattern => CompositeFormat.Parse(Messages.InvalidCellValueWithPattern);
         internal static CompositeFormat ValueTypeMustBeRecordParameterSchema => CompositeFormat.Parse(Messages.ValueTypeMustBeRecordParameterSchema);
         internal static CompositeFormat ValueRecordMustHaveOneKeyParameter => CompositeFormat.Parse(Messages.ValueRecordMustHaveOneKeyParameter);
@@ -451,6 +458,7 @@ internal static class Messages
         internal static CompositeFormat RangeAttributeNotApplicable => CompositeFormat.Parse(Messages.RangeAttributeNotApplicable);
         internal static CompositeFormat CountRangeAttributeOnlyForSingleColumnCollection => CompositeFormat.Parse(Messages.CountRangeAttributeOnlyForSingleColumnCollection);
         internal static CompositeFormat CountOutOfRange => CompositeFormat.Parse(Messages.CountOutOfRange);
+        internal static CompositeFormat CountNotExact => CompositeFormat.Parse(Messages.CountNotExact);
         internal static CompositeFormat SingleColumnCollectionNotForUnsupportedCollection => CompositeFormat.Parse(Messages.SingleColumnCollectionNotForUnsupportedCollection);
         internal static CompositeFormat SingleColumnCollectionNotForMap => CompositeFormat.Parse(Messages.SingleColumnCollectionNotForMap);
         internal static CompositeFormat FkSwitchFkConflict => CompositeFormat.Parse(Messages.FkSwitchFkConflict);

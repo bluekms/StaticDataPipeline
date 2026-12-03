@@ -2,7 +2,6 @@ using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.AttributeCheckers;
 using Sdp.Attributes;
 
@@ -24,17 +23,12 @@ public sealed record FloatParameterSchema(
                 CultureInfo.InvariantCulture,
                 out var value))
         {
-            throw new InvalidOperationException(
-                string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.InvalidCellValue,
-                    cell.Value,
-                    cell.Address));
+            throw CellValueErrors.CannotRead(cell, "float");
         }
 
         if (this.HasAttribute<RangeAttribute>())
         {
-            RangeAttributeChecker.Check(this, value);
+            RangeAttributeChecker.Check(this, value, cell);
         }
 
         context.Collect(value);

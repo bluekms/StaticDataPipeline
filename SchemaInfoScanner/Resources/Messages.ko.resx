@@ -70,10 +70,13 @@
     <value>enum '{1}'의 '{0}' 멤버 값을 정수 상수로 읽을 수 없습니다. [{2}] 는 enum 의 값을 견주므로 멤버 값이 정수 상수여야 합니다.</value>
   </data>
   <data name="ValueOutOfRange" xml:space="preserve">
-    <value>'{0}' 값은 '{1}'에서 '{2}' 사이여야 합니다.</value>
+    <value>셀 {3}의 '{0}' 값은 '{1}'에서 '{2}' 사이여야 합니다.</value>
   </data>
   <data name="InvalidCellValue" xml:space="preserve">
-    <value>셀 {1}의 '{0}' 값을 읽을 수 없습니다.</value>
+    <value>셀 {1}의 '{0}' 값을 {2} 타입으로 읽을 수 없습니다.</value>
+  </data>
+  <data name="InvalidCellValueFormat" xml:space="preserve">
+    <value>셀 {1}의 '{0}' 값을 {2} 타입으로 읽을 수 없습니다. '{3}' 형식으로 적어야 합니다.</value>
   </data>
   <data name="InvalidCellValueWithPattern" xml:space="preserve">
     <value>셀 {1}의 '{0}' 값은 '{2}' 패턴과 일치해야 합니다.</value>
@@ -217,7 +220,10 @@
     <value>파라미터 '{0}'(스키마 '{1}'): [Key] 는 컬렉션에 붙일 수 없습니다.</value>
   </data>
   <data name="CountOutOfRange" xml:space="preserve">
-    <value>셀 {0}에는 원소가 {1}개 있지만 '{2}' 파라미터는 {3}~{4}개를 기대합니다.</value>
+    <value>셀 {0}에는 원소가 {1}개 있지만 '{2}' 컬럼에는 {3}개에서 {4}개까지 적을 수 있습니다.</value>
+  </data>
+  <data name="CountNotExact" xml:space="preserve">
+    <value>셀 {0}에는 원소가 {1}개 있지만 '{2}' 컬럼에는 {3}개를 적어야 합니다.</value>
   </data>
   <data name="SingleColumnCollectionNotForUnsupportedCollection" xml:space="preserve">
     <value>파라미터 '{0}'(스키마 '{1}'): 지원하는 컬렉션이 아니기 때문에 [SingleColumnCollection] 을 붙일 수 없습니다.</value>
@@ -244,7 +250,7 @@
     <value>셀 {1}의 '{0}' 값은 enum '{2}'의 멤버이거나 그 기반 타입의 정수여야 합니다.</value>
   </data>
   <data name="SingleColumnCellEmptyValue" xml:space="preserve">
-    <value>셀 {0}에 '{1}' 파라미터의 비어 있는 원소가 있습니다.</value>
+    <value>셀 {0}의 '{1}' 컬럼 값에 비어 있는 원소가 있습니다.</value>
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>'{0}'의 번호 컬럼은 [0]부터 빠짐없이 이어져야 합니다. 이어지는 묶음은 {1}개뿐인데 '{2}' 컬럼이 있습니다.</value>

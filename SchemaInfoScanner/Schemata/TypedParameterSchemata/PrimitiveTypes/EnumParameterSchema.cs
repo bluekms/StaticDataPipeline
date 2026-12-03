@@ -46,7 +46,7 @@ public sealed record EnumParameterSchema(
 
         if (this.HasAttribute<RangeAttribute>())
         {
-            RangeAttributeChecker.CheckEnum(this, value, NamedTypeSymbol);
+            RangeAttributeChecker.CheckEnum(this, value, NamedTypeSymbol, cell);
         }
 
         context.Collect(value);

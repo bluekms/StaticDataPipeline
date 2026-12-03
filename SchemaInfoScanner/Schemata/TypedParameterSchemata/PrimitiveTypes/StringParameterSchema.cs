@@ -34,7 +34,7 @@ public sealed record StringParameterSchema(
 
         if (this.HasAttribute<RangeAttribute>())
         {
-            RangeAttributeChecker.Check(this, cell.Value);
+            RangeAttributeChecker.Check(this, cell.Value, cell);
         }
 
         context.Collect(cell.Value);
