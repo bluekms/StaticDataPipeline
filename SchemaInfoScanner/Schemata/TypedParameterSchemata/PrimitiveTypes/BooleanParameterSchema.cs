@@ -1,7 +1,5 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 
 namespace SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
 
@@ -17,11 +15,7 @@ public sealed record BooleanParameterSchema(
 
         if (!bool.TryParse(cell.Value, out var value))
         {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.InvalidCellValue,
-                cell.Value,
-                cell.Address));
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "bool");
         }
 
         context.Collect(value);

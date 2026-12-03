@@ -1,6 +1,4 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.AttributeCheckers;
 using Sdp.Attributes;
 
@@ -25,17 +23,7 @@ public sealed record SingleColumnNullablePrimitiveArrayParameterSchema(
         {
             if (parts.Length < minCount || parts.Length > maxCount)
             {
-                throw new ArgumentOutOfRangeException(
-                    ParameterName.FullName,
-                    parts.Length,
-                    string.Format(
-                        CultureInfo.CurrentCulture,
-                        Messages.Composite.CountOutOfRange,
-                        cell.Address,
-                        parts.Length,
-                        ParameterName,
-                        minCount,
-                        maxCount));
+                throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), parts.Length, minCount, maxCount);
             }
         }
 
@@ -48,7 +36,7 @@ public sealed record SingleColumnNullablePrimitiveArrayParameterSchema(
                 continue;
             }
 
-            var nestedCells = new[] { new CellData(cell.Address, part) };
+            var nestedCells = new[] { new CellData(cell.Address, part, cell.Header) };
             var nestedContext = CompatibilityContext.CreateNoCollect(context.MetadataCatalogs, nestedCells);
             GenericArgumentSchema.CheckCompatibility(nestedContext);
         }

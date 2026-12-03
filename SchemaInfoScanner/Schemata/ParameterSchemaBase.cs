@@ -78,6 +78,12 @@ public abstract record ParameterSchemaBase(
         }
     }
 
+    // 추출기가 넘긴 셀에는 시트의 헤더가 들어 있다. 헤더 없이 만든 셀이면 선언한 컬럼 이름을 쓴다.
+    public string ColumnNameOf(CellData cell)
+    {
+        return cell.Header ?? ColumnName;
+    }
+
     protected bool EmptyCellMeansNullElement()
     {
         var hasNullString = TryGetAttributeValue<NullStringAttribute, string>(out var nullString);

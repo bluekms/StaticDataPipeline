@@ -99,6 +99,8 @@ internal static class CsvMapperPipeline
 
         specificallyRejected.UnionWith(rangeValidator.ValidateRangeOrdering());
 
+        specificallyRejected.UnionWith(ValidateNestedRecordParameters(symbol, syntax, allParameters, diagnostics));
+
         specificallyRejected.UnionWith(ValidateFrozenDictionaryKeys(symbol, syntax, allParameters, diagnostics));
 
         var rejectedSingleValueRecords = ValidateSingleValueRecordInnerValues(symbol, syntax, allParameters, diagnostics);
@@ -409,6 +411,36 @@ internal static class CsvMapperPipeline
         return rejected;
     }
 
+    // 스캐너의 RecordTypeChecker.CheckHasParameters 와 같은 기준이어야 한다. [Ignore] 파라미터는 세지 않는다.
+    private static HashSet<string> ValidateNestedRecordParameters(
+        INamedTypeSymbol symbol,
+        RecordDeclarationSyntax syntax,
+        List<QualifiedParameter> allParameters,
+        List<Diagnostic> diagnostics)
+    {
+        var rejected = new HashSet<string>();
+
+        foreach (var qualified in allParameters)
+        {
+            var param = qualified.Parameter;
+            var nested = param.Nested ?? param.Collection?.ElementNested ?? param.Collection?.ValueNested;
+            if (nested is null || nested.Parameters.Any(static nestedParameter => !nestedParameter.IsIgnored))
+            {
+                continue;
+            }
+
+            diagnostics.Add(Diagnostic.Create(
+                SdpDiagnostics.RecordParameterTypeHasNoParameters,
+                syntax.Identifier.GetLocation(),
+                symbol.ToDisplayString(),
+                qualified.Path,
+                nested.Symbol.ToDisplayString()));
+            rejected.Add(qualified.Path);
+        }
+
+        return rejected;
+    }
+
     private static HashSet<string> ValidateFrozenDictionaryKeys(
         INamedTypeSymbol symbol,
         RecordDeclarationSyntax syntax,
@@ -421,6 +453,11 @@ internal static class CsvMapperPipeline
         {
             var param = qualified.Parameter;
             if (param.Collection is not { Kind: CollectionKind.FrozenDictionary, ValueNested: { } valueNested } info)
+            {
+                continue;
+            }
+
+            if (valueNested.Parameters.All(static nestedParameter => nestedParameter.IsIgnored))
             {
                 continue;
             }

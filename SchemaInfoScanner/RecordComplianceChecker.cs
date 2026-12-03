@@ -47,7 +47,7 @@ public static class RecordComplianceChecker
                 }
                 catch (Exception e)
                 {
-                    LogException(logger, $"{parameterSchema.ParameterName.FullName}: {e.Message}", e);
+                    LogParameterFailure(logger, parameterSchema, e);
                     throw;
                 }
             }
@@ -88,10 +88,12 @@ public static class RecordComplianceChecker
             {
                 CheckColumnRelationDeclarations(recordSchema, logger);
             }
-            catch (InvalidAttributeUsageException)
+            catch (InvalidAttributeUsageException e)
             {
-                exceptionCount += 1;
+                exceptionCount += e.Violations.Count;
             }
+
+            WarnColumnComparisons(recordSchema, logger);
 
             foreach (var recordParameter in recordSchema.ParameterSchemata)
             {
@@ -101,8 +103,7 @@ public static class RecordComplianceChecker
                 }
                 catch (Exception e)
                 {
-                    exceptionCount += 1;
-                    LogException(logger, $"{recordParameter.ParameterName.FullName}: {e.Message}", e);
+                    exceptionCount += LogParameterFailure(logger, recordParameter, e);
                 }
             }
         }
@@ -135,9 +136,37 @@ public static class RecordComplianceChecker
             return;
         }
 
-        var message = string.Join(Environment.NewLine, defects);
-        LogException(logger, message, null);
-        throw new InvalidAttributeUsageException(message);
+        foreach (var defect in defects)
+        {
+            LogException(logger, defect, null);
+        }
+
+        throw new InvalidAttributeUsageException(defects);
+    }
+
+    // 선언 규칙을 어긴 것은 문구가 고칠 곳을 말하므로 위반마다 한 줄씩, 스택 트레이스 없이 남긴다.
+    private static int LogParameterFailure(ILogger logger, ParameterSchemaBase parameterSchema, Exception exception)
+    {
+        if (exception is InvalidAttributeUsageException invalidUsage)
+        {
+            foreach (var violation in invalidUsage.Violations)
+            {
+                LogException(logger, violation, null);
+            }
+
+            return invalidUsage.Violations.Count;
+        }
+
+        if (exception is NotSupportedException)
+        {
+            LogException(logger, exception.Message, null);
+
+            return 1;
+        }
+
+        LogException(logger, $"{parameterSchema.ParameterName.FullName}: {exception.Message}", exception);
+
+        return 1;
     }
 
     private static void WarnColumnComparisons(RecordSchema recordSchema, ILogger logger)

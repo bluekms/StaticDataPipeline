@@ -7,9 +7,12 @@
     <value>2.0</value>
   </resheader>
   <data name="ExceptionCount" xml:space="preserve">
-    <value>레코드를 검사하는 동안 예외 {0}개가 발생했습니다.</value>
+    <value>레코드 선언에서 오류 {0}개를 찾았습니다.</value>
   </data>
   <data name="LogPathRequired" xml:space="preserve">
     <value>logPath가 필요합니다.</value>
+  </data>
+  <data name="NoStaticDataRecordInPath" xml:space="preserve">
+    <value>'{0}' 경로에 [StaticDataRecord] 를 붙인 레코드가 없거나 모두 [Ignore] 가 붙어 있습니다.</value>
   </data>
 </root>

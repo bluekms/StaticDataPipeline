@@ -48,6 +48,21 @@ public class WorkbookMistakeTests
     }
 
     [Fact]
+    public void RecordPathWithoutStaticDataRecord_FailsNamingPath_WithoutStackTrace()
+    {
+        using var workspace = new ScenarioWorkspace();
+        var emptyRecords = Path.Combine(workspace.Root, "empty-records");
+        Directory.CreateDirectory(emptyRecords);
+        File.WriteAllText(Path.Combine(emptyRecords, "Nothing.cs"), "namespace Nothing;");
+
+        var result = workspace.RunExtractor("-r", emptyRecords, "-e", workspace.ExcelScience, "-o", workspace.CsvScience);
+
+        ExtractionAssert.FailsWith(result, "No record with [StaticDataRecord] found in '" + Path.GetFullPath(emptyRecords) + "'");
+        Assert.Single(result.Errors);
+        ExtractionAssert.HasNoStackTrace(result);
+    }
+
+    [Fact]
     public void WorkbookLockedWithoutSharing_FailsNamingFile_WithoutStackTrace()
     {
         // 다른 프로세스가 쥔 파일을 열지 못하는 것은 Windows 의 공유 잠금에서만 재현된다.

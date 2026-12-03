@@ -20,8 +20,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.RegularExpressionAttributeOnlyForString,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
     }
 }

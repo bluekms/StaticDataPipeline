@@ -28,7 +28,7 @@ public sealed class RecordSchemaSet
         }
         catch (NotSupportedException e)
         {
-            logger.LogWarning(e, e.Message);
+            logger.LogError(e.Message);
             throw;
         }
         catch (Exception e)
@@ -50,7 +50,7 @@ public sealed class RecordSchemaSet
             catch (NotSupportedException e)
             {
                 ++errorCount;
-                logger.LogWarning(e, e.Message);
+                logger.LogError(e.Message);
             }
             catch (Exception e)
             {

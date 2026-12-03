@@ -19,8 +19,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.KeyAttributeNotForCollection,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
 
             RuleFor(x => x)
                 .Must(x => !x.IsNullable())
@@ -28,8 +28,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.KeyAttributeMustBeNonNullable,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
     }
 }

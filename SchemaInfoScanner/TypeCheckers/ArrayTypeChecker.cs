@@ -23,7 +23,8 @@ internal static class ArrayTypeChecker
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.ExpectedArrayType,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
 
         var typeArgument = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
@@ -43,10 +44,12 @@ internal static class ArrayTypeChecker
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.SingleColumnArrayOnlyPrimitive,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
 
         var innerRecordSchema = parameter.FindInnerRecordSchema(recordSchemaCatalog);
+        RecordTypeChecker.CheckHasParameters(parameter, innerRecordSchema);
         SingleValueRecordChecker.CheckElement(parameter);
         RecordTypeChecker.Check(innerRecordSchema, recordSchemaCatalog, visited, logger);
     }

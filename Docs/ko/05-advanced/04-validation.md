@@ -47,6 +47,7 @@ flowchart LR
 |컬렉션 자체 nullable 금지|O|—|—|`ImmutableArray<T>?`·`FrozenSet<T>?`·`FrozenDictionary<,>?`|
 |Nullable 레코드 원소 금지|O|—|—|레코드 배열/Set/Dictionary Value 의 nullable|
 |순환 참조 금지|O|—|—|레코드가 자기 자신을 직·간접 포함|
+|파라미터 없는 레코드 금지|O|—|—|파라미터 타입, 컬렉션의 원소, Dictionary Value 로 쓴 레코드에 `[Ignore]` 가 아닌 파라미터가 하나도 없음 (빌드는 `SDP0033`)|
 |Dictionary Key non-nullable|O|—|—||
 |Dictionary Key↔Value `[Key]` 타입 일치|O|—|—||
 

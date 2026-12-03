@@ -37,6 +37,7 @@ SDP0029 | Sdp.SourceGenerator | Error | Interval start and end must be ordered c
 SDP0030 | Sdp.SourceGenerator | Error | Interval GroupBy must be a single-value column and cannot be nullable
 SDP0031 | Sdp.SourceGenerator | Error | EndInclusive with AllowGap = false requires an integer column
 SDP0032 | Sdp.SourceGenerator | Error | Interval start and end must be different columns
+SDP0033 | Sdp.SourceGenerator | Error | Record used as a parameter type must have a parameter without [Ignore]
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial
 SDP0203 | Sdp.SourceGenerator | Error | Type derived from StaticDataTable must be partial
 SDP0204 | Sdp.SourceGenerator | Error | [ForeignKey] and [SwitchForeignKey] cannot coexist

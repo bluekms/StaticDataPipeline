@@ -12,24 +12,24 @@
 
 | 파일 | 설명 | 추출기가 말해야 하는 것 |
 |---|---|---|
-| `School/Students/StudentGenderLowercase.xlsx` | Gender 에 enum 이름이 아닌 소문자 female 을 적었다. 대소문자까지 같아야 한다. | `Value 'female' in cell D8 must be a member of enum` / `Gender` |
-| `School/Students/StudentGenderNumber.xlsx` | Gender 에 enum 이름 대신 숫자 1 을 적었다. 이름만 받는다. | `Value '1' in cell D8 must be a member of enum` / `Gender` |
-| `School/ClassRooms/ClassRoomGradeOutOfRange.xlsx` | 학년(Grade)은 1~3 인데 4 를 적었다. | `Value '4' must be between '1' and '3'` |
-| `School/ClassRooms/ClassRoomFloorOutOfRange.xlsx` | 층(Floor)은 지하 1층(-1)~5층인데 -2 를 적었다. | `Value '-2' must be between '-1' and '5'` |
-| `School/Students/StudentPhoneMissingDigit.xlsx` | 전화번호 뒷자리가 세 자리다. 010-0000-0000 꼴만 받는다. | `Value '010-1234-567' in cell K7` / `must match pattern` |
-| `School/Grades/GradesAttendanceFourMonths.xlsx` | 출석일수는 3~7월 다섯 달이라 값이 다섯 개여야 하는데 네 개만 적었다. | `contains 4 element(s)` / `between 5 and 5` |
-| `School/Grades/GradeRankBeyondE.xlsx` | 등급(Rank)은 A~E 인데 F 를 적었다. | `Value 'F' must be between 'A' and 'E'` |
+| `School/Students/StudentGenderLowercase.xlsx` | Gender 에 enum 이름이 아닌 소문자 female 을 적었다. 대소문자까지 같아야 한다. | `Value 'female' in cell D8 ('Gender') must be a member of enum` / `Gender` |
+| `School/Students/StudentGenderNumber.xlsx` | Gender 에 enum 이름 대신 숫자 1 을 적었다. 이름만 받는다. | `Value '1' in cell D8 ('Gender') must be a member of enum` / `Gender` |
+| `School/ClassRooms/ClassRoomGradeOutOfRange.xlsx` | 학년(Grade)은 1~3 인데 4 를 적었다. | `Value '4' in cell C7 ('Grade') must be between '1' and '3'` |
+| `School/ClassRooms/ClassRoomFloorOutOfRange.xlsx` | 층(Floor)은 지하 1층(-1)~5층인데 -2 를 적었다. | `Value '-2' in cell D7 ('Floor') must be between '-1' and '5'` |
+| `School/Students/StudentPhoneMissingDigit.xlsx` | 전화번호 뒷자리가 세 자리다. 010-0000-0000 꼴만 받는다. | `Value '010-1234-567' in cell K7 ('Phone')` / `must match pattern` |
+| `School/Grades/GradesAttendanceFourMonths.xlsx` | 출석일수는 3~7월 다섯 달이라 값이 다섯 개여야 하는데 네 개만 적었다. | `contains 4 element(s)` / `takes exactly 5` |
+| `School/Grades/GradeRankBeyondE.xlsx` | 등급(Rank)은 A~E 인데 F 를 적었다. | `Value 'F' in cell E4 ('Scores[0].Rank') must be between 'A' and 'E'` |
 | `School/Clubs/ClubMeetingDayNotDayOfWeek.xlsx` | 요일 목록에 Funday 가 들어갔다. System.DayOfWeek 의 이름만 받는다. | `'Funday'` |
 | `School/Calendar/CalendarStartSlashText.xlsx` | 날짜를 2026/03/02 처럼 적었다. 이 컬럼의 형식은 yyyy-MM-dd 다. | `'2026/03/02'` |
-| `School/Calendar/CalendarEndBeforeStart.xlsx` | 추석 연휴의 종료일을 시작일(2026-09-24)보다 앞선 2026-09-23 으로 적었다. 종료일은 시작일과 같거나 뒤여야 한다. | `' in column 'End' (cell E7) must be greater than or equal to value '` / `' in column 'Start' (cell D7)` |
+| `School/Calendar/CalendarEndBeforeStart.xlsx` | 추석 연휴의 종료일을 시작일(2026-09-24)보다 앞선 2026-09-23 으로 적었다. 종료일은 시작일과 같거나 뒤여야 한다. | `' in cell E7 ('End') must be greater than or equal to value '` / `' in cell D7 ('Start')` |
 | `School/Timetable/TimetableStartTimeNoLeadingZero.xlsx` | 시각을 8:40 처럼 적었다. 이 컬럼의 형식은 HH:mm 이라 08:40 이어야 한다. | `'8:40'` |
-| `School/Timetable/TimetableStartTimeAfterSchool.xlsx` | 수업 시작 시각은 08:00~17:00 인데 18:00 을 적었다. | `Value '18:00' must be between '08:00' and '17:00'` |
+| `School/Timetable/TimetableStartTimeAfterSchool.xlsx` | 수업 시작 시각은 08:00~17:00 인데 18:00 을 적었다. | `Value '18:00' in cell E4 ('StartTime') must be between '08:00' and '17:00'` |
 | `School/Cafeteria/CafeteriaMenuDoubleComma.xlsx` | 메뉴 목록에 쉼표가 두 번 이어져 빈 원소가 생겼다. | `contains an empty element` |
 | `School/Cafeteria/CafeteriaMenuBlank.xlsx` | 메뉴 셀을 비웠다. 메뉴는 1~8 개여야 한다. | `contains 0 element(s)` / `between 1 and 8` |
 | `School/Timetable/TimetableStartTimeWithSeconds.xlsx` | 시간 셀에 초(08:40:30)가 들어 있다. 이 컬럼의 형식 HH:mm 은 초를 담지 못해 잘라 내지 않고 거부한다. | `1899-12-31 08:40:30` |
 | `School/Students/StudentBirthDateWithTime.xlsx` | 생년월일 날짜 셀에 시각(10:30)이 들어 있다. 이 컬럼의 형식 yyyy-MM-dd 는 시각을 담지 못한다. | `2010-04-17 10:30:00` |
 | `Library/BookTalks/BookTalkRoomIdNotGuid.xlsx` | 회의실 번호(RoomId)가 Guid 꼴이 아니다. | `'not-a-guid'` |
-| `School/Teachers/TeacherSubjectWithSpaces.xlsx` | 담당 과목 앞뒤에 공백이 있다. 공백은 경고로 알리고, 그 값은 enum 이름과 달라 실패한다. | `Value ' Math ' in cell E4 must be a member of enum` |
+| `School/Teachers/TeacherSubjectWithSpaces.xlsx` | 담당 과목 앞뒤에 공백이 있다. 공백은 경고로 알리고, 그 값은 enum 이름과 달라 실패한다. | `Value ' Math ' in cell E4 ('MainSubject') must be a member of enum` |
 | `School/Students/PhoneHeaderLowercase.xlsx` | 헤더 Phone 을 phone 으로 적었다. 헤더는 레코드의 파라미터 이름과 대소문자까지 같아야 한다. | `Record header: 'Phone', sheet header: 'phone'` |
 | `School/Grades/GradesBothStudentIdForms.xlsx` | StudentId.Value 컬럼을 복사해 StudentId 헤더를 하나 더 두었다. 강타입 래퍼 키 헤더는 둘 중 한 꼴만 있어야 한다. | `Both 'StudentId' and 'StudentId.Value' exist` |
 | `School/Students/PhoneColumnCopiedTwice.xlsx` | Phone 컬럼을 복사해 같은 헤더가 둘이 됐다. | `Sheet header 'Phone' appears more than once (cells K3, O3)` |

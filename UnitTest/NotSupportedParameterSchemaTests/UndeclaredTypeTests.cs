@@ -54,7 +54,7 @@ public class UndeclaredTypeTests(ITestOutputHelper testOutputHelper)
 
         var ex = Assert.Throws<NotSupportedException>(() => CreateCatalogs(code, logger));
         Assert.Contains("Grade", ex.Message);
-        Assert.Contains("MyRecord.Grade", ex.Message);
+        Assert.Contains("'MyRecord'", ex.Message);
     }
 
     [Fact]

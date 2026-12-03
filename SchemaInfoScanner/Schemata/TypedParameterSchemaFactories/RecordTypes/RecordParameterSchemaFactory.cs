@@ -27,8 +27,9 @@ public static class RecordParameterSchemaFactory
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.TypeNotDeclaredInRecordSources,
-                parameterName.FullName,
-                parameterSymbol.ToDisplayString()));
+                parameterName.Name,
+                parameterSymbol.ToDisplayString(),
+                parameterName.RecordName.FullName));
         }
 
         if (!RecordTypeChecker.IsSupportedRecordType(parameterSymbol))
@@ -36,8 +37,9 @@ public static class RecordParameterSchemaFactory
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FactoryNotSupportedRecordType,
-                parameterName,
-                parameterSymbol.Name));
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var isFirstVisit = context.VisitingRecords.Add(parameterSymbol);

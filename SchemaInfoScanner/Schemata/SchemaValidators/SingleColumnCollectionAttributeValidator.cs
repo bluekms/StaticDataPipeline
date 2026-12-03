@@ -19,8 +19,8 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.SingleColumnCollectionNotForUnsupportedCollection,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
 
             RuleFor(x => x)
                 .Must(x => !MapTypeChecker.IsSupportedMapType(x.NamedTypeSymbol))
@@ -28,12 +28,17 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.SingleColumnCollectionNotForMap,
-                        x.ParameterName.FullName,
-                        x.GetType().FullName));
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
 
             RuleFor(x => x)
                 .Must(x => !x.HasAttribute<LengthAttribute>())
-                .WithMessage(_ => Messages.LengthAndSingleColumnCollectionMutuallyExclusive);
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.LengthAndSingleColumnCollectionMutuallyExclusive,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
     }
 }

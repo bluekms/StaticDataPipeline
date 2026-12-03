@@ -131,7 +131,7 @@ public partial class SwitchForeignKeyDuplicateConditionRuleTests(ITestOutputHelp
         var ex = Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
         Assert.Contains("Value='1'", ex.Message);
         Assert.Contains("Value='2'", ex.Message);
-        Assert.Single(logger.Logs);
+        Assert.Equal(2, logger.Logs.Count);
     }
 
     private static int CountOccurrences(string source, string needle)

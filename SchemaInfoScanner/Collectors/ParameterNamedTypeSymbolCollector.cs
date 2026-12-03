@@ -1,7 +1,9 @@
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using SchemaInfoScanner.NameObjects;
+using SchemaInfoScanner.Resources;
 
 namespace SchemaInfoScanner.Collectors;
 
@@ -22,13 +24,18 @@ public sealed class ParameterNamedTypeSymbolCollector(SemanticModel semanticMode
             throw new NotSupportedException();
         }
 
+        var recordParameterName = new ParameterName(recordName, parameter);
         var parameterSymbol = semanticModel.GetDeclaredSymbol(parameter);
         if (parameterSymbol?.Type is not INamedTypeSymbol namedTypeSymbol)
         {
-            throw new NotSupportedException();
+            throw new NotSupportedException(string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.NotSupportedParameterType,
+                recordParameterName.Name,
+                parameter.Type.ToString(),
+                recordName.FullName));
         }
 
-        var recordParameterName = new ParameterName(recordName, parameter);
         namedTypeSymbolDictionary.Add(recordParameterName, namedTypeSymbol);
     }
 }

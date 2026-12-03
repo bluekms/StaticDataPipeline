@@ -19,7 +19,8 @@ internal static class NullableSingleValueRecordChecker
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NullableRecordNotSupported,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
     }
 
@@ -31,7 +32,8 @@ internal static class NullableSingleValueRecordChecker
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 notSupportedMessage,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
 
         if (!parameter.HasAttribute<NullStringAttribute>())
@@ -39,8 +41,8 @@ internal static class NullableSingleValueRecordChecker
             throw new InvalidAttributeUsageException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NullStringAttributeRequiredForNullable,
-                parameter.ParameterName.FullName,
-                parameter.GetType().FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
     }
 

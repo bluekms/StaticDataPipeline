@@ -2,7 +2,6 @@ using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.AttributeCheckers;
 using Sdp.Attributes;
 
@@ -21,17 +20,13 @@ public sealed record TimeSpanParameterSchema(
         var format = this.GetAttributeValue<TimeSpanFormatAttribute, string>();
         if (!TimeSpan.TryParseExact(cell.Value, format, CultureInfo.InvariantCulture, out var value))
         {
-            throw new InvalidOperationException(
-                string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.InvalidCellValue,
-                    cell.Value,
-                    cell.Address));
+            var columnName = ColumnNameOf(cell);
+            throw CellValueErrors.CannotReadInFormat(cell, columnName, "TimeSpan", format, CellValueErrors.SampleTimeSpan);
         }
 
         if (this.HasAttribute<RangeAttribute>())
         {
-            RangeAttributeChecker.Check(this, value);
+            RangeAttributeChecker.Check(this, value, cell);
         }
 
         context.Collect(value);

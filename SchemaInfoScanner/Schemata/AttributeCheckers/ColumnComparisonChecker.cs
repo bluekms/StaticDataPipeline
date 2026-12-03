@@ -80,9 +80,10 @@ public static class ColumnComparisonChecker
                 warnings.Add(Format(
                     Messages.Composite.ComparisonDeclaredOnBothColumns,
                     comparison.Kind.ToString(),
-                    comparison.Parameter.ParameterName.FullName,
+                    comparison.Parameter.ParameterName.Name,
                     mirrorKind.ToString(),
-                    earlier.Parameter.ParameterName.Name));
+                    earlier.Parameter.ParameterName.Name,
+                    comparison.Parameter.ParameterName.RecordName.FullName));
             }
         }
 
@@ -183,39 +184,40 @@ public static class ColumnComparisonChecker
     {
         var parameter = comparison.Parameter;
         var attributeName = comparison.Kind.ToString();
-        var parameterName = parameter.ParameterName.FullName;
+        var parameterName = parameter.ParameterName.Name;
+        var recordName = parameter.ParameterName.RecordName.FullName;
 
         if (comparison.OtherParameterName is null)
         {
-            return Format(Messages.Composite.AttributeArgumentMustNotBeNull, attributeName, parameterName);
+            return Format(Messages.Composite.AttributeArgumentMustNotBeNull, attributeName, parameterName, recordName);
         }
 
         if (!IsComparable(parameter))
         {
-            return Format(Messages.Composite.ComparisonNotApplicable, attributeName, parameterName);
+            return Format(Messages.Composite.ComparisonNotApplicable, attributeName, parameterName, recordName);
         }
 
         if (comparison.OtherParameterName == parameter.ParameterName.Name)
         {
-            return Format(Messages.Composite.ComparisonColumnIsSelf, attributeName, parameterName);
+            return Format(Messages.Composite.ComparisonColumnIsSelf, attributeName, parameterName, recordName);
         }
 
         var other = comparison.Other;
         if (other is null)
         {
-            return Format(Messages.Composite.ComparisonColumnNotFound, attributeName, parameterName, comparison.OtherParameterName);
+            return Format(Messages.Composite.ComparisonColumnNotFound, attributeName, parameterName, comparison.OtherParameterName, recordName);
         }
 
         if (CollectionTypeChecker.IsSupportedCollectionType(other.NamedTypeSymbol))
         {
-            return Format(Messages.Composite.ComparisonColumnNotComparable, attributeName, parameterName, other.ParameterName.Name);
+            return Format(Messages.Composite.ComparisonColumnNotComparable, attributeName, parameterName, other.ParameterName.Name, recordName);
         }
 
         var parameterType = UnwrapNullable(parameter.NamedTypeSymbol);
         var otherType = UnwrapNullable(other.NamedTypeSymbol);
         if (!SymbolEqualityComparer.Default.Equals(parameterType, otherType))
         {
-            return Format(Messages.Composite.ComparisonColumnTypeMismatch, attributeName, parameterName, other.ParameterName.Name);
+            return Format(Messages.Composite.ComparisonColumnTypeMismatch, attributeName, parameterName, other.ParameterName.Name, recordName);
         }
 
         return null;

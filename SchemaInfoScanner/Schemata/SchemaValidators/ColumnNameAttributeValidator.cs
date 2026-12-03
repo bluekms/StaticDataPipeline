@@ -22,8 +22,9 @@ internal partial class SchemaRuleValidator
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.ColumnNameContainsForbiddenCharacter,
-                        x.ParameterName.FullName,
-                        GetColumnName(x)));
+                        x.ParameterName.Name,
+                        GetColumnName(x),
+                        x.ParameterName.RecordName.FullName));
         });
     }
 

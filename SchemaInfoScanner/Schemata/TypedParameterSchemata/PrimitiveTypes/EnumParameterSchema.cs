@@ -1,8 +1,6 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.AttributeCheckers;
 using Sdp.Attributes;
 
@@ -31,22 +29,15 @@ public sealed record EnumParameterSchema(
             var isAccepted = isKey && IsUnderlyingInteger(NamedTypeSymbol, value);
             if (!isAccepted)
             {
-                var format = isKey
-                    ? Messages.Composite.InvalidCellValueForKeyEnum
-                    : Messages.Composite.InvalidCellValueForEnum;
                 var enumName = new EnumName(NamedTypeSymbol);
-                throw new InvalidOperationException(string.Format(
-                    CultureInfo.CurrentCulture,
-                    format,
-                    cell.Value,
-                    cell.Address,
-                    enumName.FullName));
+
+                throw CellValueErrors.NotEnumMember(cell, ColumnNameOf(cell), enumName.FullName, isKey);
             }
         }
 
         if (this.HasAttribute<RangeAttribute>())
         {
-            RangeAttributeChecker.CheckEnum(this, value, NamedTypeSymbol);
+            RangeAttributeChecker.CheckEnum(this, value, NamedTypeSymbol, cell);
         }
 
         context.Collect(value);

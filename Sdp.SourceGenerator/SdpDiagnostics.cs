@@ -262,6 +262,14 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor RecordParameterTypeHasNoParameters = new(
+        id: "SDP0033",
+        title: "Record used as a parameter type must have a parameter without [Ignore]",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}': '{2}' 레코드에 [Ignore] 가 아닌 파라미터가 없습니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor TableSetRecordMustBePartial = new(
         id: "SDP0202",
         title: "TableSet record must be partial",

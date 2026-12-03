@@ -170,7 +170,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Single(logger.Logs);
+        Assert.Equal(2, logger.Logs.Count);
     }
 
     [Theory]

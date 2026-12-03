@@ -24,8 +24,11 @@ internal static class SupportedTypeChecker
         var validateResult = validator.Validate(parameter);
         if (!validateResult.IsValid)
         {
-            var errorMessage = string.Join(", ", validateResult.Errors.Select(e => e.ErrorMessage));
-            throw new InvalidAttributeUsageException(errorMessage);
+            var violations = validateResult.Errors
+                .Select(e => e.ErrorMessage)
+                .ToList();
+
+            throw new InvalidAttributeUsageException(violations);
         }
 
         if (PrimitiveTypeChecker.IsSupportedPrimitiveType(parameter.NamedTypeSymbol))
@@ -47,15 +50,19 @@ internal static class SupportedTypeChecker
         {
             var innerException = new KeyNotFoundException(string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.NotFoundInRecordSchemaDictionary,
-                parameter.NamedTypeSymbol.Name));
+                Messages.Composite.RecordSchemaNotFound,
+                parameter.NamedTypeSymbol.DisplayName()));
 
             var msg = string.Format(
                 CultureInfo.CurrentCulture,
-                Messages.Composite.NotSupportedRecordType,
-                parameter.ParameterName.FullName);
+                Messages.Composite.NotSupportedParameterType,
+                parameter.ParameterName.Name,
+                parameter.NamedTypeSymbol.DisplayName(),
+                parameter.ParameterName.RecordName.FullName);
             throw new NotSupportedException(msg, innerException);
         }
+
+        RecordTypeChecker.CheckHasParameters(parameter, recordSchema);
 
         var isDeclaredNullable = parameter.ParameterName.IsNullableTypeSyntax ||
                                  parameter is RecordParameterSchema { AllowsNull: true };
@@ -91,7 +98,8 @@ internal static class SupportedTypeChecker
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.NotSupportedCollectionType,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
     }
 

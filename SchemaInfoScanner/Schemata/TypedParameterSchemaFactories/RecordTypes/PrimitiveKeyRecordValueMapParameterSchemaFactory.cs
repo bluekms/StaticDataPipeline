@@ -24,8 +24,9 @@ public static class PrimitiveKeyRecordValueMapParameterSchemaFactory
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FactoryDictionaryKeyMustBePrimitiveType,
-                parameterName,
-                parameterSymbol.Name));
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var valueSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments[1];
@@ -34,8 +35,9 @@ public static class PrimitiveKeyRecordValueMapParameterSchemaFactory
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.FactoryDictionaryValueMustBeRecordType,
-                parameterName,
-                parameterSymbol.Name));
+                parameterName.Name,
+                parameterSymbol.DisplayName(),
+                parameterName.RecordName.FullName));
         }
 
         var keySchema = new PrimitiveTypeGenericArgumentSchema(

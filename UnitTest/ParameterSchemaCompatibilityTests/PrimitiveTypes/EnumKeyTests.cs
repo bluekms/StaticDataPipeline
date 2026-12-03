@@ -350,7 +350,8 @@ public partial class EnumKeyTests(ITestOutputHelper testOutputHelper)
             ScannerMessages.Composite.InvalidCellValueForKeyEnum,
             value,
             address,
-            parameterSchema.NamedTypeSymbol.ToString());
+            parameterSchema.NamedTypeSymbol.ToString(),
+            parameterSchema.ColumnName);
     }
 
     private static MetadataCatalogs CreateCatalogs(string code, ILogger logger)

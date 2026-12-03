@@ -1,6 +1,4 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
-using SchemaInfoScanner.Resources;
 using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
@@ -22,22 +20,12 @@ public sealed record SingleColumnPrimitiveSetParameterSchema(
         {
             if (parts.Length < minCount || parts.Length > maxCount)
             {
-                throw new ArgumentOutOfRangeException(
-                    ParameterName.FullName,
-                    parts.Length,
-                    string.Format(
-                        CultureInfo.CurrentCulture,
-                        Messages.Composite.CountOutOfRange,
-                        cell.Address,
-                        parts.Length,
-                        ParameterName,
-                        minCount,
-                        maxCount));
+                throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), parts.Length, minCount, maxCount);
             }
         }
 
         var nestedCells = parts
-            .Select(x => new CellData(cell.Address, x.Trim()))
+            .Select(x => new CellData(cell.Address, x.Trim(), cell.Header))
             .ToArray();
 
         var nestedContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, nestedCells);

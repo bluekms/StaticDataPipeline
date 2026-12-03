@@ -149,8 +149,10 @@ public class NullableBrandingScanTests(ITestOutputHelper testOutputHelper)
 
         var ex = Assert.Throws<NotSupportedException>(() => SimpleCordParser.Parse(code, logger));
 
-        Assert.Contains("MyRecord.Giver", ex.Message, StringComparison.Ordinal);
-        Assert.Contains("NpcId.Value", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("'Giver'", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("'MyRecord'", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("'Value'", ex.Message, StringComparison.Ordinal);
+        Assert.Contains("NpcId'", ex.Message, StringComparison.Ordinal);
     }
 
     [Theory]

@@ -24,7 +24,8 @@ public static class MapTypeChecker
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.ExpectedDictionaryType,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
 
         var keySymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments[0];
@@ -45,7 +46,7 @@ public static class MapTypeChecker
             throw NullableValue(parameter.ParameterName);
         }
 
-        var valueRecordSchema = RecordTypeChecker.CheckAndGetSchema(valueSymbol, recordSchemaCatalog, visited, logger);
+        var valueRecordSchema = RecordTypeChecker.CheckAndGetSchema(parameter, valueSymbol, recordSchemaCatalog, visited, logger);
 
         var valueRecordKeyParameterSchemata = valueRecordSchema.ParameterSchemata
             .Where(x => x.HasAttribute<KeyAttribute>())
@@ -57,7 +58,8 @@ public static class MapTypeChecker
                 CultureInfo.CurrentCulture,
                 Messages.Composite.KeyAttributeRequiredInDictionaryValue,
                 valueRecordSchema.RecordName.FullName,
-                parameter.ParameterName.FullName));
+                parameter.ParameterName.Name,
+                parameter.ParameterName.RecordName.FullName));
         }
 
         if (valueRecordKeyParameterSchemata.Count > 1)
@@ -72,18 +74,39 @@ public static class MapTypeChecker
 
         if (RecordTypeChecker.IsSupportedRecordType(keySymbol))
         {
-            var keyRecordSchema = RecordTypeChecker.CheckAndGetSchema(keySymbol, recordSchemaCatalog, visited, logger);
+            var keyRecordSchema = RecordTypeChecker.CheckAndGetSchema(parameter, keySymbol, recordSchemaCatalog, visited, logger);
 
             var valueRecordKeyParameterRecordName = new RecordName(valueRecordKeyParameterSchema.NamedTypeSymbol);
             if (!keyRecordSchema.RecordName.Equals(valueRecordKeyParameterRecordName))
             {
-                throw new NotSupportedException(Messages.DictionaryKeyValueMustBeSameType);
+                throw KeyTypeMismatch(parameter, keySymbol, valueRecordSchema, valueRecordKeyParameterSchema);
             }
 
             return;
         }
 
-        CheckSamePrimitiveType(keySymbol, valueRecordKeyParameterSchema.NamedTypeSymbol);
+        var isSameType = IsSamePrimitiveType(keySymbol, valueRecordKeyParameterSchema.NamedTypeSymbol);
+        if (!isSameType)
+        {
+            throw KeyTypeMismatch(parameter, keySymbol, valueRecordSchema, valueRecordKeyParameterSchema);
+        }
+    }
+
+    private static NotSupportedException KeyTypeMismatch(
+        ParameterSchemaBase parameter,
+        INamedTypeSymbol keySymbol,
+        RecordSchema valueRecordSchema,
+        ParameterSchemaBase valueRecordKeyParameterSchema)
+    {
+        return new NotSupportedException(string.Format(
+            CultureInfo.CurrentCulture,
+            Messages.Composite.DictionaryKeyValueMustBeSameType,
+            parameter.ParameterName.Name,
+            keySymbol.DisplayName(),
+            valueRecordSchema.RecordName.FullName,
+            valueRecordKeyParameterSchema.ParameterName.Name,
+            valueRecordKeyParameterSchema.NamedTypeSymbol.DisplayName(),
+            parameter.ParameterName.RecordName.FullName));
     }
 
     public static bool IsSupportedMapType(INamedTypeSymbol symbol)
@@ -201,41 +224,38 @@ public static class MapTypeChecker
             .Any(PrimitiveTypeChecker.IsTimeSpanType);
     }
 
-    private static void CheckSamePrimitiveType(INamedTypeSymbol keySymbol, INamedTypeSymbol valueSymbol)
+    private static bool IsSamePrimitiveType(INamedTypeSymbol keySymbol, INamedTypeSymbol valueSymbol)
     {
         if (keySymbol.SpecialType is not SpecialType.None &&
             keySymbol.SpecialType == valueSymbol.SpecialType)
         {
-            return;
+            return true;
         }
 
         if (SymbolEqualityComparer.Default.Equals(keySymbol, valueSymbol) ||
             PrimitiveTypeChecker.GetLastName(keySymbol) == PrimitiveTypeChecker.GetLastName(valueSymbol))
         {
-            return;
+            return true;
         }
 
         if (keySymbol.TypeKind is not TypeKind.Enum || valueSymbol.TypeKind is not TypeKind.Enum)
         {
-            throw new NotSupportedException(Messages.DictionaryKeyValueMustBeSameType);
+            return false;
         }
 
-        if (keySymbol.Name != valueSymbol.Name)
-        {
-            throw new NotSupportedException(Messages.DictionaryKeyValueMustBeSameType);
-        }
+        return keySymbol.Name == valueSymbol.Name;
     }
 
     private static NotSupportedException NullableKey(ParameterName parameterName)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DictionaryKeyMustBeNonNullable, parameterName.FullName);
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DictionaryKeyMustBeNonNullable, parameterName.Name, parameterName.RecordName.FullName);
 
         return new NotSupportedException(message);
     }
 
     private static NotSupportedException NullableValue(ParameterName parameterName)
     {
-        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DictionaryValueMustBeNonNullable, parameterName.FullName);
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DictionaryValueMustBeNonNullable, parameterName.Name, parameterName.RecordName.FullName);
 
         return new NotSupportedException(message);
     }
