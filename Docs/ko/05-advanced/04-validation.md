@@ -59,7 +59,7 @@ flowchart LR
 |`[NullString]` 필수·오사용|O|—|—|nullable 필수, non-nullable 금지|
 |`[DateTimeFormat]` 필수·오사용|O|—|—|`DateTime` 필수, 비-DateTime 금지|
 |`[TimeSpanFormat]` 필수·오사용|O|—|—|`TimeSpan` 필수, 비-TimeSpan 금지|
-|`[RegularExpression]` 타입|O|—|—|`string` / `string?` 전용|
+|`[RegularExpression]` 타입|O|—|—|`string` / `string?` 와 그 원소를 담은 `ImmutableArray<T>`, `FrozenSet<T>` 전용|
 |`[Range]` 적용 가능 타입|O|—|—|`bool`·컬렉션·레코드 금지|
 |`[Interval]` 정합성|O|—|—|시작·끝·`GroupBy` 가 레코드의 파라미터이고 시작과 끝의 타입이 같아야 한다 (빌드는 `SDP0028` ~ `SDP0032`)|
 |`[GreaterThan]` 등 비교 Attribute 정합성|O|—|—|가리킨 파라미터가 같은 레코드에 있고 타입이 같아야 한다. 컬렉션·`[Ignore]`·자기 자신 금지 (빌드는 `SDP0016` / `SDP0023` ~ `SDP0026`). 두 파라미터에 같은 비교를 적으면 경고 (빌드는 `SDP0027`)|

@@ -130,7 +130,7 @@
     <value>Parameter '{0}' of record '{2}': name '{1}' in [ColumnName] contains a character that cannot be used. The characters , " . [ ] and line breaks cannot be used in a column name.</value>
   </data>
   <data name="RegularExpressionAttributeOnlyForString" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': not a string type, so [RegularExpression] cannot be used on it.</value>
+    <value>Parameter '{0}' of record '{1}': neither a string nor a collection of strings, so [RegularExpression] cannot be used on it.</value>
   </data>
   <data name="RangeAttributeNotApplicable" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': not a numeric / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum type, so [Range] cannot be used on it.</value>
@@ -188,9 +188,6 @@
   </data>
   <data name="InvalidCellValueForKeyEnum" xml:space="preserve">
     <value>Value '{0}' in cell {1} ('{3}') must be a member of enum '{2}' or an integer of its underlying type.</value>
-  </data>
-  <data name="SingleColumnCellEmptyValue" xml:space="preserve">
-    <value>Cell {0} ('{1}') contains an empty element.</value>
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>Indexed headers for '{0}' must run contiguously from [0]: only {1} contiguous group(s) found, but column '{2}' exists.</value>

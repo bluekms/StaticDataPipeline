@@ -24,7 +24,8 @@
 | `School/Calendar/CalendarEndBeforeStart.xlsx` | 추석 연휴의 종료일을 시작일(2026-09-24)보다 앞선 2026-09-23 으로 적었다. 종료일은 시작일과 같거나 뒤여야 한다. | `' in cell E7 ('End') must be greater than or equal to value '` / `' in cell D7 ('Start')` |
 | `School/Timetable/TimetableStartTimeNoLeadingZero.xlsx` | 시각을 8:40 처럼 적었다. 이 컬럼의 형식은 HH:mm 이라 08:40 이어야 한다. | `'8:40'` |
 | `School/Timetable/TimetableStartTimeAfterSchool.xlsx` | 수업 시작 시각은 08:00~17:00 인데 18:00 을 적었다. | `Value '18:00' in cell E4 ('StartTime') must be between '08:00' and '17:00'` |
-| `School/Cafeteria/CafeteriaMenuDoubleComma.xlsx` | 메뉴 목록에 쉼표가 두 번 이어져 빈 원소가 생겼다. | `contains an empty element` |
+| `School/Cafeteria/CafeteriaMenuDoubleComma.xlsx` | 메뉴 목록에 쉼표가 두 번 이어져 빈 원소가 생겼다. 메뉴 이름은 한 글자 이상이어야 한다. | `Value '' in cell D4 ('Menu') must match pattern '.+'` |
+| `School/Cafeteria/CafeteriaAllergensDoubleDot.xlsx` | 알레르기 번호 목록에 마침표가 두 번 이어져 빈 원소가 생겼다. 빈 원소는 숫자로 읽을 수 없다. | `Value '' in cell E4 ('Allergens') cannot be read as byte` |
 | `School/Cafeteria/CafeteriaMenuBlank.xlsx` | 메뉴 셀을 비웠다. 메뉴는 1~8 개여야 한다. | `contains 0 element(s)` / `between 1 and 8` |
 | `School/Timetable/TimetableStartTimeWithSeconds.xlsx` | 시간 셀에 초(08:40:30)가 들어 있다. 이 컬럼의 형식 HH:mm 은 초를 담지 못해 잘라 내지 않고 거부한다. | `1899-12-31 08:40:30` |
 | `School/Students/StudentBirthDateWithTime.xlsx` | 생년월일 날짜 셀에 시각(10:30)이 들어 있다. 이 컬럼의 형식 yyyy-MM-dd 는 시각을 담지 못한다. | `2010-04-17 10:30:00` |
