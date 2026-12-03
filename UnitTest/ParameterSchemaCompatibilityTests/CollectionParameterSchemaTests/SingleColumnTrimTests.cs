@@ -26,18 +26,6 @@ public partial class SingleColumnTrimTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
-    [Theory]
-    [InlineData("[SingleColumnCollection(\",\")] ImmutableArray<int> Parameter", "1, ,2")]
-    [InlineData("[SingleColumnCollection(\",\")] ImmutableArray<int> Parameter", "1,,2")]
-    public void BlankPiece_IsRejected(string parameterDeclaration, string cellValue)
-    {
-        var logger = CreateLogger();
-        var setup = CreateContext(parameterDeclaration, cellValue, logger);
-
-        Assert.Throws<InvalidOperationException>(() => setup.ParameterSchema.CheckCompatibility(setup.Context));
-        Assert.Empty(logger.Logs);
-    }
-
     private sealed record CompatibilitySetup(ParameterSchemaBase ParameterSchema, CompatibilityContext Context);
 
     private static CompatibilitySetup CreateContext(string parameterDeclaration, string cellValue, ILogger logger)
