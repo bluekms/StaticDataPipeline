@@ -57,7 +57,7 @@ public class WorkbookMistakeTests
 
         var result = workspace.RunExtractor("-r", emptyRecords, "-e", workspace.ExcelScience, "-o", workspace.CsvScience);
 
-        ExtractionAssert.FailsWith(result, "No record with [StaticDataRecord] found in '" + emptyRecords + "'.");
+        ExtractionAssert.FailsWith(result, "No record with [StaticDataRecord] found in '" + Path.GetFullPath(emptyRecords) + "'");
         Assert.Single(result.Errors);
         ExtractionAssert.HasNoStackTrace(result);
     }

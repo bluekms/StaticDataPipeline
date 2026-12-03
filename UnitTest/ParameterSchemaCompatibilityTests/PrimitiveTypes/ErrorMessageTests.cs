@@ -61,7 +61,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith($"Value 'invalid_value' in cell A1 cannot be read as {type}.", ex.Message);
+        Assert.StartsWith($"Value 'invalid_value' in cell A1 ('Parameter') cannot be read as {type}.", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -75,11 +75,13 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             throw new InvalidOperationException("Logger creation failed.");
         }
 
+        const string pattern = "^[A-Z]{3}$";
+
         // language=C#
         var code = $"""
                     [StaticDataRecord("Test", "TestSheet")]
                     public sealed partial record MyRecord(
-                        [RegularExpression("^[A-Z]{3}$")]
+                        [RegularExpression("{pattern}")]
                         {type} Parameter,
                     );
                     """;
@@ -104,7 +106,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith("Value 'invalid_value' in cell A1 must match pattern '^[A-Z]3$'.", ex.Message);
+        Assert.StartsWith("Value 'invalid_value' in cell A1 ('Parameter') must match pattern '^[A-Z]{3}$'.", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -148,7 +150,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith("Value 'invalid_value' in cell A1 must be a member of enum 'MyEnum'", ex.Message);
+        Assert.StartsWith("Value 'invalid_value' in cell A1 ('Parameter') must be a member of enum 'MyEnum'", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -191,7 +193,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith("Value 'invalid_value' in cell A1 cannot be read as DateTime. It must be written in the format 'yyyy-MM-dd HH:mm:ss.fff'.", ex.Message);
+        Assert.StartsWith("Value 'invalid_value' in cell A1 ('Parameter') cannot be read as DateTime. Format: yyyy-MM-dd HH:mm:ss.fff (e.g. 2026-01-02 13:04:05.000)", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -236,7 +238,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith($"Value '{argument}' in cell A1 cannot be read as {type}. It must be written in the format '{format}'.", ex.Message);
+        Assert.StartsWith($"Value '{argument}' in cell A1 ('Parameter') cannot be read as {type}. Format: {format} (e.g. ", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -278,7 +280,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith($"Value '{argument}' in cell A1 cannot be read as Guid.", ex.Message);
+        Assert.StartsWith($"Value '{argument}' in cell A1 ('Parameter') cannot be read as Guid.", ex.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -321,7 +323,7 @@ public partial class ErrorMessageTests(ITestOutputHelper testOutputHelper)
             }
         });
 
-        Assert.StartsWith("Value 'invalid_value' in cell A1 cannot be read as TimeSpan. It must be written in the format 'c'.", ex.Message);
+        Assert.StartsWith("Value 'invalid_value' in cell A1 ('Parameter') cannot be read as TimeSpan. Format: c (e.g. 3.04:05:06)", ex.Message);
         Assert.Empty(logger.Logs);
     }
 

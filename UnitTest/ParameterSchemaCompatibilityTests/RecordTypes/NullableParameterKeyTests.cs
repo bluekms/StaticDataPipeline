@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.Extensions.Logging;
 using SchemaInfoScanner;
 using SchemaInfoScanner.Catalogs;
@@ -91,6 +92,28 @@ public class NullableParameterKeyTests(ITestOutputHelper testOutputHelper)
 
         Assert.StartsWith(DuplicatePrefix(), ex.Message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void RecordMap_SameKeyInTwoElements_NamesOnlyKeyCellsAndCellText()
+    {
+        var logger = CreateLogger();
+
+        var ex = Assert.Throws<InvalidOperationException>(() => Check(RecordMapSource, ["1", "10", "1", "20"], logger));
+
+        var expected = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DuplicateValuesInArgument, "A1, A3", "'1'");
+        Assert.Equal(expected, ex.Message);
+    }
+
+    [Fact]
+    public void RecordSet_SameElements_NamesEveryCellOfTheElements()
+    {
+        var logger = CreateLogger();
+
+        var ex = Assert.Throws<InvalidOperationException>(() => Check(RecordSetSource, ["100", "-", "100", "-"], logger));
+
+        var expected = string.Format(CultureInfo.CurrentCulture, Messages.Composite.DuplicateValuesInArgument, "A1, A2, A3, A4", "'100, -'");
+        Assert.Equal(expected, ex.Message);
     }
 
     private static string DuplicatePrefix()

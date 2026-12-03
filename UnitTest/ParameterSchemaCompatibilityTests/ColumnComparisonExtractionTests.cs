@@ -426,7 +426,8 @@ public class ColumnComparisonExtractionTests(ITestOutputHelper testOutputHelper)
 
         var log = Assert.Single(logger.Logs);
         Assert.Equal(LogLevel.Warning, log.LogLevel);
-        Assert.Contains("'MyRecord.Max'", log.Message, StringComparison.Ordinal);
+        Assert.Contains("'Max'", log.Message, StringComparison.Ordinal);
+        Assert.Contains("'MyRecord'", log.Message, StringComparison.Ordinal);
         Assert.Contains("'Min'", log.Message, StringComparison.Ordinal);
     }
 

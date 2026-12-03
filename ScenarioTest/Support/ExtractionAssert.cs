@@ -17,13 +17,6 @@ public static class ExtractionAssert
             $"로그에 스택 트레이스가 {stackTraceLines.Count} 줄 있다.\n{result.AllText}"));
     }
 
-    public static void HasStackTrace(CliResult result)
-    {
-        var hasStackTraceLine = result.LogLines.Any(x => x.StartsWith("   at ", StringComparison.Ordinal));
-        Assert.True(hasStackTraceLine, FormattableString.Invariant(
-            $"로그에 스택 트레이스가 없다.\n{result.AllText}"));
-    }
-
     public static void FailsWith(CliResult result, params string[] fragments)
     {
         Assert.True(result.ExitCode == 1, FormattableString.Invariant(

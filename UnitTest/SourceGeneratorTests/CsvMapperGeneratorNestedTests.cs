@@ -1,4 +1,6 @@
+using System.Globalization;
 using System.Text.RegularExpressions;
+using Microsoft.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 using UnitTest.Utility;
 using Xunit.Abstractions;
@@ -138,6 +140,51 @@ public class CsvMapperGeneratorNestedTests(ITestOutputHelper testOutputHelper)
         var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
         Assert.Empty(errors);
         Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("Empty Slot", "Slot")]
+    [InlineData("[Length(2)] ImmutableArray<Empty> Slots", "Slots")]
+    [InlineData("[Length(2)] FrozenSet<Empty> Slots", "Slots")]
+    [InlineData("[Length(2)] FrozenDictionary<int, Empty> Slots", "Slots")]
+    [InlineData("Holder Holder", "Holder.Inner")]
+    [InlineData("AllIgnored Slot", "Slot", "Test.AllIgnored")]
+    [InlineData("[Length(2)] FrozenDictionary<int, AllIgnored> Slots", "Slots", "Test.AllIgnored")]
+    public void Reports_record_without_parameters_used_as_parameter_type(
+        string parameter,
+        string path,
+        string emptyRecordName = "Test.Empty")
+    {
+        // language=C#
+        const string template = """
+            using System.Collections.Frozen;
+            using System.Collections.Immutable;
+            using Sdp.Attributes;
+            namespace Test;
+
+            public sealed record Empty();
+
+            public sealed record AllIgnored([Ignore] int Memo);
+
+            public sealed record Holder(int Count, Empty Inner);
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Person(int Id, __PARAMETER__);
+            """;
+        var source = template.Replace("__PARAMETER__", parameter, StringComparison.Ordinal);
+
+        var result = SourceGeneratorTestHelper.Run(source);
+
+        var diagnostic = Assert.Single(result.Diagnostics);
+        Assert.Equal("SDP0033", diagnostic.Id);
+        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
+        var message = diagnostic.GetMessage(CultureInfo.InvariantCulture);
+        Assert.Contains("'Test.Person'", message, StringComparison.Ordinal);
+        Assert.Contains("'" + path + "'", message, StringComparison.Ordinal);
+        Assert.Contains("'" + emptyRecordName + "'", message, StringComparison.Ordinal);
+
+        var mapperTree = SourceGeneratorTestHelper.GetSingleTree(result, "CsvMapper.g.cs");
+        Assert.Contains("global::Sdp.Csv.CsvMapperHelper.MapperNotSupported(", mapperTree.ToString(), StringComparison.Ordinal);
     }
 
     private TestOutputLogger<CsvMapperGeneratorNestedTests> CreateLogger()

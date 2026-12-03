@@ -123,7 +123,7 @@ public partial class KeyAttributeRuleTests(ITestOutputHelper testOutputHelper)
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Single(logger.Logs);
+        Assert.Equal(2, logger.Logs.Count);
     }
 
     [Fact]
@@ -151,7 +151,7 @@ public partial class KeyAttributeRuleTests(ITestOutputHelper testOutputHelper)
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Single(logger.Logs);
+        Assert.Equal(2, logger.Logs.Count);
     }
 
     [Fact]
@@ -181,7 +181,7 @@ public partial class KeyAttributeRuleTests(ITestOutputHelper testOutputHelper)
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Single(logger.Logs);
+        Assert.Equal(2, logger.Logs.Count);
     }
 
     [Fact]
