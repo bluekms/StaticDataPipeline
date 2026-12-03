@@ -19,7 +19,7 @@ public sealed record DecimalParameterSchema(
 
         if (!decimal.TryParse(cell.Value, NumberStyles.Number, CultureInfo.InvariantCulture, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "decimal");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "decimal");
         }
 
         if (this.HasAttribute<RangeAttribute>())

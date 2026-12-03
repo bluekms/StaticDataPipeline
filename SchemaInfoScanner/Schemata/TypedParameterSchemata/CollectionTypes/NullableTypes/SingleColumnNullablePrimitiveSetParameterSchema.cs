@@ -23,12 +23,12 @@ public sealed record SingleColumnNullablePrimitiveSetParameterSchema(
         {
             if (parts.Length < minCount || parts.Length > maxCount)
             {
-                throw CellValueErrors.CountOutOfRange(cell, parts.Length, cell.Header ?? ColumnName, minCount, maxCount);
+                throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), parts.Length, minCount, maxCount);
             }
         }
 
         var nestedCells = parts
-            .Select(x => new CellData(cell.Address, x.Trim()))
+            .Select(x => new CellData(cell.Address, x.Trim(), cell.Header))
             .ToArray();
 
         var nestedContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, nestedCells);

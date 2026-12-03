@@ -18,7 +18,7 @@ public sealed record UInt64ParameterSchema(
 
         if (!IntegerCell.TryParse<ulong>(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "ulong");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "ulong");
         }
 
         if (this.HasAttribute<RangeAttribute>())

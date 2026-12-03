@@ -18,7 +18,7 @@ public sealed record CharParameterSchema(
 
         if (!char.TryParse(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "char");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "char");
         }
 
         if (this.HasAttribute<RangeAttribute>())

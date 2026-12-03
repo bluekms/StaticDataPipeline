@@ -70,16 +70,19 @@
     <value>The value of member '{0}' of enum '{1}' cannot be read as an integer constant. [{2}] compares enum values, so member values must be integer constants.</value>
   </data>
   <data name="ValueOutOfRange" xml:space="preserve">
-    <value>Value '{0}' in cell {3} must be between '{1}' and '{2}'.</value>
+    <value>Value '{0}' in cell {3} ('{4}') must be between '{1}' and '{2}'.</value>
   </data>
   <data name="InvalidCellValue" xml:space="preserve">
-    <value>Value '{0}' in cell {1} cannot be read as {2}.</value>
+    <value>Value '{0}' in cell {1} ('{3}') cannot be read as {2}.</value>
   </data>
   <data name="InvalidCellValueFormat" xml:space="preserve">
-    <value>Value '{0}' in cell {1} cannot be read as {2}. It must be written in the format '{3}'.</value>
+    <value>Value '{0}' in cell {1} ('{4}') cannot be read as {2}. Format: {3}</value>
+  </data>
+  <data name="InvalidCellValueFormatExample" xml:space="preserve">
+    <value>Value '{0}' in cell {1} ('{4}') cannot be read as {2}. Format: {3} (e.g. {5})</value>
   </data>
   <data name="InvalidCellValueWithPattern" xml:space="preserve">
-    <value>Value '{0}' in cell {1} must match pattern '{2}'.</value>
+    <value>Value '{0}' in cell {1} ('{3}') must match pattern '{2}'.</value>
   </data>
   <data name="ValueTypeMustBeRecordParameterSchema" xml:space="preserve">
     <value>Value type of RecordKeyRecordValueMapSchema must be a RecordParameterSchema: {0}</value>
@@ -220,10 +223,10 @@
     <value>Parameter '{0}' (schema '{1}'): [Key] cannot be used on a collection.</value>
   </data>
   <data name="CountOutOfRange" xml:space="preserve">
-    <value>Cell {0} contains {1} element(s), but column '{2}' takes between {3} and {4}.</value>
+    <value>Cell {0} ('{2}') contains {1} element(s), but it takes between {3} and {4}.</value>
   </data>
   <data name="CountNotExact" xml:space="preserve">
-    <value>Cell {0} contains {1} element(s), but column '{2}' takes exactly {3}.</value>
+    <value>Cell {0} ('{2}') contains {1} element(s), but it takes exactly {3}.</value>
   </data>
   <data name="SingleColumnCollectionNotForUnsupportedCollection" xml:space="preserve">
     <value>Parameter '{0}' (schema '{1}'): not a supported collection, so [SingleColumnCollection] cannot be used on it.</value>
@@ -244,13 +247,13 @@
     <value>Parameter '{0}' (schema '{1}'): a TimeSpan type must have [TimeSpanFormat].</value>
   </data>
   <data name="InvalidCellValueForEnum" xml:space="preserve">
-    <value>Value '{0}' in cell {1} must be a member of enum '{2}'.</value>
+    <value>Value '{0}' in cell {1} ('{3}') must be a member of enum '{2}'.</value>
   </data>
   <data name="InvalidCellValueForKeyEnum" xml:space="preserve">
-    <value>Value '{0}' in cell {1} must be a member of enum '{2}' or an integer of its underlying type.</value>
+    <value>Value '{0}' in cell {1} ('{3}') must be a member of enum '{2}' or an integer of its underlying type.</value>
   </data>
   <data name="SingleColumnCellEmptyValue" xml:space="preserve">
-    <value>Cell {0} contains an empty element for column '{1}'.</value>
+    <value>Cell {0} ('{1}') contains an empty element.</value>
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>Indexed headers for '{0}' must run contiguously from [0]: only {1} contiguous group(s) found, but column '{2}' exists.</value>
@@ -319,16 +322,16 @@
     <value>[{0}] on parameter '{1}' cannot have a null argument.</value>
   </data>
   <data name="ColumnNotGreaterThan" xml:space="preserve">
-    <value>Value '{1}' in column '{0}' (cell {2}) must be greater than value '{4}' in column '{3}' (cell {5}).</value>
+    <value>Value '{1}' in cell {2} ('{0}') must be greater than value '{4}' in cell {5} ('{3}').</value>
   </data>
   <data name="ColumnNotGreaterThanOrEqual" xml:space="preserve">
-    <value>Value '{1}' in column '{0}' (cell {2}) must be greater than or equal to value '{4}' in column '{3}' (cell {5}).</value>
+    <value>Value '{1}' in cell {2} ('{0}') must be greater than or equal to value '{4}' in cell {5} ('{3}').</value>
   </data>
   <data name="ColumnNotLessThan" xml:space="preserve">
-    <value>Value '{1}' in column '{0}' (cell {2}) must be less than value '{4}' in column '{3}' (cell {5}).</value>
+    <value>Value '{1}' in cell {2} ('{0}') must be less than value '{4}' in cell {5} ('{3}').</value>
   </data>
   <data name="ColumnNotLessThanOrEqual" xml:space="preserve">
-    <value>Value '{1}' in column '{0}' (cell {2}) must be less than or equal to value '{4}' in column '{3}' (cell {5}).</value>
+    <value>Value '{1}' in cell {2} ('{0}') must be less than or equal to value '{4}' in cell {5} ('{3}').</value>
   </data>
   <data name="ComparisonNotApplicable" xml:space="preserve">
     <value>[{0}] cannot be used on parameter '{1}'. It can be used only on numeric, char, date, time and enum parameters.</value>
@@ -352,16 +355,16 @@
     <value>[{0}] on parameter '{1}' is the same comparison as [{2}] on parameter '{3}'. Use it on only one of them.</value>
   </data>
   <data name="IntervalStartAfterEnd" xml:space="preserve">
-    <value>Value '{1}' in column '{0}' (cell {2}) is after value '{4}' in column '{3}' (cell {5}).</value>
+    <value>Value '{1}' in cell {2} ('{0}') is after value '{4}' in cell {5} ('{3}').</value>
   </data>
   <data name="IntervalOverlap" xml:space="preserve">
-    <value>Intervals overlap: value '{1}' in column '{0}' (cell {2}), value '{4}' in column '{3}' (cell {5})</value>
+    <value>Intervals overlap: value '{1}' in cell {2} ('{0}'), value '{4}' in cell {5} ('{3}')</value>
   </data>
   <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
-    <value>Intervals overlap: column '{0}' is empty in cell {1}, so no interval can start after it, but column '{2}' is '{3}' in cell {4}.</value>
+    <value>Intervals overlap: cell {1} ('{0}') is empty, so no interval can start after it, but cell {4} ('{2}') is '{3}'.</value>
   </data>
   <data name="IntervalGap" xml:space="preserve">
-    <value>Intervals have a gap: value '{1}' in column '{0}' (cell {2}), value '{4}' in column '{3}' (cell {5})</value>
+    <value>Intervals have a gap: value '{1}' in cell {2} ('{0}'), value '{4}' in cell {5} ('{3}')</value>
   </data>
   <data name="IntervalColumnNotFound" xml:space="preserve">
     <value>[Interval] on record '{0}' refers to column '{1}', which is not found in the record.</value>

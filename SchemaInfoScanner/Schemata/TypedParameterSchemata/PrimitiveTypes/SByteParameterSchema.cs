@@ -18,7 +18,7 @@ public sealed record SByteParameterSchema(
 
         if (!IntegerCell.TryParse<sbyte>(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "sbyte");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "sbyte");
         }
 
         if (this.HasAttribute<RangeAttribute>())

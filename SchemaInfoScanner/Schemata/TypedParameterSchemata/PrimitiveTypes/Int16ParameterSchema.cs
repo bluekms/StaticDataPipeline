@@ -18,7 +18,7 @@ public sealed record Int16ParameterSchema(
 
         if (!IntegerCell.TryParse<short>(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "short");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "short");
         }
 
         if (this.HasAttribute<RangeAttribute>())

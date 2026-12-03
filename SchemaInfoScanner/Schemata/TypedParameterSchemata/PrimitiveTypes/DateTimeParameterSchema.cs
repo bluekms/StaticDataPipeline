@@ -21,7 +21,8 @@ public sealed record DateTimeParameterSchema(
 
         if (!DateTime.TryParseExact(cell.Value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var value))
         {
-            throw CellValueErrors.CannotReadInFormat(cell, "DateTime", format);
+            var columnName = ColumnNameOf(cell);
+            throw CellValueErrors.CannotReadInFormat(cell, columnName, "DateTime", format, CellValueErrors.SampleDateTime);
         }
 
         if (this.HasAttribute<RangeAttribute>())

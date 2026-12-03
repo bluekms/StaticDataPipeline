@@ -15,7 +15,7 @@ public sealed record BooleanParameterSchema(
 
         if (!bool.TryParse(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "bool");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "bool");
         }
 
         context.Collect(value);

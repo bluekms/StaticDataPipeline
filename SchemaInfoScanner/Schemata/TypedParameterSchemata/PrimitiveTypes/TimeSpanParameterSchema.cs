@@ -20,7 +20,8 @@ public sealed record TimeSpanParameterSchema(
         var format = this.GetAttributeValue<TimeSpanFormatAttribute, string>();
         if (!TimeSpan.TryParseExact(cell.Value, format, CultureInfo.InvariantCulture, out var value))
         {
-            throw CellValueErrors.CannotReadInFormat(cell, "TimeSpan", format);
+            var columnName = ColumnNameOf(cell);
+            throw CellValueErrors.CannotReadInFormat(cell, columnName, "TimeSpan", format, CellValueErrors.SampleTimeSpan);
         }
 
         if (this.HasAttribute<RangeAttribute>())

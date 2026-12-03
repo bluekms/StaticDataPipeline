@@ -21,7 +21,8 @@ public sealed record DateTimeOffsetParameterSchema(
 
         if (!DateTimeOffset.TryParseExact(cell.Value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var value))
         {
-            throw CellValueErrors.CannotReadInFormat(cell, "DateTimeOffset", format);
+            var columnName = ColumnNameOf(cell);
+            throw CellValueErrors.CannotReadInFormat(cell, columnName, "DateTimeOffset", format, CellValueErrors.SampleDateTimeOffset);
         }
 
         if (this.HasAttribute<RangeAttribute>())

@@ -18,7 +18,7 @@ public sealed record ByteParameterSchema(
 
         if (!IntegerCell.TryParse<byte>(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "byte");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "byte");
         }
 
         if (this.HasAttribute<RangeAttribute>())

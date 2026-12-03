@@ -15,7 +15,7 @@ public sealed record GuidParameterSchema(
 
         if (!Guid.TryParse(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "Guid");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "Guid");
         }
 
         context.Collect(value);

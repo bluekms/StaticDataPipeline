@@ -23,7 +23,7 @@ public sealed record DoubleParameterSchema(
                 CultureInfo.InvariantCulture,
                 out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "double");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "double");
         }
 
         if (this.HasAttribute<RangeAttribute>())

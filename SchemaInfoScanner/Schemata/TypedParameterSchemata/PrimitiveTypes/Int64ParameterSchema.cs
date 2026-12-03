@@ -18,7 +18,7 @@ public sealed record Int64ParameterSchema(
 
         if (!IntegerCell.TryParse<long>(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "long");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "long");
         }
 
         if (this.HasAttribute<RangeAttribute>())

@@ -21,7 +21,8 @@ public sealed record TimeOnlyParameterSchema(
 
         if (!TimeOnly.TryParseExact(cell.Value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var value))
         {
-            throw CellValueErrors.CannotReadInFormat(cell, "TimeOnly", format);
+            var columnName = ColumnNameOf(cell);
+            throw CellValueErrors.CannotReadInFormat(cell, columnName, "TimeOnly", format, CellValueErrors.SampleTimeOnly);
         }
 
         if (this.HasAttribute<RangeAttribute>())

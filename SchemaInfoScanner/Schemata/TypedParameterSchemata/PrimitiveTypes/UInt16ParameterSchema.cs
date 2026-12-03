@@ -18,7 +18,7 @@ public sealed record UInt16ParameterSchema(
 
         if (!IntegerCell.TryParse<ushort>(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "ushort");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "ushort");
         }
 
         if (this.HasAttribute<RangeAttribute>())

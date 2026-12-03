@@ -1,6 +1,4 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
-using SchemaInfoScanner.Resources;
 using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
@@ -22,7 +20,7 @@ public sealed record SingleColumnPrimitiveArrayParameterSchema(
         {
             if (parts.Length < minCount || parts.Length > maxCount)
             {
-                throw CellValueErrors.CountOutOfRange(cell, parts.Length, cell.Header ?? ColumnName, minCount, maxCount);
+                throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), parts.Length, minCount, maxCount);
             }
         }
 
@@ -31,14 +29,10 @@ public sealed record SingleColumnPrimitiveArrayParameterSchema(
             var part = rawPart.Trim();
             if (string.IsNullOrWhiteSpace(part))
             {
-                throw new InvalidOperationException(string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.SingleColumnCellEmptyValue,
-                    cell.Address,
-                    cell.Header ?? ColumnName));
+                throw CellValueErrors.EmptyElement(cell, ColumnNameOf(cell));
             }
 
-            var nestedCells = new[] { new CellData(cell.Address, part) };
+            var nestedCells = new[] { new CellData(cell.Address, part, cell.Header) };
             var nestedContext = CompatibilityContext.CreateNoCollect(context.MetadataCatalogs, nestedCells);
 
             GenericArgumentSchema.CheckCompatibility(nestedContext);

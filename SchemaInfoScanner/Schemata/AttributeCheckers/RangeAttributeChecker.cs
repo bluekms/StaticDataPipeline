@@ -29,7 +29,7 @@ public static class RangeAttributeChecker
 
         if (CompareValues(value, min) < 0 || CompareValues(value, max) > 0)
         {
-            throw CellValueErrors.ValueOutOfRange(cell, cell.Value, minRaw, maxRaw);
+            throw CellValueErrors.ValueOutOfRange(cell, parameterSchema.ColumnNameOf(cell), cell.Value, minRaw, maxRaw);
         }
     }
 
@@ -53,7 +53,8 @@ public static class RangeAttributeChecker
 
         if (valueUnderlying < minUnderlying || valueUnderlying > maxUnderlying)
         {
-            throw CellValueErrors.ValueOutOfRange(cell, memberName, minName, maxName);
+            var columnName = parameterSchema.ColumnNameOf(cell);
+            throw CellValueErrors.ValueOutOfRange(cell, columnName, memberName, minName, maxName);
         }
     }
 

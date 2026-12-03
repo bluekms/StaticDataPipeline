@@ -21,7 +21,8 @@ public sealed record DateOnlyParameterSchema(
 
         if (!DateOnly.TryParseExact(cell.Value, format, CultureInfo.InvariantCulture, DateTimeStyles.None, out var value))
         {
-            throw CellValueErrors.CannotReadInFormat(cell, "DateOnly", format);
+            var columnName = ColumnNameOf(cell);
+            throw CellValueErrors.CannotReadInFormat(cell, columnName, "DateOnly", format, CellValueErrors.SampleDateOnly);
         }
 
         if (this.HasAttribute<RangeAttribute>())

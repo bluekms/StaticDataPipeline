@@ -18,7 +18,7 @@ public sealed record UInt32ParameterSchema(
 
         if (!IntegerCell.TryParse<uint>(cell.Value, out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "uint");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "uint");
         }
 
         if (this.HasAttribute<RangeAttribute>())

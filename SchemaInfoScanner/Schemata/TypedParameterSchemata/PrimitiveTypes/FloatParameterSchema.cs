@@ -23,7 +23,7 @@ public sealed record FloatParameterSchema(
                 CultureInfo.InvariantCulture,
                 out var value))
         {
-            throw CellValueErrors.CannotRead(cell, "float");
+            throw CellValueErrors.CannotRead(cell, ColumnNameOf(cell), "float");
         }
 
         if (this.HasAttribute<RangeAttribute>())
