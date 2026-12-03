@@ -27,35 +27,8 @@
   <data name="NoStaticDataRecordFound" xml:space="preserve">
     <value>[StaticDataRecord] 를 붙인 레코드를 찾을 수 없습니다.</value>
   </data>
-  <data name="RecordSchemaNotFound" xml:space="preserve">
-    <value>레코드 스키마를 찾을 수 없습니다: {0}</value>
-  </data>
   <data name="ExceptionCountWhileCollecting" xml:space="preserve">
     <value>레코드 선언을 읽지 못했습니다. 오류 {0}개.</value>
-  </data>
-  <data name="RecordNotNamedTypeSymbol" xml:space="preserve">
-    <value>'{0}' 레코드는 named type symbol 이 아닙니다.</value>
-  </data>
-  <data name="ParseResultCountMismatch" xml:space="preserve">
-    <value>개수가 일치하지 않습니다.</value>
-  </data>
-  <data name="ParseResultParameterNotFound" xml:space="preserve">
-    <value>'{0}' 파라미터를 찾을 수 없습니다.</value>
-  </data>
-  <data name="AttributeHasNoProperty" xml:space="preserve">
-    <value>'{0}'에 프로퍼티가 없습니다.</value>
-  </data>
-  <data name="UnsupportedExpressionType" xml:space="preserve">
-    <value>지원하지 않는 표현식 타입입니다.</value>
-  </data>
-  <data name="ExpectedRecordCollectionType" xml:space="preserve">
-    <value>파라미터 '{0}'의 타입은 레코드 컬렉션 타입이어야 합니다.</value>
-  </data>
-  <data name="NullStringAttributeNotFound" xml:space="preserve">
-    <value>파라미터 '{0}'에 [NullString] 이 없습니다.</value>
-  </data>
-  <data name="RangeAttributeMustHaveTwoValues" xml:space="preserve">
-    <value>[Range] 에는 값이 두 개 있어야 합니다.</value>
   </data>
   <data name="EnumMemberNotFound" xml:space="preserve">
     <value>'{0}' 멤버를 enum '{1}'에서 찾을 수 없습니다.</value>
@@ -78,38 +51,8 @@
   <data name="InvalidCellValueWithPattern" xml:space="preserve">
     <value>셀 {1}('{3}')의 '{0}' 값은 '{2}' 패턴과 일치해야 합니다.</value>
   </data>
-  <data name="ValueTypeMustBeRecordParameterSchema" xml:space="preserve">
-    <value>RecordKeyRecordValueMapSchema의 값 타입은 RecordParameterSchema이어야 합니다: {0}</value>
-  </data>
-  <data name="ValueRecordMustHaveOneKeyParameter" xml:space="preserve">
-    <value>값 레코드에는 [Key] 를 붙인 파라미터가 정확히 하나 있어야 합니다: {0}</value>
-  </data>
-  <data name="StartIndexOutOfRange" xml:space="preserve">
-    <value>StartIndex {0} 값이 제공된 인자의 범위를 벗어났습니다.</value>
-  </data>
-  <data name="UnreachableCodeInCollect" xml:space="preserve">
-    <value>Collect 메서드에서 도달할 수 없는 코드에 진입했습니다.</value>
-  </data>
-  <data name="CannotValidateDuplicatesInNoneMode" xml:space="preserve">
-    <value>CollectMode가 None일 때는 중복 검사를 할 수 없습니다: {0}</value>
-  </data>
   <data name="DuplicateValuesInArgument" xml:space="preserve">
     <value>셀 {0}에 중복된 값이 있습니다: {1}</value>
-  </data>
-  <data name="BeginKeyScopeOnlyInKeyOnlyMode" xml:space="preserve">
-    <value>BeginKeyScope는 KeyOnly 모드에서만 호출할 수 있습니다: {0}</value>
-  </data>
-  <data name="NestedKeyScopesNotAllowed" xml:space="preserve">
-    <value>키 스코프는 중첩해서 쓸 수 없습니다: {0}</value>
-  </data>
-  <data name="EndKeyScopeOnlyInKeyOnlyMode" xml:space="preserve">
-    <value>EndKeyScope는 KeyOnly 모드에서만 호출할 수 있습니다: {0}</value>
-  </data>
-  <data name="EndKeyScopeWithoutBeginKeyScope" xml:space="preserve">
-    <value>BeginKeyScope 없이 EndKeyScope가 호출되었습니다: {0}</value>
-  </data>
-  <data name="NoComponentsInKeyScope" xml:space="preserve">
-    <value>키 스코프에서 수집된 컴포넌트가 없습니다: {0}</value>
   </data>
   <data name="ExpectedArrayType" xml:space="preserve">
     <value>레코드 '{1}'의 '{0}' 파라미터 타입은 지원하는 배열 타입이어야 합니다.</value>
@@ -300,9 +243,6 @@
   <data name="NotRecordHashSetType" xml:space="preserve">
     <value>레코드 '{2}'의 '{0}' 파라미터에 적은 '{1}' 타입은 레코드 Set 이 아닙니다. 원소 타입이 기본 타입입니다.</value>
   </data>
-  <data name="InvalidFullName" xml:space="preserve">
-    <value>fullName 은 null 이거나 비어 있거나 '.'으로 끝날 수 없습니다.</value>
-  </data>
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
     <value>레코드 '{2}'의 '{1}' 파라미터에 붙인 [{0}] Attribute 에는 null 인자를 줄 수 없습니다.</value>
   </data>
@@ -371,5 +311,85 @@
   </data>
   <data name="IntervalCellNotFound" xml:space="preserve">
     <value>'{0}' 컬럼의 셀을 읽지 못해 [Interval] 을 검사할 수 없습니다.</value>
+  </data>
+  <data name="ParseResultCountMismatch" xml:space="preserve">
+    <value>파라미터의 타입을 모은 수와 Attribute 를 모은 수가 다릅니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="ParseResultParameterNotFound" xml:space="preserve">
+    <value>'{0}' 파라미터의 Attribute 를 모은 것이 없습니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="RecordNotNamedTypeSymbol" xml:space="preserve">
+    <value>'{0}' 레코드 선언에서 타입 심볼을 얻지 못했습니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="RecordSchemaNotFound" xml:space="preserve">
+    <value>'{0}' 레코드의 스키마가 카탈로그에 없습니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="ExpectedRecordCollectionType" xml:space="preserve">
+    <value>'{0}' 파라미터는 레코드 컬렉션이 아니라서 원소 레코드를 찾을 수 없습니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="NullStringAttributeNotFound" xml:space="preserve">
+    <value>'{0}' 파라미터에 [NullString] 이 없어 null 을 뜻하는 문자열을 알 수 없습니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="ValueTypeMustBeRecordParameterSchema" xml:space="preserve">
+    <value>'{0}' 파라미터: Dictionary 의 값 스키마가 레코드 스키마가 아닙니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="ValueRecordMustHaveOneKeyParameter" xml:space="preserve">
+    <value>'{0}' 파라미터: 값 레코드에 [Key] 를 붙인 파라미터가 하나가 아닙니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="StartIndexOutOfRange" xml:space="preserve">
+    <value>읽을 셀이 남아 있지 않습니다 (위치 {0}).</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="UnreachableCodeInCollect" xml:space="preserve">
+    <value>Collect 가 다루지 않는 수집 모드입니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="CannotValidateDuplicatesInNoneMode" xml:space="preserve">
+    <value>수집 모드가 None 이면 중복을 검사할 수 없습니다: {0}</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="BeginKeyScopeOnlyInKeyOnlyMode" xml:space="preserve">
+    <value>BeginKeyScope 는 수집 모드가 KeyOnly 일 때만 부를 수 있습니다: {0}</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="NestedKeyScopesNotAllowed" xml:space="preserve">
+    <value>키 범위 안에서 BeginKeyScope 를 다시 부를 수 없습니다: {0}</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="EndKeyScopeOnlyInKeyOnlyMode" xml:space="preserve">
+    <value>EndKeyScope 는 수집 모드가 KeyOnly 일 때만 부를 수 있습니다: {0}</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="EndKeyScopeWithoutBeginKeyScope" xml:space="preserve">
+    <value>BeginKeyScope 를 부르지 않고 EndKeyScope 를 불렀습니다: {0}</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="NoComponentsInKeyScope" xml:space="preserve">
+    <value>키 범위 안에서 수집한 값이 없습니다: {0}</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="InvalidFullName" xml:space="preserve">
+    <value>전체 이름은 비어 있을 수 없고 '.' 으로 끝날 수 없습니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="RangeAttributeMustHaveTwoValues" xml:space="preserve">
+    <value>[Range] 의 인자가 2개나 3개가 아닙니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="UnsupportedExpressionType" xml:space="preserve">
+    <value>Attribute 의 인자가 상수가 아니라서 값을 읽을 수 없습니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
+  </data>
+  <data name="AttributeHasNoProperty" xml:space="preserve">
+    <value>{0} 에 인자가 없어 값을 읽을 수 없습니다.</value>
+    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
   </data>
 </root>
