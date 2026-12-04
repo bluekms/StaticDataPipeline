@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 这些简体中文文本由 AI 机器翻译而成，可能存在不自然或不准确之处，敬请谅解。请以英文 (Messages.resx) 和韩文 (Messages.ko.resx) 为准。对于不自然的表达，随时欢迎并感谢您提出修改请求。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ExceptionCount" xml:space="preserve">
+    <value>在记录声明中发现 {0} 个错误。</value>
+  </data>
+  <data name="LogPathRequired" xml:space="preserve">
+    <value>需要 logPath。</value>
+  </data>
+  <data name="NoStaticDataRecordInPath" xml:space="preserve">
+    <value>'{0}' 中没有使用了 [StaticDataRecord] 的记录，或者它们全都使用了 [Ignore]。</value>
+  </data>
+</root>

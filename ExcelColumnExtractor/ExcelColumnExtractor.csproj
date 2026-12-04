@@ -6,6 +6,14 @@
     <SelfContained>false</SelfContained>
   </PropertyGroup>
 
+  <!-- dotnet publish -r <RID> 만으로 릴리스에 올리는 실행 파일 하나가 나오게 한다. 언어 리소스도 그 파일에 묶인다. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != '' and '$(_IsPublishing)' == 'true'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <!-- 레코드 소스를 컴파일하려면 런타임 어셈블리가 파일로 있어야 한다. 이 설정이 없으면 단일 파일 안에서는 찾지 못해 추출이 실패한다. 첫 실행 때 임시 폴더에 풀린다. -->
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+  </PropertyGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="UnitTest" />
   </ItemGroup>
@@ -16,6 +24,12 @@
       <LastGenOutput>Messages.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Update="Resources\Messages.ko.resx">
+      <DependentUpon>Messages.resx</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Messages.ja.resx">
+      <DependentUpon>Messages.resx</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Messages.zh-Hans.resx">
       <DependentUpon>Messages.resx</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>

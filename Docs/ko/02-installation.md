@@ -23,15 +23,33 @@ Sdp 가 쓰이는 네 자리 ([1. 소개](./01-introduction.md#네-자리에서-
 
 ### 1. GitHub Releases에서 받기
 
-[Releases 페이지](https://github.com/bluekms/StaticDataPipeline/releases) 에서 단일 실행 파일을 내려받아 원하는 경로에 배치하거나 PATH 에 추가합니다.
+[Releases 페이지](https://github.com/bluekms/StaticDataPipeline/releases) 에서 내려받습니다. CLI 두 도구는 단일 실행 파일이라 원하는 경로에 배치하거나 PATH 에 추가하면 됩니다.
 
 |파일|용도|
 |-|-|
 |`ExcelColumnExtractor-v<버전>-win-x64.exe` / `-linux-x64`|Excel → CSV 추출 CLI|
 |`StaticDataHeaderGenerator-v<버전>-win-x64.exe` / `-linux-x64`|표준 헤더 생성 CLI|
-|`Sdp.dll`|런타임 라이브러리 (net10.0 빌드) — 프로젝트에서 참조|
+|`Sdp-v<버전>-net10.0.zip`|런타임 라이브러리 (net10.0 빌드). `Sdp.dll` 과 한글 문구가 든 `ko` 폴더 — 서버와 도구 프로젝트에서 참조|
+|`Sdp-v<버전>-netstandard2.1.zip`|런타임 라이브러리 (netstandard2.1 빌드). `Sdp.dll` 만 — 유니티에서 참조|
 
-CLI 두 도구는 `--self-contained` 단일 실행 파일이라 .NET 런타임 설치가 따로 필요하지 않습니다. `Sdp.dll` 은 현재 프로젝트에서 직접 참조해야 합니다 (NuGet 패키지 배포는 추후 지원 예정). 아래 3 의 소스 제너레이터도 함께 참조합니다. `Sdp.SourceGenerator.dll` 은 Releases 에 올라가지 않으므로 아래 2 의 소스 빌드 결과물 `Sdp.SourceGenerator/bin/Release/netstandard2.0/Sdp.SourceGenerator.dll` 에서 가져옵니다. 유니티용 netstandard2.1 `Sdp.dll` 도 Releases 에 없어 소스 빌드 결과물 `Sdp/bin/Release/netstandard2.1/Sdp.dll` 을 씁니다.
+CLI 두 도구는 `--self-contained` 단일 실행 파일이라 .NET 런타임 설치가 따로 필요하지 않습니다. 함께 둘 파일도 없습니다. 실행 파일 하나만 다른 폴더나 다른 PC 로 옮겨도 그대로 동작합니다. 처음 실행할 때 실행 파일에 든 런타임을 임시 폴더(Windows 는 `%TEMP%\.net`, Linux 는 `$HOME/.net`)에 한 번 풀어 두고 다음부터는 그것을 씁니다. 그 폴더에 쓸 수 없는 환경이면 `DOTNET_BUNDLE_EXTRACT_BASE_DIR` 환경 변수로 다른 폴더를 지정합니다.
+
+두 도구가 내는 문구의 언어는 OS 의 표시 언어를 따릅니다. 언어 리소스가 실행 파일 안에 들어 있어 따로 받을 것이 없습니다.
+
+| OS 의 표시 언어 | 문구 |
+|---|---|
+| 한국어 | 한글 |
+| 일본어 | 일문 |
+| 중국어 간체 | 중문 간체 |
+| 그 밖의 언어 (중국어 번체 포함) | 영문 |
+
+일문과 중문 문구는 AI 가 옮긴 것이라 어색한 곳이 있을 수 있습니다. 양해를 부탁드립니다. 영문과 한글이 기준입니다.
+
+Linux 에서는 `LANG` 환경 변수를 따릅니다. `LANG=ko_KR.UTF-8` 이면 한글, `LANG=ja_JP.UTF-8` 이면 일문, `LANG=zh_CN.UTF-8` 이면 중문, `LANG=en_US.UTF-8` 이면 영문이 나옵니다. `LC_ALL` 이나 `LC_MESSAGES` 가 설정되어 있으면 그 값이 `LANG` 보다 먼저입니다. Windows 에서 OS 언어와 상관없이 영문으로 고정하려면 `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` 환경 변수를 둡니다. CI 로그를 영문으로 고정하고 싶을 때 씁니다. 이 변수는 문구만이 아니라 도구 프로세스의 문화권 전체를 고정합니다.
+
+`Sdp.dll` 은 현재 프로젝트에서 직접 참조해야 합니다 (NuGet 패키지 배포는 추후 지원 예정). 아래 3 의 소스 제너레이터도 함께 참조합니다. `Sdp.SourceGenerator.dll` 은 Releases 에 올라가지 않으므로 아래 2 의 소스 빌드 결과물 `Sdp.SourceGenerator/bin/Release/netstandard2.0/Sdp.SourceGenerator.dll` 에서 가져옵니다.
+
+Sdp 가 로드할 때 내는 오류 문구는 영문과 한글이 있습니다. net10.0 zip 은 압축을 푼 모양 그대로 `Sdp.dll` 옆에 `ko` 폴더를 두고 참조하면 OS 의 표시 언어가 한국어일 때 한글로 나옵니다. `Sdp.dll` 만 참조하면 항상 영문입니다. 유니티에서는 netstandard2.1 zip 의 `Sdp.dll` 만 넣습니다. 유니티는 `ko` 폴더의 리소스 dll 을 빌드에 싣지 않는 경우가 있어 문구는 영문으로 나옵니다.
 
 ### 2. 소스 빌드
 
@@ -40,6 +58,15 @@ git clone https://github.com/bluekms/StaticDataPipeline.git
 cd StaticDataPipeline
 dotnet build -c Release
 ```
+
+Releases 에 올라가는 것과 같은 단일 실행 파일은 대상 플랫폼을 주어 게시하면 나옵니다. 단일 파일, self-contained 설정은 두 도구의 프로젝트 파일에 들어 있습니다.
+
+```bash
+dotnet publish ./ExcelColumnExtractor -c Release -r win-x64 -o ./artifacts/ExcelColumnExtractor
+dotnet publish ./StaticDataHeaderGenerator -c Release -r linux-x64 -o ./artifacts/StaticDataHeaderGenerator
+```
+
+출력 폴더에는 `.pdb`, `.xml` 같은 파일도 함께 생기지만 실행에 필요한 것은 실행 파일 하나입니다.
 
 ### 3. 소스 제너레이터 참조
 
@@ -56,7 +83,7 @@ CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코드는 `Sdp.Sourc
 </ItemGroup>
 ```
 
-dll 로 받은 경우 (`Sdp.dll` 은 Releases 에서, `Sdp.SourceGenerator.dll` 은 소스 빌드의 `Sdp.SourceGenerator/bin/Release/netstandard2.0/` 에서 `libs` 로 복사했다고 가정):
+dll 로 받은 경우 (`Sdp.dll` 과 `ko` 폴더는 Releases 의 net10.0 zip 을 풀어서, `Sdp.SourceGenerator.dll` 은 소스 빌드의 `Sdp.SourceGenerator/bin/Release/netstandard2.0/` 에서 `libs` 로 복사했다고 가정):
 
 ```xml
 <ItemGroup>

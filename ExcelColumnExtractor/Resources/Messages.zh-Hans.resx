@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 这些简体中文文本由 AI 机器翻译而成，可能存在不自然或不准确之处，敬请谅解。请以英文 (Messages.resx) 和韩文 (Messages.ko.resx) 为准。对于不自然的表达，随时欢迎并感谢您提出修改请求。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="FileAlreadyOpen" xml:space="preserve">
+    <value>文件 '{0}' 已在其他程序中打开，因此读取其副本。未保存的内容不会被提取。上次保存时间：{1}</value>
+  </data>
+  <data name="FileAdded" xml:space="preserve">
+    <value>提取过程中添加了文件：{0}</value>
+  </data>
+  <data name="FileRemoved" xml:space="preserve">
+    <value>提取过程中删除了文件：{0}</value>
+  </data>
+  <data name="FileUpdated" xml:space="preserve">
+    <value>提取过程中修改了文件：{0}</value>
+  </data>
+  <data name="SheetScanned" xml:space="preserve">
+    <value>从 Excel 文件 '{2}' 的工作表 '{0}' 读取了 {1} 行。</value>
+  </data>
+  <data name="FolderPathsDifferent" xml:space="preserve">
+    <value>文件夹路径不同。{0} != {1}</value>
+  </data>
+  <data name="FileUpdatedBeforeCapture" xml:space="preserve">
+    <value>提取过程中文件 '{0}' 的修改时间变成了更早的时间 ({1} -&gt; {2})。请确认文件是否被还原为旧版本，然后重新提取。</value>
+  </data>
+  <data name="RequiredHeaderNotFound" xml:space="preserve">
+    <value>工作表中没有表头 '{0}'。</value>
+  </data>
+  <data name="SheetHeadersLine" xml:space="preserve">
+    <value>工作表表头：{{ {0} }}</value>
+  </data>
+  <data name="RecordHeadersLine" xml:space="preserve">
+    <value>记录表头：{{ {0} }}</value>
+  </data>
+  <data name="HeaderCaseSensitivity" xml:space="preserve">
+    <value>表头的大小写不一致。记录表头：'{0}'，工作表表头：'{1}'</value>
+  </data>
+  <data name="DuplicateRequiredHeader" xml:space="preserve">
+    <value>记录的两个参数读取工作表的同一列 '{2}'（记录表头：'{0}'，'{1}'）。请确认 [ColumnName] 中没有填写相同的名称。</value>
+  </data>
+  <data name="DuplicateSheetHeader" xml:space="preserve">
+    <value>工作表中表头 '{0}' 出现了多次（单元格 {1}）。记录所需的表头只能出现一次。</value>
+  </data>
+  <data name="SheetNotFound" xml:space="preserve">
+    <value>找不到工作表。</value>
+  </data>
+  <data name="WorkbookPartNotFound" xml:space="preserve">
+    <value>在 Excel 文件 '{0}' 中找不到文件 '{1}'。请确认该文件是 xlsx 格式。</value>
+  </data>
+  <data name="SheetNotFoundInWorkbook" xml:space="preserve">
+    <value>Excel 文件 '{1}' 中没有工作表 '{0}'。该 Excel 文件中的工作表：{2}</value>
+  </data>
+  <data name="WorkbookNotFound" xml:space="preserve">
+    <value>找不到 Excel 文件 '{0}'。</value>
+  </data>
+  <data name="WorkbookNameCaseMismatch" xml:space="preserve">
+    <value>Excel 文件名的大小写不一致。记录中填写的名称：'{0}'，文件：'{1}'。Excel 文件名区分大小写。</value>
+  </data>
+  <data name="InvalidStartCellAddress" xml:space="preserve">
+    <value>无法将值 '{0}' 读取为起始单元格地址。例如：A1, B10</value>
+  </data>
+  <data name="UnexpectedEndOfSheetWithStartCell" xml:space="preserve">
+    <value>工作表在到达起始单元格 {0} 所在的行之前就结束了。请检查起始单元格和工作表的行数。</value>
+  </data>
+  <data name="FileOrDirectoryNotExist" xml:space="preserve">
+    <value>找不到文件或文件夹：{0}</value>
+  </data>
+  <data name="DirectoryAlreadyHasFiles" xml:space="preserve">
+    <value>输出文件夹 '{1}' 中已有 {0} 个文件。要覆盖请指定 --force。</value>
+  </data>
+  <data name="KeyDuplicateFound" xml:space="preserve">
+    <value>键列 {0} 的值 {1} 在第 {2} 行和第 {3} 行重复。</value>
+  </data>
+  <data name="KeyHeaderNotFound" xml:space="preserve">
+    <value>在工作表表头中找不到键列 '{0}'。</value>
+  </data>
+  <data name="EmptyStartCellInAttribute" xml:space="preserve">
+    <value>记录 '{0}' 的 [StaticDataRecord] 中指定的 StartCell 为空。</value>
+  </data>
+  <data name="OptionPathNotExist" xml:space="preserve">
+    <value>找不到 --{0} 指定的路径：{1}</value>
+  </data>
+  <data name="ExcelFileMustBeXlsx" xml:space="preserve">
+    <value>--excel-path 指定的文件必须是 xlsx 文件：{0}</value>
+  </data>
+  <data name="ExcelFileContentNotXlsx" xml:space="preserve">
+    <value>文件 '{0}' 不是 xlsx 格式。如果它是只改了名称的 xls 或设有密码的文件，请在 Excel 中另存为不带密码的 xlsx。</value>
+  </data>
+  <data name="StartCellOverriddenByAttribute" xml:space="preserve">
+    <value>记录 '{0}' 使用 [StaticDataRecord] 的 StartCell '{1}'。对这个记录，--start-cell 选项的 '{2}' 会被忽略。</value>
+  </data>
+  <data name="SheetIsHidden" xml:space="preserve">
+    <value>工作表已隐藏。要提取请取消隐藏该工作表。</value>
+  </data>
+  <data name="FormulaCellsFound" xml:space="preserve">
+    <value>单元格 {0} 中有公式（共 {1} 个）。提取工具不读取公式。请把结果粘贴为值，或另建一个只含值的结果列并提取该列。</value>
+  </data>
+  <data name="CellHasSurroundingWhitespace" xml:space="preserve">
+    <value>Excel 文件 '{3}' 的工作表 '{0}' 中，单元格 {1} 的值 '{2}' 前后有空白。该值将按原样提取。</value>
+  </data>
+  <data name="ColumnHasNumberFormat" xml:space="preserve">
+    <value>Excel 文件 '{4}' 的工作表 '{0}' 中，单元格 {1} 设有数字格式 '{2}'。提取工具使用存储的值 '{3}'，可能与 Excel 中显示的值不同。请把格式改为常规，或把值作为文本输入。（每列只提示一次。）</value>
+  </data>
+  <data name="SheetHasNoDataRows" xml:space="preserve">
+    <value>Excel 文件 '{1}' 的工作表 '{0}' 中没有数据行。</value>
+  </data>
+  <data name="BrandedHeaderBothForms" xml:space="preserve">
+    <value>工作表表头中同时存在 '{0}' 和 '{1}'。请只保留其中一个。</value>
+  </data>
+  <data name="RecordErrorLine" xml:space="preserve">
+    <value>Excel 文件 '{0}' 的工作表 '{1}'（记录 {2}）：{3}</value>
+  </data>
+  <data name="HeaderRowStartCellLine" xml:space="preserve">
+    <value>表头行的起始单元格：{0}</value>
+  </data>
+  <data name="ExtractionCompleted" xml:space="preserve">
+    <value>提取完成 ({0}ms)</value>
+  </data>
+  <data name="ExtractionFailed" xml:space="preserve">
+    <value>提取失败。出错的记录 {0} 个。没有写入任何 CSV 文件。</value>
+  </data>
+  <data name="FileLockedByAnotherProgram" xml:space="preserve">
+    <value>文件 '{0}' 正被其他程序使用，无法读取。请在该程序中关闭文件后重新提取。</value>
+  </data>
+</root>

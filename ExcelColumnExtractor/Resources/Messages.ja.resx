@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- この日本語の文言は AI による機械翻訳です。不自然な表現や誤りがあるかもしれません。ご了承ください。正しい内容は英語 (Messages.resx) と韓国語 (Messages.ko.resx) を基準にしてください。不自然な表現への修正のご依頼は、いつでもありがたくお受けします。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="FileAlreadyOpen" xml:space="preserve">
+    <value>ファイル '{0}' が別のプログラムで開かれているため、コピーを読み取ります。保存していない内容は抽出されません。最後に保存した時刻: {1}</value>
+  </data>
+  <data name="FileAdded" xml:space="preserve">
+    <value>抽出中にファイルが追加されました: {0}</value>
+  </data>
+  <data name="FileRemoved" xml:space="preserve">
+    <value>抽出中にファイルが削除されました: {0}</value>
+  </data>
+  <data name="FileUpdated" xml:space="preserve">
+    <value>抽出中にファイルが変更されました: {0}</value>
+  </data>
+  <data name="SheetScanned" xml:space="preserve">
+    <value>Excel ファイル '{2}' のシート '{0}' から {1} 行を読み取りました。</value>
+  </data>
+  <data name="FolderPathsDifferent" xml:space="preserve">
+    <value>フォルダーのパスが異なります。{0} != {1}</value>
+  </data>
+  <data name="FileUpdatedBeforeCapture" xml:space="preserve">
+    <value>抽出中にファイル '{0}' の更新時刻が以前の時刻に戻りました ({1} -&gt; {2})。ファイルが古いバージョンに戻されていないか確認し、もう一度抽出してください。</value>
+  </data>
+  <data name="RequiredHeaderNotFound" xml:space="preserve">
+    <value>シートにヘッダー '{0}' がありません。</value>
+  </data>
+  <data name="SheetHeadersLine" xml:space="preserve">
+    <value>シートのヘッダー: {{ {0} }}</value>
+  </data>
+  <data name="RecordHeadersLine" xml:space="preserve">
+    <value>レコードのヘッダー: {{ {0} }}</value>
+  </data>
+  <data name="HeaderCaseSensitivity" xml:space="preserve">
+    <value>ヘッダーの大文字と小文字が一致しません。レコードのヘッダー: '{0}'、シートのヘッダー: '{1}'</value>
+  </data>
+  <data name="DuplicateRequiredHeader" xml:space="preserve">
+    <value>レコードの 2 つのパラメーターがシートの同じ列 '{2}' を読み取ります (レコードのヘッダー: '{0}'、'{1}')。[ColumnName] に同じ名前を指定していないか確認してください。</value>
+  </data>
+  <data name="DuplicateSheetHeader" xml:space="preserve">
+    <value>シートにヘッダー '{0}' が複数あります (セル {1})。レコードが必要とするヘッダーは 1 つだけでなければなりません。</value>
+  </data>
+  <data name="SheetNotFound" xml:space="preserve">
+    <value>シートが見つかりません。</value>
+  </data>
+  <data name="WorkbookPartNotFound" xml:space="preserve">
+    <value>Excel ファイル '{0}' の中にファイル '{1}' が見つかりません。xlsx 形式のファイルか確認してください。</value>
+  </data>
+  <data name="SheetNotFoundInWorkbook" xml:space="preserve">
+    <value>Excel ファイル '{1}' にシート '{0}' がありません。Excel ファイルにあるシート: {2}</value>
+  </data>
+  <data name="WorkbookNotFound" xml:space="preserve">
+    <value>Excel ファイル '{0}' が見つかりません。</value>
+  </data>
+  <data name="WorkbookNameCaseMismatch" xml:space="preserve">
+    <value>Excel ファイル名の大文字と小文字が一致しません。レコードに指定した名前: '{0}'、ファイル: '{1}'。Excel ファイル名は大文字と小文字を区別します。</value>
+  </data>
+  <data name="InvalidStartCellAddress" xml:space="preserve">
+    <value>値 '{0}' を開始セルのアドレスとして読み取れません。例: A1, B10</value>
+  </data>
+  <data name="UnexpectedEndOfSheetWithStartCell" xml:space="preserve">
+    <value>シートが開始セル {0} の行に達する前に終わっています。開始セルとシートの行数を確認してください。</value>
+  </data>
+  <data name="FileOrDirectoryNotExist" xml:space="preserve">
+    <value>ファイルまたはフォルダーが見つかりません: {0}</value>
+  </data>
+  <data name="DirectoryAlreadyHasFiles" xml:space="preserve">
+    <value>出力フォルダー '{1}' には既にファイルが {0} 個あります。上書きするには --force を指定してください。</value>
+  </data>
+  <data name="KeyDuplicateFound" xml:space="preserve">
+    <value>キー列 {0} の値 {1} が {2} 行目と {3} 行目で重複しています。</value>
+  </data>
+  <data name="KeyHeaderNotFound" xml:space="preserve">
+    <value>キー列 '{0}' がシートのヘッダーに見つかりません。</value>
+  </data>
+  <data name="EmptyStartCellInAttribute" xml:space="preserve">
+    <value>レコード '{0}' の [StaticDataRecord] に指定した StartCell が空です。</value>
+  </data>
+  <data name="OptionPathNotExist" xml:space="preserve">
+    <value>--{0} に指定したパスが見つかりません: {1}</value>
+  </data>
+  <data name="ExcelFileMustBeXlsx" xml:space="preserve">
+    <value>--excel-path に指定するファイルは xlsx ファイルでなければなりません: {0}</value>
+  </data>
+  <data name="ExcelFileContentNotXlsx" xml:space="preserve">
+    <value>ファイル '{0}' は xlsx 形式ではありません。名前だけを変えた xls やパスワードで保護されたファイルの場合は、Excel でパスワードなしの xlsx として保存し直してください。</value>
+  </data>
+  <data name="StartCellOverriddenByAttribute" xml:space="preserve">
+    <value>レコード '{0}' は [StaticDataRecord] の StartCell '{1}' を使います。このレコードでは --start-cell オプションの '{2}' は無視されます。</value>
+  </data>
+  <data name="SheetIsHidden" xml:space="preserve">
+    <value>シートが非表示になっています。抽出するにはシートを再表示してください。</value>
+  </data>
+  <data name="FormulaCellsFound" xml:space="preserve">
+    <value>セル {0} に数式があります (全部で {1} 個)。抽出ツールは数式を読み取りません。結果を値として貼り付けるか、値だけの結果列を別に用意して、その列を抽出してください。</value>
+  </data>
+  <data name="CellHasSurroundingWhitespace" xml:space="preserve">
+    <value>Excel ファイル '{3}' のシート '{0}' のセル {1} の値 '{2}' の前後に空白があります。値はそのまま抽出されます。</value>
+  </data>
+  <data name="ColumnHasNumberFormat" xml:space="preserve">
+    <value>Excel ファイル '{4}' のシート '{0}' のセル {1} に表示形式 '{2}' が設定されています。抽出ツールは保存されている値 '{3}' を使うため、Excel に表示される値と異なる場合があります。表示形式を標準に変えるか、値を文字列として入力してください。(列ごとに 1 回だけ通知します。)</value>
+  </data>
+  <data name="SheetHasNoDataRows" xml:space="preserve">
+    <value>Excel ファイル '{1}' のシート '{0}' にデータ行がありません。</value>
+  </data>
+  <data name="BrandedHeaderBothForms" xml:space="preserve">
+    <value>シートのヘッダーに '{0}' と '{1}' の両方があります。どちらか 1 つだけ残してください。</value>
+  </data>
+  <data name="RecordErrorLine" xml:space="preserve">
+    <value>Excel ファイル '{0}' のシート '{1}' (レコード {2}): {3}</value>
+  </data>
+  <data name="HeaderRowStartCellLine" xml:space="preserve">
+    <value>ヘッダー行の開始セル: {0}</value>
+  </data>
+  <data name="ExtractionCompleted" xml:space="preserve">
+    <value>抽出完了 ({0}ms)</value>
+  </data>
+  <data name="ExtractionFailed" xml:space="preserve">
+    <value>抽出に失敗しました。エラーのあるレコード {0} 件。CSV ファイルは書き込まれていません。</value>
+  </data>
+  <data name="FileLockedByAnotherProgram" xml:space="preserve">
+    <value>ファイル '{0}' は別のプログラムが使用中のため読み取れません。そのプログラムでファイルを閉じて、もう一度抽出してください。</value>
+  </data>
+</root>

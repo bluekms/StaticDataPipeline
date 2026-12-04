@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- この日本語の文言は AI による機械翻訳です。不自然な表現や誤りがあるかもしれません。ご了承ください。正しい内容は英語 (Messages.resx) と韓国語 (Messages.ko.resx) を基準にしてください。不自然な表現への修正のご依頼は、いつでもありがたくお受けします。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="GeneratingHeaderFile" xml:space="preserve">
+    <value>ヘッダーを生成しています...</value>
+  </data>
+  <data name="HeadersGenerated" xml:space="preserve">
+    <value>ヘッダーの生成完了: {0}</value>
+  </data>
+  <data name="HeaderFileSaved" xml:space="preserve">
+    <value>ヘッダー ファイルを保存しました: {0}</value>
+  </data>
+  <data name="RecordNameNotFound" xml:space="preserve">
+    <value>[StaticDataRecord] を適用したレコードの中に '{0}' という名前のものはありません。</value>
+  </data>
+  <data name="RecordNameAmbiguous" xml:space="preserve">
+    <value>名前 '{0}' に一致するレコードが複数あります: {1}。--record-name には名前空間を含む完全な名前を指定してください。</value>
+  </data>
+  <data name="HeaderContainsSeparator" xml:space="preserve">
+    <value>レコード '{0}' のヘッダーに区切り文字 '{1}' が含まれているため、1 行に連結できません: {2}。--separator に別の文字を指定するか、[ColumnName] の値を変更してください。</value>
+  </data>
+</root>
