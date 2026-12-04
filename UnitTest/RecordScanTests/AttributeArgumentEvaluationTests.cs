@@ -86,9 +86,14 @@ public partial class AttributeArgumentEvaluationTests(ITestOutputHelper testOutp
                             [StaticDataRecord("Book", "Items")]
                             public sealed partial record MyRecord([Range(Grade.A, Grade.C)] Grade Value);
                             """;
-        var parseResult = SimpleCordParser.Parse(code, logger);
 
-        Assert.Equal(["A", "C"], parseResult.RawRecordSchemata[0].ParameterSchemata[0].GetAttributeValueList<RangeAttribute>());
+        // 인자를 글자로 읽는 것만 본다. 이 선언은 인자가 둘인 [Range] 를 enum 에 붙인 것이라 선언 검사는 통과하지 못한다.
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+        var parameterSchema = recordSchemaCatalog.StaticDataRecordSchemata[0].ParameterSchemata[0];
+
+        Assert.Equal(["A", "C"], parameterSchema.GetAttributeValueList<RangeAttribute>());
         Assert.Empty(logger.Logs);
     }
 

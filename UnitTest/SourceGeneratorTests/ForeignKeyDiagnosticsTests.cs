@@ -494,6 +494,56 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(diagnostics);
     }
 
+    [Theory]
+    [InlineData("[ForeignKey(\"NullableTarget\", \"ParentId\")] int RefId")]
+    [InlineData("[SwitchForeignKey(\"Kind\", \"Item\", \"NullableTarget\", \"ParentId\")] int RefId")]
+    public void Reports_SDP0211_when_non_nullable_column_references_nullable_target(string parameterDeclaration)
+    {
+        var source = BuildNullableTargetSource(parameterDeclaration);
+
+        AssertReportedAsError(source, "SDP0211");
+    }
+
+    [Theory]
+    [InlineData("[ForeignKey(\"NullableTarget\", \"ParentId\")] [NullString(\"\")] int? RefId")]
+    [InlineData("[SwitchForeignKey(\"Kind\", \"Item\", \"NullableTarget\", \"ParentId\")] [NullString(\"\")] int? RefId")]
+    public void Does_not_report_when_nullable_column_references_nullable_target(string parameterDeclaration)
+    {
+        var source = BuildNullableTargetSource(parameterDeclaration);
+
+        var diagnostics = RunDiagnostics(source);
+        Assert.Empty(diagnostics);
+    }
+
+    private static string BuildNullableTargetSource(string parameterDeclaration)
+    {
+        // language=C#
+        return $$"""
+            [StaticDataRecord("NullableTarget", "S")]
+            public sealed partial record NullableTargetRec(
+                int Id,
+                [NullString("")] int? ParentId);
+
+            public sealed partial class NullableTargetTable(ImmutableArray<NullableTargetRec> records)
+                : StaticDataTable<NullableTargetRec>(records);
+
+            [StaticDataRecord("Consumer", "S")]
+            public sealed partial record ConsumerRec(
+                int Id,
+                RewardKind Kind,
+                {{parameterDeclaration}});
+
+            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+                : StaticDataTable<ConsumerRec>(records);
+
+            public partial class GenManager(ILogger logger)
+                : StaticDataManager<GenManager.TableSet>(logger)
+            {
+                public sealed partial record TableSet(NullableTargetTable NullableTarget, ConsumerTable Consumer);
+            }
+            """;
+    }
+
     // language=C#
     private const string BrandingTargets =
         """

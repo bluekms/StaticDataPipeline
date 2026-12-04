@@ -96,6 +96,37 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
     }
 
     [Theory]
+    [InlineData("", "char", "typeof(char)")]
+    [InlineData("", "string", "typeof(string)")]
+    [InlineData("[NullString(\"\")]", "string?", "typeof(string)")]
+    [InlineData("", "System.DayOfWeek", "typeof(DayOfWeek)")]
+    [InlineData("[DateTimeFormat(\"yyyy-MM-dd\")]", "DateTime", "typeof(DateTime)")]
+    [InlineData("[TimeSpanFormat(\"c\")]", "TimeSpan", "typeof(TimeSpan)")]
+    [InlineData("[Length(3)]", "ImmutableArray<string>", "typeof(string)")]
+    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<char?>", "typeof(char)")]
+    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<char>", "typeof(char)")]
+    public void NumericFormRejectedOnNonNumericType(string attributes, string type, string expectedHint)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         {{attributes}}[Range(1, 100)] {{type}} Parameter,
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        var log = Assert.Single(logger.Logs);
+        Assert.Contains(expectedHint, log.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
     [InlineData("[SingleColumnCollection(\",\")]", "ImmutableArray<int>", "1,5,10")]
     [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<int>", "1,5,10")]
     [InlineData("[SingleColumnCollection(\",\")][NullString(\"-\")]", "ImmutableArray<int?>", "1,-,10")]
