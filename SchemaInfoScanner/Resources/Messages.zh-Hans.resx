@@ -136,6 +136,9 @@
   <data name="RangeAttributeNotApplicable" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}'：不是数值 / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum 类型，因此不能使用 [Range]。</value>
   </data>
+  <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
+    <value>记录 '{1}' 的参数 '{0}'：非数值类型不能使用以数字指定的 [Range(min, max)]。请使用 [Range(typeof({2}), "min", "max")] 的形式。</value>
+  </data>
   <data name="CountRangeAttributeOnlyForSingleColumnCollection" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}'：[CountRange] 只能与 [SingleColumnCollection] 一起使用。</value>
   </data>

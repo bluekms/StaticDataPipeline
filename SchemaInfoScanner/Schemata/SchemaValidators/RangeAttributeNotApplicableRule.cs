@@ -1,5 +1,6 @@
 using System.Globalization;
 using FluentValidation;
+using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
@@ -23,14 +24,26 @@ internal partial class SchemaRuleValidator
                         CultureInfo.CurrentCulture,
                         Messages.Composite.RangeAttributeNotApplicable,
                         x.ParameterName.Name,
-                        x.ParameterName.RecordName.FullName));
+                        x.ParameterName.RecordName.FullName))
+                .DependentRules(() =>
+                {
+                    RuleFor(x => x)
+                        .Must(IsNumericFormOnNumericType)
+                        .WithMessage(x =>
+                            string.Format(
+                                CultureInfo.CurrentCulture,
+                                Messages.Composite.RangeNumericFormOnlyForNumeric,
+                                x.ParameterName.Name,
+                                x.ParameterName.RecordName.FullName,
+                                ElementTypeName(x)));
+                });
         });
     }
 
     // 컬렉션에 붙인 [Range] 는 원소마다 검사하므로 원소 타입으로 판단한다.
-    private static bool IsRangeApplicable(ParameterSchemaBase parameter)
+    private static ParameterSchemaBase ElementSchemaOf(ParameterSchemaBase parameter)
     {
-        var elementSchema = parameter switch
+        return parameter switch
         {
             PrimitiveArrayParameterSchema array => array.GenericArgumentSchema.NestedSchema,
             PrimitiveSetParameterSchema set => set.GenericArgumentSchema.NestedSchema,
@@ -42,8 +55,51 @@ internal partial class SchemaRuleValidator
             SingleColumnNullablePrimitiveSetParameterSchema set => set.GenericArgumentSchema.NestedSchema,
             _ => parameter,
         };
+    }
+
+    // typeof 안에 적을 이름이다. typeof(string?) 는 쓸 수 없으므로 ? 를 뗀다.
+    private static string ElementTypeName(ParameterSchemaBase parameter)
+    {
+        var elementType = ElementSchemaOf(parameter).NamedTypeSymbol;
+        var displayName = elementType.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat);
+
+        return displayName.TrimEnd('?');
+    }
+
+    // 인자가 둘인 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range(typeof(T), "min", "max")] 로 적는다.
+    private static bool IsNumericFormOnNumericType(ParameterSchemaBase parameter)
+    {
+        var argumentCount = parameter.GetAttributeValueList<RangeAttribute>().Count;
+        if (argumentCount != 2)
+        {
+            return true;
+        }
+
+        return IsNumeric(ElementSchemaOf(parameter));
+    }
+
+    private static bool IsRangeApplicable(ParameterSchemaBase parameter)
+    {
+        var elementSchema = ElementSchemaOf(parameter);
+        if (IsNumeric(elementSchema))
+        {
+            return true;
+        }
 
         return elementSchema
+            is CharParameterSchema or NullableCharParameterSchema
+            or DateTimeParameterSchema or NullableDateTimeParameterSchema
+            or DateTimeOffsetParameterSchema or NullableDateTimeOffsetParameterSchema
+            or DateOnlyParameterSchema or NullableDateOnlyParameterSchema
+            or TimeOnlyParameterSchema or NullableTimeOnlyParameterSchema
+            or TimeSpanParameterSchema or NullableTimeSpanParameterSchema
+            or StringParameterSchema or NullableStringParameterSchema
+            or EnumParameterSchema or NullableEnumParameterSchema;
+    }
+
+    private static bool IsNumeric(ParameterSchemaBase schema)
+    {
+        return schema
             is ByteParameterSchema or NullableByteParameterSchema
             or SByteParameterSchema or NullableSByteParameterSchema
             or Int16ParameterSchema or NullableInt16ParameterSchema
@@ -54,14 +110,6 @@ internal partial class SchemaRuleValidator
             or UInt64ParameterSchema or NullableUInt64ParameterSchema
             or FloatParameterSchema or NullableFloatParameterSchema
             or DoubleParameterSchema or NullableDoubleParameterSchema
-            or DecimalParameterSchema or NullableDecimalParameterSchema
-            or CharParameterSchema or NullableCharParameterSchema
-            or DateTimeParameterSchema or NullableDateTimeParameterSchema
-            or DateTimeOffsetParameterSchema or NullableDateTimeOffsetParameterSchema
-            or DateOnlyParameterSchema or NullableDateOnlyParameterSchema
-            or TimeOnlyParameterSchema or NullableTimeOnlyParameterSchema
-            or TimeSpanParameterSchema or NullableTimeSpanParameterSchema
-            or StringParameterSchema or NullableStringParameterSchema
-            or EnumParameterSchema or NullableEnumParameterSchema;
+            or DecimalParameterSchema or NullableDecimalParameterSchema;
     }
 }

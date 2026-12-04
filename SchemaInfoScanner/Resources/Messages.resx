@@ -135,6 +135,9 @@
   <data name="RangeAttributeNotApplicable" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': not a numeric / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum type, so [Range] cannot be used on it.</value>
   </data>
+  <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
+    <value>Parameter '{0}' of record '{1}': the numeric form [Range(min, max)] cannot be used on a non-numeric type. Use [Range(typeof({2}), "min", "max")].</value>
+  </data>
   <data name="CountRangeAttributeOnlyForSingleColumnCollection" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': [CountRange] can be used only together with [SingleColumnCollection].</value>
   </data>

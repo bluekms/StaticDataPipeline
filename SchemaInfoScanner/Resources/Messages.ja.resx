@@ -136,6 +136,9 @@
   <data name="RangeAttributeNotApplicable" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': 数値 / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum 型ではないため、[Range] を適用できません。</value>
   </data>
+  <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': 数値型ではない型には、数値を指定する [Range(min, max)] を適用できません。[Range(typeof({2}), "min", "max")] の形式で指定してください。</value>
+  </data>
   <data name="CountRangeAttributeOnlyForSingleColumnCollection" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': [CountRange] は [SingleColumnCollection] と併用する場合にのみ適用できます。</value>
   </data>
