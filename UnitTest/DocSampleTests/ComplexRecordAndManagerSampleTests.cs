@@ -8,30 +8,29 @@ using Xunit.Abstractions;
 
 namespace UnitTest.DocSampleTests;
 
-// Docs/ko/03-usage/05-complex-record.md 와 06-static-data-manager.md 의 예제를 검증한다.
-// 도큐먼트 예제의 Cooldown(TimeSpan) 파라미터는 현재 런타임 CsvRecordMapper 가 지원하지 않으므로
-// 본 테스트에서는 제외한다 (Convert.ChangeType 이 TimeSpan IConvertible 미지원).
+// Docs/ko/03-usage/05-static-data-manager.md 와 06-foreign-keys.md 의 예제를 검증한다.
+// ItemRecord 에는 문서의 파라미터에 더해 날짜, 한 셀 컬렉션, nullable 파라미터를 두어 함께 본다.
 public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOutputHelper)
 {
-    [StaticDataRecord("ItemCatalog", "Categories")]
-    private sealed partial record ItemCategoryRecord(
-        [Key] int Id,
+    [StaticDataRecord("GameItems", "Categories")]
+    private sealed partial record CategoryRecord(
+        int Id,
         string Name,
         bool IsConsumable);
 
-    [StaticDataRecord("ItemCatalog", "Items")]
+    [StaticDataRecord("GameItems", "Items")]
     private sealed partial record ItemRecord(
-        [Key] int Id,
+        int Id,
         string Name,
-        [ForeignKey("Categories", "Id")] int CategoryId,
+        [ForeignKey("CategoryTable", "Id")] int CategoryId,
         [Range(0, 1_000_000)] int Price,
         [DateTimeFormat("yyyy-MM-dd")] DateTime ReleaseDate,
         [SingleColumnCollection(",")][CountRange(1, 5)] ImmutableArray<string> Tags,
         [RegularExpression(@"^icons/[a-z]+\.png$")] string IconPath,
         [NullString("NULL")] string? Description);
 
-    private sealed partial class ItemCategoryTable(ImmutableArray<ItemCategoryRecord> records)
-        : StaticDataTable<ItemCategoryRecord>(records);
+    private sealed partial class CategoryTable(ImmutableArray<CategoryRecord> records)
+        : StaticDataTable<CategoryRecord>(records);
 
     private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
@@ -40,11 +39,8 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         : StaticDataManager<GameStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
-            ItemCategoryTable Categories,
-            ItemTable Items);
-
-        public ItemCategoryTable Categories => Current.Categories;
-        public ItemTable Items => Current.Items;
+            CategoryTable CategoryTable,
+            ItemTable ItemTable);
     }
 
     private const string CategoriesCsv =
@@ -80,14 +76,16 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         }
 
         using var dir = new CsvTestDirectory();
-        dir.Write("ItemCatalog.Categories.csv", CategoriesCsv);
-        dir.Write("ItemCatalog.Items.csv", ItemsCsv);
+        dir.Write("GameItems.Categories.csv", CategoriesCsv);
+        dir.Write("GameItems.Items.csv", ItemsCsv);
 
         var game = new GameStaticData(logger);
         await game.LoadAsync(dir.Path);
 
-        Assert.Equal(3, game.Categories.Records.Length);
-        Assert.Equal(3, game.Items.Records.Length);
+        var tables = game.Current;
+        Assert.NotNull(tables);
+        Assert.Equal(3, tables.CategoryTable.Records.Length);
+        Assert.Equal(3, tables.ItemTable.Records.Length);
         Assert.Empty(logger.Logs);
     }
 
@@ -101,13 +99,15 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         }
 
         using var dir = new CsvTestDirectory();
-        dir.Write("ItemCatalog.Categories.csv", CategoriesCsv);
-        dir.Write("ItemCatalog.Items.csv", ItemsCsv);
+        dir.Write("GameItems.Categories.csv", CategoriesCsv);
+        dir.Write("GameItems.Items.csv", ItemsCsv);
 
         var game = new GameStaticData(logger);
         await game.LoadAsync(dir.Path);
 
-        var iron = game.Items.Records.First(x => x.Id == 1);
+        var tables = game.Current;
+        Assert.NotNull(tables);
+        var iron = tables.ItemTable.Records.First(x => x.Id == 1);
 
         Assert.Equal(new DateTime(2026, 1, 15), iron.ReleaseDate);
         Assert.Empty(logger.Logs);
@@ -123,13 +123,15 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         }
 
         using var dir = new CsvTestDirectory();
-        dir.Write("ItemCatalog.Categories.csv", CategoriesCsv);
-        dir.Write("ItemCatalog.Items.csv", ItemsCsv);
+        dir.Write("GameItems.Categories.csv", CategoriesCsv);
+        dir.Write("GameItems.Items.csv", ItemsCsv);
 
         var game = new GameStaticData(logger);
         await game.LoadAsync(dir.Path);
 
-        var iron = game.Items.Records.First(x => x.Id == 1);
+        var tables = game.Current;
+        Assert.NotNull(tables);
+        var iron = tables.ItemTable.Records.First(x => x.Id == 1);
 
         Assert.Equal(2, iron.Tags.Length);
         Assert.Equal("melee", iron.Tags[0]);
@@ -147,14 +149,16 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         }
 
         using var dir = new CsvTestDirectory();
-        dir.Write("ItemCatalog.Categories.csv", CategoriesCsv);
-        dir.Write("ItemCatalog.Items.csv", ItemsCsv);
+        dir.Write("GameItems.Categories.csv", CategoriesCsv);
+        dir.Write("GameItems.Items.csv", ItemsCsv);
 
         var game = new GameStaticData(logger);
         await game.LoadAsync(dir.Path);
 
-        var iron = game.Items.Records.First(x => x.Id == 1);
-        var steel = game.Items.Records.First(x => x.Id == 2);
+        var tables = game.Current;
+        Assert.NotNull(tables);
+        var iron = tables.ItemTable.Records.First(x => x.Id == 1);
+        var steel = tables.ItemTable.Records.First(x => x.Id == 2);
 
         Assert.Null(iron.Description);
         Assert.Equal("Stronger edge", steel.Description);
@@ -171,8 +175,8 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         }
 
         using var dir = new CsvTestDirectory();
-        dir.Write("ItemCatalog.Categories.csv", CategoriesCsv);
-        dir.Write("ItemCatalog.Items.csv", ItemsWithBrokenFkCsv);
+        dir.Write("GameItems.Categories.csv", CategoriesCsv);
+        dir.Write("GameItems.Items.csv", ItemsWithBrokenFkCsv);
 
         var game = new GameStaticData(logger);
 
@@ -180,7 +184,12 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
             () => game.LoadAsync(dir.Path));
 
         Assert.Single(ex.InnerExceptions);
-        Assert.Contains("99", ex.InnerExceptions[0].Message, StringComparison.Ordinal);
+        var message = ex.InnerExceptions[0].Message;
+        Assert.Contains("'GameItems'", message, StringComparison.Ordinal);
+        Assert.Contains("'Items'", message, StringComparison.Ordinal);
+        Assert.Contains("'ItemRecord.CategoryId'", message, StringComparison.Ordinal);
+        Assert.Contains("'99'", message, StringComparison.Ordinal);
+        Assert.Contains("'CategoryTable.Id'", message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 }

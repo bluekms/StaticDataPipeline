@@ -3,7 +3,7 @@ using Sdp.Csv;
 
 namespace UnitTest.DocSampleTests;
 
-// Docs/ko/03-usage/01-first-record.md 의 Item 예제를 검증한다.
+// Docs/ko/03-usage/03-first-record.md 의 ItemRecord 예제를 검증한다.
 public partial class FirstRecordSampleTests
 {
     private enum ItemCategory
@@ -13,16 +13,16 @@ public partial class FirstRecordSampleTests
         Armor,
     }
 
-    [StaticDataRecord("Items", "Items")]
+    [StaticDataRecord("GameItems", "Items")]
     private sealed partial record ItemRecord(
-        [Key] int Id,
+        int Id,
         string Name,
-        int Price,
+        [ColumnName("Cost")][Range(0, 1_000_000)] int Price,
         ItemCategory Category);
 
     private const string ItemsCsv =
         """
-        Id,Name,Price,Category
+        Id,Name,Cost,Category
         1,Potion,100,Consumable
         2,Sword,5000,Weapon
         3,Shield,4000,Armor
@@ -43,6 +43,19 @@ public partial class FirstRecordSampleTests
 
         Assert.Equal(ItemCategory.Weapon, records[1].Category);
         Assert.Equal(ItemCategory.Armor, records[2].Category);
+    }
+
+    [Fact]
+    public void Parse_PriceOutOfRange_Throws()
+    {
+        var csv =
+            """
+            Id,Name,Cost,Category
+            1,Potion,1000001,Consumable
+            """;
+
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, ItemRecord.MapFromCsvRow));
+        Assert.IsType<ArgumentOutOfRangeException>(ex.InnerException);
     }
 
     [Fact]
