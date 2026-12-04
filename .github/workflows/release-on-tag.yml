@@ -48,9 +48,16 @@ jobs:
 
       - name: Build Sdp
         run: dotnet build ./Sdp -c Release
-      - name: Copy Sdp DLL
+
+      # net10.0 은 서버와 도구가 쓰므로 언어 리소스 폴더를 함께 넣는다.
+      # netstandard2.1 은 유니티가 쓰므로 Sdp.dll 만 넣는다. 유니티에서는 문구가 영문으로 나온다.
+      - name: Pack Sdp
         run: |
-          cp ./Sdp/bin/Release/net10.0/Sdp.dll ./release-files/Sdp.dll
+          cd ./Sdp/bin/Release/net10.0
+          ls */Sdp.resources.dll
+          zip "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}-net10.0.zip" Sdp.dll */Sdp.resources.dll
+          cd ../netstandard2.1
+          zip "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}-netstandard2.1.zip" Sdp.dll
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
