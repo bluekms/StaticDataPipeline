@@ -217,7 +217,7 @@ public sealed partial class EventBundleView(GameStaticData.TableSet tables)
 
 깨진 테이블을 잠시 빼 두려고 TableSet 에서 그 테이블을 주석으로 뺐다면 ([3.5](./05-static-data-manager.md#깨진-테이블을-잠시-빼-두기)), 그 테이블을 읽는 뷰도 함께 뺍니다. 뷰는 ViewSet 의 줄뿐 아니라 **뷰 클래스 자체** 도 빼야 합니다. 뷰 클래스가 `tables.WeaponTable` 을 읽고 있으면 그 파일이 컴파일되지 않기 때문입니다. 테이블 클래스는 TableSet 을 읽지 않으므로 그대로 두어도 됩니다.
 
-`WeaponTable` 을 뺄 때의 예입니다. `EventAttackTotalView` 가 `WeaponTable` 을 읽는다고 하면 다음 세 곳을 고칩니다.
+`WeaponTable` 을 뺄 때의 예입니다. `EventAttackTotalView` 와 `EventBundleView` 가 `WeaponTable` 을 읽으므로 다음 네 곳을 고칩니다. `EventAttackTotalView` 는 통째로 빼고, `EventBundleView` 는 무기를 읽는 부분만 뺍니다.
 
 ```csharp
 public sealed partial record TableSet(
@@ -238,6 +238,30 @@ public sealed partial class EventAttackTotalView(GameStaticData.TableSet tables)
     ...
 }
 */
+```
+
+```csharp
+// EventBundleView.Build 안
+// var weaponsByEvent = new MultiIndex<WeaponRecord, int>(t.WeaponTable.Records, x => x.EventId);
+var armorsByEvent = new MultiIndex<ArmorRecord, int>(t.ArmorTable.Records, x => x.EventId);
+
+var bundles = new List<EventBundle>();
+foreach (var ev in t.EventTable.Records)
+{
+    var equipment = new List<Equipment>();
+
+    // foreach (var weapon in weaponsByEvent.Get(ev.Id))
+    // {
+    //     equipment.Add(new Equipment(weapon.Id, EquipmentType.Weapon, weapon.Name, weapon.AttackPower, 0));
+    // }
+
+    foreach (var armor in armorsByEvent.Get(ev.Id))
+    {
+        equipment.Add(new Equipment(armor.Id, EquipmentType.Armor, armor.Name, 0, armor.DefensePower));
+    }
+
+    bundles.Add(new EventBundle(ev, equipment));
+}
 ```
 
 `Current.Views.EventAttackTotalView` 를 읽는 코드와 그 뷰를 주입받는 코드는 컴파일 오류가 나므로 빌드 오류 목록을 따라 함께 뺍니다. 빼는 범위는 테이블, 그 테이블을 읽는 뷰, 그 둘을 쓰는 코드 순서로 넓어집니다.

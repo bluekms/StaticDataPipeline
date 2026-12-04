@@ -400,7 +400,7 @@ public sealed partial record ItemRecord(
 |인자|`(int, int)`, `(double, double)`, `(Type, string, string)` 세 가지 오버로드. `Type` 인자는 사용되지 않고 (경계 문자열은 파라미터 타입으로 해석), 오버로드 구분용으로만 쓰임|
 |다중 허용|X|
 |검증 시점|빌드 (오버로드·경계 정합성), 추출 (`SchemaInfoScanner` 의 `RangeAttributeChecker`), 로드 (레코드 partial 에 생성되는 검증 헬퍼)|
-|적용 불가 타입에 붙임|스캐너가 `RangeAttributeNotApplicable` 예외를 발생 (예: `bool` / `bool?` / 원소가 `bool` 인 컬렉션 / 레코드). 빌드는 숫자 형태를 비숫자 타입 (`string` 등) 이나 레코드에 붙이면 `SDP0016`, `typeof` 형태를 지원하지 않는 타입에 붙이면 `SDP0004`|
+|적용 불가 타입에 붙임|스캐너가 `RangeAttributeNotApplicable` 예외를 발생 (예: `bool` / `bool?` / 원소가 `bool` 인 컬렉션 / 레코드). 숫자 형태 `[Range(min, max)]` 를 숫자형이 아닌 타입 (`string`, `char`, `DateTime`, enum 과 그 컬렉션 등) 에 붙이면 스캐너 `RangeNumericFormOnlyForNumeric`, 빌드 `SDP0016`. 빌드는 숫자 형태를 레코드에 붙여도 `SDP0016`, `typeof` 형태를 지원하지 않는 타입에 붙이면 `SDP0004`|
 |오버로드 오사용|`byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `float`, `double` 에 `typeof` 형태를 쓰면 빌드 시 `SDP0011` (숫자 형태 `[Range(1, 10)]` 로 작성하라는 안내). `long`, `ulong`, `decimal` 은 두 형태 모두 허용|
 |경계 오류|경계가 타입 범위를 벗어나면 빌드 시 `SDP0010`, 최솟값이 최댓값보다 크면 `SDP0015`|
 |누락 시|범위 검사 없이 진행|
@@ -420,9 +420,9 @@ public sealed partial record ItemRecord(
 `long`, `ulong`, `decimal` 은 `int` / `double` 리터럴로 경계를 정확히 적을 수 없는 경우가 있어 `(Type, string, string)` 형태도 허용합니다.
 
 ```csharp
-[Range(0, 1_000_000)] long Gold;                                  // 허용
-[Range(typeof(long), "0", "9223372036854775807")] long Exp;       // 허용
-[Range(typeof(decimal), "0.01", "99.99")] decimal Rate;           // 허용
+[Range(0, 1_000_000)] long Gold,                                  // 허용
+[Range(typeof(long), "0", "9223372036854775807")] long Exp,       // 허용
+[Range(typeof(decimal), "0.01", "99.99")] decimal Rate,           // 허용
 ```
 
 비-숫자 타입은 `(Type, string, string)` 오버로드로 경계를 명시합니다. 경계 문자열은 파라미터 타입의 파싱 규칙에 맞춰 해석되며, 첫 번째 `Type` 인자는 참조되지 않습니다 (`DateTime` 파라미터에 `typeof(int)` 를 넘겨도 진단 없이 `DateTime` 으로 해석).
@@ -431,38 +431,38 @@ public sealed partial record ItemRecord(
 // DateTime — [DateTimeFormat] 의 형식으로 경계를 적습니다
 [DateTimeFormat("yyyy-MM-dd")]
 [Range(typeof(DateTime), "2024-01-01", "2024-12-31")]
-DateTime EventDate;
+DateTime EventDate,
 
 // TimeSpan — [TimeSpanFormat] 의 형식으로 경계를 적습니다
 [TimeSpanFormat("c")]
 [Range(typeof(TimeSpan), "00:00:00", "01:00:00")]
-TimeSpan Duration;
+TimeSpan Duration,
 
 // DateOnly / TimeOnly — 마찬가지로 [DateTimeFormat] 의 형식으로 경계를 적습니다
 [DateTimeFormat("yyyy-MM-dd")]
 [Range(typeof(DateOnly), "2026-03-01", "2027-02-28")]
-DateOnly Start;
+DateOnly Start,
 
 [DateTimeFormat("HH:mm")]
 [Range(typeof(TimeOnly), "08:00", "17:00")]
-TimeOnly StartTime;
+TimeOnly StartTime,
 
 // string — 사전순 비교 (CompareOrdinal, 문화권 무관)
 [Range(typeof(string), "apple", "zebra")]
-string Tag;
+string Tag,
 
 // char — 문자 하나로 경계를 적습니다. 문자 코드 순으로 비교됩니다
 [Range(typeof(char), "A", "E")]
-char Rank;
+char Rank,
 
 // enum — 멤버 이름으로 경계 지정. underlying 정수로 비교됩니다
 [Range(typeof(Tier), "Low", "High")]
-Tier Grade;
+Tier Grade,
 
 // Key enum — underlying 정수 문자열로 경계 지정
 [Key]
 [Range(typeof(ItemId), "100", "1000")]
-ItemId Id;
+ItemId Id,
 ```
 
 Nullable 변형 (`int?`, `DateTime?`, `string?`, `Tier?` 등) 도 그대로 지원합니다. 셀 값이 `[NullString]` 으로 매칭되면 Range 검사는 생략되고, non-null 값에는 inner 타입의 Range 검사가 그대로 적용됩니다.

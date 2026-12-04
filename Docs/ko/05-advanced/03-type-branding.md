@@ -213,7 +213,7 @@ public record struct SkillKey([Key] SkillId Value);   // enum 멤버 검사 생�
 [StaticDataRecord("Game", "Heroes")]
 public sealed partial record HeroRecord(
     [Key] [ColumnName("HeroId")] CharId Id,
-    [ForeignKey("SkillTable", "Id")] SkillKey MainSkill);
+    [ForeignKey("SkillTable", "Id")] SkillKey MainSkill);   // SkillTable 의 Id 도 SkillKey 타입이어야 한다. 다르면 SDP0211
 ```
 
 ---
