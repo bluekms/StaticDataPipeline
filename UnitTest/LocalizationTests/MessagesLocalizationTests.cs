@@ -7,27 +7,59 @@ namespace UnitTest.LocalizationTests;
 
 public partial class MessagesLocalizationTests
 {
-    private static readonly string[] SupportedCultures = ["ko"];
+    private const string ScannerResourceName = "SchemaInfoScanner.Resources.Messages";
+
+    private static readonly string[] KoreanOnly = ["ko"];
+    private static readonly string[] ToolCultures = ["ko", "ja", "zh-Hans"];
+
+    // 스캐너에서 Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두므로 다른 언어에는 없어야 한다.
+    private static readonly HashSet<string> ScannerDeveloperOnlyKeys =
+    [
+        "ParseResultCountMismatch",
+        "ParseResultParameterNotFound",
+        "RecordNotNamedTypeSymbol",
+        "RecordSchemaNotFound",
+        "ExpectedRecordCollectionType",
+        "NullStringAttributeNotFound",
+        "ValueTypeMustBeRecordParameterSchema",
+        "ValueRecordMustHaveOneKeyParameter",
+        "StartIndexOutOfRange",
+        "UnreachableCodeInCollect",
+        "CannotValidateDuplicatesInNoneMode",
+        "BeginKeyScopeOnlyInKeyOnlyMode",
+        "NestedKeyScopesNotAllowed",
+        "EndKeyScopeOnlyInKeyOnlyMode",
+        "EndKeyScopeWithoutBeginKeyScope",
+        "NoComponentsInKeyScope",
+        "InvalidFullName",
+        "RangeAttributeMustHaveTwoValues",
+        "UnsupportedExpressionType",
+        "AttributeHasNoProperty",
+    ];
 
     public static IEnumerable<object[]> MessageTypes =>
     [
-        ["Sdp.Resources.Messages", typeof(Sdp.Resources.Messages)],
-        ["CLICommonLibrary.Resources.Messages", typeof(CLICommonLibrary.Logger)],
-        ["ExcelColumnExtractor.Resources.Messages", typeof(ExcelColumnExtractor.Resources.Messages)],
-        ["SchemaInfoScanner.Resources.Messages", typeof(SchemaInfoScanner.Resources.Messages)],
-        ["StaticDataHeaderGenerator.Resources.Messages", typeof(StaticDataHeaderGenerator.Resources.Messages)],
+        ["Sdp.Resources.Messages", typeof(Sdp.Resources.Messages), KoreanOnly],
+        ["CLICommonLibrary.Resources.Messages", typeof(CLICommonLibrary.Logger), ToolCultures],
+        ["ExcelColumnExtractor.Resources.Messages", typeof(ExcelColumnExtractor.Resources.Messages), ToolCultures],
+        [ScannerResourceName, typeof(SchemaInfoScanner.Resources.Messages), ToolCultures],
+        [
+            "StaticDataHeaderGenerator.Resources.Messages",
+            typeof(StaticDataHeaderGenerator.Resources.Messages),
+            ToolCultures,
+        ],
     ];
 
     [Theory]
     [MemberData(nameof(MessageTypes))]
-    public void AllDefaultKeysExist_InAllCultures(string resourceName, Type anchorType)
+    public void AllDefaultKeysExist_InAllCultures(string resourceName, Type anchorType, string[] cultures)
     {
         var rm = new ResourceManager(resourceName, anchorType.Assembly);
         var defaultSet = rm.GetResourceSet(CultureInfo.InvariantCulture, createIfNotExists: true, tryParents: false)
             ?? throw new InvalidOperationException(FormattableString.Invariant(
                 $"Default resource set not found for {resourceName}."));
 
-        foreach (var culture in SupportedCultures)
+        foreach (var culture in cultures)
         {
             var cultureSet = rm.GetResourceSet(CultureInfo.GetCultureInfo(culture), createIfNotExists: true, tryParents: false)
                 ?? throw new InvalidOperationException(FormattableString.Invariant(
@@ -43,13 +75,19 @@ public partial class MessagesLocalizationTests
                 }
             }
 
-            Assert.Empty(missingKeys);
+            var expectedMissing = new List<string>();
+            if (culture != "ko" && resourceName == ScannerResourceName)
+            {
+                expectedMissing = ScannerDeveloperOnlyKeys.Order().ToList();
+            }
+
+            Assert.Equal(expectedMissing, missingKeys.Order());
         }
     }
 
     [Theory]
     [MemberData(nameof(MessageTypes))]
-    public void NoCultureOnlyKeys_InAllCultures(string resourceName, Type anchorType)
+    public void NoCultureOnlyKeys_InAllCultures(string resourceName, Type anchorType, string[] cultures)
     {
         var rm = new ResourceManager(resourceName, anchorType.Assembly);
         var defaultSet = rm.GetResourceSet(CultureInfo.InvariantCulture, createIfNotExists: true, tryParents: false)
@@ -58,7 +96,7 @@ public partial class MessagesLocalizationTests
 
         var defaultKeys = new HashSet<string>(defaultSet.Cast<DictionaryEntry>().Select(e => (string)e.Key));
 
-        foreach (var culture in SupportedCultures)
+        foreach (var culture in cultures)
         {
             var cultureSet = rm.GetResourceSet(CultureInfo.GetCultureInfo(culture), createIfNotExists: true, tryParents: false)
                 ?? throw new InvalidOperationException(FormattableString.Invariant(
@@ -75,7 +113,7 @@ public partial class MessagesLocalizationTests
 
     [Theory]
     [MemberData(nameof(MessageTypes))]
-    public void PlaceholdersMatch_InAllCultures(string resourceName, Type anchorType)
+    public void PlaceholdersMatch_InAllCultures(string resourceName, Type anchorType, string[] cultures)
     {
         var rm = new ResourceManager(resourceName, anchorType.Assembly);
         var defaultSet = rm.GetResourceSet(CultureInfo.InvariantCulture, createIfNotExists: true, tryParents: false);
@@ -85,7 +123,7 @@ public partial class MessagesLocalizationTests
                 $"{resourceName} 의 기본 리소스를 찾지 못했다."));
         }
 
-        foreach (var culture in SupportedCultures)
+        foreach (var culture in cultures)
         {
             var cultureInfo = CultureInfo.GetCultureInfo(culture);
             var cultureSet = rm.GetResourceSet(cultureInfo, createIfNotExists: true, tryParents: false);

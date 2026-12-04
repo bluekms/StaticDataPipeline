@@ -12,6 +12,10 @@ public partial class FolderUpdateCheckerLocalizationTest(ITestOutputHelper testO
     [Theory]
     [InlineData("en", "File added during extraction: Foo")]
     [InlineData("ko", "추출하는 동안 파일이 추가되었습니다: Foo")]
+    [InlineData("ja", "抽出中にファイルが追加されました: Foo")]
+    [InlineData("zh-Hans", "提取过程中添加了文件：Foo")]
+    [InlineData("zh-CN", "提取过程中添加了文件：Foo")]
+    [InlineData("zh-TW", "File added during extraction: Foo")]
     public void AddedMessage_ByLocale(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Trace);
@@ -49,6 +53,8 @@ public partial class FolderUpdateCheckerLocalizationTest(ITestOutputHelper testO
     [Theory]
     [InlineData("en", "File removed during extraction: Foo")]
     [InlineData("ko", "추출하는 동안 파일이 삭제되었습니다: Foo")]
+    [InlineData("ja", "抽出中にファイルが削除されました: Foo")]
+    [InlineData("zh-Hans", "提取过程中删除了文件：Foo")]
     public void RemovedMessage_ByLocale(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Trace);
@@ -86,6 +92,8 @@ public partial class FolderUpdateCheckerLocalizationTest(ITestOutputHelper testO
     [Theory]
     [InlineData("en", "File changed during extraction: dummy")]
     [InlineData("ko", "추출하는 동안 파일이 수정되었습니다: dummy")]
+    [InlineData("ja", "抽出中にファイルが変更されました: dummy")]
+    [InlineData("zh-Hans", "提取过程中修改了文件：dummy")]
     public void UpdatedMessage_ByLocale(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Trace);
