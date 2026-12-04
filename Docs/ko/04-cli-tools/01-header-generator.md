@@ -22,9 +22,11 @@ StaticDataHeaderGenerator.exe all-header [옵션...]
 ```
 
 - `header` — **레코드 하나** 의 표준 헤더를 생성합니다. `--record-name` 으로 대상을 지정해야 합니다. 대상 하나만 처리하더라도 `--record-path` 폴더 전체를 로드하므로, 다른 레코드의 선언 결함으로도 실패합니다.
-- `all-header` — `--record-path` 폴더 아래 모든 `[StaticDataRecord]` 를 붙인 레코드의 표준 헤더를 한꺼번에 생성합니다.
+- `all-header` — `--record-path` 폴더 아래 모든 `[StaticDataRecord]` 를 붙인 레코드의 표준 헤더를 한꺼번에 생성합니다. 레코드 선언에 `[Ignore]` 를 붙인 레코드는 빠집니다.
 
-`header` 는 결과 Markdown 을 콘솔에 출력하며, `--output-file` 을 지정하면 그 파일로도 저장합니다 (콘솔 출력은 그대로 유지). 콘솔 출력은 `2026-10-28 16:42:26 [Information] ` 같은 접두가 붙는 Information 레벨 로그이므로, `--min-log-level Warning` 이상을 주면 아무것도 출력되지 않습니다. `all-header` 도 같은 방식으로 콘솔에 출력하고, `--output-file` 을 지정하면 그 파일로도 저장합니다.
+`header` 는 결과 Markdown 을 콘솔에 출력하며, `--output-file` 을 지정하면 그 파일로도 저장합니다 (콘솔 출력은 그대로 유지). 콘솔 출력은 `2026-10-28 16:42:26 [Information] ` 같은 접두가 붙는 Information 레벨 로그이므로, `--min-log-level Warning` 이상을 주면 아무것도 출력되지 않습니다. `all-header` 는 `--output-file` 을 생략했을 때만 Markdown 을 콘솔에 출력합니다. 지정하면 파일로만 저장하고, 콘솔에는 레코드별 생성 완료 문구와 저장한 경로만 남습니다.
+
+성공하면 종료 코드 `0`, 실패하거나 명령줄 인자가 잘못되면 `1` 로 끝납니다. `--help` 와 `--version` 은 `0` 입니다.
 
 </br></br></br>
 
@@ -37,7 +39,7 @@ StaticDataHeaderGenerator.exe all-header [옵션...]
 |`-r`, `--record-path`|레코드 `.cs` 파일 또는 폴더 경로|필수|
 |`-n`, `--record-name`|대상 레코드 이름. 타입 이름만 적거나 (예: `StudentRecord`) 네임스페이스를 포함한 전체 이름을 적습니다 (예: `A.ItemRecord`). `[StaticDataRecord]` 를 붙인 레코드 중에 그 이름이 없으면 실패하고, 같은 타입 이름의 레코드가 두 네임스페이스에 있으면 후보를 알려 주며 실패하므로 전체 이름을 적어야 합니다|필수|
 |`-s`, `--separator`|Code block 안 헤더 사이에 들어갈 구분자|`\t` (탭)|
-|`-o`, `--output-file`|출력 파일 경로 (없으면 콘솔)|없음|
+|`-o`, `--output-file`|출력 파일 경로. 지정하면 콘솔 출력에 더해 그 파일로도 저장|없음|
 |`-l`, `--log-path`|로그 폴더 경로 (그 아래 일자별 `log<날짜>.txt` 가 생성됨)|없음|
 |`-m`, `--min-log-level`|최소 로그 레벨 (Verbose, Debug, Information, Warning, Error, Fatal)|Information|
 
@@ -47,7 +49,7 @@ StaticDataHeaderGenerator.exe all-header [옵션...]
 |-|-|-|
 |`-r`, `--record-path`|레코드 `.cs` 파일 또는 폴더 경로|필수|
 |`-s`, `--separator`|Code block 안 헤더 사이에 들어갈 구분자|`\t` (탭)|
-|`-o`, `--output-file`|출력 파일 경로. 생략하면 콘솔에만 출력|없음|
+|`-o`, `--output-file`|출력 파일 경로. 생략하면 콘솔에만 출력하고, 지정하면 파일로만 저장|없음|
 |`-l`, `--log-path`|로그 폴더 경로 (그 아래 일자별 `log<날짜>.txt` 가 생성됨)|없음|
 |`-m`, `--min-log-level`|최소 로그 레벨|Information|
 
@@ -103,7 +105,7 @@ Id<sep>Name<sep>...
 
 ## 실행 예시
 
-이 섹션에서는 `./Records` 폴더 안에 다음 두 레코드가 있다고 가정합니다.
+이 섹션에서는 `./Records` 폴더 안에 다음 두 레코드가 있다고 가정합니다. `ItemCategory` enum 도 같은 폴더에 선언되어 있어야 합니다.
 
 ```csharp
 using System.Collections.Immutable;
@@ -269,7 +271,7 @@ Excel 에 붙여 넣을 때는 **탭 구분자가 가장 편합니다** — 한 
 
 #### 헤더에 구분자가 들어 있으면 생성이 차단됩니다
 
-선택한 구분자가 어떤 헤더 이름 안에 그대로 들어 있으면 (예: `--separator ,` 인데 `Sub,Total` 같은 헤더가 만들어지는 경우), 붙여 넣은 뒤 컬럼이 잘못 쪼개져 데이터 정합성이 깨집니다. 헤더 생성기는 이런 충돌을 발견하면 `InvalidOperationException` 으로 즉시 중단하고, 충돌한 헤더 목록을 메시지에 담아 보고합니다. 보통 레코드 파라미터 이름이나 `[ColumnName]` 값에 구분자가 들어가지 않도록 정리하면 해결됩니다.
+선택한 구분자가 어떤 헤더 이름 안에 그대로 들어 있으면 (예: `--separator ,` 인데 `Sub,Total` 같은 헤더가 만들어지는 경우), 붙여 넣은 뒤 컬럼이 잘못 쪼개져 데이터 정합성이 깨집니다. 헤더 생성기는 이런 충돌을 발견하면 오류 로그를 남기고 종료 코드 `1` 로 끝납니다. 파일은 쓰지 않으며, 충돌한 헤더 목록이 메시지에 들어 있습니다. 보통 레코드 파라미터 이름이나 `[ColumnName]` 값에 구분자가 들어가지 않도록 정리하면 해결됩니다.
 
 </br></br></br>
 
