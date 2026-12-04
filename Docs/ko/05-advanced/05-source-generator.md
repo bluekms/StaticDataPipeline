@@ -87,7 +87,7 @@ Sdp 2.0 부터 CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코�
 
 1. 같은 레코드, 테이블, 매니저 선언을 가진 별도의 .NET 프로젝트에서 위 설정으로 `*.g.cs` 를 디스크에 떨어뜨린다.
 2. 그 파일들을 Unity 프로젝트에 복사한다. 생성 코드는 C# 9 문법만 쓰므로 그대로 컴파일된다. 단, 레코드가 `DateOnly`/`TimeOnly` 를 쓰면 생성 코드가 그 타입을 참조하므로 netstandard2.1/유니티 BCL 에서는 컴파일되지 않는다.
-3. `Sdp.dll` 은 `netstandard2.1` 빌드를 반입한다. Releases 에는 `net10.0` 빌드만 올라가므로 `netstandard2.1` 빌드는 소스에서 직접 빌드해 `Sdp/bin/Release/netstandard2.1/` 에서 가져온다. `Sdp.dll` 과 생성 코드는 `System.Collections.Immutable`(9.0.7, `Frozen*` 포함)과 `Microsoft.Extensions.Logging.Abstractions`(9.0.7)에 의존하므로 두 dll 도 함께 반입한다.
+3. `Sdp.dll` 은 `netstandard2.1` 빌드를 반입한다. Releases 의 `Sdp-v<버전>-netstandard2.1.zip` 에 들어 있고, 소스에서 빌드하면 `Sdp/bin/Release/netstandard2.1/` 에 나온다. `Sdp.dll` 과 생성 코드는 `System.Collections.Immutable`(9.0.7, `Frozen*` 포함)과 `Microsoft.Extensions.Logging.Abstractions`(9.0.7)에 의존하므로 두 dll 도 함께 반입한다.
 
 레코드 선언이 바뀔 때마다 1 ~ 2 를 다시 돌려야 하므로 빌드 파이프라인의 한 단계로 두는 편이 안전합니다. Unity 6 처럼 Roslyn 4.3 이상을 쓰는 버전은 소스 제너레이터를 분석기로 넣어 직접 실행할 수 있습니다.
 
