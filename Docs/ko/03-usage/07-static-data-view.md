@@ -12,6 +12,54 @@
 
 </br></br></br>
 
+## 예제의 레코드와 테이블
+
+이 장의 예제는 이벤트와, 이벤트마다 주는 무기와 방어구를 씁니다.
+
+```csharp
+using Sdp.Attributes;
+using Sdp.Table;
+
+[StaticDataRecord("Catalog", "Events")]
+public sealed partial record EventRecord([Key] int Id, string Name);
+
+[StaticDataRecord("Catalog", "Weapons")]
+public sealed partial record WeaponRecord(
+    [Key] int Id,
+    [ForeignKey("EventTable", "Id")] int EventId,
+    string Name,
+    int AttackPower);
+
+[StaticDataRecord("Catalog", "Armors")]
+public sealed partial record ArmorRecord(
+    [Key] int Id,
+    [ForeignKey("EventTable", "Id")] int EventId,
+    string Name,
+    int DefensePower);
+
+public sealed partial class EventTable : StaticDataTable<EventRecord>;
+
+public sealed partial class WeaponTable : StaticDataTable<WeaponRecord>;
+
+public sealed partial class ArmorTable : StaticDataTable<ArmorRecord>;
+
+// 뷰가 무기와 방어구를 한 모양으로 내놓으려고 쓰는 타입. 시트에서 읽는 레코드가 아니다.
+public enum EquipmentType
+{
+    Weapon,
+    Armor,
+}
+
+public sealed record Equipment(
+    int Id,
+    EquipmentType Type,
+    string Name,
+    int AttackPower,
+    int DefensePower);
+```
+
+</br></br></br>
+
 ## ViewSet 정의
 
 ViewSet 은 TableSet 과 같은 모양 — **각 뷰를 파라미터로 받는 record** — 입니다.
@@ -87,6 +135,40 @@ public sealed partial class EventBundleView(GameStaticData.TableSet tables)
         }
 
         return new UniqueIndex<EventBundle, int>(bundles, b => b.Event.Id);
+    }
+}
+```
+
+ViewSet 의 다른 뷰인 `EventAttackTotalView` 도 같은 모양입니다. 이벤트마다 무기의 공격력을 더해 둡니다.
+
+```csharp
+public sealed record EventAttackTotal(int EventId, int TotalAttackPower);
+
+public sealed partial class EventAttackTotalView(GameStaticData.TableSet tables)
+    : StaticDataView<GameStaticData.TableSet>(tables)
+{
+    private readonly UniqueIndex<EventAttackTotal, int> byEventId = Build(tables);
+
+    public EventAttackTotal Get(int eventId)
+        => byEventId.Get(eventId);
+
+    private static UniqueIndex<EventAttackTotal, int> Build(GameStaticData.TableSet t)
+    {
+        var weaponsByEvent = new MultiIndex<WeaponRecord, int>(t.WeaponTable.Records, x => x.EventId);
+
+        var totals = new List<EventAttackTotal>();
+        foreach (var ev in t.EventTable.Records)
+        {
+            var total = 0;
+            foreach (var weapon in weaponsByEvent.Get(ev.Id))
+            {
+                total += weapon.AttackPower;
+            }
+
+            totals.Add(new EventAttackTotal(ev.Id, total));
+        }
+
+        return new UniqueIndex<EventAttackTotal, int>(totals, x => x.EventId);
     }
 }
 ```
