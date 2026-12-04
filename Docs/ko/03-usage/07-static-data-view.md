@@ -174,7 +174,7 @@ public sealed partial class EventAttackTotalView(GameStaticData.TableSet tables)
 4. **ViewSet 빌드** — 생성된 `ViewSet.Build` 가 각 뷰를 차례로 빌드. 인스턴스화 직후 그 뷰의 `Validate` 도 함께 호출. 뷰별 빌드 시간은 `Trace` 레벨로 기록 (메시지 키 `BuiltView`).
 5. **스냅샷 교체** — 새로 빌드된 `(TableSet, ViewSet)` 을 `volatile` 필드에 한 번에 교체하고, 전체 완료 시간을 `Information` 레벨로 기록.
 
-뷰 빌드 도중 어느 하나라도 예외를 던지면 모든 뷰의 시도를 끝까지 모은 뒤 `AggregateException(Messages.ViewsFailedToBuild, ...)` 을 던집니다. 이 경우 `Current` 는 갱신되지 않으므로 직전 스냅샷 (또는 첫 로드라면 아직 비어 있는 상태) 이 유지됩니다.
+뷰 빌드 도중 어느 하나라도 예외를 던지면 모든 뷰의 시도를 끝까지 모은 뒤 `AggregateException(ViewSetBuildHelper.ViewsFailedToBuildMessage, ...)` 을 던집니다. 이 경우 `Current` 는 갱신되지 않으므로 직전 스냅샷 (또는 첫 로드라면 아직 비어 있는 상태) 이 유지됩니다.
 
 뷰의 생성자와 `Validate` 는 런타임에서만 실행됩니다. 뷰를 추가하거나 고쳤다면 [3.6 — 외래 키 오류를 머지 전에 잡으려면](./06-foreign-keys.md#외래-키-오류를-머지-전에-잡으려면) 의 로드 테스트가 뷰 빌드까지 함께 거치므로, 그 테스트가 CI 에 있는지 확인해 둡니다.
 
@@ -189,7 +189,7 @@ ViewSet 자체에 잘못된 파라미터가 있으면 소스 제너레이터가 
 - ViewSet 이 record 가 아니거나 매니저와 다른 프로젝트에 선언되어 있으면 `SDP0306`.
 - 서로 다른 TableSet 을 쓰는 매니저들이 같은 ViewSet 을 공유하면 `SDP0307`.
 
-모두 오류 진단이라 그 자리에서 빌드가 멈춥니다. 진단을 억제해 빌드를 통과시키더라도 생성된 `Build` 는 런타임에 `AggregateException(Messages.ViewsFailedToBuild, ...)` 또는 `NotSupportedException` 을 던집니다.
+모두 오류 진단이라 그 자리에서 빌드가 멈춥니다. 진단을 억제해 빌드를 통과시키더라도 생성된 `Build` 는 런타임에 `AggregateException(ViewSetBuildHelper.ViewsFailedToBuildMessage, ...)` 또는 `NotSupportedException` 을 던집니다.
 
 </br></br></br>
 
