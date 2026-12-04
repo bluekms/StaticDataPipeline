@@ -2,6 +2,8 @@ using System.Globalization;
 using FluentValidation;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes.NullableTypes;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes.NullableTypes;
 using Sdp.Attributes;
@@ -25,9 +27,23 @@ internal partial class SchemaRuleValidator
         });
     }
 
+    // 컬렉션에 붙인 [Range] 는 원소마다 검사하므로 원소 타입으로 판단한다.
     private static bool IsRangeApplicable(ParameterSchemaBase parameter)
     {
-        return parameter
+        var elementSchema = parameter switch
+        {
+            PrimitiveArrayParameterSchema array => array.GenericArgumentSchema.NestedSchema,
+            PrimitiveSetParameterSchema set => set.GenericArgumentSchema.NestedSchema,
+            SingleColumnPrimitiveArrayParameterSchema array => array.GenericArgumentSchema.NestedSchema,
+            SingleColumnPrimitiveSetParameterSchema set => set.GenericArgumentSchema.NestedSchema,
+            NullablePrimitiveArrayParameterSchema array => array.GenericArgumentSchema.NestedSchema,
+            NullablePrimitiveSetParameterSchema set => set.GenericArgumentSchema.NestedSchema,
+            SingleColumnNullablePrimitiveArrayParameterSchema array => array.GenericArgumentSchema.NestedSchema,
+            SingleColumnNullablePrimitiveSetParameterSchema set => set.GenericArgumentSchema.NestedSchema,
+            _ => parameter,
+        };
+
+        return elementSchema
             is ByteParameterSchema or NullableByteParameterSchema
             or SByteParameterSchema or NullableSByteParameterSchema
             or Int16ParameterSchema or NullableInt16ParameterSchema
