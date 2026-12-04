@@ -130,7 +130,7 @@ public sealed partial record ScheduleRecord(
 |타겟이 `[SingleColumnCollection]` 컬럼|빌드 시 `SDP0207`|
 |타겟 컬럼명이 없음|빌드 시 `SDP0206`|
 |타겟이 컬렉션 타입 컬럼 (`ImmutableArray`, `FrozenSet`, `FrozenDictionary`)|빌드 시 `SDP0214`|
-|참조 컬럼과 타겟 컬럼의 타입이 다름|빌드 시 `SDP0211`|
+|참조 컬럼과 타겟 컬럼의 타입이 다름. 참조 컬럼이 non-nullable 인데 타겟 컬럼이 nullable 인 경우도 포함|빌드 시 `SDP0211`|
 |참조 컬럼이 컬렉션 (`ImmutableArray`·`FrozenSet`, 원소가 단일 값)|허용 — 원소마다 검사하고 nullable 원소의 `null` 은 건너뜀. 원소 타입이 타겟과 다르거나 Dictionary·레코드 원소 컬렉션이면 `SDP0211`|
 |강타입 래퍼의 안쪽 파라미터에 붙임|빌드 시 `SDP0229`. 강타입 래퍼로 선언한 파라미터 앞에 붙인다|
 |`[Ignore]` 파라미터에 붙임|빌드 시 `SDP0230`. 읽지 않는 컬럼은 검사할 값이 없다|
@@ -372,6 +372,7 @@ public sealed partial record ItemRecord(
 |다중 허용|X|
 |검증 시점|스캐너 (존재 여부), 로드 (치환)|
 |누락 시|스캐너가 `NullStringAttributeRequiredForNullable` (또는 ...Array, ...Set, ...Map) 예외를 발생. 빌드 시 `SDP0004`|
+|인자가 `null`|스캐너 `AttributeArgumentMustNotBeNull`, 빌드 `SDP0020`|
 |오사용|Non-nullable 에 붙이면 스캐너가 `NullStringAttributeNotAllowed` 예외를 발생. 빌드 시 `SDP0016` (Non-nullable, nullable 강타입 래퍼가 아닌 레코드, `FrozenDictionary` 파라미터 모두)|
 
 CSV 셀 값이 이 문자열과 일치하면 `null` 로 해석합니다. 흔히 `"NULL"`, `""`, `"N/A"` 등을 씁니다.
@@ -395,16 +396,16 @@ public sealed partial record ItemRecord(
 
 |항목|내용|
 |-|-|
-|대상|숫자형, `char`, `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly`, `TimeSpan`, `string`, `enum` 파라미터 (각 nullable 변형 포함)|
+|대상|숫자형, `char`, `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly`, `TimeSpan`, `string`, `enum` 파라미터 (각 nullable 변형 포함). 이 타입을 원소로 하는 `ImmutableArray<T>`, `FrozenSet<T>` 에도 붙일 수 있고, 그때는 원소마다 검사한다|
 |인자|`(int, int)`, `(double, double)`, `(Type, string, string)` 세 가지 오버로드. `Type` 인자는 사용되지 않고 (경계 문자열은 파라미터 타입으로 해석), 오버로드 구분용으로만 쓰임|
 |다중 허용|X|
 |검증 시점|빌드 (오버로드·경계 정합성), 추출 (`SchemaInfoScanner` 의 `RangeAttributeChecker`), 로드 (레코드 partial 에 생성되는 검증 헬퍼)|
-|적용 불가 타입에 붙임|스캐너가 `RangeAttributeNotApplicable` 예외를 발생 (예: `bool` / `bool?` / 컬렉션 / 레코드). 빌드는 숫자 형태를 비숫자 타입 (`string` 등) 이나 레코드에 붙이면 `SDP0016`, `typeof` 형태를 지원하지 않는 타입에 붙이면 `SDP0004`|
+|적용 불가 타입에 붙임|스캐너가 `RangeAttributeNotApplicable` 예외를 발생 (예: `bool` / `bool?` / 원소가 `bool` 인 컬렉션 / 레코드). 빌드는 숫자 형태를 비숫자 타입 (`string` 등) 이나 레코드에 붙이면 `SDP0016`, `typeof` 형태를 지원하지 않는 타입에 붙이면 `SDP0004`|
 |오버로드 오사용|`byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `float`, `double` 에 `typeof` 형태를 쓰면 빌드 시 `SDP0011` (숫자 형태 `[Range(1, 10)]` 로 작성하라는 안내). `long`, `ulong`, `decimal` 은 두 형태 모두 허용|
 |경계 오류|경계가 타입 범위를 벗어나면 빌드 시 `SDP0010`, 최솟값이 최댓값보다 크면 `SDP0015`|
 |누락 시|범위 검사 없이 진행|
 
-값이 범위를 벗어나면 `ExcelColumnExtractor` 의 셀 호환성 검사와 런타임 로드 양쪽에서 실패합니다. 추출은 셀 주소가 든 오류를 로그에 남기고, 로드는 CSV 파일과 행 번호를 적은 `InvalidOperationException` 안에 `ArgumentOutOfRangeException` 을 담아 던집니다. 두 단계는 같은 경계 해석 규칙 — `string` 은 사전순 (`CompareOrdinal`), `char` 는 문자 코드 순, `DateTime` 계열 (`DateTime`·`DateTimeOffset`·`DateOnly`·`TimeOnly`) 은 `[DateTimeFormat]` 의 형식, `TimeSpan` 은 `[TimeSpanFormat]` 의 형식, `enum` 은 underlying 정수 — 을 사용하므로 검사 결과가 일치합니다.
+값이 범위를 벗어나면 `ExcelColumnExtractor` 의 셀 호환성 검사와 런타임 로드 양쪽에서 실패합니다. 추출은 셀 주소가 든 오류를 로그에 남기고, 로드는 `AggregateException` 안에 CSV 파일과 행 번호를 적은 `InvalidOperationException` 이 들어 있고, 그 `InnerException` 이 `ArgumentOutOfRangeException` 입니다. 두 단계는 같은 경계 해석 규칙 — `string` 은 사전순 (`CompareOrdinal`), `char` 는 문자 코드 순, `DateTime` 계열 (`DateTime`·`DateTimeOffset`·`DateOnly`·`TimeOnly`) 은 `[DateTimeFormat]` 의 형식, `TimeSpan` 은 `[TimeSpanFormat]` 의 형식, `enum` 은 underlying 정수 — 을 사용하므로 검사 결과가 일치합니다.
 
 숫자형은 두 인자 오버로드를 그대로 씁니다. `int` 등에 `[Range(typeof(int), "1", "10")]` 처럼 `typeof` 형태를 쓰면 빌드 시 `SDP0011` 로 거부됩니다.
 
@@ -514,6 +515,7 @@ public sealed partial record ItemRecord(
 |누락 시|다중 컬럼 방식 (`이름[i]` 헤더) 으로 해석|
 |배타 관계|`[Length]` 와 함께 붙이면 스캐너가 `LengthAndSingleColumnCollectionMutuallyExclusive`, 빌드가 `SDP0013` 으로 거부. 원소 수를 제한하려면 `[CountRange]` 를 쓴다|
 |빈 `separator`|스캐너는 막지 않고 빌드 시 `SDP0004`|
+|`separator` 가 `null`|스캐너 `AttributeArgumentMustNotBeNull`, 빌드 `SDP0020`|
 |비고|원소가 레코드면 스캐너가 `SingleColumnArrayOnlyPrimitive` (Array), `SingleColumnHashSetOnlyPrimitive` (Set) 예외를 발생 (빌드 시 `SDP0004`). Dictionary (FrozenDictionary) 에 붙이면 스캐너 `SingleColumnCollectionNotForMap`, 빌드 `SDP0009`. 컬렉션이 아닌 파라미터에 붙이면 스캐너 `SingleColumnCollectionNotForUnsupportedCollection`, 빌드 `SDP0016`|
 
 하나의 셀에 `"a,b,c"` 형태로 여러 값을 몰아 넣는 방식입니다. 분할된 원소 개수에 제약이 필요하면 [`[CountRange]`](#attr-countrange) 를 함께 붙입니다 (선택).
@@ -541,6 +543,7 @@ public sealed partial record ItemRecord(
 |검증 시점|스캐너 / 추출 / 로드 각 단계에서 요구됨|
 |누락 시|`ExcelColumnExtractor` 는 추출 대상 레코드가 하나도 없을 때 그 경로에 `[StaticDataRecord]` 를 붙인 레코드가 없다는 오류로 종료. `StaticDataTable<TRecord>` 의 레코드에 없으면 빌드 시 `SDP0215`.|
 |`startCell` 이 빈 문자열 / 공백|`ExcelColumnExtractor` 가 `EmptyStartCellInAttribute` 예외를 발생|
+|이 Attribute 를 붙인 레코드에 주 생성자가 없음|빌드 시 `SDP0006`|
 |이 Attribute 를 붙인 레코드가 `partial` 이 아님|빌드 시 `SDP0001` (감싸는 타입이 `partial` 이 아니면 `SDP0002`)|
 |이 Attribute 를 붙인 레코드가 제네릭|빌드 시 `SDP0012`|
 
@@ -585,7 +588,7 @@ public sealed partial record QuestRecord(int Id, string Title);
 |조건 컬럼이 단일 값 타입이 아님 (강타입 래퍼)|빌드 시 `SDP0227`|
 |실수·날짜·시간 조건값이 조건 컬럼 타입으로 해석되지 않음 (날짜·시간은 조건 컬럼의 형식 기준). string 조건 컬럼은 어떤 값이든 받는다|빌드 시 `SDP0228`|
 |타겟 컬럼명이 없음|빌드 시 `SDP0206`|
-|참조 컬럼과 타겟 컬럼의 타입이 다름|빌드 시 `SDP0211`|
+|참조 컬럼과 타겟 컬럼의 타입이 다름. 참조 컬럼이 non-nullable 인데 타겟 컬럼이 nullable 인 경우도 포함|빌드 시 `SDP0211`|
 |`conditionValue` 가 조건 컬럼 타입으로 해석되지 않음|빌드 시 enum 은 `SDP0212`, 정수·bool·char·Guid 는 `SDP0220` ~ `SDP0223`, 실수·날짜·시간은 `SDP0228`|
 |조건 컬럼 값이 어느 분기에도 매칭되지 않음|값 검증 단계에서 `SwitchFkConditionValueNotMatched` 예외를 발생|
 |값 검증 실패|`AggregateException(FkValidationFailed, ...)` 내부에 `SwitchFkValueNotFound` (조건값 포함) 예외를 발생|

@@ -44,12 +44,12 @@ flowchart LR
 |검사 항목|선언 검사|추출|로드|비고|
 |-|-|-|-|-|
 |지원 타입 여부|O|—|—|미지원 타입 거부|
-|컬렉션 자체 nullable 금지|O|—|—|`ImmutableArray<T>?`·`FrozenSet<T>?`·`FrozenDictionary<,>?`|
+|컬렉션 자체 nullable 금지|O|—|—|`ImmutableArray<T>?`·`FrozenSet<T>?`·`FrozenDictionary<,>?` (빌드는 `SDP0008`)|
 |Nullable 레코드 원소 금지|O|—|—|레코드 배열/Set/Dictionary Value 의 nullable. 강타입 래퍼 원소 (`ImmutableArray<ItemId?>`) 는 `[NullString]` 과 함께 쓸 수 있다|
 |순환 참조 금지|O|—|—|레코드가 자기 자신을 직·간접 포함|
 |파라미터 없는 레코드 금지|O|—|—|파라미터 타입, 컬렉션의 원소, Dictionary Value 로 쓴 레코드에 `[Ignore]` 가 아닌 파라미터가 하나도 없음 (빌드는 `SDP0033`)|
 |Dictionary Key non-nullable|O|—|—||
-|Dictionary Key↔Value `[Key]` 타입 일치|O|—|—||
+|Dictionary Key↔Value `[Key]` 타입 일치|O|—|—|빌드는 `SDP0018`|
 
 ### B. Attribute 정합성
 
@@ -60,7 +60,7 @@ flowchart LR
 |`[DateTimeFormat]` 필수·오사용|O|—|—|`DateTime` 필수, 비-DateTime 금지|
 |`[TimeSpanFormat]` 필수·오사용|O|—|—|`TimeSpan` 필수, 비-TimeSpan 금지|
 |`[RegularExpression]` 타입|O|—|—|`string` / `string?` 와 그 원소를 담은 `ImmutableArray<T>`, `FrozenSet<T>` 전용|
-|`[Range]` 적용 가능 타입|O|—|—|`bool`·컬렉션·레코드 금지|
+|`[Range]` 적용 가능 타입|O|—|—|`bool`·레코드 금지. 컬렉션은 원소 타입으로 판단하고 원소마다 검사|
 |`[Interval]` 정합성|O|—|—|시작·끝·`GroupBy` 가 레코드의 파라미터이고 시작과 끝의 타입이 같아야 한다 (빌드는 `SDP0028` ~ `SDP0032`)|
 |`[GreaterThan]` 등 비교 Attribute 정합성|O|—|—|가리킨 파라미터가 같은 레코드에 있고 타입이 같아야 한다. 컬렉션·`[Ignore]`·자기 자신 금지 (빌드는 `SDP0016` / `SDP0023` ~ `SDP0026`). 두 파라미터에 같은 비교를 적으면 경고 (빌드는 `SDP0027`)|
 |`[CountRange]` 정합성|O|—|—|`[SingleColumnCollection]` 필요, `[Length]` 배타, minCount ≥ 0, minCount ≤ maxCount (빌드는 `SDP0007` / `SDP0005` / `SDP0019` / `SDP0015`)|
@@ -76,7 +76,7 @@ flowchart LR
 |레코드의 컬럼이 모두 빈 행|—|O|O|추출은 그 행을 결과에서 빼고, 로드는 건너뛴다. 같은 시트를 나눠 쓰는 다른 레코드의 행이 여기에 해당|
 |같은 시트 컬럼을 가리키는 헤더 중복|—|O|—|두 파라미터에 같은 `[ColumnName]` 을 붙인 경우 등. 로드는 두 파라미터가 같은 컬럼을 함께 읽어 오류 없이 통과|
 |셀 값-타입 호환성|—|O|O|로드는 생성된 매퍼가 부르는 타입별 `TryParse` 실패로 검출|
-|enum 멤버 이름 유효성|—|O|O|추출은 멤버 이름만 허용 (정수 값·대소문자 불일치 거부). 로드는 생성된 `switch` 로 멤버 이름을 매칭하고 정수 값 문자열(`1`)도 허용 — `[Key]` enum 은 정의되지 않은 정수 값도 허용|
+|enum 멤버 이름 유효성|—|O|O|추출은 멤버 이름만 허용 (정수 값·대소문자 불일치 거부). 단, `[Key]` enum 은 추출도 정수 값을 받는다. 로드는 생성된 `switch` 로 멤버 이름을 매칭하고 정수 값 문자열(`1`)도 허용 — `[Key]` enum 은 정의되지 않은 정수 값도 허용|
 |`DateTime`/`TimeSpan` 형식 일치|—|O|O|양쪽 동일 format 으로 `TryParseExact`|
 |`[Range]` 값 범위|—|O|O||
 |`[RegularExpression]` 패턴 일치|—|O|O||
@@ -94,8 +94,12 @@ flowchart LR
 |외래 키 타겟 TableSet 존재|—|O|—|이름 오타는 빌드 시 `SDP0205`|
 |외래 키 타겟이 `[SingleColumnCollection]` 아님|—|O|—|`SDP0207`|
 |외래 키 타겟 컬럼 존재|—|O|—|`SDP0206`|
+|외래 키 타겟 컬럼이 컬렉션 아님|—|O|—|`SDP0214`|
+|강타입 래퍼 안쪽, `[Ignore]` 파라미터에 외래 키 금지|—|O|—|`SDP0229`, `SDP0230`|
 |외래 키 참조 컬럼과 타겟 컬럼 타입 일치|—|O|—|`SDP0211`|
 |`[SwitchForeignKey]` 조건 컬럼 존재|—|O|—|`SDP0209`|
+|`[SwitchForeignKey]` 조건 컬럼이 한 파라미터 안에서 모두 같음|—|O|—|`SDP0210`|
+|`[SwitchForeignKey]` 조건 컬럼이 컬렉션이 아닌 단일 값|—|O|—|`SDP0224`, `SDP0227`|
 |`[SwitchForeignKey]` 조건값 형식|—|O|—|`SDP0212`, `SDP0220` ~ `SDP0223`, `SDP0228`|
 |`[SwitchForeignKey]` 조건값 분기 매칭|—|—|O|`SwitchFkConditionValueNotMatched`|
 |외래 키 참조 값 존재|—|—|O|실제 참조 무결성 (`FkValueNotFound`)|

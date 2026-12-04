@@ -601,7 +601,7 @@ Excel 시트:
 
 #### Key 가 레코드인 Dictionary
 
-`CharId(int Value)` 같은 강타입 래퍼부터 여러 파라미터를 가진 레코드까지 Key 자리에 들어올 수 있습니다. 이때 **Key 의 타입과 Value 레코드의 `[Key]` 파라미터 타입이 같아야** 합니다.
+`CharId(int Value)` 같은 강타입 래퍼부터 여러 파라미터를 가진 레코드까지 Key 자리에 들어올 수 있습니다. 이때 **Key 의 타입과 Value 레코드의 `[Key]` 파라미터 타입이 같아야** 합니다 (다르면 빌드 시 `SDP0018`).
 
 ```csharp
 public sealed record ItemKey(int Id, string Type);
@@ -641,7 +641,7 @@ Inventory[0].Key.Id    Inventory[0].Key.Type    Inventory[0].Level    Inventory[
 
 ### 컬렉션 자체에 대한 제약
 
-- **컬렉션 자체를 Nullable 로 선언할 수 없습니다.** `ImmutableArray<T>?`, `FrozenSet<T>?`, `FrozenDictionary<K, V>?` 는 모두 거부됩니다. "원소가 없는 상태" 는 빈 컬렉션으로 표현합니다.
+- **컬렉션 자체를 Nullable 로 선언할 수 없습니다.** `ImmutableArray<T>?`, `FrozenSet<T>?`, `FrozenDictionary<K, V>?` 는 모두 거부됩니다 (빌드 시 `SDP0008`). "원소가 없는 상태" 는 빈 컬렉션으로 표현합니다.
 
 ---
 
