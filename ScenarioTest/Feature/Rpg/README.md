@@ -7,7 +7,7 @@
 | `Excel` | 정상 Excel 파일 |
 | `Records` | 시트의 컬럼을 선언한 레코드 |
 | `Tables` | 레코드를 담는 테이블 |
-| `Managers` | 테이블 묶음(`RpgStaticData.TableSet`) |
+| `RpgStaticData.cs` | 테이블 묶음(`RpgStaticData.TableSet`) |
 | `Golden` | 정상 Excel 파일을 추출한 CSV 와 헤더 목록 |
 | `Broken` | 한 군데씩 망가뜨린 Excel 파일. 설명은 `Broken/README.md` |
 

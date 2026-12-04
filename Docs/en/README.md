@@ -2,7 +2,7 @@
 
 Documentation for **StaticDataPipeline (Sdp)**, a pipeline library that validates and loads Excel data into C# Records and provides high-speed in-memory lookups.
 
-> This documentation is machine-translated by AI from the Korean original, which is the source of truth.
+> This documentation is machine-translated by AI from the Korean original, which is the source of truth. It may contain unnatural or inaccurate wording. Thank you for your understanding.
 
 ## Quick Start
 

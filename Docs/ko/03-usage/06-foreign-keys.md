@@ -71,7 +71,7 @@ ForeignKey 검증은 두 단계로 나뉩니다.
 
 nullable 참조 컬럼이 `null` 인 행은 검사하지 않습니다. 참조할 값이 하나도 없으면 (행이 없거나 전부 `null`) 검사할 것이 없어 통과합니다.
 
-빌드 시점 진단은 모두 오류라 그 자리에서 빌드가 멈춥니다. 로드 시점 실패는 모든 테이블의 실패를 모아 `AggregateException(Messages.FkValidationFailed, ...)` 로 한 번에 던집니다.
+빌드 시점 진단은 모두 오류라 그 자리에서 빌드가 멈춥니다. 로드 시점 실패는 모든 테이블의 실패를 모아 `AggregateException(TableSetLoaderHelper.ForeignKeyValidationFailedMessage, ...)` 로 한 번에 던집니다.
 
 </br></br></br>
 
@@ -105,10 +105,10 @@ public async Task LoadAsync_WithExtractedCsv_Succeeds()
 
 ```
 AggregateException: 외래 키 검증에 실패했습니다.
-  - 'ItemRecord.CategoryId'의 '99' 값이 'CategoryTable.Id'에 없습니다.
+  - 'GameItems' Excel 파일의 'Items' 시트: 'ItemRecord.CategoryId'의 '99' 값이 'CategoryTable.Id'에 없습니다.
 ```
 
-기본 문구는 영어이고 (`Sdp/Resources/Messages.resx`), 위처럼 한글로 나오는 것은 `CultureInfo.CurrentUICulture` 가 `ko` 일 때입니다. 레코드에 `[Key]` 컬럼이 있으면 `'ItemRecord[Id=4].CategoryId'의 '99' 값` 처럼 키 값이 함께 표시되고, `[SwitchForeignKey]` 불일치는 문구 끝에 `('Kind=Currency'일 때)` 가 붙습니다.
+기본 문구는 영어이고 (`Sdp/Resources/Messages.resx`), 위처럼 한글로 나오는 것은 `CultureInfo.CurrentUICulture` 가 `ko` 일 때입니다. 문구 앞에는 고칠 곳인 Excel 파일과 시트 이름이 붙습니다. 레코드에 `[Key]` 컬럼이 있으면 `'ItemRecord[Id=4].CategoryId'의 '99' 값` 처럼 키 값이 함께 표시되고, `[SwitchForeignKey]` 불일치는 문구 끝에 `('Kind' 컬럼의 값이 'Currency'일 때)` 가 붙습니다.
 
 메시지에 적히는 값과 자리는 다음 규칙을 따릅니다.
 
@@ -118,7 +118,7 @@ AggregateException: 외래 키 검증에 실패했습니다.
 |`[SingleColumnCollection]` 배열 (한 셀)|`'PartyRecord[Id=1].HeroIds[1]'의 '7' 값`|셀 안에서 구분자로 나눈 순서. 0 부터 센다|
 |`FrozenSet<int>`|`'GachaRecord[Grade=SSR].PickupItemIds'의 '19999' 값`|Set 은 순서가 없어 번호를 적지 않는다|
 |강타입 래퍼 컬럼 (`ItemId ItemId`)|`'ShopRecord[Id=3].ItemId'의 '19999' 값`|강타입 래퍼의 안쪽 값을 적는다|
-|`bool` 조건의 `[SwitchForeignKey]`|`… ('IsPremium=true'일 때)`|선언에 적는 형식과 같이 소문자|
+|`bool` 조건의 `[SwitchForeignKey]`|`…('IsPremium' 컬럼의 값이 'true'일 때)`|선언에 적는 형식과 같이 소문자|
 
 여러 행이 어긋나 있으면 `InnerExceptions` 에 하나씩 담깁니다. 배열은 어긋난 원소마다 한 줄입니다.
 
@@ -284,7 +284,7 @@ public sealed partial record MonsterRecord(
 
 ```
 AggregateException: 외래 키 검증에 실패했습니다.
-  - 'MonsterRecord[Id=1001].Drops[2].ItemId'의 '9999' 값이 'ItemTable.Id'에 없습니다.
+  - 'GameItems' Excel 파일의 'Monsters' 시트: 'MonsterRecord[Id=1001].Drops[2].ItemId'의 '9999' 값이 'ItemTable.Id'에 없습니다.
 ```
 
 메시지의 경로는 중첩된 자리에 따라 다음과 같이 적힙니다.

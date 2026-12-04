@@ -21,7 +21,7 @@
 |`SDP0013`|`[Length]` 와 `[SingleColumnCollection]` 이 함께 붙어 있다|둘 중 하나만 둔다|
 |`SDP0014`|`[Length]` 값이 1 미만이다|1 이상으로 고친다|
 |`SDP0015`|`[Range]` 또는 `[CountRange]` 의 최솟값이 최댓값보다 크다|순서를 바로잡는다|
-|`SDP0016`|그 파라미터 타입에 적용할 수 없는 Attribute 가 붙어 있다 (강타입 래퍼 파라미터에 `[Range]`·`[NullString]` 을 붙인 경우 포함)|[5.2 Attribute 카탈로그](./02-attributes.md) 의 대상 타입을 확인한다|
+|`SDP0016`|그 파라미터 타입에 적용할 수 없는 Attribute 가 붙어 있다 (강타입 래퍼 파라미터에 숫자 형태의 `[Range]` 나 `[RegularExpression]` 을 붙인 경우, nullable 이 아닌 파라미터에 `[NullString]` 을 붙인 경우, 비교할 수 없는 타입에 `[GreaterThan]` 등을 붙인 경우 포함)|[5.2 Attribute 카탈로그](./02-attributes.md) 의 대상 타입을 확인한다|
 |`SDP0017`|`FrozenDictionary` value 레코드에 `[Key]` 가 정확히 하나가 아니다|value 레코드에 `[Key]` 하나를 둔다|
 |`SDP0018`|`FrozenDictionary` 키 타입이 value 레코드의 `[Key]` 타입과 다르다|키 타입을 맞춘다|
 |`SDP0019`|`[CountRange]` 경계값이 음수다|0 이상으로 고친다|
@@ -56,7 +56,7 @@
 |`SDP0209`|`[SwitchForeignKey]` 의 조건 컬럼이 같은 레코드에 없다 (중첩 레코드 안에 붙였다면 그 중첩 레코드)|조건 컬럼 이름을 맞춘다. 바깥 레코드의 컬럼은 조건으로 쓸 수 없으므로 조건 컬럼을 같은 레코드 안에 둔다|
 |`SDP0210`|한 파라미터의 `[SwitchForeignKey]` 들이 서로 다른 조건 컬럼을 쓴다|같은 조건 컬럼으로 통일한다|
 |`SDP0211`|외래 키 참조 값의 타입이 타겟 컬럼 타입과 다르다 (컬렉션 참조는 원소 타입 기준)|타입을 맞춘다. 참조 컬럼이 `int?` 이고 타겟이 `int` 이면 허용되지만, 참조 컬럼이 `int` 이고 타겟이 `int?` 이면 이 진단이다. Dictionary 나 원소가 레코드인 컬렉션은 참조 컬럼이 될 수 없다|
-|`SDP0212`|enum 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값이 어떤 멤버와도 맞지 않는다|멤버 이름 하나 또는 정수 값으로 고친다. `"Read, Write"` 같은 조합은 `[Flags]` enum 이어도 받지 않는다|
+|`SDP0212`|enum 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값이 멤버 이름도 아니고 enum 의 기반 타입으로 읽히는 정수도 아니다|멤버 이름 하나 또는 정수 값으로 고친다. `"Read, Write"` 같은 조합은 `[Flags]` enum 이어도 받지 않는다|
 |`SDP0213`|TableSet 파라미터가 `StaticDataTable` 을 상속한 타입이 아니다|테이블 타입으로 바꾼다|
 |`SDP0214`|외래 키 타겟 컬럼이 컬렉션 타입이다|단일 값 컬럼을 타겟으로 지정한다|
 |`SDP0215`|테이블의 레코드 타입에 `[StaticDataRecord]` 가 없다|레코드에 `[StaticDataRecord]` 를 붙인다|
@@ -64,14 +64,14 @@
 |`SDP0217`|TableSet 파라미터의 테이블 타입이 매니저와 같은 프로젝트에 없다|테이블을 같은 프로젝트에 선언한다|
 |`SDP0218`|매니저의 타입 인자가 타입 파라미터다|닫힌 타입으로 직접 상속한다|
 |`SDP0219`|`StaticDataManager` 를 상속한 타입이 `partial` 이 아니다|`partial` 을 붙인다|
-|`SDP0220`|정수 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값을 정수로 해석할 수 없다|정수 형식으로 고친다|
+|`SDP0220`|정수 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값을 정수로 해석할 수 없거나 조건 컬럼 타입의 범위를 벗어난다|그 타입의 범위 안에 드는 정수로 고친다|
 |`SDP0221`|bool 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값을 bool 로 해석할 수 없다|`true` / `false` 로 고친다|
 |`SDP0222`|char 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값이 한 글자가 아니다|한 글자로 고친다|
 |`SDP0223`|Guid 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값을 Guid 로 해석할 수 없다|Guid 형식으로 고친다|
 |`SDP0224`|`[SwitchForeignKey]` 조건 컬럼이 컬렉션 타입이다|단일 값 컬럼을 조건으로 쓴다|
 |`SDP0225`|`[SwitchForeignKey]` 조건값이 형식만 다른 같은 값으로 중복된다 (예: `1` 과 `01`)|중복 분기를 제거한다|
-|`SDP0227`|`[SwitchForeignKey]` 조건 컬럼이 단일 값 타입이 아니다 (강타입 래퍼)|단일 값 컬럼을 조건으로 쓴다|
-|`SDP0228`|실수·날짜·시간·string 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값을 그 타입의 값으로 해석할 수 없다|조건값을 고친다. 날짜·시간은 조건 컬럼의 `[DateTimeFormat]` / `[TimeSpanFormat]` 과 같은 형식으로 적는다|
+|`SDP0227`|`[SwitchForeignKey]` 조건 컬럼이 단일 값 타입이 아니다 (강타입 래퍼, 중첩 레코드 등)|단일 값 컬럼을 조건으로 쓴다|
+|`SDP0228`|실수·날짜·시간 조건 컬럼에 대해 `[SwitchForeignKey]` 조건값을 그 타입의 값으로 해석할 수 없다 (날짜·시간 컬럼에 형식 Attribute 가 없는 경우 포함). string 조건 컬럼에서는 나지 않는다|조건값을 고친다. 날짜·시간은 조건 컬럼의 `[DateTimeFormat]` / `[TimeSpanFormat]` 과 같은 형식으로 적는다|
 |`SDP0229`|강타입 래퍼의 안쪽 파라미터에 `[ForeignKey]` 또는 `[SwitchForeignKey]` 가 붙어 있다|안쪽의 Attribute 를 지우고, 그 강타입 래퍼로 선언한 파라미터 중 검사가 필요한 곳 앞에 붙인다 ([5.3](./03-type-branding.md))|
 |`SDP0230`|`[Ignore]` 파라미터에 `[ForeignKey]` 또는 `[SwitchForeignKey]` 가 붙어 있다. 읽을 값이 없어 검사할 수 없다|`[Ignore]` 를 지우거나 외래 키 Attribute 를 지운다|
 |`SDP0231`|TableSet 파라미터가 nullable 이다|non-nullable 로 선언한다. 로드하지 않을 테이블은 선언에서 뺀다|

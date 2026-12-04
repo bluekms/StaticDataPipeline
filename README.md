@@ -77,4 +77,5 @@ See the [Quick Start](./Docs/en/quickstart.md) for the full walkthrough.
 - [简体中文](./Docs/zh/README.md)
 
 Korean is the source of truth. The English, Japanese, and Chinese documentation
-is machine-translated by AI.
+is machine-translated by AI and may contain unnatural or inaccurate wording.
+Thank you for your understanding.

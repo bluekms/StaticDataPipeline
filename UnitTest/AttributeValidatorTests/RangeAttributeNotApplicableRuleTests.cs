@@ -3,6 +3,8 @@ using SchemaInfoScanner;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Collectors;
 using SchemaInfoScanner.Exceptions;
+using SchemaInfoScanner.Schemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using UnitTest.Utility;
 using Xunit.Abstractions;
 
@@ -40,6 +42,122 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
         RecordComplianceChecker.Check(recordSchemaCatalog, logger);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("[Length(3)]", "ImmutableArray<int>")]
+    [InlineData("[Length(3)]", "FrozenSet<int>")]
+    [InlineData("[SingleColumnCollection(\",\")]", "ImmutableArray<int>")]
+    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<int>")]
+    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<int?>")]
+    [InlineData("[Length(3)][NullString(\"-\")]", "FrozenSet<int?>")]
+    [InlineData("[SingleColumnCollection(\",\")][NullString(\"-\")]", "ImmutableArray<int?>")]
+    [InlineData("[SingleColumnCollection(\",\")][NullString(\"-\")]", "FrozenSet<int?>")]
+    public void AllowedOnCollectionOfSupportedElements(string attributes, string type)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         {{attributes}}[Range(1, 100)] {{type}} Parameter,
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        RecordComplianceChecker.Check(recordSchemaCatalog, logger);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void RejectedOnCollectionOfBool()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = """
+                   [StaticDataRecord("Test", "TestSheet")]
+                   public sealed partial record MyRecord(
+                       [Length(3)][Range(0, 1)] ImmutableArray<bool> Parameter,
+                   );
+                   """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        Assert.Single(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("", "char", "typeof(char)")]
+    [InlineData("", "string", "typeof(string)")]
+    [InlineData("[NullString(\"\")]", "string?", "typeof(string)")]
+    [InlineData("", "System.DayOfWeek", "typeof(DayOfWeek)")]
+    [InlineData("[DateTimeFormat(\"yyyy-MM-dd\")]", "DateTime", "typeof(DateTime)")]
+    [InlineData("[TimeSpanFormat(\"c\")]", "TimeSpan", "typeof(TimeSpan)")]
+    [InlineData("[Length(3)]", "ImmutableArray<string>", "typeof(string)")]
+    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<char?>", "typeof(char)")]
+    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<char>", "typeof(char)")]
+    public void NumericFormRejectedOnNonNumericType(string attributes, string type, string expectedHint)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         {{attributes}}[Range(1, 100)] {{type}} Parameter,
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        var log = Assert.Single(logger.Logs);
+        Assert.Contains(expectedHint, log.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("[SingleColumnCollection(\",\")]", "ImmutableArray<int>", "1,5,10")]
+    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<int>", "1,5,10")]
+    [InlineData("[SingleColumnCollection(\",\")][NullString(\"-\")]", "ImmutableArray<int?>", "1,-,10")]
+    [InlineData("[Length(3)]", "ImmutableArray<int>", "1|5|10")]
+    [InlineData("[Length(3)]", "FrozenSet<int>", "1|5|10")]
+    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<int?>", "1|-|10")]
+    public void CollectionElementsInRange_PassExtractionCheck(string attributes, string type, string cellValues)
+    {
+        var logger = CreateLogger();
+        var parameterSchema = CreateCollectionParameterSchema(attributes, type, logger);
+        var context = CreateContext(parameterSchema, cellValues);
+
+        parameterSchema.Schema.CheckCompatibility(context);
+
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("[SingleColumnCollection(\",\")]", "ImmutableArray<int>", "1,5,11")]
+    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<int>", "0,5,10")]
+    [InlineData("[SingleColumnCollection(\",\")][NullString(\"-\")]", "ImmutableArray<int?>", "1,-,11")]
+    [InlineData("[Length(3)]", "ImmutableArray<int>", "1|5|11")]
+    [InlineData("[Length(3)]", "FrozenSet<int>", "0|5|10")]
+    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<int?>", "1|-|11")]
+    public void CollectionElementOutOfRange_FailsExtractionCheck(string attributes, string type, string cellValues)
+    {
+        var logger = CreateLogger();
+        var parameterSchema = CreateCollectionParameterSchema(attributes, type, logger);
+        var context = CreateContext(parameterSchema, cellValues);
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => parameterSchema.Schema.CheckCompatibility(context));
         Assert.Empty(logger.Logs);
     }
 
@@ -119,4 +237,50 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
         Assert.Single(logger.Logs);
     }
+
+    private TestOutputLogger<RangeAttributeNotApplicableRuleTests> CreateLogger()
+    {
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
+        var created = factory.CreateLogger<RangeAttributeNotApplicableRuleTests>();
+        if (created is not TestOutputLogger<RangeAttributeNotApplicableRuleTests> logger)
+        {
+            throw new InvalidOperationException("로거를 만들지 못했다.");
+        }
+
+        return logger;
+    }
+
+    private static CollectionParameter CreateCollectionParameterSchema(string attributes, string type, ILogger logger)
+    {
+        // language=C#
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         {{attributes}}[Range(1, 10)] {{type}} Parameter,
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+        RecordComplianceChecker.Check(recordSchemaCatalog, logger);
+
+        var recordSchema = Assert.Single(recordSchemaCatalog.StaticDataRecordSchemata);
+        var schema = Assert.Single(recordSchema.ParameterSchemata);
+
+        return new CollectionParameter(schema, new MetadataCatalogs(recordSchemaCatalog));
+    }
+
+    // 여러 셀을 쓰는 컬렉션은 값을 | 로 나눠 적는다. 한 셀 컬렉션은 그 셀의 값을 그대로 적는다.
+    private static CompatibilityContext CreateContext(CollectionParameter parameter, string cellValues)
+    {
+        var cells = cellValues
+            .Split('|')
+            .Select(value => new CellData("A1", value))
+            .ToArray();
+
+        return CompatibilityContext.CreateNoCollect(parameter.Catalogs, cells);
+    }
+
+    private sealed record CollectionParameter(ParameterSchemaBase Schema, MetadataCatalogs Catalogs);
 }

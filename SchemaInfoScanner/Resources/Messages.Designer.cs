@@ -153,6 +153,9 @@ internal static class Messages
     internal static string RangeAttributeNotApplicable
         => ResourceManager.GetString("RangeAttributeNotApplicable", Culture)!;
 
+    internal static string RangeNumericFormOnlyForNumeric
+        => ResourceManager.GetString("RangeNumericFormOnlyForNumeric", Culture)!;
+
     internal static string CountRangeAttributeOnlyForSingleColumnCollection
         => ResourceManager.GetString("CountRangeAttributeOnlyForSingleColumnCollection", Culture)!;
 
@@ -431,6 +434,7 @@ internal static class Messages
         internal static CompositeFormat ColumnNameContainsForbiddenCharacter => CompositeFormat.Parse(Messages.ColumnNameContainsForbiddenCharacter);
         internal static CompositeFormat RegularExpressionAttributeOnlyForString => CompositeFormat.Parse(Messages.RegularExpressionAttributeOnlyForString);
         internal static CompositeFormat RangeAttributeNotApplicable => CompositeFormat.Parse(Messages.RangeAttributeNotApplicable);
+        internal static CompositeFormat RangeNumericFormOnlyForNumeric => CompositeFormat.Parse(Messages.RangeNumericFormOnlyForNumeric);
         internal static CompositeFormat CountRangeAttributeOnlyForSingleColumnCollection => CompositeFormat.Parse(Messages.CountRangeAttributeOnlyForSingleColumnCollection);
         internal static CompositeFormat CountOutOfRange => CompositeFormat.Parse(Messages.CountOutOfRange);
         internal static CompositeFormat CountNotExact => CompositeFormat.Parse(Messages.CountNotExact);

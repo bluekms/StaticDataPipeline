@@ -83,7 +83,7 @@ ExcelColumnExtractor.exe ^
 - `--excel-path` — Excel 파일들이 있는 폴더
 - `--output-path` — 결과 CSV 가 만들어질 폴더
 
-시작 셀 위치가 `A1` 이 아니라면 `--start-cell` 로 알려 줍니다. 빌드 버전별 산출물 분리 (`--version`), 로그 설정 같은 옵션 전체는 [4.2 ExcelColumnExtractor](../04-cli-tools/02-column-extractor.md) 에 정리되어 있습니다.
+시작 셀 위치가 `A1` 이 아니라면 `--start-cell` 로 알려 줍니다. 시트마다 위치가 다르면 `[StaticDataRecord]` 의 세 번째 인자에 레코드별로 적을 수 있고, 그렇게 적은 레코드에는 `--start-cell` 이 필요 없습니다. 빌드 버전별 산출물 분리 (`--version`), 로그 설정 같은 옵션 전체는 [4.2 ExcelColumnExtractor](../04-cli-tools/02-column-extractor.md) 에 정리되어 있습니다.
 
 </br></br>
 

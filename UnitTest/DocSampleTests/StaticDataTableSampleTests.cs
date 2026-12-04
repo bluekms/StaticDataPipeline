@@ -5,7 +5,7 @@ using Sdp.Table;
 
 namespace UnitTest.DocSampleTests;
 
-// Docs/ko/03-usage/02-static-data-table.md 의 ItemTable + UniqueIndex 예제를 검증한다.
+// Docs/ko/03-usage/04-static-data-table.md 의 ItemTable + UniqueIndex 예제를 검증한다.
 public partial class StaticDataTableSampleTests
 {
     private enum ItemCategory

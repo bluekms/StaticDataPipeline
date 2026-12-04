@@ -65,7 +65,7 @@ public enum ItemCategory
 
 [StaticDataRecord("GameItems", "Items")]
 public sealed partial record ItemRecord(
-    int Id,
+    [Key] int Id,
     string Name,
     [Range(0, 1_000_000)] int Price,
     ItemCategory Category);
@@ -86,6 +86,7 @@ public sealed partial record QuestRecord(
 - `partial` — 소스 제너레이터가 같은 타입에 CSV 한 행을 레코드로 바꾸는 코드를 생성해 넣습니다. 레코드, 테이블, 매니저, TableSet 모두 `partial` 로 선언합니다.
 - `[StaticDataRecord("파일", "시트")]` — 첫 인자는 Excel 파일 이름 (확장자 제외), 두 번째 인자는 시트 이름. 파일과 시트 이름은 달라도 됩니다. 추출된 CSV 는 `{파일}.{시트}.csv` 규칙을 따라 `GameItems.Items.csv` 가 됩니다. **이 두 인자가 데이터 작업자와 합의해야 하는 전부입니다** — 파라미터 이름과 함께.
 - 파라미터 이름이 곧 헤더 이름. enum 은 추출기가 enum 멤버 이름만 허용합니다. 로드 시 생성된 매퍼는 멤버 이름과 멤버의 정수 값 문자열 (예: `1`) 을 모두 받습니다. 대소문자는 구분합니다.
+- `[Key]` — 이 레코드를 찾는 키. 붙여 두면 2단계의 테이블에 키로 찾는 `Get`, `TryGet` 이 생성되고, 추출과 로드에서 키 값의 중복을 검사합니다.
 - `[Range(0, 1_000_000)]` — `Price` 값이 0 ~ 1,000,000 범위 안인지 검사합니다. 선언만 해 두면 추출 단계와 런타임 로드 양쪽에서 자동으로 검증되어, 범위를 벗어난 값은 별도 코드 없이 걸러집니다.
 - `[RegularExpression(@"^.{1,50}$")]` — `Title` 이 1 ~ 50 자인지 정규식으로 검사합니다. 이 역시 선언만으로 추출과 로드 양쪽에서 검증됩니다.
 
@@ -93,33 +94,21 @@ public sealed partial record QuestRecord(
 
 ## 2. 테이블 정의 (레코드 작업자)
 
-`StaticDataTable<TRecord>` 를 상속합니다. 소스 제너레이터가 CSV 로드 코드를 이 클래스에 생성하므로 `partial` 로 선언합니다. 테이블에 생성자를 직접 선언하지 않으면 소스 제너레이터가 `ImmutableArray<TRecord>` 하나를 받는 생성자를 만들어 줍니다. 인덱스 초기화처럼 생성자를 직접 쓸 때는 `ImmutableArray<TRecord>` 하나를 받는 생성자를 두어야 하며, 생성 코드가 `new XTable(records)` 로 호출하므로 시그니처가 다르면 생성 코드에서 컴파일 오류가 납니다. 키로 단일 레코드를 찾을 수 있도록 `UniqueIndex` 도 같이 둡니다.
+`StaticDataTable<TRecord>` 를 상속합니다. 소스 제너레이터가 CSV 로드 코드를 이 클래스에 생성하므로 `partial` 로 선언합니다. 테이블에 생성자를 직접 선언하지 않으면 소스 제너레이터가 `ImmutableArray<TRecord>` 하나를 받는 생성자를 만들어 줍니다. 인덱스 초기화처럼 생성자를 직접 쓸 때는 `ImmutableArray<TRecord>` 하나를 받는 생성자를 두어야 하며, 생성 코드가 `new XTable(records)` 로 호출하므로 시그니처가 다르면 생성 코드에서 컴파일 오류가 납니다.
 
 ```csharp
-using System.Collections.Immutable;
 using Sdp.Table;
 
-public sealed partial class ItemTable : StaticDataTable<ItemRecord>
-{
-    private readonly UniqueIndex<ItemRecord, int> byId;
-
-    public ItemTable(ImmutableArray<ItemRecord> records)
-        : base(records)
-    {
-        byId = new UniqueIndex<ItemRecord, int>(records, x => x.Id);
-    }
-
-    public ItemRecord Get(int id) => byId.Get(id);
-
-    public bool TryGet(int id, out ItemRecord? record) => byId.TryGet(id, out record);
-}
+public sealed partial class ItemTable : StaticDataTable<ItemRecord>;
 
 public sealed partial class HeroTable : StaticDataTable<HeroRecord>;
 
 public sealed partial class QuestTable : StaticDataTable<QuestRecord>;
 ```
 
-`ItemTable` 처럼 `UniqueIndex` 를 둔 테이블만이 아니라, `HeroTable` · `QuestTable` 같이 인덱스 없는 테이블도 `Records` 프로퍼티로 전체 목록을 그대로 노출합니다. `Records` 는 CSV 에 입력된 행 순서를 유지합니다. `HeroTable` · `QuestTable` 은 생성자를 선언하지 않았으므로 소스 제너레이터가 만들어 줍니다.
+`ItemRecord` 에는 `[Key]` 가 있으므로 소스 제너레이터가 `ItemTable` 에 `Get(int key)` 와 `TryGet(int key, out ItemRecord? record)` 를 만들어 줍니다. `[Key]` 가 없는 `HeroTable` · `QuestTable` 에는 만들어지지 않습니다. 키가 아닌 컬럼으로 찾는 인덱스는 [3.4](./03-usage/04-static-data-table.md) 처럼 `UniqueIndex` 를 직접 둡니다.
+
+세 테이블 모두 `Records` 프로퍼티로 전체 목록을 그대로 노출합니다. `Records` 는 CSV 에 입력된 행 순서를 유지합니다. 생성자를 선언하지 않았으므로 생성자도 소스 제너레이터가 만들어 줍니다.
 
 레코드 · 테이블 · TableSet · 매니저는 같은 프로젝트에 있어야 합니다. 생성 멤버가 `internal` 이고, 다른 프로젝트의 TableSet 이나 테이블은 `SDP0216` / `SDP0217` 진단으로 막힙니다.
 
@@ -156,7 +145,7 @@ public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
 dotnet build
 ```
 
-빌드가 통과하면 소스 제너레이터가 CSV 매핑, 테이블 로드, TableSet 조립 코드를 어셈블리 안에 넣어 둔 상태입니다. 직접 호출할 멤버는 없고, 7단계의 `LoadAsync` 가 안에서 씁니다.
+빌드가 통과하면 소스 제너레이터가 CSV 매핑, 테이블 로드, TableSet 조립 코드를 어셈블리 안에 넣어 둔 상태입니다. `ItemTable` 의 `Get`, `TryGet` 말고는 직접 호출할 멤버가 없고, 나머지는 7단계의 `LoadAsync` 가 안에서 씁니다.
 
 빌드가 `SDPxxxx` 오류로 멈추면 선언에 결함이 있다는 뜻입니다. `partial` 누락, TableSet 주 생성자 개수, 외래 키 타겟 오타가 흔한 원인이며 전체 목록은 [5.6 진단 코드 목록](./05-advanced/06-diagnostics.md) 에 있습니다. 이 단계는 Excel 이나 CSV 가 없어도 통과해야 합니다.
 

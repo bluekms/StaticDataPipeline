@@ -67,17 +67,17 @@ flowchart TB
 - **필수 Attribute**: 해당 타입에 반드시 붙어 있어야 하는 Attribute
 - **사용 가능한 Attribute**: 해당 타입에 의미 있게 붙일 수 있는 Attribute (필수에 적힌 것은 다시 적지 않습니다)
 
-`[ColumnName]`, `[Ignore]`, `[Key]`, `[ForeignKey]`, `[SwitchForeignKey]` 는 자리에 맞기만 하면 어떤 단일 값 타입에도 붙일 수 있으므로 각 항목의 "사용 가능한 Attribute" 에서는 따로 적지 않습니다. 자세한 명세와 사용 예는 [5.2](./02-attributes.md) 를 참고하세요.
+`[ColumnName]`, `[Ignore]`, `[Key]`, `[ForeignKey]`, `[SwitchForeignKey]` 는 자리에 맞기만 하면 어떤 단일 값 타입에도 붙일 수 있으므로 각 항목의 "사용 가능한 Attribute" 에서는 따로 적지 않습니다. 단, `[Key]` 는 nullable 타입에 붙일 수 없습니다. `[GreaterThan]` 같은 두 컬럼 비교 Attribute 는 `bool`, `string`, `Guid` 를 뺀 단일 값 타입에 붙일 수 있습니다. 자세한 명세와 사용 예는 [5.2](./02-attributes.md) 를 참고하세요.
 
-> **파싱 단계 보충** — 아래 항목의 "파싱" 표기는 추출 단계 (`ExcelColumnExtractor` 가 각 컬럼의 스키마로 셀 값을 검증) 기준입니다. 런타임은 소스 제너레이터가 레코드에 생성한 `MapFromCsvRow` 가 검증된 CSV 의 문자열을 다음과 같이 변환합니다.
+> **파싱 단계 보충** — 아래 항목의 "파싱" 표기는 추출 단계 (`ExcelColumnExtractor` 가 각 컬럼의 스키마로 셀 값을 검증) 기준입니다. 런타임은 소스 제너레이터가 레코드에 생성한 `MapFromCsvRow` 가 검증된 CSV 의 문자열을 다음과 같이 변환합니다. 변환은 `Sdp.dll` 의 `CsvMapperHelper` 가 `TryParse` 계열로 하고, 실패하면 컬럼 이름과 값을 적은 `FormatException` 을 던집니다.
 > - `enum` — 생성된 `switch` 로 멤버 이름(또는 정수 문자열) 을 매칭 (대소문자 구별). 정의되지 않은 값은 실패하며, `[Key]` enum 은 정의되지 않은 정수 값도 캐스트로 받는다 (쉼표로 조합한 값은 받지 않는다).
-> - `DateTime` / `DateTimeOffset` / `DateOnly` / `TimeOnly` — `ParseExact` 를 `[DateTimeFormat]` 의 format 으로, `TimeSpan` — `ParseExact` 를 `[TimeSpanFormat]` 의 format 으로 호출.
-> - `Guid` — `Guid.Parse`. `D`·`B`·`N` 등 .NET 이 받는 형식과 대소문자를 모두 받습니다.
+> - `DateTime` / `DateTimeOffset` / `DateOnly` / `TimeOnly` — `TryParseExact` 를 `[DateTimeFormat]` 의 format 으로, `TimeSpan` — `TryParseExact` 를 `[TimeSpanFormat]` 의 format 으로 호출.
+> - `Guid` — `Guid.TryParse`. `D`·`B`·`N` 등 .NET 이 받는 형식과 대소문자를 모두 받습니다.
 > - `string` — 셀 값을 그대로 사용 (별도 변환 없음).
-> - 정수 타입 (`byte` ~ `ulong`) — `Parse(value, NumberStyles.Integer, InvariantCulture)`. 추출기도 같은 스타일로 검사하므로 셀 `1,000` 이나 `1.0` 은 추출 단계에서 거부됩니다. 정수 컬럼에는 자릿수 구분 기호와 소수점 없이 적어야 합니다.
-> - `float` / `double` — `Parse(value, NumberStyles.Float | NumberStyles.AllowThousands, InvariantCulture)`. 추출기와 같은 스타일.
-> - `decimal` — `Parse(value, NumberStyles.Number, InvariantCulture)`. 추출기와 같은 스타일.
-> - 그 외 단일 값 — 타입별 `Parse(value, InvariantCulture)`.
+> - 정수 타입 (`byte` ~ `ulong`) — `TryParse(value, NumberStyles.Integer, InvariantCulture)`. 추출기도 같은 스타일로 검사하므로 셀 `1,000` 이나 `1.0` 은 추출 단계에서 거부됩니다. 정수 컬럼에는 자릿수 구분 기호와 소수점 없이 적어야 합니다.
+> - `float` / `double` — `TryParse(value, NumberStyles.Float | NumberStyles.AllowThousands, InvariantCulture)`. 추출기와 같은 스타일.
+> - `decimal` — `TryParse(value, NumberStyles.Number, InvariantCulture)`. 추출기와 같은 스타일.
+> - `bool` / `char` — `bool.TryParse(value)`, `char.TryParse(value)`.
 >
 > 변환을 마친 값에 [`[Range]`](./02-attributes.md#attr-range), [`[RegularExpression]`](./02-attributes.md#attr-regularexpression), [`[CountRange]`](./02-attributes.md#attr-countrange) 가 붙어 있으면, 런타임도 추출 단계와 같은 규칙으로 값을 다시 한번 검사합니다.
 >
@@ -476,7 +476,7 @@ Excel 시트는 다음과 같이 채워집니다.
 | **2** | 1     | Potion | heal      | consumable    | small     |
 | **3** | 2     | Sword  | melee     | iron          | starter   |
 
-`[Length(n)]` 은 상한이기도 합니다. CSV 헤더에 `Tags[0]`, `Tags[1]`, `Tags[2]` 처럼 선언한 길이를 넘는 인덱스가 있으면 로드가 `Column 'Tags[2]' exceeds declared length 2` 로 실패합니다.
+`[Length(n)]` 은 상한이기도 합니다. CSV 헤더에 `Tags[0]`, `Tags[1]`, `Tags[2]` 처럼 선언한 길이를 넘는 인덱스가 있으면 로드가 `'Tags[2]' 컬럼이 컬렉션 'Tags'에 선언한 길이(2)를 넘습니다.` 로 실패합니다.
 
 `[Length]` 는 선택입니다. 없으면 길이는 시트가 정합니다. 표준 헤더 생성기는 첫 묶음(`Tags[0]`)만 제시하고 데이터 작업자가 `Tags[1]`, `Tags[2]`, … 를 필요한 만큼 덧붙이며, 추출기는 시트에서 인덱스가 0 부터 이어지는 만큼을 읽고(0 개도 가능), 로드 매퍼도 CSV 헤더의 인덱스를 그대로 따릅니다. 모든 행의 길이를 고정하고 초과 인덱스를 막고 싶을 때 `[Length(n)]` 을 붙입니다. 단일 컬럼 방식에서 정확히 n 개를 요구하려면 `[CountRange(n, n)]` 으로 적습니다.
 
@@ -601,7 +601,7 @@ Excel 시트:
 
 #### Key 가 레코드인 Dictionary
 
-`CharId(int Value)` 같은 강타입 래퍼부터 여러 파라미터를 가진 레코드까지 Key 자리에 들어올 수 있습니다. 이때 **Key 의 타입과 Value 레코드의 `[Key]` 파라미터 타입이 같아야** 합니다.
+`CharId(int Value)` 같은 강타입 래퍼부터 여러 파라미터를 가진 레코드까지 Key 자리에 들어올 수 있습니다. 이때 **Key 의 타입과 Value 레코드의 `[Key]` 파라미터 타입이 같아야** 합니다 (다르면 빌드 시 `SDP0018`).
 
 ```csharp
 public sealed record ItemKey(int Id, string Type);
@@ -641,7 +641,7 @@ Inventory[0].Key.Id    Inventory[0].Key.Type    Inventory[0].Level    Inventory[
 
 ### 컬렉션 자체에 대한 제약
 
-- **컬렉션 자체를 Nullable 로 선언할 수 없습니다.** `ImmutableArray<T>?`, `FrozenSet<T>?`, `FrozenDictionary<K, V>?` 는 모두 거부됩니다. "원소가 없는 상태" 는 빈 컬렉션으로 표현합니다.
+- **컬렉션 자체를 Nullable 로 선언할 수 없습니다.** `ImmutableArray<T>?`, `FrozenSet<T>?`, `FrozenDictionary<K, V>?` 는 모두 거부됩니다 (빌드 시 `SDP0008`). "원소가 없는 상태" 는 빈 컬렉션으로 표현합니다.
 
 ---
 
