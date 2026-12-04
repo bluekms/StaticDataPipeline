@@ -4,14 +4,14 @@ Sdp 2.0 부터 CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코�
 
 ## 무엇이 생성되나
 
-소스 제너레이터는 아래 여섯 종류의 선언을 찾아 각각 `partial` 짝 파일을 만듭니다. 사용자 코드가 직접 호출하는 멤버는 없고, 모두 `StaticDataManager.LoadAsync` 가 안에서 씁니다. 레코드와 테이블은 선언 자체로 발견되지만, TableSet 과 ViewSet 은 `StaticDataManager<..>` 를 상속한 매니저의 타입 인자를 통해서만 발견됩니다. 매니저가 없으면 레코드와 테이블 파일만 생성되고 TableSet·ViewSet 에 대한 진단도 나지 않습니다.
+소스 제너레이터는 아래 여섯 종류의 선언을 찾아 각각 `partial` 짝 파일을 만듭니다. 사용자 코드가 직접 호출하는 것은 테이블에 생성되는 `Get`, `TryGet` 뿐이고, 나머지는 모두 `StaticDataManager.LoadAsync` 가 안에서 씁니다. 레코드, 테이블, 뷰는 선언 자체로 발견되지만, TableSet 과 ViewSet 은 `StaticDataManager<..>` 를 직접 상속한 매니저의 타입 인자를 통해서만 발견됩니다. 매니저가 없으면 레코드, 테이블, 뷰 파일만 생성되고 TableSet, ViewSet, 외래 키 선언에 대한 진단도 나지 않습니다.
 
 |선언|생성되는 멤버|생성 파일|
 |-|-|-|
-|`[StaticDataRecord]` 가 붙은 record|`MapFromCsvRow(CsvHeaderIndex, string[])` — CSV 한 행을 레코드로 변환. 타입 변환, `[Range]` / `[RegularExpression]` / `[CountRange]` 검증, `[NullString]` 치환이 여기에 들어 있다|`{Record}.CsvMapper.g.cs`|
-|`StaticDataTable<TRecord>` 를 상속한 타입|`LoadAsync(csvDir, logger)` — `{파일}.{시트}.csv` 를 읽고, 레코드에 `[Key]` 가 있으면 키 중복을 검사한 뒤 테이블을 만들고 `Validate()` 를 호출. 테이블에 생성자를 직접 선언하지 않으면 `ImmutableArray<TRecord>` 하나를 받는 생성자도 함께 생성. 레코드에 `[Key]` 가 있고 테이블에 `[NoKeyIndex]` 가 없으면 키 인덱스와 `Get`, `TryGet` 도 생성|`{Table}.TableFactory.g.cs`|
+|`[StaticDataRecord]` 가 붙은 record|`MapFromCsvRow(CsvHeaderIndex, string[])` — CSV 한 행을 레코드로 변환. 타입 변환, `[Range]` / `[RegularExpression]` / `[CountRange]` / 두 컬럼 비교 검증, `[NullString]` 치환이 여기에 들어 있다. 자기 컬럼이 모두 비어 있는 행을 가리는 `IsEmptyCsvRow` 와, `[Interval]` 이 있으면 구간 검사도 함께 생성|`{Record}.CsvMapper.g.cs`|
+|`StaticDataTable<TRecord>` 를 상속한 타입|`LoadAsync(csvDir, logger)` — `{파일}.{시트}.csv` 를 읽고, 레코드에 `[Key]` 가 있으면 키 중복을, `[Interval]` 이 있으면 구간을 검사한 뒤 테이블을 만들고 `Validate()` 를 호출. 테이블에 생성자를 직접 선언하지 않으면 `ImmutableArray<TRecord>` 하나를 받는 생성자도 함께 생성. 레코드에 `[Key]` 가 있고 테이블에 `[NoKeyIndex]` 가 없으면 키 인덱스와 `Get`, `TryGet` 도 생성 (만들지 않는 경우는 [3.4](../03-usage/04-static-data-table.md))|`{Table}.TableFactory.g.cs`|
 |TableSet record|`LoadAsync(csvDir, logger)` — 모든 테이블을 병렬 로드. `ValidateForeignKeys(tableSet)` — `[ForeignKey]` / `[SwitchForeignKey]` 값 검증|`{TableSet}.TableSetLoader.g.cs`|
-|`StaticDataManager` 를 상속한 타입|추상 훅 `LoadTableSetAsync`, `ValidateForeignKeys` 의 override — 위 생성 코드로 연결. `StaticDataManager<TTableSet, TViewSet>` 를 상속한 경우에만 `BuildViewSet` 의 override 도 생성 (타입 인자 하나짜리 매니저도 지원)|`{Manager}.StaticDataManager.g.cs`|
+|`StaticDataManager<..>` 를 직접 상속한 타입 (중간 클래스를 거쳐 상속한 타입은 인식하지 않는다)|추상 훅 `LoadTableSetAsync`, `ValidateForeignKeys` 의 override — 위 생성 코드로 연결. `StaticDataManager<TTableSet, TViewSet>` 를 상속한 경우에만 `BuildViewSet` 의 override 도 생성 (타입 인자 하나짜리 매니저도 지원)|`{Manager}.StaticDataManager.g.cs`|
 |`StaticDataView<TTableSet>` 을 상속한 타입|`BuildView(tableSet)` — 생성자를 호출하고 `Validate()` 실행|`{View}.ViewFactory.g.cs`|
 |ViewSet record|`Build(tableSet, logger)` — 각 뷰를 만들어 ViewSet 으로 조립|`{ViewSet}.ViewSetBuilder.g.cs`|
 
@@ -48,7 +48,7 @@ Sdp 2.0 부터 CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코�
 |ViewSet|`SDP0301`|
 |뷰|`SDP0303`|
 
-그 밖의 규칙은 각 장에서 다룹니다. TableSet 과 ViewSet 은 주 생성자가 하나여야 하고 (`SDP0006`), 매니저의 타입 인자는 매니저와 같은 프로젝트에 선언된 닫힌 타입이어야 하고 (`SDP0216`, `SDP0218`), TableSet 파라미터의 테이블 타입도 같은 프로젝트에 선언되어 있어야 하며 (`SDP0217`), 뷰는 매니저와 같은 TableSet 을 대상으로 해야 합니다 (`SDP0308`).
+그 밖의 규칙은 각 장에서 다룹니다. TableSet 과 ViewSet 은 주 생성자가 하나여야 하고 (`SDP0006`), 매니저의 타입 인자는 매니저와 같은 프로젝트에 선언된 닫힌 타입이어야 하고 (`SDP0216`, `SDP0306`, `SDP0218`), TableSet 파라미터의 테이블 타입과 ViewSet 파라미터의 뷰 타입도 같은 프로젝트에 선언되어 있어야 하며 (`SDP0217`, `SDP0309`), 뷰는 매니저와 같은 TableSet 을 대상으로 해야 합니다 (`SDP0308`).
 
 </br></br></br>
 
@@ -62,7 +62,7 @@ Sdp 2.0 부터 CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코�
 |`SDP02xx`|TableSet, 테이블, 매니저, 외래 키 선언|
 |`SDP03xx`|ViewSet 과 뷰|
 
-전체 목록은 [5.6 진단 코드 목록](./06-diagnostics.md) 에 있습니다. 모두 오류 수준이라 빌드가 멈추며, 생성 코드 쪽에서 연쇄 컴파일 오류가 나지 않도록 결함이 있는 선언에는 생성을 건너뛰거나 호출 시 즉시 실패하는 껍데기만 둡니다.
+전체 목록은 [5.6 진단 코드 목록](./06-diagnostics.md) 에 있습니다. `SDP0027` (경고) 을 뺀 나머지는 오류 수준이라 빌드가 멈추며, 생성 코드 쪽에서 연쇄 컴파일 오류가 나지 않도록 결함이 있는 선언에는 생성을 건너뛰거나 호출 시 즉시 실패하는 껍데기만 둡니다. `partial` 누락처럼 생성 자체를 할 수 없는 결함은 생성을 건너뛰므로 컴파일 오류가 함께 나올 수 있습니다. `SDPxxxx` 진단부터 고치면 사라집니다.
 
 </br></br></br>
 
@@ -86,8 +86,8 @@ Sdp 2.0 부터 CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코�
 소스 제너레이터는 Roslyn 4.3 이상의 컴파일러에서 동작합니다. Unity 2021 LTS 처럼 그보다 오래된 컴파일러를 쓰는 환경에서는 소스 제너레이터를 직접 실행할 수 없으므로, 다음 방식으로 씁니다.
 
 1. 같은 레코드, 테이블, 매니저 선언을 가진 별도의 .NET 프로젝트에서 위 설정으로 `*.g.cs` 를 디스크에 떨어뜨린다.
-2. 그 파일들을 Unity 프로젝트에 복사한다. 생성 코드는 C# 9 문법만 쓰므로 그대로 컴파일된다. 단, 레코드가 `DateOnly`/`TimeOnly` 를 쓰면 생성 코드가 그 타입을 참조하므로 netstandard2.1/유니티 BCL 에서는 컴파일되지 않는다.
-3. `Sdp.dll` 은 `netstandard2.1` 빌드를 반입한다. Releases 의 `Sdp-v<버전>-netstandard2.1.zip` 에 들어 있고, 소스에서 빌드하면 `Sdp/bin/Release/netstandard2.1/` 에 나온다. `Sdp.dll` 과 생성 코드는 `System.Collections.Immutable`(9.0.7, `Frozen*` 포함)과 `Microsoft.Extensions.Logging.Abstractions`(9.0.7)에 의존하므로 두 dll 도 함께 반입한다.
+2. 그 파일들을 Unity 프로젝트에 복사한다. 생성 코드는 C# 9 문법만 쓰므로 그대로 컴파일된다. 단, 레코드가 `DateOnly`/`TimeOnly` 를 쓰면 생성 코드가 그 타입을 참조하므로 netstandard2.1/유니티 BCL 에서는 컴파일되지 않는다. Unity 쪽에 두는 레코드, 테이블, 매니저, 뷰 선언도 그 컴파일러가 받는 문법으로 써야 한다. 이 문서의 예제가 쓰는 class 주 생성자는 C# 12 문법이므로 일반 생성자로 바꾸고, record 가 요구하는 `System.Runtime.CompilerServices.IsExternalInit` 가 없으면 직접 선언해 둔다.
+3. `Sdp.dll` 은 `netstandard2.1` 빌드를 반입한다. Releases 의 `Sdp-v<버전>-netstandard2.1.zip` 에 들어 있고, 소스에서 빌드하면 `Sdp/bin/Release/netstandard2.1/` 에 나온다. `Sdp.dll` 과 생성 코드는 `System.Collections.Immutable`(9.0.7, `Frozen*` 포함)과 `Microsoft.Extensions.Logging.Abstractions`(9.0.7)에 의존하므로 두 dll 과 그 둘이 의존하는 `Microsoft.Extensions.DependencyInjection.Abstractions`(9.0.7), `System.Diagnostics.DiagnosticSource`(9.0.7), `System.Runtime.CompilerServices.Unsafe`(6.0.0) 도 함께 반입한다.
 
 레코드 선언이 바뀔 때마다 1 ~ 2 를 다시 돌려야 하므로 빌드 파이프라인의 한 단계로 두는 편이 안전합니다. Unity 6 처럼 Roslyn 4.3 이상을 쓰는 버전은 소스 제너레이터를 분석기로 넣어 직접 실행할 수 있습니다.
 

@@ -2,7 +2,7 @@
 
 Sdp 가 제공하는 Attribute 를 사전순으로 정리합니다.
 
-각 Attribute 의 검증 시점 표기 중 "**스캐너**" 는 `SchemaInfoScanner` (Roslyn 분석), "**빌드**" 는 레코드를 포함한 프로젝트를 컴파일할 때 동작하는 소스 제너레이터 진단 (`SDPxxxx`), "**추출**" 은 `ExcelColumnExtractor` 의 셀 값 검증 단계, "**로드**" 는 `StaticDataManager.LoadAsync` 런타임을 뜻합니다.
+각 Attribute 의 검증 시점 표기 중 "**스캐너**" 는 `SchemaInfoScanner` (Roslyn 분석), "**빌드**" 는 레코드를 포함한 프로젝트를 컴파일할 때 동작하는 소스 제너레이터 진단 (`SDPxxxx`), "**추출**" 은 `ExcelColumnExtractor` 의 셀 값 검증 단계, "**로드**" 는 `StaticDataManager.LoadAsync` 런타임을 뜻합니다. 스캐너 항목에 적은 `ColumnNameContainsForbiddenCharacter` 같은 이름은 예외 타입이 아니라 문구의 키 (`SchemaInfoScanner/Resources/Messages.resx`) 입니다. 도구는 그 문구를 오류 로그로 출력하고 끝납니다.
 
 ## 목차
 
@@ -95,11 +95,11 @@ public sealed partial record ItemRecord(
 |대상|`DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly` 타입 파라미터 (각 nullable 변형과 컬렉션 원소 포함)|
 |인자|`format` — .NET 표준 날짜/시간 형식 문자열 ([표준](https://learn.microsoft.com/dotnet/standard/base-types/standard-date-and-time-format-strings), [사용자 지정](https://learn.microsoft.com/dotnet/standard/base-types/custom-date-and-time-format-strings))|
 |다중 허용|X|
-|검증 시점|스캐너 (존재 여부), 추출 (해당 타입의 `TryParseExact`), 로드 (해당 타입의 `ParseExact`)|
+|검증 시점|스캐너 (존재 여부), 추출 (해당 타입의 `TryParseExact`), 로드 (해당 타입의 `TryParseExact`)|
 |누락 시|스캐너가 `DateTimeFormatAttributeRequired` 예외를 발생. 빌드 시 `SDP0004`|
 |오사용|위 네 타입이 아닌 파라미터에 붙이면 스캐너가 `DateTimeFormatAttributeNotApplicable` 예외를 발생. 빌드 시 `SDP0016`|
 
-위 네 타입은 이 Attribute 없이는 사용할 수 없습니다. 추출 시 셀 값 검증과 런타임 매핑 모두 동일한 `format` 으로 `ParseExact` 를 호출하므로, format 과 어긋난 형식은 양쪽에서 실패합니다.
+위 네 타입은 이 Attribute 없이는 사용할 수 없습니다. 추출 시 셀 값 검증과 런타임 매핑 모두 동일한 `format` 으로 `TryParseExact` 를 호출하므로, format 과 어긋난 형식은 양쪽에서 실패합니다.
 
 ```csharp
 [StaticDataRecord("Events", "Schedules")]
@@ -297,12 +297,14 @@ public sealed partial record ExpRecord(
 |대상|레코드 파라미터|
 |인자|없음|
 |다중 허용|X (레코드당 하나)|
-|검증 시점|스캐너 (Dictionary Value 레코드에서의 필수성), 추출 (중복 검사), 로드|
+|검증 시점|스캐너 (Dictionary Value 레코드에서의 필수성), 빌드 (`SDP0003`, `SDP0017`, `SDP0022`), 추출 (중복 검사), 로드 (중복 검사)|
 
-`[Key]` 가 의미를 갖는 자리는 두 곳입니다.
+`[Key]` 가 의미를 갖는 자리는 네 곳입니다.
 
 - **Dictionary (`FrozenDictionary`) 의 Value 레코드** — Dictionary 의 키를 어디서 뽑을지 알리기 위해 필수. 없으면 스캐너가 `KeyAttributeRequiredInDictionaryValue` 진단으로 거부. 자세한 예는 [5.1 Dictionary (FrozenDictionary)](./01-schemata.md#dictionary-frozendictionary) 참고.
 - **ExcelColumnExtractor 의 중복 검사** — `[Key]` 가 붙은 컬럼의 값 중복을 추출 단계에서 검사합니다. 없으면 검사 자체를 스킵.
+- **로드의 중복 검사** — 테이블을 만들기 전에 CSV 전체 행에서 키 값의 중복을 검사합니다. 추출과 달리 읽은 값으로 비교합니다.
+- **테이블의 키 인덱스** — 테이블에 키로 찾는 `Get`, `TryGet` 이 생성됩니다. 아래 [`[NoKeyIndex]`](#attr-nokeyindex) 로 끕니다.
 
 부수 규칙:
 
@@ -369,7 +371,7 @@ public sealed partial record ItemRecord(
 |인자|`nullString` — null 을 뜻하는 문자열 표현|
 |다중 허용|X|
 |검증 시점|스캐너 (존재 여부), 로드 (치환)|
-|누락 시|스캐너가 `NullStringAttributeRequiredForNullable` (또는 ...Array, ...Set, ...Dictionary) 예외를 발생. 빌드 시 `SDP0004`|
+|누락 시|스캐너가 `NullStringAttributeRequiredForNullable` (또는 ...Array, ...Set, ...Map) 예외를 발생. 빌드 시 `SDP0004`|
 |오사용|Non-nullable 에 붙이면 스캐너가 `NullStringAttributeNotAllowed` 예외를 발생. 빌드 시 `SDP0016` (Non-nullable, nullable 강타입 래퍼가 아닌 레코드, `FrozenDictionary` 파라미터 모두)|
 
 CSV 셀 값이 이 문자열과 일치하면 `null` 로 해석합니다. 흔히 `"NULL"`, `""`, `"N/A"` 등을 씁니다.
@@ -402,7 +404,7 @@ public sealed partial record ItemRecord(
 |경계 오류|경계가 타입 범위를 벗어나면 빌드 시 `SDP0010`, 최솟값이 최댓값보다 크면 `SDP0015`|
 |누락 시|범위 검사 없이 진행|
 
-값이 범위를 벗어나면 `ExcelColumnExtractor` 의 셀 호환성 검사와 런타임 로드 양쪽에서 `ArgumentOutOfRangeException` 으로 실패합니다. 두 단계는 같은 경계 해석 규칙 — `string` 은 사전순 (`CompareOrdinal`), `char` 는 문자 코드 순, `DateTime` 계열 (`DateTime`·`DateTimeOffset`·`DateOnly`·`TimeOnly`) 은 `[DateTimeFormat]` 의 형식, `TimeSpan` 은 `[TimeSpanFormat]` 의 형식, `enum` 은 underlying 정수 — 을 사용하므로 검사 결과가 일치합니다.
+값이 범위를 벗어나면 `ExcelColumnExtractor` 의 셀 호환성 검사와 런타임 로드 양쪽에서 실패합니다. 추출은 셀 주소가 든 오류를 로그에 남기고, 로드는 CSV 파일과 행 번호를 적은 `InvalidOperationException` 안에 `ArgumentOutOfRangeException` 을 담아 던집니다. 두 단계는 같은 경계 해석 규칙 — `string` 은 사전순 (`CompareOrdinal`), `char` 는 문자 코드 순, `DateTime` 계열 (`DateTime`·`DateTimeOffset`·`DateOnly`·`TimeOnly`) 은 `[DateTimeFormat]` 의 형식, `TimeSpan` 은 `[TimeSpanFormat]` 의 형식, `enum` 은 underlying 정수 — 을 사용하므로 검사 결과가 일치합니다.
 
 숫자형은 두 인자 오버로드를 그대로 씁니다. `int` 등에 `[Range(typeof(int), "1", "10")]` 처럼 `typeof` 형태를 쓰면 빌드 시 `SDP0011` 로 거부됩니다.
 
@@ -512,7 +514,7 @@ public sealed partial record ItemRecord(
 |누락 시|다중 컬럼 방식 (`이름[i]` 헤더) 으로 해석|
 |배타 관계|`[Length]` 와 함께 붙이면 스캐너가 `LengthAndSingleColumnCollectionMutuallyExclusive`, 빌드가 `SDP0013` 으로 거부. 원소 수를 제한하려면 `[CountRange]` 를 쓴다|
 |빈 `separator`|스캐너는 막지 않고 빌드 시 `SDP0004`|
-|비고|원소가 레코드면 스캐너가 `SingleColumnArrayOnlyPrimitive` (Array), `SingleColumnHashSetOnlyPrimitive` (Set) 예외를 발생 (빌드 시 `SDP0004`). Dictionary (FrozenDictionary) 에 붙이면 스캐너 `SingleColumnCollectionNotForMap`, 빌드 `SDP0009`. 컬렉션이 아닌 파라미터에 붙이면 빌드 시 `SDP0016`|
+|비고|원소가 레코드면 스캐너가 `SingleColumnArrayOnlyPrimitive` (Array), `SingleColumnHashSetOnlyPrimitive` (Set) 예외를 발생 (빌드 시 `SDP0004`). Dictionary (FrozenDictionary) 에 붙이면 스캐너 `SingleColumnCollectionNotForMap`, 빌드 `SDP0009`. 컬렉션이 아닌 파라미터에 붙이면 스캐너 `SingleColumnCollectionNotForUnsupportedCollection`, 빌드 `SDP0016`|
 
 하나의 셀에 `"a,b,c"` 형태로 여러 값을 몰아 넣는 방식입니다. 분할된 원소 개수에 제약이 필요하면 [`[CountRange]`](#attr-countrange) 를 함께 붙입니다 (선택).
 
@@ -581,12 +583,12 @@ public sealed partial record QuestRecord(int Id, string Title);
 |`[Ignore]` 파라미터에 붙임|빌드 시 `SDP0230`. 읽지 않는 컬럼은 검사할 값이 없다|
 |조건 컬럼이 컬렉션 타입|빌드 시 `SDP0224`|
 |조건 컬럼이 단일 값 타입이 아님 (강타입 래퍼)|빌드 시 `SDP0227`|
-|실수·날짜·시간·string 조건값이 조건 컬럼 타입으로 해석되지 않음 (날짜·시간은 조건 컬럼의 형식 기준)|빌드 시 `SDP0228`|
+|실수·날짜·시간 조건값이 조건 컬럼 타입으로 해석되지 않음 (날짜·시간은 조건 컬럼의 형식 기준). string 조건 컬럼은 어떤 값이든 받는다|빌드 시 `SDP0228`|
 |타겟 컬럼명이 없음|빌드 시 `SDP0206`|
 |참조 컬럼과 타겟 컬럼의 타입이 다름|빌드 시 `SDP0211`|
-|`conditionValue` 가 조건 컬럼 타입으로 해석되지 않음|빌드 시 `SDP0212` (정수·bool·char·Guid 는 `SDP0220` ~ `SDP0223`)|
+|`conditionValue` 가 조건 컬럼 타입으로 해석되지 않음|빌드 시 enum 은 `SDP0212`, 정수·bool·char·Guid 는 `SDP0220` ~ `SDP0223`, 실수·날짜·시간은 `SDP0228`|
 |조건 컬럼 값이 어느 분기에도 매칭되지 않음|값 검증 단계에서 `SwitchFkConditionValueNotMatched` 예외를 발생|
-|값 검증 실패|`AggregateException(FkValidationFailed, ...)` 내부에 `FkValueNotFound` (조건값 포함) 예외를 발생|
+|값 검증 실패|`AggregateException(FkValidationFailed, ...)` 내부에 `SwitchFkValueNotFound` (조건값 포함) 예외를 발생|
 
 같은 파라미터 값이 **다른 컬럼의 값에 따라 다른 테이블을 참조** 해야 할 때 씁니다. 자세한 흐름과 예제는 [3.6 외래 키](../03-usage/06-foreign-keys.md) 를 참고하세요.
 
@@ -615,11 +617,11 @@ public sealed partial record RewardRecord(
 |대상|`TimeSpan` 또는 `TimeSpan?` 타입 파라미터 (컬렉션 원소 포함)|
 |인자|`format` — .NET 표준 TimeSpan 형식 문자열 ([표준](https://learn.microsoft.com/dotnet/standard/base-types/standard-timespan-format-strings), [사용자 지정](https://learn.microsoft.com/dotnet/standard/base-types/custom-timespan-format-strings))|
 |다중 허용|X|
-|검증 시점|스캐너 (존재 여부), 추출 (`TimeSpan.TryParseExact`), 로드 (`TimeSpan.ParseExact`)|
+|검증 시점|스캐너 (존재 여부), 추출 (`TimeSpan.TryParseExact`), 로드 (`TimeSpan.TryParseExact`)|
 |누락 시|스캐너가 `TimeSpanFormatAttributeRequired` 예외를 발생. 빌드 시 `SDP0004`|
 |오사용|비 `TimeSpan` 타입에 붙이면 스캐너가 `TimeSpanFormatAttributeNotApplicable` 예외를 발생. 빌드 시 `SDP0016`|
 
-`TimeSpan` 도 이 Attribute 없이는 사용할 수 없습니다. 추출 시 셀 값 검증과 런타임 매핑 모두 동일한 `format` 으로 `ParseExact` 를 호출하므로, format 과 어긋난 형식은 양쪽에서 실패합니다.
+`TimeSpan` 도 이 Attribute 없이는 사용할 수 없습니다. 추출 시 셀 값 검증과 런타임 매핑 모두 동일한 `format` 으로 `TryParseExact` 를 호출하므로, format 과 어긋난 형식은 양쪽에서 실패합니다.
 
 ```csharp
 [StaticDataRecord("GameItems", "Items")]

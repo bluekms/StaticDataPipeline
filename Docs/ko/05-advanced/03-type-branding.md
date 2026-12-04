@@ -64,7 +64,7 @@ public sealed partial record HeroRecord(
 Id    Name
 ```
 
-CSV 셀에 `100` 만 적으면 `new CharId(100)` 으로 매핑됩니다. 또한 [`[Key]`](./02-attributes.md#attr-key) 가 붙어 있으므로 `ExcelColumnExtractor` 가 추출 단계에서 이 컬럼의 값 중복을 함께 검사합니다. 이 중복 검사는 셀 문자열을 ordinal 비교하므로 `01` 과 `1` 은 서로 다른 키로 취급되어 통과합니다 (로드 시에는 둘 다 `1` 로 파싱됩니다).
+CSV 셀에 `100` 만 적으면 `new CharId(100)` 으로 매핑됩니다. 또한 [`[Key]`](./02-attributes.md#attr-key) 가 붙어 있으므로 `ExcelColumnExtractor` 가 추출 단계에서 이 컬럼의 값 중복을 함께 검사합니다. 이 중복 검사는 셀 문자열을 ordinal 비교하므로 `01` 과 `1` 을 서로 다른 키로 보고 통과시킵니다. 로드는 둘 다 `1` 로 읽은 뒤 키 중복 검사에서 실패합니다.
 
 헤더는 축약형 `Id` 와 전체 확장형 `Id.Value` 를 추출기와 런타임 매퍼 모두 허용합니다. 표준 헤더 생성기는 축약형 `Id` 를 출력하고, 시트에 `Id.Value` 가 있어도 그대로 받습니다.
 
@@ -102,13 +102,13 @@ public enum SkillId
 }
 ```
 
-enum 멤버에 정수 값을 명시해 두면, 그 값이 곧 CSV 셀에 적히는 값이 됩니다. CSV 셀에 `1001` 이라고 적혀 있고 enum 에 `Fireball = 1001` 로 정의돼 있으면, 매핑 결과는 `SkillId.Fireball` 이 됩니다. 데이터 작업자는 시트에 평범한 정수 `1001` 을 적고, C# 코드는 같은 행을 `SkillId.Fireball` 이라는 이름으로 다룰 수 있습니다 — 매직 넘버 `1001` 을 코드 곳곳에 흩뿌리지 않아도 됩니다.
+`[Key]` 로 쓴 enum 은 멤버에 정수 값을 명시해 두면, 그 값이 곧 CSV 셀에 적히는 값이 됩니다. CSV 셀에 `1001` 이라고 적혀 있고 enum 에 `Fireball = 1001` 로 정의돼 있으면, 매핑 결과는 `SkillId.Fireball` 이 됩니다. 데이터 작업자는 시트에 평범한 정수 `1001` 을 적고, C# 코드는 같은 행을 `SkillId.Fireball` 이라는 이름으로 다룰 수 있습니다 — 매직 넘버 `1001` 을 코드 곳곳에 흩뿌리지 않아도 됩니다. `[Key]` 가 아닌 enum 컬럼의 셀에는 멤버 이름 (`Fireball`) 을 적어야 추출을 통과합니다.
 
 반대로 enum 에 이름이 없는 값, 예를 들어 셀에 `1004` 가 적혀 있는데 그 값에 대응하는 멤버가 없다면 `(SkillId)1004` 로 매핑됩니다. 자주 참조하는 ID 만 골라 enum 멤버로 이름을 붙이고, 나머지는 정수 값 그대로 두는 식으로 쓸 수 있습니다 (단, 이름 없는 값을 허용하려면 아래의 `[Key]` 위치에서 써야 합니다).
 
 ### `[Key]` enum 의 멤버 검사 생략
 
-`[Key]` 로 사용된 enum 은 매핑 시 정의된 멤버인지 검사하지 않습니다. 즉 enum 멤버로 정의되지 않은 정수 값 (`1004`, `9999` 등) 도 받아들여 `(SkillId)1004` 로 매핑됩니다. 받는 값은 멤버 이름과 enum 의 기반 타입으로 읽히는 정수뿐입니다. 둘 다 아닌 값 (enum 에 없는 이름 `Lightning`, `1.5` 등) 은 추출에서 실패합니다.
+`[Key]` 로 사용된 enum 은 매핑 시 정의된 멤버인지 검사하지 않습니다. 즉 enum 멤버로 정의되지 않은 정수 값 (`1004`, `9999` 등) 도 받아들여 `(SkillId)1004` 로 매핑됩니다. 받는 값은 멤버 이름과 enum 의 기반 타입으로 읽히는 정수뿐입니다. 둘 다 아닌 값 (enum 에 없는 이름 `Meteor`, `1.5` 등) 은 추출에서 실패합니다.
 
 이 동작 덕분에 enum 을 **닫힌 집합** 이 아닌 **ID 코드 공간** 으로 활용할 수 있습니다. 데이터 작업자가 새 스킬 ID 를 추가할 때마다 enum 멤버를 갱신할 필요 없이, 이미 알려진 일부 값만 명명해 두고 나머지는 데이터로 추가하면 됩니다.
 
@@ -186,7 +186,7 @@ int RewardId
 |Attribute|붙이는 위치|잘못 붙였을 때|
 |-|-|-|
 |[`[NullString]`](./02-attributes.md#attr-nullstring)|바깥 파라미터 (`CharId? Id`). 강타입 래퍼에 `?` 를 붙였을 때만 붙입니다. 내부 파라미터는 nullable 일 수 없습니다 (`SDP0021`)|nullable 이 아닌 파라미터에 붙이면 빌드 시 `SDP0016`|
-|[`[Range]`](./02-attributes.md#attr-range) (숫자 형태), [`[RegularExpression]`](./02-attributes.md#attr-regularexpression), [`[DateTimeFormat]`](./02-attributes.md#attr-datetimeformat), [`[TimeSpanFormat]`](./02-attributes.md#attr-timespanformat)|내부 파라미터 (`Value`)|바깥 파라미터에 붙이면 빌드 시 `SDP0016` (예: `파라미터 'Id'의 타입에는 [Range] Attribute 를 붙일 수 없습니다`)|
+|[`[Range]`](./02-attributes.md#attr-range) (숫자 형태), [`[RegularExpression]`](./02-attributes.md#attr-regularexpression), [`[DateTimeFormat]`](./02-attributes.md#attr-datetimeformat), [`[TimeSpanFormat]`](./02-attributes.md#attr-timespanformat)|내부 파라미터 (`Value`)|바깥 파라미터에 붙이면 빌드 시 `SDP0016` (예: `레코드 'HeroRecord'의 파라미터 'Id': 'CharId' 타입에는 [Range] Attribute 를 붙일 수 없습니다`)|
 |[`[Range]`](./02-attributes.md#attr-range) (`typeof` 형태)|내부 파라미터 (`Value`)|바깥 파라미터에 붙이면 빌드 시 `SDP0004`|
 |`[Key]` 의 enum 멤버 검사 생략|내부 파라미터 (`Value`)|바깥 파라미터의 `[Key]` 만으로는 내부 enum 의 멤버 검사가 생략되지 않음|
 |[`[Key]`](./02-attributes.md#attr-key) (추출기 중복 검사, Dictionary 의 키), [`[ForeignKey]`](./02-attributes.md#attr-foreignkey), [`[SwitchForeignKey]`](./02-attributes.md#attr-switchforeignkey), [`[ColumnName]`](./02-attributes.md#attr-columnname)|바깥 파라미터 (`Id`)|`[ForeignKey]`, `[SwitchForeignKey]` 를 내부 파라미터에 붙이면 빌드 시 `SDP0229` (예: `'ItemId' 타입은 강타입 래퍼라서 안쪽 파라미터 'Value'에 붙인 [ForeignKey] Attribute 는 검사되지 않습니다`). 나머지는 —|
