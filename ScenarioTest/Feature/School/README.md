@@ -8,7 +8,7 @@
 | `Records` | 시트의 컬럼을 선언한 레코드. enum 과 중첩 레코드는 `SchoolTypes.cs` |
 | `Tables` | 레코드를 담는 테이블 |
 | `Views` | 여러 테이블을 묶어 만든 뷰 |
-| `Managers` | 테이블 묶음과 뷰 묶음(`SchoolStaticData.TableSet`, `ViewSet`) |
+| `SchoolStaticData.cs` | 테이블 묶음과 뷰 묶음(`SchoolStaticData.TableSet`, `ViewSet`) |
 | `Golden` | 정상 Excel 파일을 추출한 CSV 와 헤더 목록 |
 | `Broken` | 한 군데씩 망가뜨린 Excel 파일. 설명은 `Broken/README.md` |
 
