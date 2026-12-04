@@ -4,6 +4,16 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
 
+  <!-- dotnet publish -r <RID> 만으로 릴리스에 올리는 실행 파일 하나가 나오게 한다. 언어 리소스도 그 파일에 묶인다. -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' != '' and '$(_IsPublishing)' == 'true'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <!-- 레코드 소스를 컴파일하려면 런타임 어셈블리가 파일로 있어야 한다. 이 설정이 없으면 단일 파일 안에서는 찾지 못해 추출이 실패한다. 첫 실행 때 임시 폴더에 풀린다. -->
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <!-- ExcelColumnExtractor 는 실행 파일이지만 여기서는 라이브러리로만 참조한다. RID 는 참조 프로젝트로 넘어가지 않아 NETSDK1150 이 난다. -->
+    <ValidateExecutableReferencesMatchSelfContained>false</ValidateExecutableReferencesMatchSelfContained>
+  </PropertyGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="UnitTest" />
   </ItemGroup>
