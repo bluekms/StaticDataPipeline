@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 这些简体中文文本由 AI 机器翻译而成，可能存在不自然或不准确之处，敬请谅解。请以英文 (Messages.resx) 和韩文 (Messages.ko.resx) 为准。对于不自然的表达，随时欢迎并感谢您提出修改请求。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="GeneratingHeaderFile" xml:space="preserve">
+    <value>正在生成表头...</value>
+  </data>
+  <data name="HeadersGenerated" xml:space="preserve">
+    <value>表头生成完成：{0}</value>
+  </data>
+  <data name="HeaderFileSaved" xml:space="preserve">
+    <value>已保存表头文件：{0}</value>
+  </data>
+  <data name="RecordNameNotFound" xml:space="preserve">
+    <value>使用了 [StaticDataRecord] 的记录中没有名为 '{0}' 的记录。</value>
+  </data>
+  <data name="RecordNameAmbiguous" xml:space="preserve">
+    <value>名称 '{0}' 对应多个记录：{1}。请在 --record-name 中指定包含命名空间的完整名称。</value>
+  </data>
+  <data name="HeaderContainsSeparator" xml:space="preserve">
+    <value>记录 '{0}' 的表头中含有分隔符 '{1}'，无法连成一行：{2}。请为 --separator 指定其他字符，或修改 [ColumnName] 的值。</value>
+  </data>
+</root>

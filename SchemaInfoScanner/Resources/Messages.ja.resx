@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- この日本語の文言は AI による機械翻訳です。不自然な表現や誤りがあるかもしれません。ご了承ください。正しい内容は英語 (Messages.resx) と韓国語 (Messages.ko.resx) を基準にしてください。不自然な表現への修正のご依頼は、いつでもありがたくお受けします。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="AlreadyVisited" xml:space="preserve">
+    <value>レコード '{0}' は処理済みです。</value>
+  </data>
+  <data name="CircularReference" xml:space="preserve">
+    <value>循環参照が検出されました: レコード '{0}' が直接または間接的に自分自身を含んでいます。</value>
+  </data>
+  <data name="Ignored" xml:space="preserve">
+    <value>レコード '{0}' は無視されます。</value>
+  </data>
+  <data name="RecordStarted" xml:space="preserve">
+    <value>レコード '{0}' の処理を開始します。</value>
+  </data>
+  <data name="RecordFinished" xml:space="preserve">
+    <value>レコード '{0}' の処理が完了しました。</value>
+  </data>
+  <data name="CodeNotCompilable" xml:space="preserve">
+    <value>レコードのソースをコンパイルできません: {0}</value>
+  </data>
+  <data name="NoStaticDataRecordFound" xml:space="preserve">
+    <value>[StaticDataRecord] を適用したレコードが見つかりません。</value>
+  </data>
+  <data name="ExceptionCountWhileCollecting" xml:space="preserve">
+    <value>レコードの宣言を読み取れませんでした。エラー {0} 件。</value>
+  </data>
+  <data name="EnumMemberNotFound" xml:space="preserve">
+    <value>メンバー '{0}' が enum '{1}' に見つかりません。</value>
+  </data>
+  <data name="EnumMemberValueNotConstant" xml:space="preserve">
+    <value>enum '{1}' のメンバー '{0}' の値を整数定数として読み取れません。[{2}] は enum の値を比較するため、メンバーの値は整数定数でなければなりません。</value>
+  </data>
+  <data name="ValueOutOfRange" xml:space="preserve">
+    <value>セル {3} ('{4}') の値 '{0}' は '{1}' から '{2}' までの範囲でなければなりません。</value>
+  </data>
+  <data name="InvalidCellValue" xml:space="preserve">
+    <value>セル {1} ('{3}') の値 '{0}' を {2} 型として読み取れません。</value>
+  </data>
+  <data name="InvalidCellValueFormat" xml:space="preserve">
+    <value>セル {1} ('{4}') の値 '{0}' を {2} 型として読み取れません。形式: {3}</value>
+  </data>
+  <data name="InvalidCellValueFormatExample" xml:space="preserve">
+    <value>セル {1} ('{4}') の値 '{0}' を {2} 型として読み取れません。形式: {3} (例: {5})</value>
+  </data>
+  <data name="InvalidCellValueWithPattern" xml:space="preserve">
+    <value>セル {1} ('{3}') の値 '{0}' はパターン '{2}' に一致しなければなりません。</value>
+  </data>
+  <data name="DuplicateValuesInArgument" xml:space="preserve">
+    <value>セル {0} に重複した値があります: {1}</value>
+  </data>
+  <data name="ExpectedArrayType" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' の型は、サポートされている配列型でなければなりません。</value>
+  </data>
+  <data name="NullableRecordArrayNotSupported" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' の配列型はサポートされていません。nullable のレコードは配列の要素にできません。</value>
+  </data>
+  <data name="SingleColumnArrayOnlyPrimitive" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' の配列型はサポートされていません。[SingleColumnCollection] はプリミティブ型の配列にのみ適用できます。</value>
+  </data>
+  <data name="ExpectedHashSetType" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' の型は、サポートされている Set 型でなければなりません。</value>
+  </data>
+  <data name="NullableRecordHashSetNotSupported" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' の Set 型はサポートされていません。nullable のレコードは Set の要素にできません。</value>
+  </data>
+  <data name="SingleColumnHashSetOnlyPrimitive" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' の Set 型はサポートされていません。[SingleColumnCollection] はプリミティブ型の Set にのみ適用できます。</value>
+  </data>
+  <data name="ExpectedDictionaryType" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' の型は、サポートされている Dictionary 型でなければなりません。</value>
+  </data>
+  <data name="DictionaryKeyMustBeNonNullable" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': Dictionary のキーの型は nullable にできません。</value>
+  </data>
+  <data name="DictionaryValueMustBeNonNullable" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': Dictionary の値の型は nullable にできません。</value>
+  </data>
+  <data name="KeyAttributeRequiredInDictionaryValue" xml:space="preserve">
+    <value>レコード '{0}' はレコード '{2}' のパラメーター '{1}' で Dictionary の値として使われているため、パラメーターの 1 つに [Key] を適用する必要があります。</value>
+  </data>
+  <data name="DictionaryKeyValueMustBeSameType" xml:space="preserve">
+    <value>レコード '{5}' のパラメーター '{0}': Dictionary のキーは '{1}' 型ですが、値のレコード '{2}' で [Key] を適用したパラメーター '{3}' は '{4}' 型です。2 つの型は同じでなければなりません。</value>
+  </data>
+  <data name="FileOrDirectoryNotExist" xml:space="preserve">
+    <value>ファイルまたはフォルダーが見つかりません: {0}</value>
+  </data>
+  <data name="NullableCollectionNotSupported" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': nullable のコレクション型はサポートされていません。</value>
+  </data>
+  <data name="NullableRecordNotSupported" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' の nullable のレコード型はサポートされていません。</value>
+  </data>
+  <data name="KeyAttributeMustBeNonNullable" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [Key] を適用したパラメーターは nullable にできません。</value>
+  </data>
+  <data name="StaticDataRecordMustHaveAtMostOneKey" xml:space="preserve">
+    <value>レコード '{0}': [Key] を適用できるパラメーターは 1 つまでです。複合キーはサポートされていないため、代わりにレコード型のキーを使ってください。</value>
+  </data>
+  <data name="DateTimeFormatAttributeNotApplicable" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': DateTime / DateTimeOffset / DateOnly / TimeOnly 型ではないため、[DateTimeFormat] を適用できません。</value>
+  </data>
+  <data name="DateTimeFormatAttributeRequired" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': DateTime / DateTimeOffset / DateOnly / TimeOnly 型には [DateTimeFormat] を適用する必要があります。</value>
+  </data>
+  <data name="SingleValueRecordInnerMustBeNonNullable" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型はサポートされていません。厳密に型指定されたラッパーが包む値は nullable にできませんが、レコード '{3}' のパラメーター '{1}' が nullable です。'{1}' の ? を削除し、値がない場合がある箇所ではレコード型そのものを nullable として宣言して [NullString] を適用してください。</value>
+  </data>
+  <data name="NullStringAttributeRequiredForNullable" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': nullable 型には [NullString] を適用する必要があります。</value>
+  </data>
+  <data name="NullStringAttributeRequiredForNullableArray" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': nullable のプリミティブ型の配列には [NullString] を適用する必要があります。</value>
+  </data>
+  <data name="NullStringAttributeRequiredForNullableSet" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': nullable のプリミティブ型の Set には [NullString] を適用する必要があります。</value>
+  </data>
+  <data name="NullStringAttributeRequiredForNullableMap" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': nullable のプリミティブ型の Dictionary には [NullString] を適用する必要があります。</value>
+  </data>
+  <data name="NullStringAttributeNotAllowed" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': nullable でも nullable を含むコレクションでもないため、[NullString] を適用できません。</value>
+  </data>
+  <data name="ColumnNameContainsForbiddenCharacter" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}': [ColumnName] の名前 '{1}' に使用できない文字が含まれています。列名には , " . [ ] と改行を使用できません。</value>
+  </data>
+  <data name="RegularExpressionAttributeOnlyForString" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': string でも string 要素のコレクションでもないため、[RegularExpression] を適用できません。</value>
+  </data>
+  <data name="RangeAttributeNotApplicable" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': 数値 / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum 型ではないため、[Range] を適用できません。</value>
+  </data>
+  <data name="CountRangeAttributeOnlyForSingleColumnCollection" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [CountRange] は [SingleColumnCollection] と併用する場合にのみ適用できます。</value>
+  </data>
+  <data name="CountRangeAndLengthMutuallyExclusive" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [CountRange] と [Length] は同時に適用できません。</value>
+  </data>
+  <data name="LengthAndSingleColumnCollectionMutuallyExclusive" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [Length] と [SingleColumnCollection] は同時に適用できません。単一列コレクションの要素数は [CountRange] で制限してください。</value>
+  </data>
+  <data name="CountRangeMinMustBeNonNegative" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [CountRange] の MinCount は 0 以上でなければなりません。</value>
+  </data>
+  <data name="CountRangeMinMustNotExceedMax" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [CountRange] の MinCount は MaxCount を超えられません。</value>
+  </data>
+  <data name="LengthAttributeNotApplicable" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [Length] は複数列コレクションにのみ適用できます。</value>
+  </data>
+  <data name="LengthMustBePositive" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [Length] の値は 1 以上でなければなりません。</value>
+  </data>
+  <data name="KeyAttributeNotForCollection" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [Key] はコレクションに適用できません。</value>
+  </data>
+  <data name="CountOutOfRange" xml:space="preserve">
+    <value>セル {0} ('{2}') には要素が {1} 個ありますが、指定できるのは {3} 個から {4} 個までです。</value>
+  </data>
+  <data name="CountNotExact" xml:space="preserve">
+    <value>セル {0} ('{2}') には要素が {1} 個ありますが、ちょうど {3} 個でなければなりません。</value>
+  </data>
+  <data name="SingleColumnCollectionNotForUnsupportedCollection" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': サポートされているコレクションではないため、[SingleColumnCollection] を適用できません。</value>
+  </data>
+  <data name="SingleColumnCollectionNotForMap" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [SingleColumnCollection] は Dictionary に適用できません。</value>
+  </data>
+  <data name="FkSwitchFkConflict" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': 同じパラメーターに [ForeignKey] と [SwitchForeignKey] を同時に適用できません。</value>
+  </data>
+  <data name="SwitchForeignKeyDuplicateCondition" xml:space="preserve">
+    <value>レコード '{3}' のパラメーター '{0}': [SwitchForeignKey] に重複した条件があります (Column='{1}', Value='{2}')。各条件値に対応する参照先は 1 つだけでなければなりません。</value>
+  </data>
+  <data name="TimeSpanFormatAttributeNotApplicable" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': TimeSpan 型ではないため、[TimeSpanFormat] を適用できません。</value>
+  </data>
+  <data name="TimeSpanFormatAttributeRequired" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': TimeSpan 型には [TimeSpanFormat] を適用する必要があります。</value>
+  </data>
+  <data name="InvalidCellValueForEnum" xml:space="preserve">
+    <value>セル {1} ('{3}') の値 '{0}' は enum '{2}' のメンバーでなければなりません。</value>
+  </data>
+  <data name="InvalidCellValueForKeyEnum" xml:space="preserve">
+    <value>セル {1} ('{3}') の値 '{0}' は enum '{2}' のメンバーか、その基になる型の整数でなければなりません。</value>
+  </data>
+  <data name="IndexedHeadersNotContiguous" xml:space="preserve">
+    <value>'{0}' の番号付きヘッダーは [0] から連続していなければなりません。連続しているグループは {1} 個だけですが、列 '{2}' があります。</value>
+  </data>
+  <data name="CompileErrorsOccurred" xml:space="preserve">
+    <value>レコードのソースにコンパイル エラーが {0} 件あります。</value>
+  </data>
+  <data name="NotSupportedRecordType" xml:space="preserve">
+    <value>レコード型 '{0}' はサポートされていません。</value>
+  </data>
+  <data name="NotSupportedCollectionType" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}' のコレクション型はサポートされていません。</value>
+  </data>
+  <data name="RuntimeAssembliesNotFound" xml:space="preserve">
+    <value>ランタイム アセンブリが見つからないため (TRUSTED_PLATFORM_ASSEMBLIES が空です)、レコードのソースをコンパイルできません。</value>
+  </data>
+  <data name="TypeNotDeclaredInRecordSources" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' が、レコードのソース フォルダーにもランタイム ライブラリにも見つかりません。他のアセンブリの型は使用できないため、レコードのソース フォルダー内のファイルで宣言してください。System.DayOfWeek のようなランタイム ライブラリの型の場合は、完全な名前で記述するか、そのファイルに using ディレクティブを追加してください。プロジェクトの暗黙的な using は適用されません。</value>
+  </data>
+  <data name="NotSupportedParameterType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' はサポートされていません。</value>
+  </data>
+  <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}': レコード '{1}' に [Ignore] のないパラメーターがありません。</value>
+  </data>
+  <data name="FactoryNotSupportedPrimitiveType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' は、サポートされているプリミティブ型ではありません。</value>
+  </data>
+  <data name="NotSupportedHashSetType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' は、サポートされている Set 型ではありません。</value>
+  </data>
+  <data name="FactoryNotSupportedArrayType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' は、サポートされている配列型ではありません。</value>
+  </data>
+  <data name="NotRecordArrayType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' はレコードの配列ではありません。要素の型がプリミティブ型です。</value>
+  </data>
+  <data name="NotSupportedNestedCollectionType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の要素の型 '{1}' は、サポートされているネストされたコレクション型ではありません。</value>
+  </data>
+  <data name="FactoryDictionaryKeyMustBeRecordType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}': Dictionary のキーの型は、サポートされているレコード型でなければなりません。</value>
+  </data>
+  <data name="FactoryDictionaryValueMustBeRecordType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}': Dictionary の値の型は、サポートされているレコード型でなければなりません。</value>
+  </data>
+  <data name="FactoryDictionaryKeyMustBePrimitiveType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}': Dictionary のキーの型は、サポートされているプリミティブ型でなければなりません。</value>
+  </data>
+  <data name="FactoryNotSupportedRecordType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' は、サポートされているレコード型ではありません。</value>
+  </data>
+  <data name="NotRecordHashSetType" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' はレコードの Set ではありません。要素の型がプリミティブ型です。</value>
+  </data>
+  <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{1}' に適用した [{0}] には null の引数を指定できません。</value>
+  </data>
+  <data name="ColumnNotGreaterThan" xml:space="preserve">
+    <value>セル {2} ('{0}') の値 '{1}' は、セル {5} ('{3}') の値 '{4}' より大きくなければなりません。</value>
+  </data>
+  <data name="ColumnNotGreaterThanOrEqual" xml:space="preserve">
+    <value>セル {2} ('{0}') の値 '{1}' は、セル {5} ('{3}') の値 '{4}' 以上でなければなりません。</value>
+  </data>
+  <data name="ColumnNotLessThan" xml:space="preserve">
+    <value>セル {2} ('{0}') の値 '{1}' は、セル {5} ('{3}') の値 '{4}' より小さくなければなりません。</value>
+  </data>
+  <data name="ColumnNotLessThanOrEqual" xml:space="preserve">
+    <value>セル {2} ('{0}') の値 '{1}' は、セル {5} ('{3}') の値 '{4}' 以下でなければなりません。</value>
+  </data>
+  <data name="ComparisonNotApplicable" xml:space="preserve">
+    <value>[{0}] はレコード '{2}' のパラメーター '{1}' に適用できません。数値、char、日付、時刻、enum のパラメーターにのみ適用できます。</value>
+  </data>
+  <data name="ComparisonColumnNotFound" xml:space="preserve">
+    <value>レコード '{3}' のパラメーター '{1}' に適用した [{0}] が参照する列 '{2}' が、同じレコードに見つかりません。</value>
+  </data>
+  <data name="ComparisonColumnTypeMismatch" xml:space="preserve">
+    <value>レコード '{3}' のパラメーター '{1}' に適用した [{0}] が比較する列 '{2}' は型が異なります。</value>
+  </data>
+  <data name="ComparisonColumnNotComparable" xml:space="preserve">
+    <value>レコード '{3}' のパラメーター '{1}' に適用した [{0}] が参照する列 '{2}' は、コレクションか [Ignore] を適用した列です。</value>
+  </data>
+  <data name="ComparisonColumnIsSelf" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{1}' に適用した [{0}] が自分自身を参照しています。</value>
+  </data>
+  <data name="ComparisonCellNotFound" xml:space="preserve">
+    <value>列 '{0}' のセルを読み取れなかったため、[{1}] を検査できません。</value>
+  </data>
+  <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
+    <value>レコード '{4}' のパラメーター '{1}' に適用した [{0}] は、パラメーター '{3}' に適用した [{2}] と同じ比較です。どちらか一方にだけ適用してください。</value>
+  </data>
+  <data name="IntervalStartAfterEnd" xml:space="preserve">
+    <value>セル {2} ('{0}') の値 '{1}' が、セル {5} ('{3}') の値 '{4}' より後です。</value>
+  </data>
+  <data name="IntervalOverlap" xml:space="preserve">
+    <value>区間が重なっています: セル {2} ('{0}') の値 '{1}'、セル {5} ('{3}') の値 '{4}'</value>
+  </data>
+  <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
+    <value>区間が重なっています: セル {1} ('{0}') が空のため、その後に始まる区間は置けませんが、セル {4} ('{2}') の値が '{3}' です。</value>
+  </data>
+  <data name="IntervalGap" xml:space="preserve">
+    <value>区間の間に空きがあります: セル {2} ('{0}') の値 '{1}'、セル {5} ('{3}') の値 '{4}'</value>
+  </data>
+  <data name="IntervalColumnNotFound" xml:space="preserve">
+    <value>レコード '{0}' の [Interval] が参照する列 '{1}' が、そのレコードに見つかりません。</value>
+  </data>
+  <data name="IntervalColumnNameIsNull" xml:space="preserve">
+    <value>レコード '{0}' の [Interval] で、{1} に列名ではなく null が指定されています。</value>
+  </data>
+  <data name="IntervalColumnsMustDiffer" xml:space="preserve">
+    <value>レコード '{0}' の [Interval] が、開始と終了に同じ列 '{1}' を使っています。</value>
+  </data>
+  <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
+    <value>レコード '{0}' の [Interval]: 列 '{1}' と列 '{2}' は、同じ型の数値、char、日付、時刻、enum の列でなければならず、列 '{1}' は nullable にできません。</value>
+  </data>
+  <data name="IntervalGroupByNotSupported" xml:space="preserve">
+    <value>レコード '{0}' の [Interval]: GroupBy の列 '{1}' は単一値の列でなければならず、nullable にできません。</value>
+  </data>
+  <data name="IntervalInclusiveGapRequiresInteger" xml:space="preserve">
+    <value>レコード '{0}' の [Interval]: EndInclusive = true と AllowGap = false は、整数の列でのみ併用できます。</value>
+  </data>
+  <data name="IntervalCellNotFound" xml:space="preserve">
+    <value>列 '{0}' のセルを読み取れなかったため、[Interval] を検査できません。</value>
+  </data>
+</root>
