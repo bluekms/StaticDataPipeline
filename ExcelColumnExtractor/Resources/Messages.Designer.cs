@@ -9,7 +9,7 @@ using System.Globalization;
 using System.Resources;
 using System.Text;
 
-internal static class Messages
+public static class Messages
 {
     private static ResourceManager? resourceMan;
 
@@ -143,6 +143,21 @@ internal static class Messages
 
     internal static string FileLockedByAnotherProgram
         => ResourceManager.GetString("FileLockedByAnotherProgram", Culture)!;
+
+    public static string OptionExcelPath
+        => ResourceManager.GetString("OptionExcelPath", Culture)!;
+
+    public static string OptionOutputPath
+        => ResourceManager.GetString("OptionOutputPath", Culture)!;
+
+    public static string OptionVersion
+        => ResourceManager.GetString("OptionVersion", Culture)!;
+
+    public static string OptionForce
+        => ResourceManager.GetString("OptionForce", Culture)!;
+
+    public static string OptionStartCell
+        => ResourceManager.GetString("OptionStartCell", Culture)!;
 
     internal static class Composite
     {

@@ -126,4 +126,19 @@
   <data name="FileLockedByAnotherProgram" xml:space="preserve">
     <value>File '{0}' is in use by another program and cannot be read. Close the file in that program and extract again.</value>
   </data>
+  <data name="OptionExcelPath" xml:space="preserve">
+    <value>Path to an xlsx file, or to a folder containing xlsx files</value>
+  </data>
+  <data name="OptionOutputPath" xml:space="preserve">
+    <value>Path to the folder where CSV files are written</value>
+  </data>
+  <data name="OptionVersion" xml:space="preserve">
+    <value>Name of a subfolder to create under the output folder. When given, CSV files are written to that subfolder</value>
+  </data>
+  <data name="OptionForce" xml:space="preserve">
+    <value>Overwrite even if the folder given by --version already has files</value>
+  </data>
+  <data name="OptionStartCell" xml:space="preserve">
+    <value>Address of the cell where the header starts (e.g. A1, C7). Defaults to A1 when omitted</value>
+  </data>
 </root>

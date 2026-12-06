@@ -126,4 +126,19 @@
   <data name="FileLockedByAnotherProgram" xml:space="preserve">
     <value>'{0}' 파일을 다른 프로그램이 쓰고 있어 읽을 수 없습니다. 그 프로그램에서 파일을 닫고 다시 추출하세요.</value>
   </data>
+  <data name="OptionExcelPath" xml:space="preserve">
+    <value>xlsx 파일이나 xlsx 파일이 든 폴더의 경로</value>
+  </data>
+  <data name="OptionOutputPath" xml:space="preserve">
+    <value>CSV 파일을 쓸 폴더의 경로</value>
+  </data>
+  <data name="OptionVersion" xml:space="preserve">
+    <value>출력 폴더 아래에 만들 하위 폴더 이름. 지정하면 CSV 파일을 그 폴더에 출력</value>
+  </data>
+  <data name="OptionForce" xml:space="preserve">
+    <value>--version 으로 지정한 폴더에 파일이 이미 있어도 덮어씀</value>
+  </data>
+  <data name="OptionStartCell" xml:space="preserve">
+    <value>헤더 시작 셀 주소 (예: A1, C7). 생략하면 A1</value>
+  </data>
 </root>

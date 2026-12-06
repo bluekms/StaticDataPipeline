@@ -16,6 +16,8 @@ public class Program
 {
     public static int Main(string[] args)
     {
+        LocalizedSentenceBuilder.Install();
+
         try
         {
             return Parser.Default.ParseArguments<ProgramOptions>(args)

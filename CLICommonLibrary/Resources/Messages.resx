@@ -15,4 +15,46 @@
   <data name="NoStaticDataRecordInPath" xml:space="preserve">
     <value>No record with [StaticDataRecord] found in '{0}', or all of them have [Ignore].</value>
   </data>
+  <data name="HelpRequiredWord" xml:space="preserve">
+    <value>Required.</value>
+  </data>
+  <data name="HelpErrorsHeading" xml:space="preserve">
+    <value>ERROR(S):</value>
+  </data>
+  <data name="HelpOptionText" xml:space="preserve">
+    <value>Display this help screen.</value>
+  </data>
+  <data name="HelpCommandText" xml:space="preserve">
+    <value>Display more information on a specific command.</value>
+  </data>
+  <data name="HelpVersionText" xml:space="preserve">
+    <value>Display version information.</value>
+  </data>
+  <data name="RequiredOptionMissing" xml:space="preserve">
+    <value>Required option '{0}' is missing.</value>
+  </data>
+  <data name="UnknownOption" xml:space="preserve">
+    <value>Option '{0}' not found.</value>
+  </data>
+  <data name="OptionValueCannotBeRead" xml:space="preserve">
+    <value>Value of option '{0}' cannot be read.</value>
+  </data>
+  <data name="OptionRepeated" xml:space="preserve">
+    <value>Option '{0}' is given more than once.</value>
+  </data>
+  <data name="CommandNotFound" xml:space="preserve">
+    <value>Command '{0}' not found.</value>
+  </data>
+  <data name="NoCommandSelected" xml:space="preserve">
+    <value>No command given.</value>
+  </data>
+  <data name="OptionRecordPath" xml:space="preserve">
+    <value>Path to a C# file that declares records, or to a folder containing such files</value>
+  </data>
+  <data name="OptionLogPath" xml:space="preserve">
+    <value>Path to the folder where log files are written. When omitted, logs go to the console only</value>
+  </data>
+  <data name="OptionMinLogLevel" xml:space="preserve">
+    <value>Minimum log level (Verbose, Debug, Information, Warning, Error, Fatal)</value>
+  </data>
 </root>

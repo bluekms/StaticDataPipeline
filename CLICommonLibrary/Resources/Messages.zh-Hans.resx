@@ -16,4 +16,46 @@
   <data name="NoStaticDataRecordInPath" xml:space="preserve">
     <value>'{0}' 中没有使用了 [StaticDataRecord] 的记录，或者它们全都使用了 [Ignore]。</value>
   </data>
+  <data name="HelpRequiredWord" xml:space="preserve">
+    <value>必填。</value>
+  </data>
+  <data name="HelpErrorsHeading" xml:space="preserve">
+    <value>错误：</value>
+  </data>
+  <data name="HelpOptionText" xml:space="preserve">
+    <value>显示此帮助。</value>
+  </data>
+  <data name="HelpCommandText" xml:space="preserve">
+    <value>显示特定命令的详细帮助。</value>
+  </data>
+  <data name="HelpVersionText" xml:space="preserve">
+    <value>显示版本信息。</value>
+  </data>
+  <data name="RequiredOptionMissing" xml:space="preserve">
+    <value>未指定必填选项 '{0}'。</value>
+  </data>
+  <data name="UnknownOption" xml:space="preserve">
+    <value>找不到选项 '{0}'。</value>
+  </data>
+  <data name="OptionValueCannotBeRead" xml:space="preserve">
+    <value>无法读取选项 '{0}' 的值。</value>
+  </data>
+  <data name="OptionRepeated" xml:space="preserve">
+    <value>选项 '{0}' 被指定了多次。</value>
+  </data>
+  <data name="CommandNotFound" xml:space="preserve">
+    <value>找不到命令 '{0}'。</value>
+  </data>
+  <data name="NoCommandSelected" xml:space="preserve">
+    <value>未指定命令。</value>
+  </data>
+  <data name="OptionRecordPath" xml:space="preserve">
+    <value>声明记录的 C# 文件或包含这些文件的文件夹的路径</value>
+  </data>
+  <data name="OptionLogPath" xml:space="preserve">
+    <value>写入日志文件的文件夹的路径。省略时仅输出到控制台</value>
+  </data>
+  <data name="OptionMinLogLevel" xml:space="preserve">
+    <value>最低日志级别 (Verbose, Debug, Information, Warning, Error, Fatal)</value>
+  </data>
 </root>

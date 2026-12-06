@@ -9,7 +9,7 @@ using System.Globalization;
 using System.Resources;
 using System.Text;
 
-internal static class Messages
+public static class Messages
 {
     private static ResourceManager? resourceMan;
 
@@ -33,9 +33,56 @@ internal static class Messages
     internal static string NoStaticDataRecordInPath
         => ResourceManager.GetString("NoStaticDataRecordInPath", Culture)!;
 
+    internal static string HelpRequiredWord
+        => ResourceManager.GetString("HelpRequiredWord", Culture)!;
+
+    internal static string HelpErrorsHeading
+        => ResourceManager.GetString("HelpErrorsHeading", Culture)!;
+
+    internal static string HelpOptionText
+        => ResourceManager.GetString("HelpOptionText", Culture)!;
+
+    internal static string HelpCommandText
+        => ResourceManager.GetString("HelpCommandText", Culture)!;
+
+    internal static string HelpVersionText
+        => ResourceManager.GetString("HelpVersionText", Culture)!;
+
+    internal static string RequiredOptionMissing
+        => ResourceManager.GetString("RequiredOptionMissing", Culture)!;
+
+    internal static string UnknownOption
+        => ResourceManager.GetString("UnknownOption", Culture)!;
+
+    internal static string OptionValueCannotBeRead
+        => ResourceManager.GetString("OptionValueCannotBeRead", Culture)!;
+
+    internal static string OptionRepeated
+        => ResourceManager.GetString("OptionRepeated", Culture)!;
+
+    internal static string CommandNotFound
+        => ResourceManager.GetString("CommandNotFound", Culture)!;
+
+    internal static string NoCommandSelected
+        => ResourceManager.GetString("NoCommandSelected", Culture)!;
+
+    public static string OptionRecordPath
+        => ResourceManager.GetString("OptionRecordPath", Culture)!;
+
+    public static string OptionLogPath
+        => ResourceManager.GetString("OptionLogPath", Culture)!;
+
+    public static string OptionMinLogLevel
+        => ResourceManager.GetString("OptionMinLogLevel", Culture)!;
+
     internal static class Composite
     {
         internal static CompositeFormat NoStaticDataRecordInPath => CompositeFormat.Parse(Messages.NoStaticDataRecordInPath);
         internal static CompositeFormat ExceptionCount => CompositeFormat.Parse(Messages.ExceptionCount);
+        internal static CompositeFormat RequiredOptionMissing => CompositeFormat.Parse(Messages.RequiredOptionMissing);
+        internal static CompositeFormat UnknownOption => CompositeFormat.Parse(Messages.UnknownOption);
+        internal static CompositeFormat OptionValueCannotBeRead => CompositeFormat.Parse(Messages.OptionValueCannotBeRead);
+        internal static CompositeFormat OptionRepeated => CompositeFormat.Parse(Messages.OptionRepeated);
+        internal static CompositeFormat CommandNotFound => CompositeFormat.Parse(Messages.CommandNotFound);
     }
 }

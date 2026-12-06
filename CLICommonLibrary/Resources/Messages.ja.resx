@@ -16,4 +16,46 @@
   <data name="NoStaticDataRecordInPath" xml:space="preserve">
     <value>'{0}' に [StaticDataRecord] を適用したレコードがないか、すべてに [Ignore] が適用されています。</value>
   </data>
+  <data name="HelpRequiredWord" xml:space="preserve">
+    <value>必須。</value>
+  </data>
+  <data name="HelpErrorsHeading" xml:space="preserve">
+    <value>エラー:</value>
+  </data>
+  <data name="HelpOptionText" xml:space="preserve">
+    <value>このヘルプを表示します。</value>
+  </data>
+  <data name="HelpCommandText" xml:space="preserve">
+    <value>特定のコマンドの詳しいヘルプを表示します。</value>
+  </data>
+  <data name="HelpVersionText" xml:space="preserve">
+    <value>バージョン情報を表示します。</value>
+  </data>
+  <data name="RequiredOptionMissing" xml:space="preserve">
+    <value>必須オプション '{0}' が指定されていません。</value>
+  </data>
+  <data name="UnknownOption" xml:space="preserve">
+    <value>オプション '{0}' が見つかりません。</value>
+  </data>
+  <data name="OptionValueCannotBeRead" xml:space="preserve">
+    <value>オプション '{0}' の値を読み取れません。</value>
+  </data>
+  <data name="OptionRepeated" xml:space="preserve">
+    <value>オプション '{0}' が複数回指定されています。</value>
+  </data>
+  <data name="CommandNotFound" xml:space="preserve">
+    <value>コマンド '{0}' が見つかりません。</value>
+  </data>
+  <data name="NoCommandSelected" xml:space="preserve">
+    <value>コマンドが指定されていません。</value>
+  </data>
+  <data name="OptionRecordPath" xml:space="preserve">
+    <value>レコードを宣言した C# ファイル、またはそのファイルが入ったフォルダーのパス</value>
+  </data>
+  <data name="OptionLogPath" xml:space="preserve">
+    <value>ログ ファイルを書き出すフォルダーのパス。省略するとコンソールにのみ出力</value>
+  </data>
+  <data name="OptionMinLogLevel" xml:space="preserve">
+    <value>最小ログ レベル (Verbose, Debug, Information, Warning, Error, Fatal)</value>
+  </data>
 </root>

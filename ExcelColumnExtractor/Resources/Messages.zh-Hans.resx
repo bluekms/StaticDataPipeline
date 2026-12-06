@@ -127,4 +127,19 @@
   <data name="FileLockedByAnotherProgram" xml:space="preserve">
     <value>文件 '{0}' 正被其他程序使用，无法读取。请在该程序中关闭文件后重新提取。</value>
   </data>
+  <data name="OptionExcelPath" xml:space="preserve">
+    <value>xlsx 文件或包含 xlsx 文件的文件夹的路径</value>
+  </data>
+  <data name="OptionOutputPath" xml:space="preserve">
+    <value>写入 CSV 文件的文件夹的路径</value>
+  </data>
+  <data name="OptionVersion" xml:space="preserve">
+    <value>在输出文件夹下创建的子文件夹的名称。指定后将 CSV 文件输出到该文件夹</value>
+  </data>
+  <data name="OptionForce" xml:space="preserve">
+    <value>即使 --version 指定的文件夹中已有文件也覆盖</value>
+  </data>
+  <data name="OptionStartCell" xml:space="preserve">
+    <value>表头起始单元格的地址（例：A1, C7）。省略时为 A1</value>
+  </data>
 </root>

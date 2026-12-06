@@ -127,4 +127,19 @@
   <data name="FileLockedByAnotherProgram" xml:space="preserve">
     <value>ファイル '{0}' は別のプログラムが使用中のため読み取れません。そのプログラムでファイルを閉じて、もう一度抽出してください。</value>
   </data>
+  <data name="OptionExcelPath" xml:space="preserve">
+    <value>xlsx ファイル、または xlsx ファイルが入ったフォルダーのパス</value>
+  </data>
+  <data name="OptionOutputPath" xml:space="preserve">
+    <value>CSV ファイルを書き出すフォルダーのパス</value>
+  </data>
+  <data name="OptionVersion" xml:space="preserve">
+    <value>出力フォルダーの下に作成するサブフォルダーの名前。指定すると CSV ファイルをそのフォルダーに出力</value>
+  </data>
+  <data name="OptionForce" xml:space="preserve">
+    <value>--version で指定したフォルダーにすでにファイルがあっても上書き</value>
+  </data>
+  <data name="OptionStartCell" xml:space="preserve">
+    <value>ヘッダーの開始セルのアドレス (例: A1, C7)。省略すると A1</value>
+  </data>
 </root>
