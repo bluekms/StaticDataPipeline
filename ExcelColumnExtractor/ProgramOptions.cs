@@ -1,31 +1,33 @@
 using CommandLine;
+using ExcelColumnExtractor.Resources;
 using Serilog.Events;
+using CommonMessages = CLICommonLibrary.Resources.Messages;
 
 namespace ExcelColumnExtractor;
 
 public sealed class ProgramOptions
 {
-    [Option('r', "record-path", Required = true, HelpText = "레코드를 선언한 C# 파일이나 그 파일이 든 폴더의 경로")]
+    [Option('r', "record-path", Required = true, HelpText = nameof(CommonMessages.OptionRecordPath), ResourceType = typeof(CommonMessages))]
     public string RecordCsPath { get; set; } = null!;
 
-    [Option('e', "excel-path", Required = true, HelpText = "xlsx 파일이나 xlsx 파일이 든 폴더의 경로")]
+    [Option('e', "excel-path", Required = true, HelpText = nameof(Messages.OptionExcelPath), ResourceType = typeof(Messages))]
     public string ExcelPath { get; set; } = null!;
 
-    [Option('o', "output-path", Required = true, HelpText = "CSV 파일을 쓸 폴더의 경로")]
+    [Option('o', "output-path", Required = true, HelpText = nameof(Messages.OptionOutputPath), ResourceType = typeof(Messages))]
     public string OutputPath { get; set; } = null!;
 
-    [Option('v', "version", Required = false, HelpText = "출력 폴더 아래에 만들 하위 폴더 이름. 지정하면 CSV 파일을 그 폴더에 출력")]
+    [Option('v', "version", Required = false, HelpText = nameof(Messages.OptionVersion), ResourceType = typeof(Messages))]
     public string? Version { get; set; }
 
-    [Option('l', "log-path", Required = false, HelpText = "로그 파일을 쓸 폴더의 경로. 생략하면 콘솔에만 출력")]
+    [Option('l', "log-path", Required = false, HelpText = nameof(CommonMessages.OptionLogPath), ResourceType = typeof(CommonMessages))]
     public string? LogPath { get; set; }
 
-    [Option('m', "min-log-level", Required = false, Default = LogEventLevel.Information, HelpText = "최소 로그 레벨 (Verbose, Debug, Information, Warning, Error, Fatal)")]
+    [Option('m', "min-log-level", Required = false, Default = LogEventLevel.Information, HelpText = nameof(CommonMessages.OptionMinLogLevel), ResourceType = typeof(CommonMessages))]
     public LogEventLevel MinLogLevel { get; set; }
 
-    [Option('f', "force", Required = false, Default = false, HelpText = "--version 으로 지정한 폴더에 파일이 이미 있어도 덮어씀")]
+    [Option('f', "force", Required = false, Default = false, HelpText = nameof(Messages.OptionForce), ResourceType = typeof(Messages))]
     public bool Force { get; set; }
 
-    [Option('s', "start-cell", Required = false, HelpText = "헤더 시작 셀 주소 (예: A1, C7). 생략하면 A1")]
+    [Option('s', "start-cell", Required = false, HelpText = nameof(Messages.OptionStartCell), ResourceType = typeof(Messages))]
     public string? StartCell { get; set; }
 }
