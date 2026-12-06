@@ -25,4 +25,19 @@
   <data name="HeaderContainsSeparator" xml:space="preserve">
     <value>レコード '{0}' のヘッダーに区切り文字 '{1}' が含まれているため、1 行に連結できません: {2}。--separator に別の文字を指定するか、[ColumnName] の値を変更してください。</value>
   </data>
+  <data name="VerbHeader" xml:space="preserve">
+    <value>レコード 1 つのヘッダーを生成</value>
+  </data>
+  <data name="VerbAllHeader" xml:space="preserve">
+    <value>[StaticDataRecord] を適用したすべてのレコードのヘッダーを生成</value>
+  </data>
+  <data name="OptionRecordName" xml:space="preserve">
+    <value>ヘッダーを生成するレコードの名前。名前が重複する場合は名前空間を含む完全な名前</value>
+  </data>
+  <data name="OptionSeparator" xml:space="preserve">
+    <value>ヘッダーの区切り文字。タブは \t と記述</value>
+  </data>
+  <data name="OptionOutputFile" xml:space="preserve">
+    <value>ヘッダーを書き出すファイルのパス。拡張子を省略すると .md。省略するとコンソールにのみ出力</value>
+  </data>
 </root>

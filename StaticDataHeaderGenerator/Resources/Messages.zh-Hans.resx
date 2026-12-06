@@ -25,4 +25,19 @@
   <data name="HeaderContainsSeparator" xml:space="preserve">
     <value>记录 '{0}' 的表头中含有分隔符 '{1}'，无法连成一行：{2}。请为 --separator 指定其他字符，或修改 [ColumnName] 的值。</value>
   </data>
+  <data name="VerbHeader" xml:space="preserve">
+    <value>生成一个记录的表头</value>
+  </data>
+  <data name="VerbAllHeader" xml:space="preserve">
+    <value>生成所有使用 [StaticDataRecord] 的记录的表头</value>
+  </data>
+  <data name="OptionRecordName" xml:space="preserve">
+    <value>要生成表头的记录的名称。名称重复时使用包含命名空间的完整名称</value>
+  </data>
+  <data name="OptionSeparator" xml:space="preserve">
+    <value>表头分隔符。制表符写作 \t</value>
+  </data>
+  <data name="OptionOutputFile" xml:space="preserve">
+    <value>写入表头的文件的路径。省略扩展名时为 .md。省略时仅输出到控制台</value>
+  </data>
 </root>

@@ -24,4 +24,19 @@
   <data name="HeaderContainsSeparator" xml:space="preserve">
     <value>Headers of record '{0}' contain the separator '{1}' and cannot be joined into one line: {2}. Pick a different --separator or change the [ColumnName] value.</value>
   </data>
+  <data name="VerbHeader" xml:space="preserve">
+    <value>Generate the header of one record</value>
+  </data>
+  <data name="VerbAllHeader" xml:space="preserve">
+    <value>Generate the headers of all records with [StaticDataRecord]</value>
+  </data>
+  <data name="OptionRecordName" xml:space="preserve">
+    <value>Name of the record to generate the header for. If the name is ambiguous, the full name including the namespace</value>
+  </data>
+  <data name="OptionSeparator" xml:space="preserve">
+    <value>Header separator. Write a tab as \t</value>
+  </data>
+  <data name="OptionOutputFile" xml:space="preserve">
+    <value>Path to the file where headers are written. The extension defaults to .md. When omitted, headers go to the console only</value>
+  </data>
 </root>

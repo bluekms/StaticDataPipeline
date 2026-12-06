@@ -9,7 +9,7 @@ using System.Globalization;
 using System.Resources;
 using System.Text;
 
-internal static class Messages
+public static class Messages
 {
     private static ResourceManager? resourceMan;
 
@@ -41,6 +41,21 @@ internal static class Messages
 
     internal static string HeaderContainsSeparator
         => ResourceManager.GetString("HeaderContainsSeparator", Culture)!;
+
+    public static string VerbHeader
+        => ResourceManager.GetString("VerbHeader", Culture)!;
+
+    public static string VerbAllHeader
+        => ResourceManager.GetString("VerbAllHeader", Culture)!;
+
+    public static string OptionRecordName
+        => ResourceManager.GetString("OptionRecordName", Culture)!;
+
+    public static string OptionSeparator
+        => ResourceManager.GetString("OptionSeparator", Culture)!;
+
+    public static string OptionOutputFile
+        => ResourceManager.GetString("OptionOutputFile", Culture)!;
 
     internal static class Composite
     {
