@@ -15,4 +15,46 @@
   <data name="NoStaticDataRecordInPath" xml:space="preserve">
     <value>'{0}' 경로에 [StaticDataRecord] 를 붙인 레코드가 없거나 모두 [Ignore] 가 붙어 있습니다.</value>
   </data>
+  <data name="HelpRequiredWord" xml:space="preserve">
+    <value>필수.</value>
+  </data>
+  <data name="HelpErrorsHeading" xml:space="preserve">
+    <value>오류:</value>
+  </data>
+  <data name="HelpOptionText" xml:space="preserve">
+    <value>이 도움말을 표시합니다.</value>
+  </data>
+  <data name="HelpCommandText" xml:space="preserve">
+    <value>명령 하나의 자세한 도움말을 표시합니다.</value>
+  </data>
+  <data name="HelpVersionText" xml:space="preserve">
+    <value>버전 정보를 표시합니다.</value>
+  </data>
+  <data name="RequiredOptionMissing" xml:space="preserve">
+    <value>필수인 '{0}' 옵션을 지정하지 않았습니다.</value>
+  </data>
+  <data name="UnknownOption" xml:space="preserve">
+    <value>'{0}' 옵션을 찾을 수 없습니다.</value>
+  </data>
+  <data name="OptionValueCannotBeRead" xml:space="preserve">
+    <value>'{0}' 옵션의 값을 읽을 수 없습니다.</value>
+  </data>
+  <data name="OptionRepeated" xml:space="preserve">
+    <value>'{0}' 옵션을 여러 번 지정했습니다.</value>
+  </data>
+  <data name="CommandNotFound" xml:space="preserve">
+    <value>'{0}' 명령을 찾을 수 없습니다.</value>
+  </data>
+  <data name="NoCommandSelected" xml:space="preserve">
+    <value>명령을 지정하지 않았습니다.</value>
+  </data>
+  <data name="OptionRecordPath" xml:space="preserve">
+    <value>레코드를 선언한 C# 파일이나 그 파일이 든 폴더의 경로</value>
+  </data>
+  <data name="OptionLogPath" xml:space="preserve">
+    <value>로그 파일을 쓸 폴더의 경로. 생략하면 콘솔에만 출력</value>
+  </data>
+  <data name="OptionMinLogLevel" xml:space="preserve">
+    <value>최소 로그 레벨 (Verbose, Debug, Information, Warning, Error, Fatal)</value>
+  </data>
 </root>

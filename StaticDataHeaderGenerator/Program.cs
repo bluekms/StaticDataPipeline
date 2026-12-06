@@ -1,3 +1,4 @@
+using CLICommonLibrary;
 using CommandLine;
 using StaticDataHeaderGenerator.OptionHandlers;
 using StaticDataHeaderGenerator.ProgramOptions;
@@ -8,6 +9,8 @@ public class Program
 {
     public static int Main(string[] args)
     {
+        LocalizedSentenceBuilder.Install();
+
         try
         {
             return Parser.Default.ParseArguments<
