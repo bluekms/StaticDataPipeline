@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- この日本語の文言は AI による機械翻訳です。不自然な表現や誤りがあるかもしれません。ご了承ください。正しい内容は英語 (Messages.resx) と韓国語 (Messages.ko.resx) を基準にしてください。不自然な表現への修正のご依頼は、いつでもありがたくお受けします。 -->
+  <!-- この日本語の文言は AI による機械翻訳です。不自然な表現や誤りがあるかもしれません。ご了承ください。正しい内容は韓国語 (Messages.ko.resx) を基準にしてください。不自然な表現への修正のご依頼は、いつでもありがたくお受けします。 -->
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>

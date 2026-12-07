@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!-- 这些简体中文文本由 AI 机器翻译而成，可能存在不自然或不准确之处，敬请谅解。请以英文 (Messages.resx) 和韩文 (Messages.ko.resx) 为准。对于不自然的表达，随时欢迎并感谢您提出修改请求。 -->
+  <!-- 这些简体中文文本由 AI 机器翻译而成，可能存在不自然或不准确之处，敬请谅解。请以韩文 (Messages.ko.resx) 为准。对于不自然的表达，随时欢迎并感谢您提出修改请求。 -->
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
