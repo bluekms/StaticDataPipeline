@@ -113,7 +113,7 @@ internal static class ViewSetBuilderPipeline
                     symbol.ToDisplayString(),
                     typeParameter.Name);
 
-                // ViewSet 심볼이 없으므로 매니저 심볼을 중복 정리 키로 쓴다.
+                // ViewSet 심볼이 없으므로 StaticDataManager 를 상속한 타입의 심볼을 중복 정리 키로 쓴다.
                 return new ViewSetAnalysis.DiagnosticsOnly(symbol, tableSetType, new[] { diagnostic });
             }
 

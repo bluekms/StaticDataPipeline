@@ -409,7 +409,7 @@ internal static class SdpDiagnostics
     public static readonly DiagnosticDescriptor StaticDataManagerMustBePartial = new(
         id: "SDP0219",
         title: "Type derived from StaticDataManager must be partial",
-        messageFormat: "StaticDataManager 를 상속한 '{0}' 매니저는 partial 로 선언해야 합니다",
+        messageFormat: "StaticDataManager 를 상속한 '{0}' 타입은 partial 로 선언해야 합니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -552,12 +552,12 @@ internal static class SdpDiagnostics
 
     private const string ViewSetSharedByDifferentTableSetsDescription =
         "생성되는 Build(TableSet, ILogger)의 시그니처가 TableSet 타입에 묶이므로 ViewSet 하나는 TableSet 하나에만 대응합니다. "
-        + "서로 다른 TableSet을 쓰는 매니저가 같은 ViewSet을 공유하면 두 번째 Build를 생성할 수 없어 연쇄 컴파일 오류만 남습니다.";
+        + "서로 다른 TableSet을 쓰는 StaticDataManager 가 같은 ViewSet을 공유하면 두 번째 Build를 생성할 수 없어 연쇄 컴파일 오류만 남습니다.";
 
     public static readonly DiagnosticDescriptor ViewSetSharedByDifferentTableSets = new(
         id: "SDP0307",
-        title: "ViewSet cannot be shared by managers with different TableSets",
-        messageFormat: "ViewSet '{0}' 타입은 서로 다른 TableSet('{1}', '{2}')을 쓰는 매니저들이 공유할 수 없습니다",
+        title: "ViewSet cannot be shared by StaticDataManagers with different TableSets",
+        messageFormat: "ViewSet '{0}' 타입은 서로 다른 TableSet('{1}', '{2}')을 쓰는 StaticDataManager 들이 공유할 수 없습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true,
@@ -565,13 +565,13 @@ internal static class SdpDiagnostics
 
     private const string ViewTargetsDifferentTableSetDescription =
         "뷰 팩토리는 뷰가 상속한 StaticDataView<TTableSet>의 TableSet으로 생성되고, "
-        + "ViewSet의 Build는 매니저의 TableSet으로 호출됩니다. "
+        + "ViewSet의 Build는 StaticDataManager 의 TableSet으로 호출됩니다. "
         + "둘이 다르면 생성 코드에서 타입 불일치(CS0311)가 나거나 런타임에야 실패하므로 컴파일 시점에 차단합니다.";
 
     public static readonly DiagnosticDescriptor ViewTargetsDifferentTableSet = new(
         id: "SDP0308",
-        title: "View must target the manager's TableSet",
-        messageFormat: "ViewSet 파라미터 '{0}'의 '{1}' 뷰는 '{2}' TableSet 을 대상으로 하지만, 매니저의 TableSet 은 '{3}' 타입입니다",
+        title: "View must target the StaticDataManager's TableSet",
+        messageFormat: "ViewSet 파라미터 '{0}'의 '{1}' 뷰는 '{2}' TableSet 을 대상으로 하지만, StaticDataManager 의 TableSet 은 '{3}' 타입입니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true,

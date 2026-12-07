@@ -41,7 +41,7 @@ internal static class ForeignKeyAnalyzer
         return builder.ToImmutable();
     }
 
-    // 검증기와 분석기가 같은 레코드를 두 번 분석하지 않도록 매니저 분석 한 번 동안 결과를 나눠 쓴다.
+    // 검증기와 분석기가 같은 레코드를 두 번 분석하지 않도록 StaticDataManager 분석 한 번 동안 결과를 나눠 쓴다.
     public static ImmutableArray<ParameterAnalysis> CollectRecordParameters(
         INamedTypeSymbol recordType,
         IMethodSymbol primaryCtor,
