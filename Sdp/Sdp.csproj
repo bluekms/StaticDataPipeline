@@ -20,6 +20,12 @@
     <EmbeddedResource Update="Resources\Messages.ko.resx">
       <DependentUpon>Messages.resx</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Messages.ja.resx">
+      <DependentUpon>Messages.resx</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Messages.zh-Hans.resx">
+      <DependentUpon>Messages.resx</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>

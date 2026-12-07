@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 这些简体中文文本由 AI 机器翻译而成，可能存在不自然或不准确之处，敬请谅解。请以韩文 (Messages.ko.resx) 为准。对于不自然的表达，随时欢迎并感谢您提出修改请求。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="TablesFailedToLoad" xml:space="preserve">
+    <value>一个或多个表加载失败。</value>
+  </data>
+  <data name="FkValueNotFound" xml:space="preserve">
+    <value>{4}'{3}' 中没有 '{0}.{1}' 的值 '{2}'。</value>
+  </data>
+  <data name="FkValidationFailed" xml:space="preserve">
+    <value>外键验证失败。</value>
+  </data>
+  <data name="SwitchFkConditionValueNotMatched" xml:space="preserve">
+    <value>{4}'{0}.{1}'：没有与列 '{2}' 的值 '{3}' 匹配的 [SwitchForeignKey] 条件。</value>
+  </data>
+  <data name="DuplicateKey" xml:space="preserve">
+    <value>'{1}' 中的键 '{0}' 重复。</value>
+  </data>
+  <data name="CsvDuplicateKey" xml:space="preserve">
+    <value>{0}键列 {2} 的值 {1} 重复。</value>
+  </data>
+  <data name="KeyNotFound" xml:space="preserve">
+    <value>在 '{1}' 中找不到键 '{0}'。</value>
+  </data>
+  <data name="CsvRowWithFile" xml:space="preserve">
+    <value>[{0}] CSV 第 {1} 行（记录 '{2}'）</value>
+  </data>
+  <data name="CsvRowWithoutFile" xml:space="preserve">
+    <value>CSV 第 {0} 行（记录 '{1}'）</value>
+  </data>
+  <data name="CsvRowWithSource" xml:space="preserve">
+    <value>Excel 文件 '{0}' 的工作表 '{1}'（记录 {2}，CSV 第 {3} 行）</value>
+  </data>
+  <data name="CsvRowParseError" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="CsvDuplicateHeader" xml:space="preserve">
+    <value>CSV 表头中列 '{0}' 出现了多次（第 {2} 列和第 {1} 列）。</value>
+  </data>
+  <data name="CsvUnterminatedQuote" xml:space="preserve">
+    <value>CSV 在引号未闭合的情况下结束。</value>
+  </data>
+  <data name="CsvQuoteInUnquotedValue" xml:space="preserve">
+    <value>CSV 第 {0} 行：未用引号括起的值中出现了引号。</value>
+  </data>
+  <data name="CsvTextAfterClosingQuote" xml:space="preserve">
+    <value>CSV 第 {0} 行：右引号之后有意外的文本。</value>
+  </data>
+  <data name="CsvRowValueCountShortage" xml:space="preserve">
+    <value>行中值的数量（{0}）少于表头的列数（{1}）。</value>
+  </data>
+  <data name="CsvHeaderNotFound" xml:space="preserve">
+    <value>CSV 表头中没有列 '{0}'。</value>
+  </data>
+  <data name="CsvHeaderError" xml:space="preserve">
+    <value>{0}记录 '{1}'：{2}</value>
+  </data>
+  <data name="CsvHeaderErrorWithSource" xml:space="preserve">
+    <value>Excel 文件 '{0}' 的工作表 '{1}'（记录 {2}）：{3}</value>
+  </data>
+  <data name="CsvFileLabel" xml:space="preserve">
+    <value>[{0}] </value>
+  </data>
+  <data name="SourceLabel" xml:space="preserve">
+    <value>Excel 文件 '{0}' 的工作表 '{1}'：</value>
+  </data>
+  <data name="LoadedTable" xml:space="preserve">
+    <value>表 '{Name}' 加载完成 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="LoadAsyncCompleted" xml:space="preserve">
+    <value>LoadAsync 完成 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="BuiltView" xml:space="preserve">
+    <value>视图 '{Name}' 构建完成 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="LoadAsyncAlreadyInProgress" xml:space="preserve">
+    <value>LoadAsync 正在执行。不支持并发加载。</value>
+  </data>
+  <data name="ViewConstructorNotFound" xml:space="preserve">
+    <value>视图 '{0}' 需要一个接受类型 '{1}' 的构造函数。</value>
+  </data>
+  <data name="ViewSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>参数 '{0}' 的类型 '{1}' 不能为 nullable。ViewSet 的参数始终由构建器填充。</value>
+  </data>
+  <data name="ViewsFailedToBuild" xml:space="preserve">
+    <value>一个或多个视图构建失败。</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
+    <value>视图 '{0}' 以 TableSet '{1}' 为目标，但 StaticDataManager 的 TableSet 是 '{2}' 类型。</value>
+  </data>
+  <data name="ViewMustBePartial" xml:space="preserve">
+    <value>视图类型 '{0}' 必须声明为 partial。</value>
+  </data>
+  <data name="ViewContainingTypeMustBePartial" xml:space="preserve">
+    <value>包含视图类型 '{0}' 的所有类型都必须声明为 partial。</value>
+  </data>
+  <data name="CannotEmitDueToDiagnostics" xml:space="preserve">
+    <value>源生成器无法为类型 '{0}' 生成代码。请检查项目生成输出中的 SDP 诊断。</value>
+  </data>
+  <data name="CellValueInvalid" xml:space="preserve">
+    <value>无法将列 '{2}' 的值 '{0}' 读取为 {1} 类型。</value>
+  </data>
+  <data name="CellValueInvalidFormat" xml:space="preserve">
+    <value>无法将列 '{3}' 的值 '{0}' 读取为 {1} 类型。格式：{2}</value>
+  </data>
+  <data name="CellValueInvalidFormatExample" xml:space="preserve">
+    <value>无法将列 '{3}' 的值 '{0}' 读取为 {1} 类型。格式：{2}（例：{4}）</value>
+  </data>
+  <data name="CellEnumMemberUndefined" xml:space="preserve">
+    <value>列 '{2}' 的值 '{0}' 必须是 enum '{1}' 的成员。</value>
+  </data>
+  <data name="MappedValueOutOfRange" xml:space="preserve">
+    <value>列 '{0}' 的值 '{3}' 必须在 '{1}' 到 '{2}' 之间。</value>
+  </data>
+  <data name="MappedValuePatternMismatch" xml:space="preserve">
+    <value>列 '{1}' 的值 '{0}' 必须与模式 '{2}' 匹配。</value>
+  </data>
+  <data name="MappedCountOutOfRange" xml:space="preserve">
+    <value>列 '{0}' 中有 {3} 个元素，但只能填写 {1} 到 {2} 个。</value>
+  </data>
+  <data name="MappedCountNotExact" xml:space="preserve">
+    <value>列 '{0}' 中有 {3} 个元素，但必须填写 {1} 个。</value>
+  </data>
+  <data name="MappedDuplicateSetValue" xml:space="preserve">
+    <value>列 '{1}' 中的值 {0} 重复。</value>
+  </data>
+  <data name="MappedDuplicateDictionaryKey" xml:space="preserve">
+    <value>列 '{1}' 中的键 {0} 重复。</value>
+  </data>
+  <data name="MappedNonContiguousIndex" xml:space="preserve">
+    <value>CSV 表头中没有列 '{2}[{0}]'。从 '{2}[0]' 到 '{2}[{1}]' 的列必须全部存在。</value>
+  </data>
+  <data name="MappedColumnExceedsLength" xml:space="preserve">
+    <value>列 '{0}' 超过了集合 '{2}' 声明的长度（{1}）。</value>
+  </data>
+  <data name="MapperNotSupported" xml:space="preserve">
+    <value>源生成器无法为记录 '{0}' 生成 CSV 映射器。存在不支持的参数类型。请检查项目生成输出中的 SDP 诊断。</value>
+  </data>
+  <data name="SwitchFkValueNotFound" xml:space="preserve">
+    <value>{6}'{3}' 中没有 '{0}.{1}' 的值 '{2}'（当列 '{4}' 的值为 '{5}' 时）。</value>
+  </data>
+  <data name="MappedNotGreaterThan" xml:space="preserve">
+    <value>列 '{0}' 的值 '{1}' 必须大于列 '{2}' 的值 '{3}'。</value>
+  </data>
+  <data name="MappedNotGreaterThanOrEqual" xml:space="preserve">
+    <value>列 '{0}' 的值 '{1}' 必须大于或等于列 '{2}' 的值 '{3}'。</value>
+  </data>
+  <data name="MappedNotLessThan" xml:space="preserve">
+    <value>列 '{0}' 的值 '{1}' 必须小于列 '{2}' 的值 '{3}'。</value>
+  </data>
+  <data name="MappedNotLessThanOrEqual" xml:space="preserve">
+    <value>列 '{0}' 的值 '{1}' 必须小于或等于列 '{2}' 的值 '{3}'。</value>
+  </data>
+  <data name="IntervalStartAfterEnd" xml:space="preserve">
+    <value>{0}'{1}'：列 '{2}' 的值 '{3}' 晚于列 '{4}' 的值 '{5}'。</value>
+  </data>
+  <data name="IntervalOverlap" xml:space="preserve">
+    <value>{0}区间重叠：'{1}'（列 '{2}' 的值 '{3}'），'{4}'（列 '{5}' 的值 '{6}'）</value>
+  </data>
+  <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
+    <value>{0}区间重叠：'{1}' 的列 '{2}' 没有值，因此其后不能再有开始的区间，但 '{3}' 的列 '{4}' 的值为 '{5}'。</value>
+  </data>
+  <data name="IntervalGap" xml:space="preserve">
+    <value>{0}区间之间有空缺：'{1}'（列 '{2}' 的值 '{3}'），'{4}'（列 '{5}' 的值 '{6}'）</value>
+  </data>
+</root>

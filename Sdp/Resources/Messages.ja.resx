@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- この日本語の文言は AI による機械翻訳です。不自然な表現や誤りがあるかもしれません。ご了承ください。正しい内容は韓国語 (Messages.ko.resx) を基準にしてください。不自然な表現への修正のご依頼は、いつでもありがたくお受けします。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="TablesFailedToLoad" xml:space="preserve">
+    <value>1 つ以上のテーブルのロードに失敗しました。</value>
+  </data>
+  <data name="FkValueNotFound" xml:space="preserve">
+    <value>{4}'{0}.{1}' の値 '{2}' が '{3}' にありません。</value>
+  </data>
+  <data name="FkValidationFailed" xml:space="preserve">
+    <value>外部キーの検証に失敗しました。</value>
+  </data>
+  <data name="SwitchFkConditionValueNotMatched" xml:space="preserve">
+    <value>{4}'{0}.{1}': 列 '{2}' の値 '{3}' に一致する [SwitchForeignKey] の条件がありません。</value>
+  </data>
+  <data name="DuplicateKey" xml:space="preserve">
+    <value>'{1}' でキー '{0}' が重複しています。</value>
+  </data>
+  <data name="CsvDuplicateKey" xml:space="preserve">
+    <value>{0}キー列 {2} の値 {1} が重複しています。</value>
+  </data>
+  <data name="KeyNotFound" xml:space="preserve">
+    <value>'{1}' にキー '{0}' が見つかりません。</value>
+  </data>
+  <data name="CsvRowWithFile" xml:space="preserve">
+    <value>[{0}] CSV {1} 行目 (レコード '{2}')</value>
+  </data>
+  <data name="CsvRowWithoutFile" xml:space="preserve">
+    <value>CSV {0} 行目 (レコード '{1}')</value>
+  </data>
+  <data name="CsvRowWithSource" xml:space="preserve">
+    <value>Excel ファイル '{0}' のシート '{1}' (レコード {2}、CSV {3} 行目)</value>
+  </data>
+  <data name="CsvRowParseError" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="CsvDuplicateHeader" xml:space="preserve">
+    <value>CSV ヘッダーに列 '{0}' が複数あります ({2} 番目と {1} 番目)。</value>
+  </data>
+  <data name="CsvUnterminatedQuote" xml:space="preserve">
+    <value>CSV が引用符を閉じないまま終わっています。</value>
+  </data>
+  <data name="CsvQuoteInUnquotedValue" xml:space="preserve">
+    <value>CSV {0} 行目: 引用符で囲まれていない値の中に引用符があります。</value>
+  </data>
+  <data name="CsvTextAfterClosingQuote" xml:space="preserve">
+    <value>CSV {0} 行目: 閉じ引用符の後に予期しないテキストがあります。</value>
+  </data>
+  <data name="CsvRowValueCountShortage" xml:space="preserve">
+    <value>行の値の数 ({0}) がヘッダーの列数 ({1}) より少なくなっています。</value>
+  </data>
+  <data name="CsvHeaderNotFound" xml:space="preserve">
+    <value>CSV ヘッダーに列 '{0}' がありません。</value>
+  </data>
+  <data name="CsvHeaderError" xml:space="preserve">
+    <value>{0}レコード '{1}': {2}</value>
+  </data>
+  <data name="CsvHeaderErrorWithSource" xml:space="preserve">
+    <value>Excel ファイル '{0}' のシート '{1}' (レコード {2}): {3}</value>
+  </data>
+  <data name="CsvFileLabel" xml:space="preserve">
+    <value>[{0}] </value>
+  </data>
+  <data name="SourceLabel" xml:space="preserve">
+    <value>Excel ファイル '{0}' のシート '{1}': </value>
+  </data>
+  <data name="LoadedTable" xml:space="preserve">
+    <value>テーブル '{Name}' のロード完了 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="LoadAsyncCompleted" xml:space="preserve">
+    <value>LoadAsync 完了 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="BuiltView" xml:space="preserve">
+    <value>ビュー '{Name}' のビルド完了 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="LoadAsyncAlreadyInProgress" xml:space="preserve">
+    <value>LoadAsync はすでに実行中です。同時ロードはサポートしていません。</value>
+  </data>
+  <data name="ViewConstructorNotFound" xml:space="preserve">
+    <value>ビュー '{0}' には型 '{1}' を受け取るコンストラクターが必要です。</value>
+  </data>
+  <data name="ViewSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>パラメーター '{0}' の型 '{1}' は nullable にできません。ViewSet のパラメーターは常にビルダーが設定します。</value>
+  </data>
+  <data name="ViewsFailedToBuild" xml:space="preserve">
+    <value>1 つ以上のビューのビルドに失敗しました。</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
+    <value>ビュー '{0}' は TableSet '{1}' を対象としていますが、StaticDataManager の TableSet は '{2}' 型です。</value>
+  </data>
+  <data name="ViewMustBePartial" xml:space="preserve">
+    <value>ビューの型 '{0}' は partial で宣言してください。</value>
+  </data>
+  <data name="ViewContainingTypeMustBePartial" xml:space="preserve">
+    <value>ビューの型 '{0}' を含むすべての型は partial で宣言してください。</value>
+  </data>
+  <data name="CannotEmitDueToDiagnostics" xml:space="preserve">
+    <value>ソース ジェネレーターが型 '{0}' のコードを生成できませんでした。プロジェクトのビルド出力の SDP 診断を確認してください。</value>
+  </data>
+  <data name="CellValueInvalid" xml:space="preserve">
+    <value>列 '{2}' の値 '{0}' を {1} 型として読み取れません。</value>
+  </data>
+  <data name="CellValueInvalidFormat" xml:space="preserve">
+    <value>列 '{3}' の値 '{0}' を {1} 型として読み取れません。形式: {2}</value>
+  </data>
+  <data name="CellValueInvalidFormatExample" xml:space="preserve">
+    <value>列 '{3}' の値 '{0}' を {1} 型として読み取れません。形式: {2} (例: {4})</value>
+  </data>
+  <data name="CellEnumMemberUndefined" xml:space="preserve">
+    <value>列 '{2}' の値 '{0}' は enum '{1}' のメンバーにしてください。</value>
+  </data>
+  <data name="MappedValueOutOfRange" xml:space="preserve">
+    <value>列 '{0}' の値 '{3}' は '{1}' から '{2}' の範囲にしてください。</value>
+  </data>
+  <data name="MappedValuePatternMismatch" xml:space="preserve">
+    <value>列 '{1}' の値 '{0}' はパターン '{2}' に一致させてください。</value>
+  </data>
+  <data name="MappedCountOutOfRange" xml:space="preserve">
+    <value>列 '{0}' には要素が {3} 個ありますが、入力できるのは {1} 個から {2} 個までです。</value>
+  </data>
+  <data name="MappedCountNotExact" xml:space="preserve">
+    <value>列 '{0}' には要素が {3} 個ありますが、{1} 個入力してください。</value>
+  </data>
+  <data name="MappedDuplicateSetValue" xml:space="preserve">
+    <value>列 '{1}' で値 {0} が重複しています。</value>
+  </data>
+  <data name="MappedDuplicateDictionaryKey" xml:space="preserve">
+    <value>列 '{1}' でキー {0} が重複しています。</value>
+  </data>
+  <data name="MappedNonContiguousIndex" xml:space="preserve">
+    <value>CSV ヘッダーに列 '{2}[{0}]' がありません。'{2}[0]' から '{2}[{1}]' までの列がすべて必要です。</value>
+  </data>
+  <data name="MappedColumnExceedsLength" xml:space="preserve">
+    <value>列 '{0}' がコレクション '{2}' に宣言した長さ ({1}) を超えています。</value>
+  </data>
+  <data name="MapperNotSupported" xml:space="preserve">
+    <value>ソース ジェネレーターがレコード '{0}' の CSV マッパーを生成できませんでした。サポートしていないパラメーターの型があります。プロジェクトのビルド出力の SDP 診断を確認してください。</value>
+  </data>
+  <data name="SwitchFkValueNotFound" xml:space="preserve">
+    <value>{6}'{0}.{1}' の値 '{2}' が '{3}' にありません (列 '{4}' の値が '{5}' の場合)。</value>
+  </data>
+  <data name="MappedNotGreaterThan" xml:space="preserve">
+    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' より大きくしてください。</value>
+  </data>
+  <data name="MappedNotGreaterThanOrEqual" xml:space="preserve">
+    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' 以上にしてください。</value>
+  </data>
+  <data name="MappedNotLessThan" xml:space="preserve">
+    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' より小さくしてください。</value>
+  </data>
+  <data name="MappedNotLessThanOrEqual" xml:space="preserve">
+    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' 以下にしてください。</value>
+  </data>
+  <data name="IntervalStartAfterEnd" xml:space="preserve">
+    <value>{0}'{1}': 列 '{2}' の値 '{3}' が列 '{4}' の値 '{5}' より後です。</value>
+  </data>
+  <data name="IntervalOverlap" xml:space="preserve">
+    <value>{0}区間が重なっています: '{1}' (列 '{2}' の値 '{3}')、'{4}' (列 '{5}' の値 '{6}')</value>
+  </data>
+  <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
+    <value>{0}区間が重なっています: '{1}' の列 '{2}' に値がないため、その後に始まる区間は置けませんが、'{3}' の列 '{4}' の値が '{5}' です。</value>
+  </data>
+  <data name="IntervalGap" xml:space="preserve">
+    <value>{0}区間の間が空いています: '{1}' (列 '{2}' の値 '{3}')、'{4}' (列 '{5}' の値 '{6}')</value>
+  </data>
+</root>
