@@ -47,17 +47,26 @@ jobs:
           cp ./artifacts/StaticDataHeaderGenerator/linux-x64/StaticDataHeaderGenerator ./release-files/StaticDataHeaderGenerator-${GITHUB_REF#refs/tags/}-linux-x64
 
       - name: Build Sdp
-        run: dotnet build ./Sdp -c Release
+        run: |
+          dotnet build ./Sdp -c Release
+          dotnet build ./Sdp.SourceGenerator -c Release
 
-      # net10.0 은 서버와 도구가 쓰므로 언어 리소스 폴더를 함께 넣는다.
+      # net10.0 은 서버와 도구가 쓰므로 언어 리소스 폴더와 소스 제너레이터를 함께 넣는다.
       # netstandard2.1 은 유니티가 쓰므로 Sdp.dll 만 넣는다. 유니티에서는 문구가 영문으로 나온다.
+      # 유니티는 소스 제너레이터를 쓰지 않는 프로젝트가 있고 dll 가져오기 설정도 따로 해야 하므로 zip 을 따로 올린다.
       - name: Pack Sdp
         run: |
+          mkdir -p ./sdp-pack/analyzers
+          cp ./Sdp.SourceGenerator/bin/Release/netstandard2.0/Sdp.SourceGenerator.dll ./sdp-pack/analyzers/
           cd ./Sdp/bin/Release/net10.0
           ls */Sdp.resources.dll
           zip "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}-net10.0.zip" Sdp.dll */Sdp.resources.dll
           cd ../netstandard2.1
           zip "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}-netstandard2.1.zip" Sdp.dll
+          cd "$GITHUB_WORKSPACE/sdp-pack"
+          zip "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}-net10.0.zip" analyzers/Sdp.SourceGenerator.dll
+          cd ./analyzers
+          zip "$GITHUB_WORKSPACE/release-files/Sdp.SourceGenerator-${GITHUB_REF#refs/tags/}.zip" Sdp.SourceGenerator.dll
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
