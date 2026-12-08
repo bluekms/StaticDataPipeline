@@ -79,7 +79,7 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
     [Fact]
     public void Parse_ContentStartsWithBom_ReadsFirstHeader()
     {
-        var csv = "﻿Id,Name,Score\n1,Alice,95.5";
+        var csv = "\uFEFFId,Name,Score\n1,Alice,95.5";
 
         var result = CsvLoader.Parse(csv, SimpleRecord.MapFromCsvRow);
 

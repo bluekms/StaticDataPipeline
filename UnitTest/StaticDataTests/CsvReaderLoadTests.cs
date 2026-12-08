@@ -72,6 +72,16 @@ public partial class CsvReaderLoadTests
         public sealed partial record TableSet(ThreadRecordingTable School);
     }
 
+    private sealed partial class SchoolLookupTable : StaticDataTable<SchoolRecord>;
+
+    private sealed partial class SharedCsvStaticData(ILogger logger)
+        : StaticDataManager<SharedCsvStaticData.TableSet>(logger)
+    {
+        public sealed partial record TableSet(
+            SchoolTable School,
+            SchoolLookupTable SchoolLookup);
+    }
+
     [Fact]
     public async Task LoadAsync_WithReader_LoadsWithoutFiles()
     {
@@ -134,6 +144,7 @@ public partial class CsvReaderLoadTests
     [Fact]
     public async Task LoadAsync_WithReader_ParsesOnThreadThatCompletedTheRead()
     {
+        var callerThreadId = Environment.CurrentManagedThreadId;
         var read = new TaskCompletionSource<string>();
         var staticData = new ThreadRecordingStaticData(NullLogger.Instance);
 
@@ -143,8 +154,42 @@ public partial class CsvReaderLoadTests
         readerThread.Start();
         await loading;
 
-        Assert.NotEqual(Environment.CurrentManagedThreadId, readerThread.ManagedThreadId);
+        Assert.NotEqual(callerThreadId, readerThread.ManagedThreadId);
         Assert.Equal(readerThread.ManagedThreadId, staticData.Current.School.ValidatedThreadId);
+    }
+
+    [Fact]
+    public async Task LoadAsync_WithReader_TablesShareCsv_ReadsFileOnce()
+    {
+        var requested = new List<string>();
+        var staticData = new SharedCsvStaticData(NullLogger.Instance);
+
+        await staticData.LoadAsync(fileName =>
+        {
+            requested.Add(fileName);
+            return Task.FromResult(ContentOf(fileName));
+        });
+
+        Assert.Equal(["School.Sheet1.csv"], requested);
+        Assert.Single(staticData.Current.School.Records);
+        Assert.Single(staticData.Current.SchoolLookup.Records);
+    }
+
+    [Fact]
+    public async Task LoadAsync_WithReader_TablesShareCsv_ReaderFails_ReadsAndReportsOnce()
+    {
+        var requested = new List<string>();
+        var staticData = new SharedCsvStaticData(NullLogger.Instance);
+
+        var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(fileName =>
+        {
+            requested.Add(fileName);
+            throw new IOException("읽기 실패: " + fileName);
+        }));
+
+        Assert.Equal(["School.Sheet1.csv"], requested);
+        var inner = Assert.Single(ex.InnerExceptions);
+        Assert.IsType<IOException>(inner);
     }
 
     [Fact]
