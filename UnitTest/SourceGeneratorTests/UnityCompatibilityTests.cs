@@ -6,7 +6,7 @@ using Xunit.Abstractions;
 namespace UnitTest.SourceGeneratorTests;
 
 // 유니티 소비자 프로젝트는 C# 9 수준이다. 생성 코드(매퍼·테이블 팩토리·TableSet 로더·
-// 매니저 브리지·뷰 팩토리·ViewSet 빌더)가 C# 9 문법만 사용하는지를 컴파일 게이트로 검증한다.
+// StaticDataManager 브리지·뷰 팩토리·ViewSet 빌더)가 C# 9 문법만 사용하는지를 컴파일 게이트로 검증한다.
 public class UnityCompatibilityTests(ITestOutputHelper testOutputHelper)
 {
     [Fact]

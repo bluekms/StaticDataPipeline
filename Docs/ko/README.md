@@ -1,53 +1,101 @@
 # Sdp 한국어 문서
 
-Excel 데이터를 C# 레코드로 검증, 로드하고 메모리에서 고속으로 조회하는 파이프라인 라이브러리 **StaticDataPipeline (Sdp)** 의 한국어 문서입니다.
+Excel 데이터를 C# 레코드 선언으로 검증하고 불변 자료구조에 로드해 메모리에서 고속으로 조회하는 라이브러리 **StaticDataPipeline (Sdp)** 의 한국어 문서입니다.
 
-## 빠른 시작
+- **[데이터 작업자와 코드 작업자가 서로를 기다리지 않습니다.](./02-introduction.md#데이터-작업자와-코드-작업자가-서로를-기다리지-않습니다)** 파일, 시트, 컬럼 이름을 합의하면 데이터 작업자는 Excel 만 고치고 코드 작업자는 C# 선언만 고칩니다.
+- **[오류가 있다면 가장 이른 시점에 알립니다.](./02-introduction.md#오류가-있다면-가장-이른-시점에-알립니다)** 프로젝트를 빌드할 때, CSV 를 추출할 때, 데이터를 로드할 때 검사합니다.
+- **[데이터 명세를 레코드 선언으로 관리합니다.](./02-introduction.md#데이터-명세를-레코드-선언으로-관리합니다)** 타입, 컬럼, 외래 키 관계를 C# 레코드와 Attribute 로 표현하면 로드와 유효성 검사를 하는 코드는 소스 제너레이터가 생성합니다.
+- **[로드한 데이터는 바뀌지 않습니다.](./02-introduction.md#로드한-데이터는-바뀌지-않습니다)** 레코드와 컬렉션이 모두 불변입니다.
+- **[유니티에서도 동작합니다.](./02-introduction.md#20-에서-달라진-것)** 리플렉션 없이 로드하므로 IL2CPP 빌드에서도 그대로 쓸 수 있습니다.
 
-처음이라면 **[빠른 시작](./quickstart.md)** 부터 — 5분 안에 레코드 정의 → 빌드 → Excel → 추출 → 로드·조회까지 끝내는 한 페이지입니다. Sdp 가 어떤 문제를 풀고 어떤 흐름으로 동작하는지는 [1. 소개](./01-introduction.md) 에서 다룹니다.
+게임 서버와 클라이언트, 시뮬레이션 도구처럼 한 번 로드한 뒤 읽기만 하는 데이터에 적합합니다.
 
-Sdp 는 **데이터 작업자, 레코드 작업자, 빌드, 런타임** 네 자리에서 쓰이며, 문서도 그 순서를 따라 구성되어 있습니다. 네 자리가 무엇을 주고받는지는 [1. 소개 — 네 자리에서 쓰인다](./01-introduction.md#네-자리에서-쓰인다) 의 그림 한 장으로 볼 수 있습니다.
+```csharp
+[StaticDataRecord("GameItems", "Items")]
+public sealed partial record ItemRecord(
+    [Key] int Id,
+    string Name,
+    [Range(0, 1_000_000)] int Price);
 
-</br></br></br>
+public sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+```
+
+```csharp
+await staticData.LoadAsync("./csv");
+
+var sword = staticData.Current.ItemTable.Get(2);
+Console.WriteLine($"{sword.Name}: {sword.Price}");
+```
+
+CSV 를 읽는 코드와 선언에 없는 `Get` 은 프로젝트를 빌드할 때 만들어집니다. `staticData` 를 선언하는 방법까지 포함한 전체 예제는 [시작하기](./01-getting-started.md) 에 있습니다.
+
+처음이라면 **[시작하기](./01-getting-started.md)** 부터 따라 해 보세요. 설치부터 조회까지 한 페이지에서 다룹니다. Sdp 가 어떻게 생산성을 높이고 어떤 단계에서 동작하는지는 [소개](./02-introduction.md) 에서 설명합니다.
+
+사람이 직접 하는 일은 Excel 작성과 C# 선언 둘뿐이고 나머지는 빌드 파이프라인에서 자동으로 실행할 수 있습니다. 이 흐름을 한 장으로 그린 그림이 [소개](./02-introduction.md#sdp-동작-흐름) 에 있습니다.
 
 ## 목차
 
-### 1. [소개](./01-introduction.md)
-Sdp 가 해결하는 문제, 주요 장점, 네 자리 (데이터 작업자 · 레코드 작업자 · 빌드 · 런타임) 에서 무엇이 쓰이고 무엇이 만들어지는지.
+### 1. [시작하기](./01-getting-started.md)
 
-### 2. [설치](./02-installation.md)
-요구 환경, 자리별로 필요한 것, 설치 방법, 소스 제너레이터 참조.
+설치, 선언, 추출, 로드, 조회를 간단한 예제와 함께 따라 해 볼 수 있습니다.
 
-### 3. 사용법
-예제로 익히는 파이프라인. 일부 챕터는 **데이터 작업자** 가 Excel 을 채울 때, 나머지는 **레코드 작업자** 가 레코드/테이블/매니저를 구성할 때 펼쳐 보는 안내입니다. 데이터 구조가 합의된 뒤에는 두 작업을 서로 기다리지 않고 병렬로 진행할 수 있습니다.
-- [3.1 Excel 작업하기](./03-usage/01-record-to-excel.md) — 데이터 작업자 관점
-- [3.2 표준 헤더 생성기](./03-usage/02-header-generator.md) — 데이터 작업자 관점
-- [3.3 첫 레코드 정의하기](./03-usage/03-first-record.md) — 레코드 작업자 관점
-- [3.4 StaticDataTable 구현](./03-usage/04-static-data-table.md)
-- [3.5 StaticDataManager 로 여러 테이블 관리](./03-usage/05-static-data-manager.md)
-- [3.6 외래 키 (ForeignKey, SwitchForeignKey)](./03-usage/06-foreign-keys.md)
-- [3.7 StaticDataView 사전 생성 뷰](./03-usage/07-static-data-view.md)
+### 2. [소개](./02-introduction.md)
 
-### 4. CLI 도구
-**빌드** 자리에서 호출하는 두 CLI 도구의 사용법 — 명령 형태, 옵션 전체, bat 예제, CI 스텝 구성.
-- [4.1 StaticDataHeaderGenerator](./04-cli-tools/01-header-generator.md)
-- [4.2 ExcelColumnExtractor](./04-cli-tools/02-column-extractor.md)
+주요 장점, 2.0 에서 달라진 것, Sdp 동작 흐름.
 
-### 5. 고급 기능
-- [5.1 지원 타입 (Schemata)](./05-advanced/01-schemata.md)
-- [5.2 Attribute 카탈로그](./05-advanced/02-attributes.md)
-- [5.3 강타입 래퍼와 enum 키](./05-advanced/03-type-branding.md)
-- [5.4 유효성 검사 개요](./05-advanced/04-validation.md)
-- [5.5 소스 제너레이터](./05-advanced/05-source-generator.md)
-- [5.6 진단 코드 목록](./05-advanced/06-diagnostics.md)
+### 3. 데이터 작업자 안내
 
-### 6. [라이선스](./06-license.md)
+- [시트 작성](./guide-data/01-sheet.md)
+- [추출해서 데이터 확인](./guide-data/02-extract.md)
+- [표준 헤더 생성과 사용](./guide-code/02-standard-header.md)
 
----
+### 4. 코드 작업자 안내
 
-[빠른 시작](./quickstart.md) 으로 한 번 끝까지 돌려 본 뒤, 막히는 자리에서 해당 챕터로 돌아오는 흐름을 권장합니다. 정독한다면 역할에 맞춰 다음과 같이 따라가면 자연스럽습니다.
+데이터 구조를 합의한 뒤에는 데이터 작업자와 코드 작업자가 서로를 기다리지 않고 동시에 진행할 수 있습니다.
 
-- **데이터 작업자**: 1 → 3.1 → 3.2 — Excel 작성에 필요한 내용은 이 두 챕터로 충분합니다. 푸시 전에 직접 확인해 보고 싶다면 [3.1 — 푸시 전에 직접 확인하기](./03-usage/01-record-to-excel.md#푸시-전에-직접-확인하기).
-- **레코드 작업자**: 1 → 2 → 3.3 부터 끝까지 — 레코드/테이블/매니저/뷰 구성과 CLI 도구 (4장), 고급 기능 (5장) 까지 전부 훑어 두면 좋습니다. 빌드가 `SDPxxxx` 오류로 멈추면 [5.6](./05-advanced/06-diagnostics.md) 에서 찾습니다.
-- **빌드 파이프라인 담당**: 4.1 → 4.2 → 5.5 — 표준 헤더 산출, 추출, 소비자 프로젝트 빌드 (유니티라면 생성 코드 반입) 를 CI 스텝으로 묶는 데 필요한 내용입니다. 어느 검사가 어느 단계에서 도는지는 [5.4](./05-advanced/04-validation.md).
-- **런타임 통합 담당**: 3.5 → 3.7 — `LoadAsync` 가 무엇을 어떤 순서로 하는지, `Current` 스냅샷을 어떻게 받아 쓰는지, DI 등록 패턴.
+- [레코드와 테이블 추가](./guide-code/01-record-and-table.md)
+- [표준 헤더 생성과 사용](./guide-code/02-standard-header.md)
+- [테이블 사이의 참조 검증](./guide-code/03-foreign-keys.md)
+- [로드 및 조회](./guide-code/04-load.md)
+- [뷰 정의](./guide-code/05-views.md)
+- [빌드 파이프라인 구성 방법](./guide-code/06-build-pipeline.md)
+- [유니티에서 사용](./guide-code/07-unity.md)
+
+### 5. 찾아보기
+
+사용법을 짧은 예제와 함께 확인할 수 있습니다.
+
+- **Attribute**: [`[ColumnName]`](./reference/attributes/ColumnName.md), [`[CountRange]`](./reference/attributes/CountRange.md), [`[DateTimeFormat]`](./reference/attributes/DateTimeFormat.md), [`[ForeignKey]`](./reference/attributes/ForeignKey.md), [`[Ignore]`](./reference/attributes/Ignore.md), [`[Interval]`](./reference/attributes/Interval.md), [`[Key]`](./reference/attributes/Key.md), [`[Length]`](./reference/attributes/Length.md), [`[NoKeyIndex]`](./reference/attributes/NoKeyIndex.md), [`[NullString]`](./reference/attributes/NullString.md), [`[Range]`](./reference/attributes/Range.md), [`[RegularExpression]`](./reference/attributes/RegularExpression.md), [`[SingleColumnCollection]`](./reference/attributes/SingleColumnCollection.md), [`[StaticDataRecord]`](./reference/attributes/StaticDataRecord.md), [`[SwitchForeignKey]`](./reference/attributes/SwitchForeignKey.md), [`[TimeSpanFormat]`](./reference/attributes/TimeSpanFormat.md), [두 컬럼을 비교하는 Attribute](./reference/attributes/comparison.md)
+- **클래스**: [`StaticDataTable`](./reference/classes/StaticDataTable.md), [`UniqueIndex`](./reference/classes/UniqueIndex.md), [`MultiIndex`](./reference/classes/MultiIndex.md), [`StaticDataManager`](./reference/classes/StaticDataManager.md), [`StaticDataView`](./reference/classes/StaticDataView.md)
+- **지원 타입**: [단일 값](./reference/types/single-values.md), [강타입 래퍼와 enum 키](./reference/types/strongly-typed-wrappers.md), [컬렉션](./reference/types/collections.md), [중첩 레코드](./reference/types/nested-records.md)
+- **도구**: [`ExcelColumnExtractor`](./reference/tools/ExcelColumnExtractor.md), [`StaticDataHeaderGenerator`](./reference/tools/StaticDataHeaderGenerator.md)
+- [설치](./reference/installation.md)
+- [유효성 검사](./reference/validation.md)
+- [소스 제너레이터](./reference/source-generator.md)
+- [진단 코드](./reference/diagnostics.md)
+
+### 6. 역할별로 읽는 순서
+
+[시작하기](./01-getting-started.md) 를 한 번 끝까지 따라 한 뒤, 필요할 때 해당 문서를 찾아 읽기를 권합니다. 처음부터 차례로 읽는다면 역할에 따라 다음 순서가 좋습니다.
+
+- **데이터 작업자**
+  1. [소개](./02-introduction.md)
+  2. [시트 작성](./guide-data/01-sheet.md)
+  3. [추출해서 데이터 확인](./guide-data/02-extract.md)
+  4. [표준 헤더 생성과 사용](./guide-code/02-standard-header.md)
+- **코드 작업자**
+  1. [소개](./02-introduction.md)
+  2. [시작하기](./01-getting-started.md)
+  3. [레코드와 테이블 추가](./guide-code/01-record-and-table.md) 부터 [뷰 정의](./guide-code/05-views.md) 까지
+  4. 프로젝트 빌드가 `SDPxxxx` 오류로 멈추면 [진단 코드](./reference/diagnostics.md)
+- **빌드 파이프라인 담당**
+  1. [빌드 파이프라인 구성 방법](./guide-code/06-build-pipeline.md)
+  2. [`ExcelColumnExtractor`](./reference/tools/ExcelColumnExtractor.md), [`StaticDataHeaderGenerator`](./reference/tools/StaticDataHeaderGenerator.md)
+  3. [유효성 검사](./reference/validation.md)
+  4. 유니티 프로젝트라면 [유니티에서 사용](./guide-code/07-unity.md)
+- **런타임 통합 담당**
+  1. [로드 및 조회](./guide-code/04-load.md)
+  2. [뷰 정의](./guide-code/05-views.md)
+  3. [`StaticDataManager`](./reference/classes/StaticDataManager.md)
+
+### 7. [라이선스](./reference/license.md)

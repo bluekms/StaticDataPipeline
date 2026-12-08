@@ -91,7 +91,7 @@
     <value>하나 이상의 뷰 빌드에 실패했습니다.</value>
   </data>
   <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
-    <value>'{0}' 뷰는 '{1}' TableSet 을 대상으로 하지만, 매니저의 TableSet 은 '{2}' 타입입니다.</value>
+    <value>'{0}' 뷰는 '{1}' TableSet 을 대상으로 하지만, StaticDataManager 의 TableSet 은 '{2}' 타입입니다.</value>
   </data>
   <data name="ViewMustBePartial" xml:space="preserve">
     <value>'{0}' 뷰 타입은 partial 로 선언해야 합니다.</value>

@@ -9,7 +9,6 @@ public partial class MessagesLocalizationTests
 {
     private const string ScannerResourceName = "SchemaInfoScanner.Resources.Messages";
 
-    private static readonly string[] KoreanOnly = ["ko"];
     private static readonly string[] ToolCultures = ["ko", "ja", "zh-Hans"];
 
     // 스캐너에서 Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두므로 다른 언어에는 없어야 한다.
@@ -39,7 +38,7 @@ public partial class MessagesLocalizationTests
 
     public static IEnumerable<object[]> MessageTypes =>
     [
-        ["Sdp.Resources.Messages", typeof(Sdp.Resources.Messages), KoreanOnly],
+        ["Sdp.Resources.Messages", typeof(Sdp.Resources.Messages), ToolCultures],
         ["CLICommonLibrary.Resources.Messages", typeof(CLICommonLibrary.Logger), ToolCultures],
         ["ExcelColumnExtractor.Resources.Messages", typeof(ExcelColumnExtractor.Resources.Messages), ToolCultures],
         [ScannerResourceName, typeof(SchemaInfoScanner.Resources.Messages), ToolCultures],

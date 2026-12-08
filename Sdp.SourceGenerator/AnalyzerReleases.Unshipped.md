@@ -73,6 +73,6 @@ SDP0303 | Sdp.SourceGenerator | Error | Type derived from StaticDataView must be
 SDP0304 | Sdp.SourceGenerator | Error | Type derived from StaticDataView must have a single constructor accepting TTableSet
 SDP0305 | Sdp.SourceGenerator | Error | ViewSet parameter must be a type derived from StaticDataView
 SDP0306 | Sdp.SourceGenerator | Error | ViewSet must be a record declared in this project
-SDP0307 | Sdp.SourceGenerator | Error | ViewSet cannot be shared by managers with different TableSets
-SDP0308 | Sdp.SourceGenerator | Error | View must target the manager's TableSet
+SDP0307 | Sdp.SourceGenerator | Error | ViewSet cannot be shared by StaticDataManagers with different TableSets
+SDP0308 | Sdp.SourceGenerator | Error | View must target the StaticDataManager's TableSet
 SDP0309 | Sdp.SourceGenerator | Error | ViewSet parameter view must be declared in this project

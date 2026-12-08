@@ -18,7 +18,7 @@ internal sealed record StaticDataManagerAnalysis(
         INamedTypeSymbol symbol,
         IReadOnlyList<Diagnostic> staticDataManagerDiagnostics)
     {
-        // 이 분석은 로더 스트림에 아무것도 내지 않으므로 TableSetSymbol 값은 쓰이지 않는다. 매니저 자신을 넣는다.
+        // 이 분석은 로더 스트림에 아무것도 내지 않으므로 TableSetSymbol 값은 쓰이지 않는다. StaticDataManager 를 상속한 타입 자신을 넣는다.
         return new StaticDataManagerAnalysis(
             symbol,
             TableSetSymbol: symbol,

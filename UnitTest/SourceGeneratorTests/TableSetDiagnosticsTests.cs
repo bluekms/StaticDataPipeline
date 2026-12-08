@@ -6,7 +6,7 @@ using Xunit.Abstractions;
 
 namespace UnitTest.SourceGeneratorTests;
 
-// 매니저 선언 형태 오류는 조용히 생성이 누락되면 미구현 추상 멤버(CS0534)만 남으므로,
+// StaticDataManager 선언 형태 오류는 조용히 생성이 누락되면 미구현 추상 멤버(CS0534)만 남으므로,
 // 전용 진단(SDP0218/SDP0219)이 Error 로 보고되는지 잠근다.
 public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 {
