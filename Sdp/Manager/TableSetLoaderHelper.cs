@@ -11,14 +11,14 @@ public static class TableSetLoaderHelper
     private const string CsvErrorMark = "Sdp.CsvError";
 
     public static async Task<T> LoadTableAsync<T>(
-        string csvDir,
+        Func<string, Task<string>> readCsvAsync,
         string tableName,
-        Func<string, ILogger, Task<T>> loadAsync,
+        Func<Func<string, Task<string>>, ILogger, Task<T>> loadAsync,
         ILogger logger)
     {
         var stopwatch = Stopwatch.StartNew();
 
-        var table = await loadAsync(csvDir, logger).ConfigureAwait(false);
+        var table = await loadAsync(readCsvAsync, logger).ConfigureAwait(false);
 
         stopwatch.Stop();
         logger.LogTrace(Messages.LoadedTable, tableName, stopwatch.ElapsedMilliseconds);

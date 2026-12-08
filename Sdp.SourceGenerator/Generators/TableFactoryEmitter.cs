@@ -91,10 +91,10 @@ internal static class TableFactoryEmitter
 
         sb.Append(indent).Append("internal static async global::System.Threading.Tasks.Task<")
             .Append(analysis.FullyQualifiedTypeName).AppendLine("> LoadAsync(");
-        sb.Append(indent).AppendLine("    string csvDir,");
+        sb.Append(indent)
+            .AppendLine("    global::System.Func<string, global::System.Threading.Tasks.Task<string>> readCsvAsync,");
         sb.Append(indent).AppendLine("    global::Microsoft.Extensions.Logging.ILogger logger)");
         sb.Append(indent).AppendLine("{");
-        sb.Append(indent).Append("    var path = global::System.IO.Path.Combine(csvDir, ").Append(fileNameLit).AppendLine(");");
         sb.Append(indent).Append("    var __source = ")
             .Append(CsvSourceExpression.Build(analysis.ExcelFileName, analysis.SheetName)).AppendLine(";");
         sb.Append(indent).Append("    global::System.Collections.Immutable.ImmutableArray<")
@@ -103,10 +103,14 @@ internal static class TableFactoryEmitter
         // CSV 를 읽고 키와 구간을 검사하다 난 오류는 같은 CSV 를 읽는 테이블마다 똑같이 난다. 표시해 두면 로더가 한 번만 알린다.
         sb.Append(indent).AppendLine("    try");
         sb.Append(indent).AppendLine("    {");
-        sb.Append(indent).Append("        records = await global::Sdp.Csv.CsvLoader.LoadAsync<")
-            .Append(analysis.FullyQualifiedRecordName).Append(">(path, ")
+        sb.Append(indent).Append("        var __content = await readCsvAsync(")
+            .Append(fileNameLit)
+            .AppendLine(").ConfigureAwait(false);");
+        sb.Append(indent).Append("        records = global::Sdp.Csv.CsvLoader.Parse<")
+            .Append(analysis.FullyQualifiedRecordName).Append(">(__content, ")
             .Append(analysis.FullyQualifiedRecordName).Append(".MapFromCsvRow, ")
-            .Append(analysis.FullyQualifiedRecordName).AppendLine(".IsEmptyCsvRow, __source).ConfigureAwait(false);");
+            .Append(fileNameLit).Append(", ")
+            .Append(analysis.FullyQualifiedRecordName).AppendLine(".IsEmptyCsvRow, __source);");
         KeyDuplicateCheckEmitter.Emit(sb, analysis.RecordSymbol, "__source", indent + "        ");
         if (IntervalAnalyzer.HasIntervalAttribute(analysis.RecordSymbol))
         {

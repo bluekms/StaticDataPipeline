@@ -62,7 +62,8 @@ internal static class TableSetLoaderEmitter
     {
         sb.Append(indent).Append("internal static async global::System.Threading.Tasks.Task<")
             .Append(tableSetFullyQualifiedName).AppendLine("> LoadAsync(");
-        sb.Append(indent).AppendLine("    string csvDir,");
+        sb.Append(indent)
+            .AppendLine("    global::System.Func<string, global::System.Threading.Tasks.Task<string>> readCsvAsync,");
         sb.Append(indent).AppendLine("    global::Microsoft.Extensions.Logging.ILogger logger)");
         sb.Append(indent).AppendLine("{");
 
@@ -73,7 +74,7 @@ internal static class TableSetLoaderEmitter
             var nameLiteral = SymbolDisplay.FormatLiteral(table.ParameterName, quote: true);
             sb.Append(indent).Append("    var __t").Append(i)
                 .Append(" = global::Sdp.Manager.TableSetLoaderHelper.LoadTableAsync<")
-                .Append(fullyQualifiedName).Append(">(csvDir, ")
+                .Append(fullyQualifiedName).Append(">(readCsvAsync, ")
                 .Append(nameLiteral).Append(", ")
                 .Append(fullyQualifiedName).AppendLine(".LoadAsync, logger);");
         }
