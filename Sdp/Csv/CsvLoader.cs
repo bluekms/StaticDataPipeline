@@ -26,6 +26,13 @@ public static class CsvLoader
         CsvSource? source = null)
     {
         var locationLabel = LocationLabel(filePath, source);
+
+        // File.ReadAllTextAsync 는 맨 앞의 BOM 을 떼지만, 바이트를 직접 디코딩한 내용에는 남아 첫 헤더 이름에 붙는다.
+        if (csvContent.Length > 0 && csvContent[0] == '\uFEFF')
+        {
+            csvContent = csvContent.Substring(1);
+        }
+
         var rows = ParseCsvContent(csvContent, locationLabel);
         if (rows.Count == 0)
         {
