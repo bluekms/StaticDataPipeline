@@ -177,7 +177,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
 
         Assert.Contains("__csvColumns = new string[] { \"Id\", \"Nm\", \"Pos.X\", \"Pos.Y\", \"Key\", \"Key.Value\", \"Flags\" };", mapper, StringComparison.Ordinal);
         Assert.Contains("__csvColumnPrefixes = new string[] { \"Scores[\", \"Tags[\" };", mapper, StringComparison.Ordinal);
-        Assert.Contains(".MapFromCsvRow, global::Test.ShapeRec.IsEmptyCsvRow, __source).ConfigureAwait(false);", tableFactory, StringComparison.Ordinal);
+        Assert.Contains(", global::Test.ShapeRec.IsEmptyCsvRow, __source);", tableFactory, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

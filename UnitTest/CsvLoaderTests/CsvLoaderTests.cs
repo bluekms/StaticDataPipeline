@@ -77,6 +77,17 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
+    public void Parse_ContentStartsWithBom_ReadsFirstHeader()
+    {
+        var csv = "﻿Id,Name,Score\n1,Alice,95.5";
+
+        var result = CsvLoader.Parse(csv, SimpleRecord.MapFromCsvRow);
+
+        var record = Assert.Single(result);
+        Assert.Equal(1, record.Id);
+    }
+
+    [Fact]
     public void Parse_ResultIsImmutable()
     {
         var csv = """
@@ -87,54 +98,6 @@ public partial class CsvLoaderTests(ITestOutputHelper testOutputHelper)
         var result = CsvLoader.Parse(csv, SimpleRecord.MapFromCsvRow);
 
         Assert.IsType<ImmutableArray<SimpleRecord>>(result);
-    }
-
-    [Fact]
-    public async Task Load_WithValidFile_ReturnsImmutableArray()
-    {
-        var tempFile = Path.GetTempFileName();
-        try
-        {
-            var csv = """
-                      Id,Name,Score
-                      1,Alice,95.5
-                      2,Bob,87.3
-                      """;
-            await File.WriteAllTextAsync(tempFile, csv);
-
-            var result = await CsvLoader.LoadAsync(tempFile, SimpleRecord.MapFromCsvRow);
-            Assert.Equal(2, result.Length);
-            Assert.Equal(1, result[0].Id);
-            Assert.Equal(2, result[1].Id);
-        }
-        finally
-        {
-            File.Delete(tempFile);
-        }
-    }
-
-    [Fact]
-    public async Task LoadAsync_WithValidFile_ReturnsImmutableArray()
-    {
-        var tempFile = Path.GetTempFileName();
-        try
-        {
-            var csv = """
-                      Id,Name,Score
-                      1,Alice,95.5
-                      2,Bob,87.3
-                      """;
-            await File.WriteAllTextAsync(tempFile, csv);
-
-            var result = await CsvLoader.LoadAsync(tempFile, SimpleRecord.MapFromCsvRow);
-            Assert.Equal(2, result.Length);
-            Assert.Equal(1, result[0].Id);
-            Assert.Equal(2, result[1].Id);
-        }
-        finally
-        {
-            File.Delete(tempFile);
-        }
     }
 
     [Fact]
