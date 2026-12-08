@@ -25,11 +25,12 @@ internal static class StaticDataManagerBridgeEmitter
         var memberIndent = indent + "    ";
         sb.Append(memberIndent).Append("protected override global::System.Threading.Tasks.Task<")
             .Append(tableSetFullyQualifiedName).AppendLine("> LoadTableSetAsync(");
-        sb.Append(memberIndent).AppendLine("    string csvDir,");
+        sb.Append(memberIndent)
+            .AppendLine("    global::System.Func<string, global::System.Threading.Tasks.Task<string>> readCsvAsync,");
         sb.Append(memberIndent).AppendLine("    global::Microsoft.Extensions.Logging.ILogger logger)");
         sb.Append(memberIndent).AppendLine("{");
         sb.Append(memberIndent).Append("    return ").Append(tableSetFullyQualifiedName)
-            .AppendLine(".LoadAsync(csvDir, logger);");
+            .AppendLine(".LoadAsync(readCsvAsync, logger);");
         sb.Append(memberIndent).AppendLine("}");
         sb.AppendLine();
 

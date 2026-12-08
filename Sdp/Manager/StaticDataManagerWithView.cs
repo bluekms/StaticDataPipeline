@@ -13,7 +13,14 @@ public abstract class StaticDataManager<TTableSet, TViewSet>(ILogger logger)
 
     public TableAndViewSet Current => current;
 
-    public async Task LoadAsync(string csvDir)
+    public Task LoadAsync(string csvDir)
+    {
+        return LoadAsync(fileName => File.ReadAllTextAsync(Path.Combine(csvDir, fileName)));
+    }
+
+    // readCsvAsync 는 CSV 파일 이름을 받아 그 내용을 돌려준다. 유니티 안드로이드의 StreamingAssets 처럼 File 로 읽을 수 없는 곳을 위한 것이다.
+    // 테이블마다 한 번씩, 모두 이 메서드를 부른 스레드에서 호출된다.
+    public async Task LoadAsync(Func<string, Task<string>> readCsvAsync)
     {
         if (Interlocked.CompareExchange(ref loading, 1, 0) != 0)
         {
@@ -24,7 +31,7 @@ public abstract class StaticDataManager<TTableSet, TViewSet>(ILogger logger)
         {
             var stopwatch = Stopwatch.StartNew();
 
-            var tableSet = await LoadTableSetAsync(csvDir, logger).ConfigureAwait(false);
+            var tableSet = await LoadTableSetAsync(readCsvAsync, logger).ConfigureAwait(false);
             ValidateForeignKeys(tableSet);
             Validate(tableSet);
 
@@ -42,7 +49,7 @@ public abstract class StaticDataManager<TTableSet, TViewSet>(ILogger logger)
         }
     }
 
-    protected abstract Task<TTableSet> LoadTableSetAsync(string csvDir, ILogger logger);
+    protected abstract Task<TTableSet> LoadTableSetAsync(Func<string, Task<string>> readCsvAsync, ILogger logger);
 
     protected abstract void ValidateForeignKeys(TTableSet tableSet);
 

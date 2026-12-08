@@ -7,17 +7,6 @@ namespace Sdp.Csv;
 
 public static class CsvLoader
 {
-    public static async Task<ImmutableArray<TRecord>> LoadAsync<TRecord>(
-        string filePath,
-        Func<CsvHeaderIndex, string[], TRecord> mapFromCsvRow,
-        Func<CsvHeaderIndex, string[], bool>? isEmptyRow = null,
-        CsvSource? source = null)
-    {
-        var content = await File.ReadAllTextAsync(filePath).ConfigureAwait(false);
-
-        return Parse(content, mapFromCsvRow, filePath, isEmptyRow, source);
-    }
-
     public static ImmutableArray<TRecord> Parse<TRecord>(
         string csvContent,
         Func<CsvHeaderIndex, string[], TRecord> mapFromCsvRow,
