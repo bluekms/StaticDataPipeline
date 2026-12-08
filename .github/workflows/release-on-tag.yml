@@ -25,48 +25,44 @@ jobs:
       - name: Build all projects
         run: dotnet build -c Release
 
-      - name: Publish ExcelColumnExtractor Windows
+      - name: Publish tools
         run: |
-          dotnet publish ./ExcelColumnExtractor -c Release -r win-x64 -o ./artifacts/ExcelColumnExtractor/win-x64
-          mkdir -p ./release-files
-          cp ./artifacts/ExcelColumnExtractor/win-x64/ExcelColumnExtractor.exe ./release-files/ExcelColumnExtractor-${GITHUB_REF#refs/tags/}-win-x64.exe
-
-      - name: Publish ExcelColumnExtractor Linux
-        run: |
-          dotnet publish ./ExcelColumnExtractor -c Release -r linux-x64 -o ./artifacts/ExcelColumnExtractor/linux-x64
-          cp ./artifacts/ExcelColumnExtractor/linux-x64/ExcelColumnExtractor ./release-files/ExcelColumnExtractor-${GITHUB_REF#refs/tags/}-linux-x64
-
-      - name: Publish StaticDataHeaderGenerator Windows
-        run: |
-          dotnet publish ./StaticDataHeaderGenerator -c Release -r win-x64 -o ./artifacts/StaticDataHeaderGenerator/win-x64
-          cp ./artifacts/StaticDataHeaderGenerator/win-x64/StaticDataHeaderGenerator.exe ./release-files/StaticDataHeaderGenerator-${GITHUB_REF#refs/tags/}-win-x64.exe
-
-      - name: Publish StaticDataHeaderGenerator Linux
-        run: |
-          dotnet publish ./StaticDataHeaderGenerator -c Release -r linux-x64 -o ./artifacts/StaticDataHeaderGenerator/linux-x64
-          cp ./artifacts/StaticDataHeaderGenerator/linux-x64/StaticDataHeaderGenerator ./release-files/StaticDataHeaderGenerator-${GITHUB_REF#refs/tags/}-linux-x64
+          for rid in win-x64 linux-x64; do
+            dotnet publish ./ExcelColumnExtractor -c Release -r $rid -o ./artifacts/ExcelColumnExtractor/$rid
+            dotnet publish ./StaticDataHeaderGenerator -c Release -r $rid -o ./artifacts/StaticDataHeaderGenerator/$rid
+          done
 
       - name: Build Sdp
         run: |
           dotnet build ./Sdp -c Release
           dotnet build ./Sdp.SourceGenerator -c Release
 
-      # net10.0 은 서버와 도구가 쓰므로 언어 리소스 폴더와 소스 제너레이터를 함께 넣는다.
+      # 받는 파일 수를 줄이려고 라이브러리는 zip 하나, 도구는 OS 마다 zip 하나로 묶는다.
+      # net10.0 은 서버와 도구가 쓰므로 언어 리소스 폴더를 함께 넣는다.
       # netstandard2.1 은 유니티가 쓰므로 Sdp.dll 만 넣는다. 유니티에서는 문구가 영문으로 나온다.
-      # 유니티는 소스 제너레이터를 쓰지 않는 프로젝트가 있고 dll 가져오기 설정도 따로 해야 하므로 zip 을 따로 올린다.
       - name: Pack Sdp
         run: |
-          mkdir -p ./sdp-pack/analyzers
-          cp ./Sdp.SourceGenerator/bin/Release/netstandard2.0/Sdp.SourceGenerator.dll ./sdp-pack/analyzers/
+          mkdir -p ./release-files ./sdp-pack/net10.0 ./sdp-pack/netstandard2.1 ./sdp-pack/analyzers
           cd ./Sdp/bin/Release/net10.0
           ls */Sdp.resources.dll
-          zip "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}-net10.0.zip" Sdp.dll */Sdp.resources.dll
-          cd ../netstandard2.1
-          zip "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}-netstandard2.1.zip" Sdp.dll
-          cd "$GITHUB_WORKSPACE/sdp-pack"
-          zip "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}-net10.0.zip" analyzers/Sdp.SourceGenerator.dll
-          cd ./analyzers
-          zip "$GITHUB_WORKSPACE/release-files/Sdp.SourceGenerator-${GITHUB_REF#refs/tags/}.zip" Sdp.SourceGenerator.dll
+          cp --parents Sdp.dll */Sdp.resources.dll "$GITHUB_WORKSPACE/sdp-pack/net10.0/"
+          cd "$GITHUB_WORKSPACE"
+          cp ./Sdp/bin/Release/netstandard2.1/Sdp.dll ./sdp-pack/netstandard2.1/
+          cp ./Sdp.SourceGenerator/bin/Release/netstandard2.0/Sdp.SourceGenerator.dll ./sdp-pack/analyzers/
+          cd ./sdp-pack
+          zip -r "$GITHUB_WORKSPACE/release-files/Sdp-${GITHUB_REF#refs/tags/}.zip" net10.0 netstandard2.1 analyzers
+
+      - name: Pack tools
+        run: |
+          mkdir -p ./tools-pack/win-x64 ./tools-pack/linux-x64
+          cp ./artifacts/ExcelColumnExtractor/win-x64/ExcelColumnExtractor.exe ./tools-pack/win-x64/
+          cp ./artifacts/StaticDataHeaderGenerator/win-x64/StaticDataHeaderGenerator.exe ./tools-pack/win-x64/
+          cp ./artifacts/ExcelColumnExtractor/linux-x64/ExcelColumnExtractor ./tools-pack/linux-x64/
+          cp ./artifacts/StaticDataHeaderGenerator/linux-x64/StaticDataHeaderGenerator ./tools-pack/linux-x64/
+          chmod +x ./tools-pack/linux-x64/*
+          for rid in win-x64 linux-x64; do
+            (cd ./tools-pack/$rid && zip "$GITHUB_WORKSPACE/release-files/Sdp.Tools-${GITHUB_REF#refs/tags/}-$rid.zip" *)
+          done
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v1
