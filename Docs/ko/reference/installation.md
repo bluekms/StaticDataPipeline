@@ -37,6 +37,14 @@ NuGet 패키지는 아직 배포하지 않습니다.
 
 도구는 처음 실행할 때 실행 파일에 든 런타임을 임시 폴더에 풀어 두고 다음부터는 그것을 씁니다. 임시 폴더는 Windows 에서 `%TEMP%\.net`, Linux 에서 `$HOME/.net` 입니다. 그 폴더에 쓸 수 없는 환경이면 `DOTNET_BUNDLE_EXTRACT_BASE_DIR` 환경 변수로 다른 폴더를 지정합니다.
 
+Linux 에서는 시스템에 ICU 라이브러리(libicu)가 있어야 합니다. 대부분의 배포판에는 들어 있지만 도커의 최소 이미지에는 없을 수 있습니다. 없으면 도구가 `Couldn't find a valid ICU package installed on the system.` 이라는 문구를 내고 멈춥니다. 이때는 배포판의 패키지 관리자로 설치합니다.
+
+```bash
+apt-get install -y libicu74
+```
+
+패키지 이름의 숫자는 배포판 버전마다 다릅니다. Ubuntu 24.04 는 `libicu74`, Debian 12 는 `libicu72` 입니다.
+
 ### 도구가 내는 문구의 언어
 
 두 도구는 OS 의 표시 언어에 맞춰 문구를 냅니다. 언어 리소스가 실행 파일에 들어 있어 따로 받을 것이 없습니다.
