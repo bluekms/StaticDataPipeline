@@ -51,8 +51,8 @@ flowchart TB
 
 [Releases 페이지](https://github.com/bluekms/StaticDataPipeline/releases) 에서 파일 둘을 받습니다.
 
-- `Sdp-v<버전>-net10.0.zip`
-- `ExcelColumnExtractor-v<버전>-win-x64.exe` (Linux 에서는 `ExcelColumnExtractor-v<버전>-linux-x64`)
+- `Sdp-v<버전>.zip`
+- `Sdp.Tools-v<버전>-win-x64.zip` (Linux 에서는 `Sdp.Tools-v<버전>-linux-x64.zip`)
 
 콘솔 프로젝트를 하나 만듭니다.
 
@@ -60,14 +60,14 @@ flowchart TB
 dotnet new console -o MyGame
 ```
 
-zip 은 `MyGame/libs` 폴더에 풀고 추출기는 `MyGame` 폴더에 둡니다. 추출기는 6단계에서 씁니다.
+`Sdp-v<버전>.zip` 은 `MyGame/libs` 폴더에 풉니다. 도구 zip 에 든 추출기 `ExcelColumnExtractor.exe` 는 `MyGame` 폴더에 둡니다. 추출기는 6단계에서 씁니다.
 
 `MyGame/MyGame.csproj` 에 다음을 추가합니다.
 
 ```xml
 <ItemGroup>
   <Reference Include="Sdp">
-    <HintPath>libs\Sdp.dll</HintPath>
+    <HintPath>libs\net10.0\Sdp.dll</HintPath>
   </Reference>
   <Analyzer Include="libs\analyzers\Sdp.SourceGenerator.dll" />
   <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.7" />
@@ -83,9 +83,10 @@ zip 은 `MyGame/libs` 폴더에 풀고 추출기는 `MyGame` 폴더에 둡니다
 ```
 MyGame/
 ├── MyGame.csproj
-├── ExcelColumnExtractor-v<버전>-win-x64.exe
-├── libs/               zip 을 푼 폴더
-│   ├── Sdp.dll
+├── ExcelColumnExtractor.exe
+├── libs/               Sdp-v<버전>.zip 을 푼 폴더
+│   ├── net10.0/
+│   │   └── Sdp.dll
 │   └── analyzers/
 │       └── Sdp.SourceGenerator.dll
 ├── Program.cs          7단계
@@ -222,10 +223,10 @@ Excel 이나 CSV 가 없어도 진행할 수 있습니다.
 1단계에서 받은 추출기에 명령 인자로 레코드 폴더, Excel 폴더, 출력 폴더를 지정합니다. `MyGame` 폴더에서 실행합니다.
 
 ```bash
-./ExcelColumnExtractor-v<버전>-win-x64.exe --record-path ./Records --excel-path ./Excels --output-path ./csv
+./ExcelColumnExtractor.exe --record-path ./Records --excel-path ./Excels --output-path ./csv
 ```
 
-Linux 에서는 실행 파일 이름만 `ExcelColumnExtractor-v<버전>-linux-x64` 로 바꿉니다.
+Linux 에서는 실행 파일 이름만 `ExcelColumnExtractor` 로 바꿉니다.
 
 추출기는 `csv` 폴더에 시트마다 CSV 를 하나씩 만듭니다. 파일 이름은 `{파일}.{시트}.csv` 형태입니다.
 

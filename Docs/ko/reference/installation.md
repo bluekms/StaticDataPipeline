@@ -17,19 +17,33 @@
 
 |파일|용도|
 |-|-|
-|`ExcelColumnExtractor-v<버전>-win-x64.exe` / `-linux-x64`|Excel 을 CSV 로 추출하는 도구|
-|`StaticDataHeaderGenerator-v<버전>-win-x64.exe` / `-linux-x64`|표준 헤더를 생성하는 도구|
-|`Sdp-v<버전>-net10.0.zip`|서버와 도구 프로젝트에서 참조합니다. `Sdp.dll`, 언어 리소스가 든 `ko`, `ja`, `zh-Hans` 폴더, 소스 제너레이터가 든 `analyzers` 폴더가 들어 있습니다|
-|`Sdp-v<버전>-netstandard2.1.zip`|유니티에서 참조합니다. `Sdp.dll` 만 들어 있습니다|
-|`Sdp.SourceGenerator-v<버전>.zip`|유니티에서 소스 제너레이터를 쓸 때 받습니다. `Sdp.SourceGenerator.dll` 만 들어 있습니다|
+|`Sdp-v<버전>.zip`|라이브러리입니다. 아래 세 폴더가 들어 있고 필요한 폴더만 골라 씁니다|
+|`Sdp.Tools-v<버전>-win-x64.zip`|Windows 용 도구입니다. `ExcelColumnExtractor.exe` 와 `StaticDataHeaderGenerator.exe` 가 들어 있습니다|
+|`Sdp.Tools-v<버전>-linux-x64.zip`|Linux 용 도구입니다. `ExcelColumnExtractor` 와 `StaticDataHeaderGenerator` 가 들어 있습니다|
+
+`Sdp-v<버전>.zip` 의 폴더는 다음과 같습니다.
+
+|폴더|용도|
+|-|-|
+|`net10.0`|서버와 도구 프로젝트에서 참조합니다. `Sdp.dll` 과 언어 리소스가 든 `ko`, `ja`, `zh-Hans` 폴더가 들어 있습니다|
+|`netstandard2.1`|유니티에서 참조합니다. `Sdp.dll` 만 들어 있습니다|
+|`analyzers`|소스 제너레이터 `Sdp.SourceGenerator.dll` 이 들어 있습니다. 서버와 유니티가 같은 파일을 씁니다|
 
 NuGet 패키지는 아직 배포하지 않습니다.
 
 ## 도구 설치
 
-두 도구는 실행 파일 하나로 되어 있습니다. .NET 런타임을 설치하지 않아도 실행되고, 함께 두어야 하는 파일도 없습니다. 원하는 폴더에 두거나 PATH 에 추가하면 됩니다.
+도구 zip 을 풀면 실행 파일 둘이 나옵니다. 두 도구는 각각 실행 파일 하나로 되어 있습니다. .NET 런타임을 설치하지 않아도 실행되고, 함께 두어야 하는 파일도 없습니다. 원하는 폴더에 두거나 PATH 에 추가하면 됩니다.
 
 도구는 처음 실행할 때 실행 파일에 든 런타임을 임시 폴더에 풀어 두고 다음부터는 그것을 씁니다. 임시 폴더는 Windows 에서 `%TEMP%\.net`, Linux 에서 `$HOME/.net` 입니다. 그 폴더에 쓸 수 없는 환경이면 `DOTNET_BUNDLE_EXTRACT_BASE_DIR` 환경 변수로 다른 폴더를 지정합니다.
+
+Linux 에서는 시스템에 ICU 라이브러리(libicu)가 있어야 합니다. 대부분의 배포판에는 들어 있지만 도커의 최소 이미지에는 없을 수 있습니다. 없으면 도구가 `Couldn't find a valid ICU package installed on the system.` 이라는 문구를 내고 멈춥니다. 이때는 배포판의 패키지 관리자로 설치합니다.
+
+```bash
+apt-get install -y libicu74
+```
+
+패키지 이름의 숫자는 배포판 버전마다 다릅니다. Ubuntu 24.04 는 `libicu74`, Debian 12 는 `libicu72` 입니다.
 
 ### 도구가 내는 문구의 언어
 
@@ -52,12 +66,12 @@ Windows 에서 OS 언어와 상관없이 영문으로 고정하려면 `DOTNET_SY
 
 ## Sdp 참조
 
-`Sdp-v<버전>-net10.0.zip` 을 프로젝트의 `libs` 폴더에 풀었다면 프로젝트 파일에 다음을 추가합니다.
+`Sdp-v<버전>.zip` 을 프로젝트의 `libs` 폴더에 풀었다면 프로젝트 파일에 다음을 추가합니다.
 
 ```xml
 <ItemGroup>
   <Reference Include="Sdp">
-    <HintPath>libs\Sdp.dll</HintPath>
+    <HintPath>libs\net10.0\Sdp.dll</HintPath>
   </Reference>
   <Analyzer Include="libs\analyzers\Sdp.SourceGenerator.dll" />
   <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.7" />
@@ -65,13 +79,13 @@ Windows 에서 OS 언어와 상관없이 영문으로 고정하려면 `DOTNET_SY
 ```
 
 - `Sdp.SourceGenerator.dll` 은 프로젝트를 빌드할 때 CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코드를 생성합니다. 레코드, 테이블, `StaticDataManager` 를 선언하는 프로젝트는 이 dll 을 **분석기로** 참조해야 합니다.
-- `<Reference HintPath>` 로 참조하면 `Sdp.dll` 이 의존하는 패키지가 함께 참조되지 않습니다. 그래서 `Microsoft.Extensions.Logging.Abstractions` (9.0.7) 를 직접 추가합니다. netstandard2.1 빌드의 `Sdp.dll` 을 쓸 때는 `System.Collections.Immutable` (9.0.7) 도 추가합니다.
+- `<Reference HintPath>` 로 참조하면 `Sdp.dll` 이 의존하는 패키지가 함께 참조되지 않습니다. 그래서 `Microsoft.Extensions.Logging.Abstractions` (9.0.7) 를 직접 추가합니다. `netstandard2.1` 폴더의 `Sdp.dll` 을 쓸 때는 `System.Collections.Immutable` (9.0.7) 도 추가합니다.
 
 ### Sdp 가 내는 오류 문구의 언어
 
-Sdp 가 로드할 때 내는 오류 문구에도 한글, 영문, 일문, 중문 간체가 있습니다. net10.0 zip 을 푼 그대로 `Sdp.dll` 옆에 `ko`, `ja`, `zh-Hans` 폴더를 두고 참조하면 OS 의 표시 언어에 맞는 문구가 나옵니다. `Sdp.dll` 만 참조하면 항상 영문입니다.
+Sdp 가 로드할 때 내는 오류 문구에도 한글, 영문, 일문, 중문 간체가 있습니다. `net10.0` 폴더를 푼 그대로 두어 `Sdp.dll` 옆에 `ko`, `ja`, `zh-Hans` 폴더가 있게 하고 참조하면 OS 의 표시 언어에 맞는 문구가 나옵니다. `Sdp.dll` 만 참조하면 항상 영문입니다.
 
-유니티에서는 문구가 영문으로 나옵니다. 유니티는 언어 폴더의 리소스 dll 을 빌드에 포함하지 않는 경우가 있어 netstandard2.1 zip 에는 `ko`, `ja`, `zh-Hans` 폴더를 하나도 넣지 않았습니다.
+유니티에서는 문구가 영문으로 나옵니다. 유니티는 언어 폴더의 리소스 dll 을 빌드에 포함하지 않는 경우가 있어 `netstandard2.1` 폴더에는 `ko`, `ja`, `zh-Hans` 폴더를 하나도 넣지 않았습니다.
 
 유니티에 넣는 방법, 그리고 Unity 2021 LTS 처럼 소스 제너레이터를 실행할 수 없는 환경에서 쓰는 방법은 [유니티에서 사용](../guide-code/07-unity.md) 에서 설명합니다. 생성되는 코드의 종류와 확인하는 방법은 [소스 제너레이터](./source-generator.md) 에서 설명합니다.
 
