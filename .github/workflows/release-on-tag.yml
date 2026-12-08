@@ -22,20 +22,25 @@ jobs:
       - name: Restore dependencies
         run: dotnet restore
 
+      # 버전을 넘기지 않으면 어셈블리와 도구가 1.0.0 으로 찍힌다.
+      # 커밋 해시는 뺀다. 넣으면 도구의 --version 이 2.0.0+해시 40자로 나온다.
+      - name: Set version
+        run: echo "SDP_VERSION_ARGS=-p:Version=${GITHUB_REF#refs/tags/v} -p:IncludeSourceRevisionInInformationalVersion=false" >> "$GITHUB_ENV"
+
       - name: Build all projects
-        run: dotnet build -c Release
+        run: dotnet build -c Release $SDP_VERSION_ARGS
 
       - name: Publish tools
         run: |
           for rid in win-x64 linux-x64; do
-            dotnet publish ./ExcelColumnExtractor -c Release -r $rid -o ./artifacts/ExcelColumnExtractor/$rid
-            dotnet publish ./StaticDataHeaderGenerator -c Release -r $rid -o ./artifacts/StaticDataHeaderGenerator/$rid
+            dotnet publish ./ExcelColumnExtractor -c Release -r $rid $SDP_VERSION_ARGS -o ./artifacts/ExcelColumnExtractor/$rid
+            dotnet publish ./StaticDataHeaderGenerator -c Release -r $rid $SDP_VERSION_ARGS -o ./artifacts/StaticDataHeaderGenerator/$rid
           done
 
       - name: Build Sdp
         run: |
-          dotnet build ./Sdp -c Release
-          dotnet build ./Sdp.SourceGenerator -c Release
+          dotnet build ./Sdp -c Release $SDP_VERSION_ARGS
+          dotnet build ./Sdp.SourceGenerator -c Release $SDP_VERSION_ARGS
 
       # 받는 파일 수를 줄이려고 라이브러리는 zip 하나, 도구는 OS 마다 zip 하나로 묶는다.
       # net10.0 은 서버와 도구가 쓰므로 언어 리소스 폴더를 함께 넣는다.
