@@ -44,12 +44,10 @@ internal static class ParameterAnalyzer
         string? timeSpanFormat = null;
         RangeInfo? range = null;
         string? regexPattern = null;
-        int? length = null;
         string? singleColumnSeparator = null;
-        int? minCount = null;
-        int? maxCount = null;
+        int? minLength = null;
+        int? maxLength = null;
         var hasUnsupportedAttribute = false;
-        var hasCountRangeAttribute = false;
         var hasLengthAttribute = false;
         var hasSingleColumnCollectionAttribute = false;
         var isIgnored = false;
@@ -147,10 +145,18 @@ internal static class ParameterAnalyzer
                 case SdpAttributeNames.Length:
                 {
                     hasLengthAttribute = true;
-                    if (attr.ConstructorArguments.Length > 0 &&
-                        attr.ConstructorArguments[0].Value is int lengthValue)
+                    var lengthArguments = attr.ConstructorArguments;
+                    if (lengthArguments.Length == 1 && lengthArguments[0].Value is int exactLength)
                     {
-                        length = lengthValue;
+                        minLength = exactLength;
+                        maxLength = exactLength;
+                    }
+                    else if (lengthArguments.Length == 2 &&
+                             lengthArguments[0].Value is int minimumLength &&
+                             lengthArguments[1].Value is int maximumLength)
+                    {
+                        minLength = minimumLength;
+                        maxLength = maximumLength;
                     }
 
                     break;
@@ -172,20 +178,6 @@ internal static class ParameterAnalyzer
                     else
                     {
                         singleColumnSeparator = DefaultSingleColumnSeparator;
-                    }
-
-                    break;
-                }
-
-                case SdpAttributeNames.CountRange:
-                {
-                    hasCountRangeAttribute = true;
-                    if (attr.ConstructorArguments.Length >= 2 &&
-                        attr.ConstructorArguments[0].Value is int min &&
-                        attr.ConstructorArguments[1].Value is int max)
-                    {
-                        minCount = min;
-                        maxCount = max;
                     }
 
                     break;
@@ -268,13 +260,16 @@ internal static class ParameterAnalyzer
                 elementNested = AnalyzeNestedRecord(classified.ElementType, visiting, cancellationToken);
             }
 
+            // 최소와 최대가 같은 여러 셀 컬렉션만 컬럼 수가 선언으로 정해진다. 그 밖에는 CSV 헤더를 세어 정한다.
+            var hasFixedColumnCount = singleColumnSeparator is null && minLength == maxLength && maxLength > 0;
+
             collection = classified with
             {
                 Kind = collectionKind,
-                Length = length ?? 0,
+                Length = hasFixedColumnCount ? maxLength!.Value : 0,
                 Separator = singleColumnSeparator,
-                MinCount = minCount,
-                MaxCount = maxCount,
+                MinLength = minLength,
+                MaxLength = maxLength,
                 ValueNested = valueNested,
                 ElementNested = elementNested,
             };
@@ -301,7 +296,6 @@ internal static class ParameterAnalyzer
             nested,
             collection,
             hasUnsupportedAttribute,
-            hasCountRangeAttribute,
             hasLengthAttribute,
             hasSingleColumnCollectionAttribute,
             isIgnored,

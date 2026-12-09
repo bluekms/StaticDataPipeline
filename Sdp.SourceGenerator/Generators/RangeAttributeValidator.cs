@@ -135,32 +135,6 @@ internal sealed class RangeAttributeValidator(
                     typedRange.Maximum));
                 rejected.Add(qualified.Path);
             }
-
-            if (param.Collection is { MinCount: { } minCount, MaxCount: { } maxCount })
-            {
-                if (minCount < 0 || maxCount < 0)
-                {
-                    diagnostics.Add(Diagnostic.Create(
-                        SdpDiagnostics.CountRangeMustBeNonNegative,
-                        syntax.Identifier.GetLocation(),
-                        symbol.ToDisplayString(),
-                        qualified.Path,
-                        minCount,
-                        maxCount));
-                    rejected.Add(qualified.Path);
-                }
-                else if (minCount > maxCount)
-                {
-                    diagnostics.Add(Diagnostic.Create(
-                        SdpDiagnostics.RangeMinimumExceedsMaximum,
-                        syntax.Identifier.GetLocation(),
-                        symbol.ToDisplayString(),
-                        qualified.Path,
-                        minCount,
-                        maxCount));
-                    rejected.Add(qualified.Path);
-                }
-            }
         }
 
         return rejected;

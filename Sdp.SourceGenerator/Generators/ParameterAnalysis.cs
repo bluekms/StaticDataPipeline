@@ -18,7 +18,6 @@ internal sealed record ParameterAnalysis(
     NestedRecordInfo? Nested,
     CollectionInfo? Collection,
     bool HasUnsupportedAttribute,
-    bool HasCountRangeAttribute,
     bool HasLengthAttribute,
     bool HasSingleColumnCollectionAttribute,
     bool IsIgnored,
@@ -50,7 +49,6 @@ internal sealed record ParameterAnalysis(
             Nested: null,
             Collection: null,
             HasUnsupportedAttribute: false,
-            HasCountRangeAttribute: false,
             HasLengthAttribute: false,
             HasSingleColumnCollectionAttribute: false,
             IsIgnored: true,
@@ -80,8 +78,8 @@ internal sealed record CollectionInfo(
     ITypeSymbol? KeyType,
     ScalarKind KeyKind,
     string? Separator,
-    int? MinCount,
-    int? MaxCount,
+    int? MinLength,
+    int? MaxLength,
     NestedRecordInfo? ElementNested = null);
 
 internal enum CollectionKind

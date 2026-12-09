@@ -18,7 +18,6 @@ internal static class SdpAttributeNames
     public const string RegularExpression = "RegularExpressionAttribute";
     public const string Length = "LengthAttribute";
     public const string SingleColumnCollection = "SingleColumnCollectionAttribute";
-    public const string CountRange = "CountRangeAttribute";
     public const string ForeignKey = "ForeignKeyAttribute";
     public const string SwitchForeignKey = "SwitchForeignKeyAttribute";
     public const string Ignore = "IgnoreAttribute";

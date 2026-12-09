@@ -75,8 +75,8 @@ internal static class TypeClassifier
                 KeyType: null,
                 KeyKind: ScalarKind.Unsupported,
                 Separator: null,
-                MinCount: null,
-                MaxCount: null);
+                MinLength: null,
+                MaxLength: null);
         }
 
         if (IsBclType(definition, "FrozenSet`1", SystemCollectionsFrozenChain))
@@ -92,8 +92,8 @@ internal static class TypeClassifier
                 KeyType: null,
                 KeyKind: ScalarKind.Unsupported,
                 Separator: null,
-                MinCount: null,
-                MaxCount: null);
+                MinLength: null,
+                MaxLength: null);
         }
 
         if (IsBclType(definition, "FrozenDictionary`2", SystemCollectionsFrozenChain))
@@ -110,8 +110,8 @@ internal static class TypeClassifier
                 KeyType: keyType,
                 KeyKind: ClassifyScalar(keyType),
                 Separator: null,
-                MinCount: null,
-                MaxCount: null);
+                MinLength: null,
+                MaxLength: null);
         }
 
         return null;
