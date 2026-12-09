@@ -5,6 +5,9 @@ namespace SchemaInfoScanner.Schemata;
 
 public sealed record LengthBounds(int Minimum, int Maximum)
 {
+    private const string MinimumArgumentName = "minimumLength";
+    private const string MaximumArgumentName = "maximumLength";
+
     public bool IsExact()
     {
         return Minimum == Maximum;
@@ -20,14 +23,32 @@ public sealed record LengthBounds(int Minimum, int Maximum)
 
         var attributeName = AttributeAccessors.AttributeName<LengthAttribute>();
         var attribute = attributes.Single(x => x.Name == attributeName);
-        var first = AttributeAccessors.GetAttributeValue<LengthAttribute, int>(attributes, 0);
         if (attribute.Arguments.Count < 2)
         {
-            return new(first, first);
+            var length = AttributeAccessors.GetAttributeValue<LengthAttribute, int>(attributes, 0);
+
+            return new(length, length);
         }
 
-        var second = AttributeAccessors.GetAttributeValue<LengthAttribute, int>(attributes, 1);
+        var minimumIndex = ArgumentIndexOf(attribute, MinimumArgumentName, 0);
+        var maximumIndex = ArgumentIndexOf(attribute, MaximumArgumentName, 1);
+        var minimum = AttributeAccessors.GetAttributeValue<LengthAttribute, int>(attributes, minimumIndex);
+        var maximum = AttributeAccessors.GetAttributeValue<LengthAttribute, int>(attributes, maximumIndex);
 
-        return new(first, second);
+        return new(minimum, maximum);
+    }
+
+    // 이름을 붙인 인자는 적은 순서가 생성자의 파라미터 순서와 다를 수 있다.
+    private static int ArgumentIndexOf(AttributeInfo attribute, string argumentName, int positionalIndex)
+    {
+        for (var i = 0; i < attribute.Arguments.Count; i++)
+        {
+            if (attribute.Arguments[i].ArgumentName == argumentName)
+            {
+                return i;
+            }
+        }
+
+        return positionalIndex;
     }
 }
