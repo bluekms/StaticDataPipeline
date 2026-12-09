@@ -16,5 +16,5 @@ public sealed partial record GradeRecord(
     [ColumnName("출석일수(3~7월)")]
     [SingleColumnCollection(",")]
     [NullString("x")]
-    [CountRange(5, 5)]
+    [Length(5, 5)]
     ImmutableArray<byte?> MonthlyAttendance);

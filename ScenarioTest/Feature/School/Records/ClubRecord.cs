@@ -11,7 +11,7 @@ public sealed partial record ClubRecord(
     string Name,
 
     [SingleColumnCollection(" / ")]
-    [CountRange(1, 3)]
+    [Length(1, 3)]
     ImmutableArray<System.DayOfWeek> MeetingDays,
 
     [NullString("미정")] bool? RequiresAudition,

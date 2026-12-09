@@ -7,7 +7,8 @@ public class HeaderMistakeTests
 {
     [Theory]
     [InlineData("School/Students/PhoneHeaderLowercase", "Record header: 'Phone', sheet header: 'phone'")]
-    [InlineData("Rpg/Items/TagsFirstColumnDeleted", "Indexed headers for 'Tags' must run contiguously from [0]")]
+    [InlineData("Rpg/Items/TagsFirstColumnDeleted", "Header 'Tags[0]' not found in the sheet.")]
+    [InlineData("Rpg/Items/TagsMiddleColumnDeleted", "Indexed headers for 'Tags' must run contiguously from [0]")]
     [InlineData("School/Grades/GradesBothStudentIdForms", "Both 'StudentId' and 'StudentId.Value' exist")]
     [InlineData("Rpg/Monsters/SpawnMapHeaderShortened", "Header 'Spawn.Map' not found in the sheet.")]
     [InlineData("School/Students/PhoneColumnCopiedTwice", "Sheet header 'Phone' appears more than once (cells K3, O3)")]
