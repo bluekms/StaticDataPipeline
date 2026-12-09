@@ -260,7 +260,6 @@ internal static class ParameterAnalyzer
                 elementNested = AnalyzeNestedRecord(classified.ElementType, visiting, cancellationToken);
             }
 
-            // 최소와 최대가 같은 여러 셀 컬렉션만 컬럼 수가 선언으로 정해진다. 그 밖에는 CSV 헤더를 세어 정한다.
             var hasFixedColumnCount = singleColumnSeparator is null && minLength == maxLength && maxLength > 0;
 
             collection = classified with

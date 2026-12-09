@@ -109,7 +109,6 @@ internal static partial class CsvMapperEmitter
             .Append(" : basePath + \".\" + ").Append(absoluteKeyLiteral).AppendLine(";");
     }
 
-    // [Length] 가 없으면 [0] 컬럼 하나는 있어야 한다. 모자란 첫 컬럼을 headers 에서 찾게 해 '헤더가 없다' 는 같은 오류로 알린다.
     private static void EmitDynamicElementLoopBegin(StringBuilder sb, ParameterAnalysis param, string indent)
     {
         var info = param.Collection!;
@@ -137,6 +136,8 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("        if (__idx > __max) { __max = __idx; }");
         sb.Append(indent).AppendLine("    }");
         sb.AppendLine();
+
+        // 모자란 첫 번호 컬럼을 headers 에서 찾게 해 '헤더가 없다' 는 오류로 알린다. [Length] 가 없으면 [0] 은 있어야 한다.
         if (minLength > 0)
         {
             sb.Append(indent).Append("    if (__indices.Count < ").Append(minLength.ToString(CultureInfo.InvariantCulture)).AppendLine(")");
@@ -353,7 +354,7 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("    var __cell = values[headers[__k]];");
         EmitSingleColumnSplit(sb, param, separatorLiteral, indent);
 
-        EmitElementCountCheck(sb, param, "parts.Length", indent);
+        EmitCountCheck(sb, param, "parts.Length", indent);
 
         sb.Append(indent).Append("    var builder = global::System.Collections.Immutable.ImmutableArray.CreateBuilder<")
             .Append(elementKeyword).AppendLine(">(parts.Length);");
@@ -398,7 +399,7 @@ internal static partial class CsvMapperEmitter
             .Append(DuplicateValueExpression(info.ElementType, "__e", ElementFormat(param))).AppendLine(", __k);");
         sb.Append(indent).AppendLine("    }");
 
-        EmitElementCountCheck(sb, param, "set.Count", indent);
+        EmitCountCheck(sb, param, "set.Count", indent);
 
         sb.Append(indent).AppendLine("    return global::System.Collections.Frozen.FrozenSet.ToFrozenSet(set);");
         sb.Append(indent).AppendLine("}");
@@ -443,7 +444,7 @@ internal static partial class CsvMapperEmitter
         return converted;
     }
 
-    private static void EmitElementCountCheck(StringBuilder sb, ParameterAnalysis param, string countExpr, string indent)
+    private static void EmitCountCheck(StringBuilder sb, ParameterAnalysis param, string countExpr, string indent)
     {
         var info = param.Collection!;
         if (info.MinLength is null || info.MaxLength is null)
