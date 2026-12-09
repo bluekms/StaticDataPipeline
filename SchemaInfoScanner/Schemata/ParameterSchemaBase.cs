@@ -68,6 +68,20 @@ public abstract record ParameterSchemaBase(
         return indices.Count;
     }
 
+    protected void CheckElementCount(CellData cell, int count)
+    {
+        var bounds = LengthBounds.Find(AttributeList);
+        if (bounds is null)
+        {
+            return;
+        }
+
+        if (count < bounds.Minimum || count > bounds.Maximum)
+        {
+            throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), count, bounds.Minimum, bounds.Maximum);
+        }
+    }
+
     public string ColumnName
     {
         get

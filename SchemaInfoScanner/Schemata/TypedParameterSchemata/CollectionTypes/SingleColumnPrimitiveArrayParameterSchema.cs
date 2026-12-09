@@ -14,11 +14,7 @@ public sealed record SingleColumnPrimitiveArrayParameterSchema(
         var cell = context.Consume();
         var parts = string.IsNullOrWhiteSpace(cell.Value) ? Array.Empty<string>() : cell.Value.Split(Separator);
 
-        var bounds = LengthBounds.Find(AttributeList);
-        if (bounds is not null && (parts.Length < bounds.Minimum || parts.Length > bounds.Maximum))
-        {
-            throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), parts.Length, bounds.Minimum, bounds.Maximum);
-        }
+        CheckElementCount(cell, parts.Length);
 
         foreach (var part in parts)
         {
