@@ -94,16 +94,7 @@ internal sealed class AttributeApplicabilityValidator(
 
     private static bool IsLengthApplicable(ParameterAnalysis param)
     {
-        if (param.HasSingleColumnCollectionAttribute)
-        {
-            // SDP0013 에서 보고되므로 SDP0016 은 넘어간다
-            return true;
-        }
-
-        return param.Collection?.Kind
-            is CollectionKind.ImmutableArray
-            or CollectionKind.FrozenSet
-            or CollectionKind.FrozenDictionary;
+        return param.Collection is not null;
     }
 
     private static bool IsNullStringApplicable(ParameterAnalysis param)

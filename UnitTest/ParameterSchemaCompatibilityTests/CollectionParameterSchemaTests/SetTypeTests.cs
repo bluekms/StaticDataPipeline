@@ -307,7 +307,7 @@ public partial class SetTypeTests(ITestOutputHelper testOutputHelper)
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(", ")]
-                       [CountRange(4, 4)]
+                       [Length(4)]
                        FrozenSet<int> Parameter,
                    );
                    """;

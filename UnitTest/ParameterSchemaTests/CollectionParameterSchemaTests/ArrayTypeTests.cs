@@ -2,7 +2,6 @@ using Microsoft.Extensions.Logging;
 using SchemaInfoScanner;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Collectors;
-using SchemaInfoScanner.Exceptions;
 using UnitTest.Utility;
 using Xunit.Abstractions;
 
@@ -267,7 +266,7 @@ public partial class ArrayTypeTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void SingleColumnWithLengthIsRejectedTest()
+    public void SingleColumnWithLengthIsAcceptedTest()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         if (factory.CreateLogger<ArrayTypeTests>() is not TestOutputLogger<ArrayTypeTests> logger)
@@ -289,7 +288,7 @@ public partial class ArrayTypeTests(ITestOutputHelper testOutputHelper)
 
         var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
-        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Single(logger.Logs);
+        RecordComplianceChecker.Check(recordSchemaCatalog, logger);
+        Assert.Empty(logger.Logs);
     }
 }

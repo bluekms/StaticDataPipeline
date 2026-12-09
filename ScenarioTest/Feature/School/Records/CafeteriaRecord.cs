@@ -10,7 +10,7 @@ public sealed partial record CafeteriaRecord(
     [Key] MealSlot Slot,
 
     [SingleColumnCollection(",")]
-    [CountRange(1, 8)]
+    [Length(1, 8)]
     [RegularExpression(".+")] // 이름이 빈 메뉴를 막는다.
     ImmutableArray<string> Menu,
 

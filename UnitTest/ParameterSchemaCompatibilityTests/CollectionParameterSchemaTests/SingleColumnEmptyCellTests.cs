@@ -17,7 +17,7 @@ public partial class SingleColumnEmptyCellTests(ITestOutputHelper testOutputHelp
     public void EmptyCell_WithZeroLowerBound_IsAccepted(string collectionType)
     {
         var logger = CreateLogger();
-        var context = CreateContext($"[SingleColumnCollection(\",\")] [CountRange(0, 3)] {collectionType} Parameter", string.Empty, logger);
+        var context = CreateContext($"[SingleColumnCollection(\",\")] [Length(0, 3)] {collectionType} Parameter", string.Empty, logger);
 
         context.ParameterSchema.CheckCompatibility(context.Context);
         Assert.Empty(logger.Logs);
@@ -26,7 +26,7 @@ public partial class SingleColumnEmptyCellTests(ITestOutputHelper testOutputHelp
     [Theory]
     [InlineData("ImmutableArray<int>")]
     [InlineData("FrozenSet<int>")]
-    public void EmptyCell_WithoutCountRange_IsAccepted(string collectionType)
+    public void EmptyCell_WithoutLength_IsAccepted(string collectionType)
     {
         var logger = CreateLogger();
         var context = CreateContext($"[SingleColumnCollection(\",\")] {collectionType} Parameter", string.Empty, logger);
@@ -41,7 +41,7 @@ public partial class SingleColumnEmptyCellTests(ITestOutputHelper testOutputHelp
     public void WhitespaceOnlyCell_IsEmptyCollection(string collectionType)
     {
         var logger = CreateLogger();
-        var context = CreateContext($"[SingleColumnCollection(\",\")] [CountRange(0, 3)] {collectionType} Parameter", "  ", logger);
+        var context = CreateContext($"[SingleColumnCollection(\",\")] [Length(0, 3)] {collectionType} Parameter", "  ", logger);
 
         context.ParameterSchema.CheckCompatibility(context.Context);
         Assert.Empty(logger.Logs);
@@ -53,7 +53,7 @@ public partial class SingleColumnEmptyCellTests(ITestOutputHelper testOutputHelp
     public void EmptyCell_WithPositiveLowerBound_IsRejected(string collectionType)
     {
         var logger = CreateLogger();
-        var context = CreateContext($"[SingleColumnCollection(\",\")] [CountRange(1, 3)] {collectionType} Parameter", string.Empty, logger);
+        var context = CreateContext($"[SingleColumnCollection(\",\")] [Length(1, 3)] {collectionType} Parameter", string.Empty, logger);
 
         Assert.Throws<ArgumentOutOfRangeException>(() => context.ParameterSchema.CheckCompatibility(context.Context));
         Assert.Empty(logger.Logs);
@@ -63,7 +63,7 @@ public partial class SingleColumnEmptyCellTests(ITestOutputHelper testOutputHelp
     public void EmptyCell_NullableElementWithEmptyNullString_IsOneNullElement()
     {
         var logger = CreateLogger();
-        var context = CreateContext("[SingleColumnCollection(\",\")] [NullString(\"\")] [CountRange(1, 3)] ImmutableArray<int?> Parameter", string.Empty, logger);
+        var context = CreateContext("[SingleColumnCollection(\",\")] [NullString(\"\")] [Length(1, 3)] ImmutableArray<int?> Parameter", string.Empty, logger);
 
         context.ParameterSchema.CheckCompatibility(context.Context);
         Assert.Empty(logger.Logs);
@@ -73,7 +73,7 @@ public partial class SingleColumnEmptyCellTests(ITestOutputHelper testOutputHelp
     public void EmptyCell_NullableElementWithNonEmptyNullString_IsEmptyCollection()
     {
         var logger = CreateLogger();
-        var context = CreateContext("[SingleColumnCollection(\",\")] [NullString(\"NULL\")] [CountRange(1, 3)] ImmutableArray<int?> Parameter", string.Empty, logger);
+        var context = CreateContext("[SingleColumnCollection(\",\")] [NullString(\"NULL\")] [Length(1, 3)] ImmutableArray<int?> Parameter", string.Empty, logger);
 
         Assert.Throws<ArgumentOutOfRangeException>(() => context.ParameterSchema.CheckCompatibility(context.Context));
         Assert.Empty(logger.Logs);

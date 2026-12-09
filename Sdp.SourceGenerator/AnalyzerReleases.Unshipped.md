@@ -9,21 +9,18 @@ SDP0001 | Sdp.SourceGenerator | Error | StaticDataRecord must be partial
 SDP0002 | Sdp.SourceGenerator | Error | Containing type must be partial
 SDP0003 | Sdp.SourceGenerator | Error | Only one [Key] attribute is allowed per record
 SDP0004 | Sdp.SourceGenerator | Error | CSV mapper does not support this parameter
-SDP0005 | Sdp.SourceGenerator | Error | CountRange and Length are mutually exclusive
 SDP0006 | Sdp.SourceGenerator | Error | Type must declare a primary constructor
-SDP0007 | Sdp.SourceGenerator | Error | CountRange requires SingleColumnCollection
 SDP0008 | Sdp.SourceGenerator | Error | Collection parameter cannot be nullable
 SDP0009 | Sdp.SourceGenerator | Error | SingleColumnCollection cannot be used on FrozenDictionary
 SDP0010 | Sdp.SourceGenerator | Error | Range bound cannot be read as the parameter type or is out of its range
 SDP0011 | Sdp.SourceGenerator | Error | Use the numeric [Range] form instead of the typed form
 SDP0012 | Sdp.SourceGenerator | Error | Generation target cannot be generic
-SDP0013 | Sdp.SourceGenerator | Error | Length and SingleColumnCollection are mutually exclusive
-SDP0014 | Sdp.SourceGenerator | Error | Length must be at least 1
+SDP0014 | Sdp.SourceGenerator | Error | Length maximum must be at least 1
 SDP0015 | Sdp.SourceGenerator | Error | Range minimum must not exceed maximum
 SDP0016 | Sdp.SourceGenerator | Error | Attribute is not applicable to this parameter type
 SDP0017 | Sdp.SourceGenerator | Error | FrozenDictionary value record must have exactly one [Key] parameter
 SDP0018 | Sdp.SourceGenerator | Error | FrozenDictionary key type must match the value record's [Key] parameter
-SDP0019 | Sdp.SourceGenerator | Error | CountRange bounds must be non-negative
+SDP0019 | Sdp.SourceGenerator | Error | Length minimum must be non-negative
 SDP0020 | Sdp.SourceGenerator | Error | Attribute argument must not be null
 SDP0021 | Sdp.SourceGenerator | Error | Strongly typed wrapper cannot wrap a nullable value
 SDP0022 | Sdp.SourceGenerator | Error | [Key] parameter cannot be nullable
@@ -38,6 +35,7 @@ SDP0030 | Sdp.SourceGenerator | Error | Interval GroupBy must be a single-value 
 SDP0031 | Sdp.SourceGenerator | Error | EndInclusive with AllowGap = false requires an integer column
 SDP0032 | Sdp.SourceGenerator | Error | Interval start and end must be different columns
 SDP0033 | Sdp.SourceGenerator | Error | Record used as a parameter type must have a parameter without [Ignore]
+SDP0034 | Sdp.SourceGenerator | Error | Length range bounds must differ
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial
 SDP0203 | Sdp.SourceGenerator | Error | Type derived from StaticDataTable must be partial
 SDP0204 | Sdp.SourceGenerator | Error | [ForeignKey] and [SwitchForeignKey] cannot coexist

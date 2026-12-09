@@ -25,7 +25,7 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         [ForeignKey("CategoryTable", "Id")] int CategoryId,
         [Range(0, 1_000_000)] int Price,
         [DateTimeFormat("yyyy-MM-dd")] DateTime ReleaseDate,
-        [SingleColumnCollection(",")][CountRange(1, 5)] ImmutableArray<string> Tags,
+        [SingleColumnCollection(",")][Length(1, 5)] ImmutableArray<string> Tags,
         [RegularExpression(@"^icons/[a-z]+\.png$")] string IconPath,
         [NullString("NULL")] string? Description);
 

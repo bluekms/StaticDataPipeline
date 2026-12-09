@@ -138,26 +138,20 @@
   <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': the numeric form [Range(min, max)] cannot be used on a non-numeric type. Use [Range(typeof({2}), "min", "max")].</value>
   </data>
-  <data name="CountRangeAttributeOnlyForSingleColumnCollection" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': [CountRange] can be used only together with [SingleColumnCollection].</value>
+  <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
+    <value>Parameter '{0}' of record '{1}': the minimum of [Length] must be 0 or greater.</value>
   </data>
-  <data name="CountRangeAndLengthMutuallyExclusive" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': [CountRange] and [Length] cannot be used together.</value>
+  <data name="LengthMinimumMustNotExceedMaximum" xml:space="preserve">
+    <value>Parameter '{0}' of record '{1}': the minimum of [Length] cannot exceed the maximum.</value>
   </data>
-  <data name="LengthAndSingleColumnCollectionMutuallyExclusive" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': [Length] and [SingleColumnCollection] cannot be used together. Use [CountRange] to constrain the element count of a single-column collection.</value>
-  </data>
-  <data name="CountRangeMinMustBeNonNegative" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': MinCount of [CountRange] must be 0 or greater.</value>
-  </data>
-  <data name="CountRangeMinMustNotExceedMax" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': MinCount of [CountRange] cannot exceed MaxCount.</value>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>Parameter '{0}' of record '{1}': [Length({2}, {2})] has the same minimum and maximum, so write it as [Length({2})].</value>
   </data>
   <data name="LengthAttributeNotApplicable" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': [Length] can be used only on a multi-column collection.</value>
+    <value>Parameter '{0}' of record '{1}': [Length] can be used only on a collection.</value>
   </data>
   <data name="LengthMustBePositive" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': the value of [Length] must be at least 1.</value>
+    <value>Parameter '{0}' of record '{1}': the count given to [Length] (the maximum, for a range) must be at least 1.</value>
   </data>
   <data name="KeyAttributeNotForCollection" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': [Key] cannot be used on a collection.</value>
@@ -194,6 +188,9 @@
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>Indexed headers for '{0}' must run contiguously from [0]: only {1} contiguous group(s) found, but column '{2}' exists.</value>
+  </data>
+  <data name="IndexedHeaderExceedsLength" xml:space="preserve">
+    <value>Column '{2}' exceeds the maximum count ({1}) declared with [Length] for '{0}'.</value>
   </data>
   <data name="CompileErrorsOccurred" xml:space="preserve">
     <value>{0} compile error(s) found in record sources.</value>

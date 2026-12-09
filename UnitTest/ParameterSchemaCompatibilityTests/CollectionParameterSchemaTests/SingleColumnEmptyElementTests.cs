@@ -22,7 +22,7 @@ public partial class SingleColumnEmptyElementTests(ITestOutputHelper testOutputH
     [InlineData("FrozenSet<string> Parameter", "A,,B")]
     [InlineData("[NullString(\"\")] ImmutableArray<string?> Parameter", "A,,B")]
     [InlineData("[NullString(\"-\")] FrozenSet<string?> Parameter", "A,,-")]
-    [InlineData("[CountRange(3, 3)] ImmutableArray<string> Parameter", "A,,B")]
+    [InlineData("[Length(3)] ImmutableArray<string> Parameter", "A,,B")]
     public void EmptyStringElement_IsAccepted(string parameterDeclaration, string cellValue)
     {
         var logger = CreateLogger();
@@ -38,7 +38,7 @@ public partial class SingleColumnEmptyElementTests(ITestOutputHelper testOutputH
     [InlineData("FrozenSet<int> Parameter", "1,,2", "Value '' in cell A1 ('Parameter') cannot be read as int.")]
     [InlineData("FrozenSet<string> Parameter", "A,,,B", "Duplicate values in cell(s) A1")]
     [InlineData("[NullString(\"\")] FrozenSet<string?> Parameter", "A,,,B", "Duplicate values in cell(s) A1")]
-    [InlineData("[CountRange(1, 2)] ImmutableArray<string> Parameter", "A,,B", "contains 3 element(s)")]
+    [InlineData("[Length(1, 2)] ImmutableArray<string> Parameter", "A,,B", "contains 3 element(s)")]
     [InlineData("[RegularExpression(\".+\")] ImmutableArray<string> Parameter", "A,,B", "Value '' in cell A1 ('Parameter') must match pattern '.+'.")]
     [InlineData("[RegularExpression(\".+\")] FrozenSet<string> Parameter", "A,,B", "Value '' in cell A1 ('Parameter') must match pattern '.+'.")]
     public void EmptyElement_IsRejectedByElementTypeOrOtherRule(string parameterDeclaration, string cellValue, string expected)

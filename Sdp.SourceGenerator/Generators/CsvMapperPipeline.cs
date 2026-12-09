@@ -79,10 +79,6 @@ internal static class CsvMapperPipeline
 
         ValidateKeyUniqueness(symbol, syntax, parameters, diagnostics);
 
-        ValidateCountRangeUsage(symbol, syntax, allParameters, diagnostics);
-
-        ValidateLengthAndSingleColumnCollectionUsage(symbol, syntax, allParameters, diagnostics);
-
         var rangeValidator = new RangeAttributeValidator(symbol, syntax, allParameters, diagnostics);
 
         var specificallyRejected = ValidateCollectionParameterUsage(symbol, syntax, allParameters, diagnostics);
@@ -258,60 +254,6 @@ internal static class CsvMapperPipeline
         return TypeClassifier.ClassifyCollection(collectionType) is not null;
     }
 
-    private static void ValidateCountRangeUsage(
-        INamedTypeSymbol symbol,
-        RecordDeclarationSyntax syntax,
-        List<QualifiedParameter> allParameters,
-        List<Diagnostic> diagnostics)
-    {
-        foreach (var qualified in allParameters)
-        {
-            var param = qualified.Parameter;
-            if (!param.HasCountRangeAttribute)
-            {
-                continue;
-            }
-
-            if (!param.HasSingleColumnCollectionAttribute)
-            {
-                diagnostics.Add(Diagnostic.Create(
-                    SdpDiagnostics.CountRangeRequiresSingleColumnCollection,
-                    syntax.Identifier.GetLocation(),
-                    symbol.ToDisplayString(),
-                    qualified.Path));
-            }
-
-            if (param.HasLengthAttribute)
-            {
-                diagnostics.Add(Diagnostic.Create(
-                    SdpDiagnostics.CountRangeAndLengthMutuallyExclusive,
-                    syntax.Identifier.GetLocation(),
-                    symbol.ToDisplayString(),
-                    qualified.Path));
-            }
-        }
-    }
-
-    private static void ValidateLengthAndSingleColumnCollectionUsage(
-        INamedTypeSymbol symbol,
-        RecordDeclarationSyntax syntax,
-        List<QualifiedParameter> allParameters,
-        List<Diagnostic> diagnostics)
-    {
-        foreach (var qualified in allParameters)
-        {
-            var param = qualified.Parameter;
-            if (param is { HasLengthAttribute: true, HasSingleColumnCollectionAttribute: true })
-            {
-                diagnostics.Add(Diagnostic.Create(
-                    SdpDiagnostics.LengthAndSingleColumnCollectionMutuallyExclusive,
-                    syntax.Identifier.GetLocation(),
-                    symbol.ToDisplayString(),
-                    qualified.Path));
-            }
-        }
-    }
-
     private static HashSet<string> ValidateLengthValue(
         INamedTypeSymbol symbol,
         RecordDeclarationSyntax syntax,
@@ -323,24 +265,50 @@ internal static class CsvMapperPipeline
         foreach (var qualified in allParameters)
         {
             var param = qualified.Parameter;
-            if (!param.HasLengthAttribute)
+            if (param.Collection is not { MinLength: { } minLength, MaxLength: { } maxLength } collection)
             {
                 continue;
             }
 
-            if (param.Collection is not { Kind: CollectionKind.ImmutableArray or CollectionKind.FrozenSet or CollectionKind.FrozenDictionary } collection)
-            {
-                continue;
-            }
-
-            if (collection.Length < 1)
+            if (maxLength < 1)
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.LengthMustBePositive,
                     syntax.Identifier.GetLocation(),
                     symbol.ToDisplayString(),
                     qualified.Path,
-                    collection.Length));
+                    maxLength));
+                rejected.Add(qualified.Path);
+            }
+            else if (minLength < 0)
+            {
+                diagnostics.Add(Diagnostic.Create(
+                    SdpDiagnostics.LengthMinimumMustBeNonNegative,
+                    syntax.Identifier.GetLocation(),
+                    symbol.ToDisplayString(),
+                    qualified.Path,
+                    minLength));
+                rejected.Add(qualified.Path);
+            }
+            else if (minLength > maxLength)
+            {
+                diagnostics.Add(Diagnostic.Create(
+                    SdpDiagnostics.RangeMinimumExceedsMaximum,
+                    syntax.Identifier.GetLocation(),
+                    symbol.ToDisplayString(),
+                    qualified.Path,
+                    minLength,
+                    maxLength));
+                rejected.Add(qualified.Path);
+            }
+            else if (collection.IsLengthRange && minLength == maxLength)
+            {
+                diagnostics.Add(Diagnostic.Create(
+                    SdpDiagnostics.LengthRangeBoundsMustDiffer,
+                    syntax.Identifier.GetLocation(),
+                    symbol.ToDisplayString(),
+                    qualified.Path,
+                    maxLength));
                 rejected.Add(qualified.Path);
             }
         }

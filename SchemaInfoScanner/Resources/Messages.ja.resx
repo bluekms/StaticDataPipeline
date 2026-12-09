@@ -139,26 +139,20 @@
   <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': 数値型ではない型には、数値を指定する [Range(min, max)] を適用できません。[Range(typeof({2}), "min", "max")] の形式で指定してください。</value>
   </data>
-  <data name="CountRangeAttributeOnlyForSingleColumnCollection" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [CountRange] は [SingleColumnCollection] と併用する場合にのみ適用できます。</value>
+  <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [Length] の最小個数は 0 以上でなければなりません。</value>
   </data>
-  <data name="CountRangeAndLengthMutuallyExclusive" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [CountRange] と [Length] は同時に適用できません。</value>
+  <data name="LengthMinimumMustNotExceedMaximum" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [Length] の最小個数は最大個数を超えられません。</value>
   </data>
-  <data name="LengthAndSingleColumnCollectionMutuallyExclusive" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [Length] と [SingleColumnCollection] は同時に適用できません。単一列コレクションの要素数は [CountRange] で制限してください。</value>
-  </data>
-  <data name="CountRangeMinMustBeNonNegative" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [CountRange] の MinCount は 0 以上でなければなりません。</value>
-  </data>
-  <data name="CountRangeMinMustNotExceedMax" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [CountRange] の MinCount は MaxCount を超えられません。</value>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': 最小と最大が同じ [Length({2}, {2})] は [Length({2})] と書いてください。</value>
   </data>
   <data name="LengthAttributeNotApplicable" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [Length] は複数列コレクションにのみ適用できます。</value>
+    <value>レコード '{1}' のパラメーター '{0}': [Length] はコレクションにのみ適用できます。</value>
   </data>
   <data name="LengthMustBePositive" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [Length] の値は 1 以上でなければなりません。</value>
+    <value>レコード '{1}' のパラメーター '{0}': [Length] に指定する個数（範囲の場合は最大個数）は 1 以上でなければなりません。</value>
   </data>
   <data name="KeyAttributeNotForCollection" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': [Key] はコレクションに適用できません。</value>
@@ -195,6 +189,9 @@
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>'{0}' の番号付きヘッダーは [0] から連続していなければなりません。連続しているグループは {1} 個だけですが、列 '{2}' があります。</value>
+  </data>
+  <data name="IndexedHeaderExceedsLength" xml:space="preserve">
+    <value>列 '{2}' は '{0}' に [Length] で宣言した最大個数 ({1}) を超えています。</value>
   </data>
   <data name="CompileErrorsOccurred" xml:space="preserve">
     <value>レコードのソースにコンパイル エラーが {0} 件あります。</value>

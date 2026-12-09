@@ -207,15 +207,10 @@ public static class RecordFlattener
         ElementHeaderShape elementHeaderShape,
         string? singleValueInnerName = null)
     {
-        var hasLength = parameter.TryGetAttributeValue<LengthAttribute, int>(out var length);
-        if (hasLength)
-        {
-            return length;
-        }
-
+        var bounds = LengthBounds.Find(parameter.AttributeList);
         if (sheetHeaders is null)
         {
-            return 1;
+            return bounds?.Maximum ?? 1;
         }
 
         var count = 0;
@@ -229,6 +224,13 @@ public static class RecordFlattener
             }
 
             count++;
+        }
+
+        // 모자란 번호 컬럼까지 필요한 헤더로 돌려주어 '시트에 헤더가 없다' 는 오류로 알리게 한다. [Length] 가 없으면 [0] 은 있어야 한다.
+        var minimum = bounds?.Minimum ?? 1;
+        if (count < minimum)
+        {
+            return minimum;
         }
 
         var indexedPrefix = headerName + "[";
@@ -247,15 +249,32 @@ public static class RecordFlattener
 
             var indexText = header.Substring(indexedPrefix.Length, close - indexedPrefix.Length);
             var isIndex = int.TryParse(indexText, NumberStyles.None, CultureInfo.InvariantCulture, out var index);
-            if (isIndex && index >= count)
+            if (!isIndex)
+            {
+                continue;
+            }
+
+            if (bounds is not null && index >= bounds.Maximum)
             {
                 throw new InvalidOperationException(string.Format(
                     CultureInfo.CurrentCulture,
-                    Messages.Composite.IndexedHeadersNotContiguous,
+                    Messages.Composite.IndexedHeaderExceedsLength,
                     headerName,
-                    count,
+                    bounds.Maximum,
                     header));
             }
+
+            if (index < count)
+            {
+                continue;
+            }
+
+            throw new InvalidOperationException(string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.IndexedHeadersNotContiguous,
+                headerName,
+                count,
+                header));
         }
 
         return count;

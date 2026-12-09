@@ -28,7 +28,6 @@ public class SdpAttributeNamesGuardTests(ITestOutputHelper testOutputHelper)
         Assert.Equal(nameof(RegularExpressionAttribute), SdpAttributeNames.RegularExpression);
         Assert.Equal(nameof(LengthAttribute), SdpAttributeNames.Length);
         Assert.Equal(nameof(SingleColumnCollectionAttribute), SdpAttributeNames.SingleColumnCollection);
-        Assert.Equal(nameof(CountRangeAttribute), SdpAttributeNames.CountRange);
         Assert.Equal(nameof(ForeignKeyAttribute), SdpAttributeNames.ForeignKey);
         Assert.Equal(nameof(SwitchForeignKeyAttribute), SdpAttributeNames.SwitchForeignKey);
         Assert.Equal(nameof(IgnoreAttribute), SdpAttributeNames.Ignore);

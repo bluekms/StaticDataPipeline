@@ -111,6 +111,8 @@ internal static partial class CsvMapperEmitter
 
     private static void EmitDynamicElementLoopBegin(StringBuilder sb, ParameterAnalysis param, string indent)
     {
+        var info = param.Collection!;
+        var minLength = info.MinLength ?? 1;
         var columnLiteral = SymbolDisplay.FormatLiteral(param.ColumnName, quote: true);
         sb.Append(indent).Append("    var __base = basePath.Length == 0 ? ").Append(columnLiteral)
             .Append(" : basePath + \".\" + ").Append(columnLiteral).AppendLine(";");
@@ -122,9 +124,29 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("        if (!__h.StartsWith(__prefix, global::System.StringComparison.Ordinal)) { continue; }");
         sb.Append(indent).AppendLine("        var __close = __h.IndexOf(']', __prefix.Length);");
         sb.Append(indent).AppendLine("        if (__close < 0) { continue; }");
-        sb.Append(indent).AppendLine("        if (int.TryParse(__h.Substring(__prefix.Length, __close - __prefix.Length), global::System.Globalization.NumberStyles.None, global::System.Globalization.CultureInfo.InvariantCulture, out var __idx)) { __indices.Add(__idx); if (__idx > __max) { __max = __idx; } }");
+        sb.Append(indent).AppendLine("        if (!int.TryParse(__h.Substring(__prefix.Length, __close - __prefix.Length), global::System.Globalization.NumberStyles.None, global::System.Globalization.CultureInfo.InvariantCulture, out var __idx)) { continue; }");
+        if (info.MaxLength is { } maxLength)
+        {
+            var maxLengthLiteral = maxLength.ToString(CultureInfo.InvariantCulture);
+            sb.Append(indent).Append("        if (__idx >= ").Append(maxLengthLiteral)
+                .Append(") throw global::Sdp.Csv.CsvMapperHelper.ColumnExceedsLength(__h, ").Append(maxLengthLiteral).AppendLine(", __base);");
+        }
+
+        sb.Append(indent).AppendLine("        __indices.Add(__idx);");
+        sb.Append(indent).AppendLine("        if (__idx > __max) { __max = __idx; }");
         sb.Append(indent).AppendLine("    }");
         sb.AppendLine();
+
+        // 모자란 첫 번호 컬럼을 headers 에서 찾게 해 '헤더가 없다' 는 오류로 알린다. [Length] 가 없으면 [0] 은 있어야 한다.
+        if (minLength > 0)
+        {
+            sb.Append(indent).Append("    if (__indices.Count < ").Append(minLength.ToString(CultureInfo.InvariantCulture)).AppendLine(")");
+            sb.Append(indent).AppendLine("    {");
+            sb.Append(indent).AppendLine("        _ = headers[__base + \"[\" + __indices.Count.ToString(global::System.Globalization.CultureInfo.InvariantCulture) + \"]\"];");
+            sb.Append(indent).AppendLine("    }");
+            sb.AppendLine();
+        }
+
         sb.Append(indent).AppendLine("    for (var __i = 0; __i < __indices.Count; __i++)");
         sb.Append(indent).AppendLine("    {");
         sb.Append(indent).AppendLine("        if (!__indices.Contains(__i)) throw global::Sdp.Csv.CsvMapperHelper.NonContiguousIndex(__i, __max, __base);");
@@ -332,7 +354,7 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("    var __cell = values[headers[__k]];");
         EmitSingleColumnSplit(sb, param, separatorLiteral, indent);
 
-        EmitCountRangeCheck(sb, param, "parts.Length", indent);
+        EmitCountCheck(sb, param, "parts.Length", indent);
 
         sb.Append(indent).Append("    var builder = global::System.Collections.Immutable.ImmutableArray.CreateBuilder<")
             .Append(elementKeyword).AppendLine(">(parts.Length);");
@@ -377,7 +399,7 @@ internal static partial class CsvMapperEmitter
             .Append(DuplicateValueExpression(info.ElementType, "__e", ElementFormat(param))).AppendLine(", __k);");
         sb.Append(indent).AppendLine("    }");
 
-        EmitCountRangeCheck(sb, param, "set.Count", indent);
+        EmitCountCheck(sb, param, "set.Count", indent);
 
         sb.Append(indent).AppendLine("    return global::System.Collections.Frozen.FrozenSet.ToFrozenSet(set);");
         sb.Append(indent).AppendLine("}");
@@ -422,16 +444,16 @@ internal static partial class CsvMapperEmitter
         return converted;
     }
 
-    private static void EmitCountRangeCheck(StringBuilder sb, ParameterAnalysis param, string countExpr, string indent)
+    private static void EmitCountCheck(StringBuilder sb, ParameterAnalysis param, string countExpr, string indent)
     {
         var info = param.Collection!;
-        if (info.MinCount is null || info.MaxCount is null)
+        if (info.MinLength is null || info.MaxLength is null)
         {
             return;
         }
 
-        var minCount = info.MinCount.Value.ToString(CultureInfo.InvariantCulture);
-        var maxCount = info.MaxCount.Value.ToString(CultureInfo.InvariantCulture);
+        var minCount = info.MinLength.Value.ToString(CultureInfo.InvariantCulture);
+        var maxCount = info.MaxLength.Value.ToString(CultureInfo.InvariantCulture);
         sb.Append(indent).Append("    if (").Append(countExpr).Append(" < ").Append(minCount).Append(" || ").Append(countExpr).Append(" > ").Append(maxCount).AppendLine(")");
         sb.Append(indent).AppendLine("    {");
         sb.Append(indent).Append("        throw global::Sdp.Csv.CsvMapperHelper.CountOutOfRange(__k, ")

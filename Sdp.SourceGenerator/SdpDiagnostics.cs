@@ -38,26 +38,10 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    public static readonly DiagnosticDescriptor CountRangeAndLengthMutuallyExclusive = new(
-        id: "SDP0005",
-        title: "CountRange and Length are mutually exclusive",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}': [CountRange] 와 [Length] 를 함께 붙일 수 없습니다",
-        category: Category,
-        defaultSeverity: DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
-
     public static readonly DiagnosticDescriptor RecordMustHaveSinglePrimaryConstructor = new(
         id: "SDP0006",
         title: "Type must declare a primary constructor",
         messageFormat: "'{0}' 타입에는 primary 생성자를 선언해야 합니다",
-        category: Category,
-        defaultSeverity: DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
-
-    public static readonly DiagnosticDescriptor CountRangeRequiresSingleColumnCollection = new(
-        id: "SDP0007",
-        title: "CountRange requires SingleColumnCollection",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}': [CountRange] 는 [SingleColumnCollection] 과 함께만 붙일 수 있습니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -102,18 +86,10 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    public static readonly DiagnosticDescriptor LengthAndSingleColumnCollectionMutuallyExclusive = new(
-        id: "SDP0013",
-        title: "Length and SingleColumnCollection are mutually exclusive",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}': [Length] 와 [SingleColumnCollection] 을 함께 붙일 수 없습니다",
-        category: Category,
-        defaultSeverity: DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
-
     public static readonly DiagnosticDescriptor LengthMustBePositive = new(
         id: "SDP0014",
-        title: "Length must be at least 1",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}'의 [Length] 값은 1 이상이어야 합니다 (현재 값: {2})",
+        title: "Length maximum must be at least 1",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}'의 [Length] 에 적은 개수(범위라면 최대 개수)는 1 이상이어야 합니다 (현재 값: {2})",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -150,10 +126,10 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    public static readonly DiagnosticDescriptor CountRangeMustBeNonNegative = new(
+    public static readonly DiagnosticDescriptor LengthMinimumMustBeNonNegative = new(
         id: "SDP0019",
-        title: "CountRange bounds must be non-negative",
-        messageFormat: "레코드 '{0}'의 파라미터 '{1}'의 [CountRange] 경계({2}, {3})는 음수일 수 없습니다",
+        title: "Length minimum must be non-negative",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}'의 [Length] 최소 개수는 0 이상이어야 합니다 (현재 값: {2})",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
@@ -266,6 +242,14 @@ internal static class SdpDiagnostics
         id: "SDP0033",
         title: "Record used as a parameter type must have a parameter without [Ignore]",
         messageFormat: "레코드 '{0}'의 파라미터 '{1}': '{2}' 레코드에 [Ignore] 가 아닌 파라미터가 없습니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor LengthRangeBoundsMustDiffer = new(
+        id: "SDP0034",
+        title: "Length range bounds must differ",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}': 최소와 최대가 같은 [Length({2}, {2})] 는 [Length({2})] 로 적어야 합니다",
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);

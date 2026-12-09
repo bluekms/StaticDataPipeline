@@ -54,8 +54,34 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
         Assert.Empty(logger.Logs);
     }
 
+    [Theory]
+    [InlineData("[Length(3, 3)] ImmutableArray<int> Tags")]
+    [InlineData("[SingleColumnCollection][Length(3, 3)] ImmutableArray<int> Tags")]
+    public void Reports_SDP0034_when_Length_range_bounds_are_equal(string parameterDeclaration)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var source = $$"""
+            using System.Collections.Immutable;
+            using Sdp.Attributes;
+            namespace Test;
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(
+                int Id,
+                {{parameterDeclaration}});
+            """;
+
+        var result = SourceGeneratorTestHelper.Run(source);
+        var diagnostic = Assert.Single(result.Diagnostics, d => d.Id == "SDP0034");
+        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
+        Assert.Contains("[Length(3)]", diagnostic.GetMessage(CultureInfo.InvariantCulture), StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
-    public void Reports_SDP0015_when_CountRange_minimum_exceeds_maximum()
+    public void Reports_SDP0015_when_Length_minimum_exceeds_maximum()
     {
         var logger = CreateLogger();
 
@@ -68,7 +94,7 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [SingleColumnCollection(",")][CountRange(3, 1)] ImmutableArray<int> Tags);
+                [SingleColumnCollection(",")][Length(3, 1)] ImmutableArray<int> Tags);
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);
@@ -78,7 +104,7 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
     }
 
     [Fact]
-    public void Reports_SDP0019_when_CountRange_bound_is_negative()
+    public void Reports_SDP0019_when_Length_minimum_is_negative()
     {
         var logger = CreateLogger();
 
@@ -91,7 +117,7 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [SingleColumnCollection(",")][CountRange(-3, -1)] ImmutableArray<int> Tags);
+                [SingleColumnCollection(",")][Length(-1, 3)] ImmutableArray<int> Tags);
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);

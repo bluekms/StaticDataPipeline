@@ -61,7 +61,6 @@ public class DeclarationDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [Theory]
     [InlineData("SDP0009", "public sealed partial record Item([Key] int Id); [StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [SingleColumnCollection(\",\")] FrozenDictionary<int, Item> Items);")]
     [InlineData("SDP0011", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(typeof(int), \"1\", \"9\")] int Level);")]
-    [InlineData("SDP0013", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Length(2)][SingleColumnCollection(\",\")] ImmutableArray<int> Slots);")]
     public void Record_declaration_mistakes_are_reported(string diagnosticId, string source)
     {
         var logger = CreateLogger();

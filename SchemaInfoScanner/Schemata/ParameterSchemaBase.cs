@@ -33,10 +33,10 @@ public abstract record ParameterSchemaBase(
 
     protected int ResolveLength(CompatibilityContext context)
     {
-        var hasLength = TryGetAttributeValue<LengthAttribute, int>(out var length);
-        if (hasLength)
+        var bounds = LengthBounds.Find(AttributeList);
+        if (bounds is not null && !bounds.IsRangeForm)
         {
-            return length;
+            return bounds.Maximum;
         }
 
         var indexedPrefix = context.PathPrefix + ColumnName + "[";
@@ -66,6 +66,20 @@ public abstract record ParameterSchemaBase(
         }
 
         return indices.Count;
+    }
+
+    protected void CheckElementCount(CellData cell, int count)
+    {
+        var bounds = LengthBounds.Find(AttributeList);
+        if (bounds is null)
+        {
+            return;
+        }
+
+        if (count < bounds.Minimum || count > bounds.Maximum)
+        {
+            throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), count, bounds.Minimum, bounds.Maximum);
+        }
     }
 
     public string ColumnName

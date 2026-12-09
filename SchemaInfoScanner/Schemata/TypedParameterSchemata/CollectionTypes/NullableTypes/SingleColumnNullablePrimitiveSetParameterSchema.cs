@@ -1,6 +1,5 @@
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Schemata.AttributeCheckers;
-using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes.NullableTypes;
 
@@ -18,14 +17,7 @@ public sealed record SingleColumnNullablePrimitiveSetParameterSchema(
             ? Array.Empty<string>()
             : cell.Value.Split(Separator);
 
-        if (TryGetAttributeValue<CountRangeAttribute, int>(out var minCount) &&
-            TryGetAttributeValue<CountRangeAttribute, int>(out var maxCount, 1))
-        {
-            if (parts.Length < minCount || parts.Length > maxCount)
-            {
-                throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), parts.Length, minCount, maxCount);
-            }
-        }
+        CheckElementCount(cell, parts.Length);
 
         var nestedCells = parts
             .Select(x => new CellData(cell.Address, x.Trim(), cell.Header))
