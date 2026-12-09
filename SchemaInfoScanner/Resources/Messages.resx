@@ -144,6 +144,9 @@
   <data name="LengthMinimumMustNotExceedMaximum" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': the minimum of [Length] cannot exceed the maximum.</value>
   </data>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>Parameter '{0}' of record '{1}': [Length({2}, {2})] has the same minimum and maximum, so write it as [Length({2})].</value>
+  </data>
   <data name="LengthAttributeNotApplicable" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': [Length] can be used only on a collection.</value>
   </data>

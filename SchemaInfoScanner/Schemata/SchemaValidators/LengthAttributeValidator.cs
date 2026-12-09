@@ -50,7 +50,25 @@ internal partial class SchemaRuleValidator
                         Messages.Composite.LengthMinimumMustNotExceedMaximum,
                         x.ParameterName.Name,
                         x.ParameterName.RecordName.FullName));
+
+            RuleFor(x => x)
+                .Must(HasDifferentRangeBounds)
+                .When(HasNonNegativeLengthBounds)
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.LengthRangeBoundsMustDiffer,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName,
+                        LengthBounds.Find(x.AttributeList)!.Maximum));
         });
+    }
+
+    private static bool HasDifferentRangeBounds(ParameterSchemaBase parameter)
+    {
+        var bounds = LengthBounds.Find(parameter.AttributeList)!;
+
+        return !bounds.IsRangeForm || bounds.Minimum != bounds.Maximum;
     }
 
     private static bool HasNonNegativeLengthBounds(ParameterSchemaBase parameter)

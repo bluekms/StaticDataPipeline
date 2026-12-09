@@ -144,6 +144,9 @@
   <data name="LengthMinimumMustNotExceedMaximum" xml:space="preserve">
     <value>레코드 '{1}'의 파라미터 '{0}': [Length] 의 최소 개수는 최대 개수보다 클 수 없습니다.</value>
   </data>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>레코드 '{1}'의 파라미터 '{0}': 최소와 최대가 같은 [Length({2}, {2})] 는 [Length({2})] 로 적어야 합니다.</value>
+  </data>
   <data name="LengthAttributeNotApplicable" xml:space="preserve">
     <value>레코드 '{1}'의 파라미터 '{0}': [Length] 는 컬렉션에만 붙일 수 있습니다.</value>
   </data>

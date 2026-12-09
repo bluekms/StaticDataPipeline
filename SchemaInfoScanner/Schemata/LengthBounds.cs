@@ -3,15 +3,10 @@ using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Schemata;
 
-public sealed record LengthBounds(int Minimum, int Maximum)
+public sealed record LengthBounds(int Minimum, int Maximum, bool IsRangeForm)
 {
     private const string MinimumArgumentName = "minimumLength";
     private const string MaximumArgumentName = "maximumLength";
-
-    public bool IsExact()
-    {
-        return Minimum == Maximum;
-    }
 
     // [Length(n)] 은 인자가 하나라 최소와 최대가 모두 n 이다.
     public static LengthBounds? Find(IReadOnlyList<AttributeInfo> attributes)
@@ -27,7 +22,7 @@ public sealed record LengthBounds(int Minimum, int Maximum)
         {
             var length = AttributeAccessors.GetAttributeValue<LengthAttribute, int>(attributes, 0);
 
-            return new(length, length);
+            return new(length, length, IsRangeForm: false);
         }
 
         var minimumIndex = ArgumentIndexOf(attribute, MinimumArgumentName, 0);
@@ -35,7 +30,7 @@ public sealed record LengthBounds(int Minimum, int Maximum)
         var minimum = AttributeAccessors.GetAttributeValue<LengthAttribute, int>(attributes, minimumIndex);
         var maximum = AttributeAccessors.GetAttributeValue<LengthAttribute, int>(attributes, maximumIndex);
 
-        return new(minimum, maximum);
+        return new(minimum, maximum, IsRangeForm: true);
     }
 
     // 이름을 붙인 인자는 적은 순서가 생성자의 파라미터 순서와 다를 수 있다.

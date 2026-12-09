@@ -34,7 +34,7 @@ public abstract record ParameterSchemaBase(
     protected int ResolveLength(CompatibilityContext context)
     {
         var bounds = LengthBounds.Find(AttributeList);
-        if (bounds is not null && bounds.IsExact())
+        if (bounds is not null && !bounds.IsRangeForm)
         {
             return bounds.Maximum;
         }

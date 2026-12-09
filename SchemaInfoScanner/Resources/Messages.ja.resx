@@ -145,6 +145,9 @@
   <data name="LengthMinimumMustNotExceedMaximum" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': [Length] の最小個数は最大個数を超えられません。</value>
   </data>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': 最小と最大が同じ [Length({2}, {2})] は [Length({2})] と書いてください。</value>
+  </data>
   <data name="LengthAttributeNotApplicable" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': [Length] はコレクションにのみ適用できます。</value>
   </data>

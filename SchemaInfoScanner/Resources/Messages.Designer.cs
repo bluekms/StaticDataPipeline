@@ -162,6 +162,9 @@ internal static class Messages
     internal static string LengthMinimumMustNotExceedMaximum
         => ResourceManager.GetString("LengthMinimumMustNotExceedMaximum", Culture)!;
 
+    internal static string LengthRangeBoundsMustDiffer
+        => ResourceManager.GetString("LengthRangeBoundsMustDiffer", Culture)!;
+
     internal static string LengthAttributeNotApplicable
         => ResourceManager.GetString("LengthAttributeNotApplicable", Culture)!;
 
@@ -502,6 +505,7 @@ internal static class Messages
         internal static CompositeFormat AttributeHasNoProperty => CompositeFormat.Parse(Messages.AttributeHasNoProperty);
         internal static CompositeFormat LengthMinimumMustBeNonNegative => CompositeFormat.Parse(Messages.LengthMinimumMustBeNonNegative);
         internal static CompositeFormat LengthMinimumMustNotExceedMaximum => CompositeFormat.Parse(Messages.LengthMinimumMustNotExceedMaximum);
+        internal static CompositeFormat LengthRangeBoundsMustDiffer => CompositeFormat.Parse(Messages.LengthRangeBoundsMustDiffer);
         internal static CompositeFormat LengthMustBePositive => CompositeFormat.Parse(Messages.LengthMustBePositive);
     }
 }
