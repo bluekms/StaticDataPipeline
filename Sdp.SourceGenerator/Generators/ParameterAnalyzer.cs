@@ -47,6 +47,7 @@ internal static class ParameterAnalyzer
         string? singleColumnSeparator = null;
         int? minLength = null;
         int? maxLength = null;
+        var isLengthRange = false;
         var hasUnsupportedAttribute = false;
         var hasLengthAttribute = false;
         var hasSingleColumnCollectionAttribute = false;
@@ -157,6 +158,7 @@ internal static class ParameterAnalyzer
                     {
                         minLength = minimumLength;
                         maxLength = maximumLength;
+                        isLengthRange = true;
                     }
 
                     break;
@@ -260,7 +262,7 @@ internal static class ParameterAnalyzer
                 elementNested = AnalyzeNestedRecord(classified.ElementType, visiting, cancellationToken);
             }
 
-            var hasFixedColumnCount = singleColumnSeparator is null && minLength == maxLength && maxLength > 0;
+            var hasFixedColumnCount = singleColumnSeparator is null && !isLengthRange && maxLength > 0;
 
             collection = classified with
             {
@@ -269,6 +271,7 @@ internal static class ParameterAnalyzer
                 Separator = singleColumnSeparator,
                 MinLength = minLength,
                 MaxLength = maxLength,
+                IsLengthRange = isLengthRange,
                 ValueNested = valueNested,
                 ElementNested = elementNested,
             };

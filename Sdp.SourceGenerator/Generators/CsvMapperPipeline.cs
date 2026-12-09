@@ -265,7 +265,7 @@ internal static class CsvMapperPipeline
         foreach (var qualified in allParameters)
         {
             var param = qualified.Parameter;
-            if (param.Collection is not { MinLength: { } minLength, MaxLength: { } maxLength })
+            if (param.Collection is not { MinLength: { } minLength, MaxLength: { } maxLength } collection)
             {
                 continue;
             }
@@ -298,6 +298,16 @@ internal static class CsvMapperPipeline
                     symbol.ToDisplayString(),
                     qualified.Path,
                     minLength,
+                    maxLength));
+                rejected.Add(qualified.Path);
+            }
+            else if (collection.IsLengthRange && minLength == maxLength)
+            {
+                diagnostics.Add(Diagnostic.Create(
+                    SdpDiagnostics.LengthRangeBoundsMustDiffer,
+                    syntax.Identifier.GetLocation(),
+                    symbol.ToDisplayString(),
+                    qualified.Path,
                     maxLength));
                 rejected.Add(qualified.Path);
             }

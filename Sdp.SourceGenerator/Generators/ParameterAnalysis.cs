@@ -80,7 +80,8 @@ internal sealed record CollectionInfo(
     string? Separator,
     int? MinLength,
     int? MaxLength,
-    NestedRecordInfo? ElementNested = null);
+    NestedRecordInfo? ElementNested = null,
+    bool IsLengthRange = false);
 
 internal enum CollectionKind
 {

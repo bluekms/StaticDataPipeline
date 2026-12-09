@@ -246,6 +246,14 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor LengthRangeBoundsMustDiffer = new(
+        id: "SDP0034",
+        title: "Length range bounds must differ",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}': 최소와 최대가 같은 [Length({2}, {2})] 는 [Length({2})] 로 적어야 합니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor TableSetRecordMustBePartial = new(
         id: "SDP0202",
         title: "TableSet record must be partial",
