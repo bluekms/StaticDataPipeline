@@ -158,6 +158,46 @@ public partial class DynamicLengthTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
+    public void LengthRange_RecordArrayAboveMaximum_NamesSheetColumn()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string code = """
+            public sealed partial record Point(int X, int Y);
+
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord([Length(1, 2)] ImmutableArray<Point> Points);
+            """;
+        var parseResult = SimpleCordParser.Parse(code, logger);
+        string[] sheetHeaders = ["Points[0].X", "Points[0].Y", "Points[1].X", "Points[1].Y", "Points[2].X", "Points[2].Y"];
+
+        var ex = Assert.Throws<InvalidOperationException>(
+            () => RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders));
+
+        Assert.Contains("'Points[2].X'", ex.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void LengthRange_NamedArgumentsInSwappedOrder_AreReadByName()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string code = """
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord([Length(maximumLength: 3, minimumLength: 1)] ImmutableArray<int> Scores);
+            """;
+        var parseResult = SimpleCordParser.Parse(code, logger);
+
+        var results = RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger);
+
+        Assert.Equal(["Scores[0]", "Scores[1]", "Scores[2]"], results);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
     public void LengthRange_MinimumZero_AllowsNoColumn()
     {
         var logger = CreateLogger();
