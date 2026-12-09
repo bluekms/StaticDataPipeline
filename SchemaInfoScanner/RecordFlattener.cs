@@ -233,16 +233,6 @@ public static class RecordFlattener
             return minimum;
         }
 
-        if (bounds is not null && count > bounds.Maximum)
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.IndexedHeaderExceedsLength,
-                headerName,
-                bounds.Maximum,
-                FormattableString.Invariant($"{headerName}[{bounds.Maximum}]")));
-        }
-
         var indexedPrefix = headerName + "[";
         foreach (var header in sheetHeaders)
         {
@@ -259,7 +249,7 @@ public static class RecordFlattener
 
             var indexText = header.Substring(indexedPrefix.Length, close - indexedPrefix.Length);
             var isIndex = int.TryParse(indexText, NumberStyles.None, CultureInfo.InvariantCulture, out var index);
-            if (!isIndex || index < count)
+            if (!isIndex)
             {
                 continue;
             }
@@ -272,6 +262,11 @@ public static class RecordFlattener
                     headerName,
                     bounds.Maximum,
                     header));
+            }
+
+            if (index < count)
+            {
+                continue;
             }
 
             throw new InvalidOperationException(string.Format(
