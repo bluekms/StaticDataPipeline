@@ -33,6 +33,7 @@ internal partial class SchemaRuleValidator
 
             RuleFor(x => x)
                 .Must(x => LengthBounds.Find(x.AttributeList)!.Minimum >= 0)
+                .When(x => LengthBounds.Find(x.AttributeList)!.Maximum >= 1)
                 .WithMessage(x =>
                     string.Format(
                         CultureInfo.CurrentCulture,
@@ -42,6 +43,7 @@ internal partial class SchemaRuleValidator
 
             RuleFor(x => x)
                 .Must(HasOrderedLengthBounds)
+                .When(HasNonNegativeLengthBounds)
                 .WithMessage(x =>
                     string.Format(
                         CultureInfo.CurrentCulture,
@@ -49,6 +51,13 @@ internal partial class SchemaRuleValidator
                         x.ParameterName.Name,
                         x.ParameterName.RecordName.FullName));
         });
+    }
+
+    private static bool HasNonNegativeLengthBounds(ParameterSchemaBase parameter)
+    {
+        var bounds = LengthBounds.Find(parameter.AttributeList)!;
+
+        return bounds.Minimum >= 0 && bounds.Maximum >= 1;
     }
 
     private static bool HasOrderedLengthBounds(ParameterSchemaBase parameter)
