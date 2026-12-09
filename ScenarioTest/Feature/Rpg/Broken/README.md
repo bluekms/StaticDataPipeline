@@ -25,6 +25,8 @@
 | `Rpg/Items/TagsFirstColumnDeleted.xlsx` | 배열 컬럼 Tags[0] 을 지워 Tags[1], Tags[2] 만 남았다. 인덱스 헤더는 [0] 부터 이어져야 한다. | `Header 'Tags[0]' not found in the sheet.` |
 | `Rpg/Items/TagsMiddleColumnDeleted.xlsx` | 배열 컬럼 Tags[1] 을 지워 Tags[0], Tags[2] 만 남았다. 인덱스 헤더는 [0] 부터 빠짐없이 이어져야 한다. | `Indexed headers for 'Tags' must run contiguously from [0]` |
 | `Rpg/Monsters/SpawnMapHeaderShortened.xlsx` | 중첩 헤더 Spawn.Map 을 Spawn 으로 줄여 적었다. 중첩 레코드의 컬럼은 바깥.안쪽 이름 전체가 헤더다. | `Header 'Spawn.Map' not found in the sheet.` |
+| `Rpg/Monsters/WeaknessThirdColumnAdded.xlsx` | 약점 컬럼 Weakness[2] 를 하나 더 만들었다. Weakness 는 [Length(1, 2)] 라 두 칸까지만 둘 수 있다. | `Column 'Weakness[2]' exceeds the maximum count (2) declared with [Length] for 'Weakness'.` |
+| `Rpg/Monsters/WeaknessColumnsDeleted.xlsx` | 약점 컬럼 Weakness[0], Weakness[1] 을 모두 지웠다. Weakness 는 [Length(1, 2)] 라 한 칸은 있어야 한다. | `Header 'Weakness[0]' not found in the sheet.` |
 | `Rpg/Items/ItemsSheetHidden.xlsx` | Items 시트를 숨겼다. 숨긴 시트는 읽지 않고 오류 하나로 알린다. | `is hidden` / `Items` |
 | `Rpg/Items/ItemPricesByFormula.xlsx` | 아이템 9개를 더 넣고 12개 행의 Price 를 수식(=100*2)으로 채웠다. 수식 셀은 받지 않으며, 주소는 10개까지만 나열하고 전체 개수를 적는다. | `have formulas (12 cells in total)` |
 | `Rpg/Gacha/GachaRatesAsPercentCells.xlsx` | 확률을 2 가 아니라 0.02 에 퍼센트 서식(0.000%)을 입혀 적었다. 추출은 서식을 경고하고 저장된 값 0.02 를 쓰므로 합이 1 이 되어 로드에서 GachaTable.Validate 가 거부한다. | 실패하지 않는다(경고만 남기거나 다음 단계에서 걸린다) |

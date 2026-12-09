@@ -33,7 +33,7 @@ public sealed partial record MonsterRecord(
 
     Spawn Spawn,
 
-    [Length(2)]
+    [Length(1, 2)]
     [NullString("")]
     ImmutableArray<Element?> Weakness,
 
