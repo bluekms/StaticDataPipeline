@@ -22,7 +22,7 @@ public partial class SingleColumnEmptyElementTests(ITestOutputHelper testOutputH
     [InlineData("FrozenSet<string> Parameter", "A,,B")]
     [InlineData("[NullString(\"\")] ImmutableArray<string?> Parameter", "A,,B")]
     [InlineData("[NullString(\"-\")] FrozenSet<string?> Parameter", "A,,-")]
-    [InlineData("[Length(3, 3)] ImmutableArray<string> Parameter", "A,,B")]
+    [InlineData("[Length(3)] ImmutableArray<string> Parameter", "A,,B")]
     public void EmptyStringElement_IsAccepted(string parameterDeclaration, string cellValue)
     {
         var logger = CreateLogger();

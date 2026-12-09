@@ -224,7 +224,7 @@ public partial class ArrayTypeTests(ITestOutputHelper testOutputHelper)
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(", ")]
-                       [Length(4, 4)]
+                       [Length(4)]
                        ImmutableArray<int> Parameter,
                    );
                    """;

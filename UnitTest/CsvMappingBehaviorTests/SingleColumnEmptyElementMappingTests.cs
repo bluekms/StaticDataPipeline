@@ -43,7 +43,7 @@ public sealed partial class SingleColumnEmptyElementMappingTests : IDisposable
 
     [StaticDataRecord("ScEmpty", "ThreeNames")]
     public sealed partial record ThreeNamesRecord(
-        [SingleColumnCollection(",")][Length(3, 3)] ImmutableArray<string> Values);
+        [SingleColumnCollection(",")][Length(3)] ImmutableArray<string> Values);
 
     [StaticDataRecord("ScEmpty", "TwoNames")]
     public sealed partial record TwoNamesRecord(
