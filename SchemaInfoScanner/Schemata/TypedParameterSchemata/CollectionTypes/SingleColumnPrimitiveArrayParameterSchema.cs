@@ -1,5 +1,4 @@
 using Microsoft.CodeAnalysis;
-using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
 
@@ -15,13 +14,10 @@ public sealed record SingleColumnPrimitiveArrayParameterSchema(
         var cell = context.Consume();
         var parts = string.IsNullOrWhiteSpace(cell.Value) ? Array.Empty<string>() : cell.Value.Split(Separator);
 
-        if (TryGetAttributeValue<CountRangeAttribute, int>(out var minCount) &&
-            TryGetAttributeValue<CountRangeAttribute, int>(out var maxCount, 1))
+        var bounds = LengthBounds.Find(AttributeList);
+        if (bounds is not null && (parts.Length < bounds.Minimum || parts.Length > bounds.Maximum))
         {
-            if (parts.Length < minCount || parts.Length > maxCount)
-            {
-                throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), parts.Length, minCount, maxCount);
-            }
+            throw CellValueErrors.CountOutOfRange(cell, ColumnNameOf(cell), parts.Length, bounds.Minimum, bounds.Maximum);
         }
 
         foreach (var part in parts)

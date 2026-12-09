@@ -33,10 +33,10 @@ public abstract record ParameterSchemaBase(
 
     protected int ResolveLength(CompatibilityContext context)
     {
-        var hasLength = TryGetAttributeValue<LengthAttribute, int>(out var length);
-        if (hasLength)
+        var bounds = LengthBounds.Find(AttributeList);
+        if (bounds is not null && bounds.IsExact())
         {
-            return length;
+            return bounds.Maximum;
         }
 
         var indexedPrefix = context.PathPrefix + ColumnName + "[";

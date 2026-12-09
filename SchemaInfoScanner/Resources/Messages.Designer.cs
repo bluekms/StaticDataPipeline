@@ -156,20 +156,11 @@ internal static class Messages
     internal static string RangeNumericFormOnlyForNumeric
         => ResourceManager.GetString("RangeNumericFormOnlyForNumeric", Culture)!;
 
-    internal static string CountRangeAttributeOnlyForSingleColumnCollection
-        => ResourceManager.GetString("CountRangeAttributeOnlyForSingleColumnCollection", Culture)!;
+    internal static string LengthMinimumMustBeNonNegative
+        => ResourceManager.GetString("LengthMinimumMustBeNonNegative", Culture)!;
 
-    internal static string CountRangeAndLengthMutuallyExclusive
-        => ResourceManager.GetString("CountRangeAndLengthMutuallyExclusive", Culture)!;
-
-    internal static string LengthAndSingleColumnCollectionMutuallyExclusive
-        => ResourceManager.GetString("LengthAndSingleColumnCollectionMutuallyExclusive", Culture)!;
-
-    internal static string CountRangeMinMustBeNonNegative
-        => ResourceManager.GetString("CountRangeMinMustBeNonNegative", Culture)!;
-
-    internal static string CountRangeMinMustNotExceedMax
-        => ResourceManager.GetString("CountRangeMinMustNotExceedMax", Culture)!;
+    internal static string LengthMinimumMustNotExceedMaximum
+        => ResourceManager.GetString("LengthMinimumMustNotExceedMaximum", Culture)!;
 
     internal static string LengthAttributeNotApplicable
         => ResourceManager.GetString("LengthAttributeNotApplicable", Culture)!;
@@ -212,6 +203,9 @@ internal static class Messages
 
     internal static string IndexedHeadersNotContiguous
         => ResourceManager.GetString("IndexedHeadersNotContiguous", Culture)!;
+
+    internal static string IndexedHeaderExceedsLength
+        => ResourceManager.GetString("IndexedHeaderExceedsLength", Culture)!;
 
     internal static string CompileErrorsOccurred
         => ResourceManager.GetString("CompileErrorsOccurred", Culture)!;
@@ -435,7 +429,6 @@ internal static class Messages
         internal static CompositeFormat RegularExpressionAttributeOnlyForString => CompositeFormat.Parse(Messages.RegularExpressionAttributeOnlyForString);
         internal static CompositeFormat RangeAttributeNotApplicable => CompositeFormat.Parse(Messages.RangeAttributeNotApplicable);
         internal static CompositeFormat RangeNumericFormOnlyForNumeric => CompositeFormat.Parse(Messages.RangeNumericFormOnlyForNumeric);
-        internal static CompositeFormat CountRangeAttributeOnlyForSingleColumnCollection => CompositeFormat.Parse(Messages.CountRangeAttributeOnlyForSingleColumnCollection);
         internal static CompositeFormat CountOutOfRange => CompositeFormat.Parse(Messages.CountOutOfRange);
         internal static CompositeFormat CountNotExact => CompositeFormat.Parse(Messages.CountNotExact);
         internal static CompositeFormat SingleColumnCollectionNotForUnsupportedCollection => CompositeFormat.Parse(Messages.SingleColumnCollectionNotForUnsupportedCollection);
@@ -449,6 +442,7 @@ internal static class Messages
         internal static CompositeFormat LengthAttributeNotApplicable => CompositeFormat.Parse(Messages.LengthAttributeNotApplicable);
         internal static CompositeFormat KeyAttributeNotForCollection => CompositeFormat.Parse(Messages.KeyAttributeNotForCollection);
         internal static CompositeFormat IndexedHeadersNotContiguous => CompositeFormat.Parse(Messages.IndexedHeadersNotContiguous);
+        internal static CompositeFormat IndexedHeaderExceedsLength => CompositeFormat.Parse(Messages.IndexedHeaderExceedsLength);
         internal static CompositeFormat CompileErrorsOccurred => CompositeFormat.Parse(Messages.CompileErrorsOccurred);
         internal static CompositeFormat NotSupportedRecordType => CompositeFormat.Parse(Messages.NotSupportedRecordType);
         internal static CompositeFormat NotSupportedCollectionType => CompositeFormat.Parse(Messages.NotSupportedCollectionType);
@@ -506,10 +500,8 @@ internal static class Messages
         internal static CompositeFormat EndKeyScopeWithoutBeginKeyScope => CompositeFormat.Parse(Messages.EndKeyScopeWithoutBeginKeyScope);
         internal static CompositeFormat NoComponentsInKeyScope => CompositeFormat.Parse(Messages.NoComponentsInKeyScope);
         internal static CompositeFormat AttributeHasNoProperty => CompositeFormat.Parse(Messages.AttributeHasNoProperty);
-        internal static CompositeFormat CountRangeAndLengthMutuallyExclusive => CompositeFormat.Parse(Messages.CountRangeAndLengthMutuallyExclusive);
-        internal static CompositeFormat CountRangeMinMustBeNonNegative => CompositeFormat.Parse(Messages.CountRangeMinMustBeNonNegative);
-        internal static CompositeFormat CountRangeMinMustNotExceedMax => CompositeFormat.Parse(Messages.CountRangeMinMustNotExceedMax);
-        internal static CompositeFormat LengthAndSingleColumnCollectionMutuallyExclusive => CompositeFormat.Parse(Messages.LengthAndSingleColumnCollectionMutuallyExclusive);
+        internal static CompositeFormat LengthMinimumMustBeNonNegative => CompositeFormat.Parse(Messages.LengthMinimumMustBeNonNegative);
+        internal static CompositeFormat LengthMinimumMustNotExceedMaximum => CompositeFormat.Parse(Messages.LengthMinimumMustNotExceedMaximum);
         internal static CompositeFormat LengthMustBePositive => CompositeFormat.Parse(Messages.LengthMustBePositive);
     }
 }

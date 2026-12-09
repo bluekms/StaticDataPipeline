@@ -12,7 +12,6 @@ internal partial class SchemaRuleValidator : AbstractValidator<ParameterSchemaBa
 
         // Attribute Validators
         RegisterColumnNameAttributeRule();
-        RegisterCountRangeAttributeRule();
         RegisterDateTimeFormatAttributeRule();
         RegisterFkSwitchFkConflictRule();
         RegisterLengthAttributeRule();

@@ -23,13 +23,38 @@ internal partial class SchemaRuleValidator
                         x.ParameterName.RecordName.FullName));
 
             RuleFor(x => x)
-                .Must(x => x.GetAttributeValue<LengthAttribute, int>(0) >= 1)
+                .Must(x => LengthBounds.Find(x.AttributeList)!.Maximum >= 1)
                 .WithMessage(x =>
                     string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.LengthMustBePositive,
                         x.ParameterName.Name,
                         x.ParameterName.RecordName.FullName));
+
+            RuleFor(x => x)
+                .Must(x => LengthBounds.Find(x.AttributeList)!.Minimum >= 0)
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.LengthMinimumMustBeNonNegative,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
+
+            RuleFor(x => x)
+                .Must(HasOrderedLengthBounds)
+                .WithMessage(x =>
+                    string.Format(
+                        CultureInfo.CurrentCulture,
+                        Messages.Composite.LengthMinimumMustNotExceedMaximum,
+                        x.ParameterName.Name,
+                        x.ParameterName.RecordName.FullName));
         });
+    }
+
+    private static bool HasOrderedLengthBounds(ParameterSchemaBase parameter)
+    {
+        var bounds = LengthBounds.Find(parameter.AttributeList)!;
+
+        return bounds.Minimum <= bounds.Maximum;
     }
 }

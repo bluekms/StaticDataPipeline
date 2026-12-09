@@ -30,15 +30,6 @@ internal partial class SchemaRuleValidator
                         Messages.Composite.SingleColumnCollectionNotForMap,
                         x.ParameterName.Name,
                         x.ParameterName.RecordName.FullName));
-
-            RuleFor(x => x)
-                .Must(x => !x.HasAttribute<LengthAttribute>())
-                .WithMessage(x =>
-                    string.Format(
-                        CultureInfo.CurrentCulture,
-                        Messages.Composite.LengthAndSingleColumnCollectionMutuallyExclusive,
-                        x.ParameterName.Name,
-                        x.ParameterName.RecordName.FullName));
         });
     }
 }

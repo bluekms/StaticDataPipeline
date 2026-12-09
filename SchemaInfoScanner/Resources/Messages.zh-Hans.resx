@@ -139,26 +139,17 @@
   <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}'：非数值类型不能使用以数字指定的 [Range(min, max)]。请使用 [Range(typeof({2}), "min", "max")] 的形式。</value>
   </data>
-  <data name="CountRangeAttributeOnlyForSingleColumnCollection" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}'：[CountRange] 只能与 [SingleColumnCollection] 一起使用。</value>
+  <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
+    <value>记录 '{1}' 的参数 '{0}'：[Length] 的最小个数必须大于或等于 0。</value>
   </data>
-  <data name="CountRangeAndLengthMutuallyExclusive" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}'：[CountRange] 和 [Length] 不能一起使用。</value>
-  </data>
-  <data name="LengthAndSingleColumnCollectionMutuallyExclusive" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}'：[Length] 和 [SingleColumnCollection] 不能一起使用。单列集合的元素个数请用 [CountRange] 限制。</value>
-  </data>
-  <data name="CountRangeMinMustBeNonNegative" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}'：[CountRange] 的 MinCount 必须大于或等于 0。</value>
-  </data>
-  <data name="CountRangeMinMustNotExceedMax" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}'：[CountRange] 的 MinCount 不能大于 MaxCount。</value>
+  <data name="LengthMinimumMustNotExceedMaximum" xml:space="preserve">
+    <value>记录 '{1}' 的参数 '{0}'：[Length] 的最小个数不能大于最大个数。</value>
   </data>
   <data name="LengthAttributeNotApplicable" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}'：[Length] 只能用于多列集合。</value>
+    <value>记录 '{1}' 的参数 '{0}'：[Length] 只能用于集合。</value>
   </data>
   <data name="LengthMustBePositive" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}'：[Length] 的值必须大于或等于 1。</value>
+    <value>记录 '{1}' 的参数 '{0}'：[Length] 指定的个数（范围时为最大个数）必须大于或等于 1。</value>
   </data>
   <data name="KeyAttributeNotForCollection" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}'：[Key] 不能用于集合。</value>
@@ -195,6 +186,9 @@
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>'{0}' 的带编号表头必须从 [0] 开始连续排列。连续的组只有 {1} 个，但存在列 '{2}'。</value>
+  </data>
+  <data name="IndexedHeaderExceedsLength" xml:space="preserve">
+    <value>列 '{2}' 超过了为 '{0}' 用 [Length] 声明的最大个数（{1}）。</value>
   </data>
   <data name="CompileErrorsOccurred" xml:space="preserve">
     <value>记录源代码中有 {0} 个编译错误。</value>
