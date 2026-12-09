@@ -58,6 +58,18 @@ public partial class DynamicLengthCollectionMappingTests(ITestOutputHelper testO
         string Name);
 
     [Fact]
+    public void BareImmutableArray_NoIndexedColumn_ReportsMissingFirstColumn()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Name\n42,Test";
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, BareMixedRecord.MapFromCsvRow));
+        var inner = Assert.IsType<CsvHeaderException>(ex.InnerException);
+        Assert.Contains("Values[0]", inner.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
     public void BareImmutableArray_WorksAlongsideScalarParameters()
     {
         var logger = CreateLogger();

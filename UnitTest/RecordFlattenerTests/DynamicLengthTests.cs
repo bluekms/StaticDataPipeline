@@ -18,6 +18,12 @@ public partial class DynamicLengthTests(ITestOutputHelper testOutputHelper)
         """;
 
     // language=C#
+    private const string RangedArrayCode = """
+        [StaticDataRecord("Test", "TestSheet")]
+        public sealed partial record MyRecord([Length(2, 4)] ImmutableArray<int> Scores);
+        """;
+
+    // language=C#
     private const string RecordArrayCode = """
         public sealed partial record Point(int X, int Y);
 
@@ -54,7 +60,7 @@ public partial class DynamicLengthTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void WithSheet_NoIndexedHeader_IsZeroLength()
+    public void WithSheet_NoIndexedHeader_RequiresFirstColumn()
     {
         var logger = CreateLogger();
         var parseResult = SimpleCordParser.Parse(PrimitiveArrayCode, logger);
@@ -62,7 +68,7 @@ public partial class DynamicLengthTests(ITestOutputHelper testOutputHelper)
 
         var results = RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders);
 
-        Assert.Equal(["Id", "Name"], results);
+        Assert.Equal(["Id", "Scores[0]", "Name"], results);
         Assert.Empty(logger.Logs);
     }
 
@@ -80,7 +86,7 @@ public partial class DynamicLengthTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void DeclaredLength_IgnoresExtraSheetColumns()
+    public void DeclaredLength_ExtraSheetColumn_Throws()
     {
         var logger = CreateLogger();
 
@@ -92,9 +98,81 @@ public partial class DynamicLengthTests(ITestOutputHelper testOutputHelper)
         var parseResult = SimpleCordParser.Parse(code, logger);
         string[] sheetHeaders = ["Scores[0]", "Scores[1]", "Scores[2]"];
 
+        var ex = Assert.Throws<InvalidOperationException>(
+            () => RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders));
+
+        Assert.Contains("Scores[2]", ex.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void LengthRange_WithoutSheet_EmitsMaximum()
+    {
+        var logger = CreateLogger();
+        var parseResult = SimpleCordParser.Parse(RangedArrayCode, logger);
+
+        var results = RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger);
+
+        Assert.Equal(["Scores[0]", "Scores[1]", "Scores[2]", "Scores[3]"], results);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void LengthRange_SheetWithinRange_CountsSheetColumns()
+    {
+        var logger = CreateLogger();
+        var parseResult = SimpleCordParser.Parse(RangedArrayCode, logger);
+        string[] sheetHeaders = ["Scores[0]", "Scores[1]", "Scores[2]"];
+
+        var results = RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders);
+
+        Assert.Equal(["Scores[0]", "Scores[1]", "Scores[2]"], results);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void LengthRange_SheetBelowMinimum_RequiresMinimumColumns()
+    {
+        var logger = CreateLogger();
+        var parseResult = SimpleCordParser.Parse(RangedArrayCode, logger);
+        string[] sheetHeaders = ["Scores[0]"];
+
         var results = RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders);
 
         Assert.Equal(["Scores[0]", "Scores[1]"], results);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void LengthRange_SheetAboveMaximum_Throws()
+    {
+        var logger = CreateLogger();
+        var parseResult = SimpleCordParser.Parse(RangedArrayCode, logger);
+        string[] sheetHeaders = ["Scores[0]", "Scores[1]", "Scores[2]", "Scores[3]", "Scores[4]"];
+
+        var ex = Assert.Throws<InvalidOperationException>(
+            () => RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders));
+
+        Assert.Contains("Scores[4]", ex.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void LengthRange_MinimumZero_AllowsNoColumn()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string code = """
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord(int Id, [Length(0, 3)] ImmutableArray<int> Scores);
+            """;
+        var parseResult = SimpleCordParser.Parse(code, logger);
+        string[] sheetHeaders = ["Id"];
+
+        var results = RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders);
+
+        Assert.Equal(["Id"], results);
         Assert.Empty(logger.Logs);
     }
 
@@ -125,14 +203,25 @@ public partial class DynamicLengthTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
-    [Theory]
-    [InlineData("Scores[1]", "Scores[2]")]
-    [InlineData("Scores[0]", "Scores[2]")]
-    public void WithSheet_NonContiguousIndex_Throws(string first, string second)
+    [Fact]
+    public void WithSheet_FirstColumnMissing_RequiresFirstColumn()
     {
         var logger = CreateLogger();
         var parseResult = SimpleCordParser.Parse(PrimitiveArrayCode, logger);
-        string[] sheetHeaders = ["Id", first, second, "Name"];
+        string[] sheetHeaders = ["Id", "Scores[1]", "Scores[2]", "Name"];
+
+        var results = RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders);
+
+        Assert.Equal(["Id", "Scores[0]", "Name"], results);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void WithSheet_NonContiguousIndex_Throws()
+    {
+        var logger = CreateLogger();
+        var parseResult = SimpleCordParser.Parse(PrimitiveArrayCode, logger);
+        string[] sheetHeaders = ["Id", "Scores[0]", "Scores[2]", "Name"];
 
         var ex = Assert.Throws<InvalidOperationException>(
             () => RecordFlattener.Flatten(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger, sheetHeaders));

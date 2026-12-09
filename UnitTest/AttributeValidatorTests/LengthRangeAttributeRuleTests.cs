@@ -9,13 +9,13 @@ using Xunit.Abstractions;
 
 namespace UnitTest.AttributeValidatorTests;
 
-public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHelper)
+public partial class LengthRangeAttributeRuleTests(ITestOutputHelper testOutputHelper)
 {
     [Fact]
     public void CanUseOnSingleColumnArrayTest()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<CountRangeAttributeRuleTests>() is not TestOutputLogger<CountRangeAttributeRuleTests> logger)
+        if (factory.CreateLogger<LengthRangeAttributeRuleTests>() is not TestOutputLogger<LengthRangeAttributeRuleTests> logger)
         {
             throw new InvalidOperationException("Logger creation failed.");
         }
@@ -25,7 +25,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       [CountRange(1, 3)]
+                       [Length(1, 3)]
                        ImmutableArray<int> Parameter,
                    );
                    """;
@@ -42,7 +42,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
     public void CanUseOnSingleColumnSetTest()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<CountRangeAttributeRuleTests>() is not TestOutputLogger<CountRangeAttributeRuleTests> logger)
+        if (factory.CreateLogger<LengthRangeAttributeRuleTests>() is not TestOutputLogger<LengthRangeAttributeRuleTests> logger)
         {
             throw new InvalidOperationException("Logger creation failed.");
         }
@@ -52,7 +52,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       [CountRange(1, 3)]
+                       [Length(1, 3)]
                        FrozenSet<int> Parameter,
                    );
                    """;
@@ -66,10 +66,10 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
     }
 
     [Fact]
-    public void DisallowOnRegularCollectionTest()
+    public void AllowOnMultiColumnCollectionTest()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<CountRangeAttributeRuleTests>() is not TestOutputLogger<CountRangeAttributeRuleTests> logger)
+        if (factory.CreateLogger<LengthRangeAttributeRuleTests>() is not TestOutputLogger<LengthRangeAttributeRuleTests> logger)
         {
             throw new InvalidOperationException("Logger creation failed.");
         }
@@ -78,7 +78,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [CountRange(1, 5)]
+                       [Length(1, 5)]
                        ImmutableArray<int> Parameter,
                    );
                    """;
@@ -87,15 +87,15 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
         var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
         var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
 
-        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Single(logger.Logs);
+        RecordComplianceChecker.Check(recordSchemaCatalog, logger);
+        Assert.Empty(logger.Logs);
     }
 
     [Fact]
     public void AllowMinCountZeroTest()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<CountRangeAttributeRuleTests>() is not TestOutputLogger<CountRangeAttributeRuleTests> logger)
+        if (factory.CreateLogger<LengthRangeAttributeRuleTests>() is not TestOutputLogger<LengthRangeAttributeRuleTests> logger)
         {
             throw new InvalidOperationException("Logger creation failed.");
         }
@@ -105,7 +105,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       [CountRange(0, 5)]
+                       [Length(0, 5)]
                        ImmutableArray<int> Parameter,
                    );
                    """;
@@ -122,7 +122,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
     public void DisallowNegativeMinCountTest()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<CountRangeAttributeRuleTests>() is not TestOutputLogger<CountRangeAttributeRuleTests> logger)
+        if (factory.CreateLogger<LengthRangeAttributeRuleTests>() is not TestOutputLogger<LengthRangeAttributeRuleTests> logger)
         {
             throw new InvalidOperationException("Logger creation failed.");
         }
@@ -132,7 +132,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       [CountRange(-1, 5)]
+                       [Length(-1, 5)]
                        ImmutableArray<int> Parameter,
                    );
                    """;
@@ -145,34 +145,6 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
         Assert.Single(logger.Logs);
     }
 
-    [Fact]
-    public void DisallowWithLengthAttributeTest()
-    {
-        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<CountRangeAttributeRuleTests>() is not TestOutputLogger<CountRangeAttributeRuleTests> logger)
-        {
-            throw new InvalidOperationException("Logger creation failed.");
-        }
-
-        // language=C#
-        var code = """
-                   [StaticDataRecord("Test", "TestSheet")]
-                   public sealed partial record MyRecord(
-                       [SingleColumnCollection(",")]
-                       [CountRange(1, 5)]
-                       [Length(3)]
-                       ImmutableArray<int> Parameter,
-                   );
-                   """;
-
-        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
-        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
-        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
-
-        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
-        Assert.Equal(2, logger.Logs.Count);
-    }
-
     [Theory]
     [InlineData("1,2")]
     [InlineData("1,2,3")]
@@ -180,7 +152,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
     public void CountInRange_Succeeds(string cellValue)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<CountRangeAttributeRuleTests>() is not TestOutputLogger<CountRangeAttributeRuleTests> logger)
+        if (factory.CreateLogger<LengthRangeAttributeRuleTests>() is not TestOutputLogger<LengthRangeAttributeRuleTests> logger)
         {
             throw new InvalidOperationException("Logger creation failed.");
         }
@@ -190,7 +162,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       [CountRange(2, 5)]
+                       [Length(2, 5)]
                        ImmutableArray<int> Parameter,
                    );
                    """;
@@ -216,7 +188,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
     public void CountOutOfRange_ThrowsArgumentOutOfRangeException(string cellValue)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<CountRangeAttributeRuleTests>() is not TestOutputLogger<CountRangeAttributeRuleTests> logger)
+        if (factory.CreateLogger<LengthRangeAttributeRuleTests>() is not TestOutputLogger<LengthRangeAttributeRuleTests> logger)
         {
             throw new InvalidOperationException("Logger creation failed.");
         }
@@ -226,7 +198,7 @@ public partial class CountRangeAttributeRuleTests(ITestOutputHelper testOutputHe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [SingleColumnCollection(",")]
-                       [CountRange(2, 5)]
+                       [Length(2, 5)]
                        ImmutableArray<int> Parameter,
                    );
                    """;

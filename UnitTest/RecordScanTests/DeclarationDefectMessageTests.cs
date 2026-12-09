@@ -26,19 +26,6 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
             """;
 
         // language=C#
-        const string lengthWithSingleColumn =
-            """
-            using System.Collections.Immutable;
-            using Sdp.Attributes;
-
-            // [Length] 는 컬럼을 펼치고 [SingleColumnCollection] 은 한 셀에 담으므로 함께 쓸 수 없다.
-            [StaticDataRecord("Invalid", "Cafeteria")]
-            public sealed partial record CafeteriaRecord(
-                [Key] int Id,
-                [Length(4)] [SingleColumnCollection(",")] ImmutableArray<string> Menu);
-            """;
-
-        // language=C#
         const string innerNullableBranding =
             """
             using Sdp.Attributes;
@@ -199,7 +186,6 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
             """;
 
         data.Add(nameof(twoKeys), twoKeys, "at most one parameter can have [Key]");
-        data.Add(nameof(lengthWithSingleColumn), lengthWithSingleColumn, "[Length] and [SingleColumnCollection] cannot be used together");
         data.Add(nameof(innerNullableBranding), innerNullableBranding, "The value wrapped by a strongly typed wrapper cannot be nullable");
         data.Add(nameof(columnNameForbiddenChar), columnNameForbiddenChar, "name 'a,b' in [ColumnName] contains a character that cannot be used");
         data.Add(nameof(mapValueWithoutKey), mapValueWithoutKey, "so one of its parameters must have [Key]");

@@ -43,11 +43,11 @@ public sealed partial class SingleColumnEmptyElementMappingTests : IDisposable
 
     [StaticDataRecord("ScEmpty", "ThreeNames")]
     public sealed partial record ThreeNamesRecord(
-        [SingleColumnCollection(",")][CountRange(3, 3)] ImmutableArray<string> Values);
+        [SingleColumnCollection(",")][Length(3, 3)] ImmutableArray<string> Values);
 
     [StaticDataRecord("ScEmpty", "TwoNames")]
     public sealed partial record TwoNamesRecord(
-        [SingleColumnCollection(",")][CountRange(1, 2)] ImmutableArray<string> Values);
+        [SingleColumnCollection(",")][Length(1, 2)] ImmutableArray<string> Values);
 
     [StaticDataRecord("ScEmpty", "FilledNames")]
     public sealed partial record FilledNamesRecord(
@@ -104,7 +104,7 @@ public sealed partial class SingleColumnEmptyElementMappingTests : IDisposable
     }
 
     [Fact]
-    public void CountRange_CountsEmptyElement()
+    public void Length_CountsEmptyElement()
     {
         var record = Assert.Single(CsvLoader.Parse(Csv("A,,B"), ThreeNamesRecord.MapFromCsvRow));
 
@@ -146,7 +146,7 @@ public sealed partial class SingleColumnEmptyElementMappingTests : IDisposable
     }
 
     [Fact]
-    public void CountRange_EmptyElementOverMax_IsRejected()
+    public void Length_EmptyElementOverMax_IsRejected()
     {
         var exception = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(Csv("A,,B"), TwoNamesRecord.MapFromCsvRow));
 

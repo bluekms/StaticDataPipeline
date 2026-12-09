@@ -169,7 +169,7 @@ public class CsvMapperGeneratorAdditionalScalarTests(ITestOutputHelper testOutpu
     }
 
     [Fact]
-    public void Reports_SDP0005_when_CountRange_used_with_Length()
+    public void Accepts_Length_range_on_multi_column_collection()
     {
         var logger = CreateLogger();
 
@@ -182,17 +182,16 @@ public class CsvMapperGeneratorAdditionalScalarTests(ITestOutputHelper testOutpu
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [Length(4)][CountRange(3, 5)] ImmutableArray<int> Values);
+                [Length(1, 3)] ImmutableArray<int> Values);
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);
-        var diagnostic = Assert.Single(result.Diagnostics, d => d.Id == "SDP0005");
-        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
+        Assert.DoesNotContain(result.Diagnostics, d => d.Severity == DiagnosticSeverity.Error);
         Assert.Empty(logger.Logs);
     }
 
     [Fact]
-    public void Reports_SDP0007_when_CountRange_without_SingleColumnCollection()
+    public void Accepts_Length_range_with_SingleColumnCollection()
     {
         var logger = CreateLogger();
 
@@ -205,35 +204,11 @@ public class CsvMapperGeneratorAdditionalScalarTests(ITestOutputHelper testOutpu
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [CountRange(1, 3)] ImmutableArray<int> Values);
+                [SingleColumnCollection(",")][Length(1, 3)] ImmutableArray<int> Values);
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);
-        var diagnostic = Assert.Single(result.Diagnostics, d => d.Id == "SDP0007");
-        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
-        Assert.Empty(logger.Logs);
-    }
-
-    [Fact]
-    public void Does_not_report_CountRange_diagnostics_with_SingleColumnCollection()
-    {
-        var logger = CreateLogger();
-
-        // language=C#
-        const string source = """
-            using System.Collections.Immutable;
-            using Sdp.Attributes;
-            namespace Test;
-
-            [StaticDataRecord("File", "Sheet")]
-            public sealed partial record Foo(
-                int Id,
-                [SingleColumnCollection(",")][CountRange(1, 3)] ImmutableArray<int> Values);
-            """;
-
-        var result = SourceGeneratorTestHelper.Run(source);
-        Assert.DoesNotContain(result.Diagnostics, d => d.Id == "SDP0005");
-        Assert.DoesNotContain(result.Diagnostics, d => d.Id == "SDP0007");
+        Assert.DoesNotContain(result.Diagnostics, d => d.Severity == DiagnosticSeverity.Error);
         Assert.Empty(logger.Logs);
     }
 

@@ -12,7 +12,7 @@ namespace UnitTest.AttributeValidatorTests;
 public partial class GeneratorMirrorRuleTests(ITestOutputHelper testOutputHelper)
 {
     [Theory]
-    [InlineData("[SingleColumnCollection(\",\")] [CountRange(3, 1)] ImmutableArray<int> Tags", "MinCount")]
+    [InlineData("[SingleColumnCollection(\",\")] [Length(3, 1)] ImmutableArray<int> Tags", "[Length]")]
     [InlineData("[Length(0)] ImmutableArray<int> Tags", "[Length]")]
     [InlineData("[Length(2)] int Count", "[Length]")]
     [InlineData("[Key] ImmutableArray<int> Ids", "[Key]")]

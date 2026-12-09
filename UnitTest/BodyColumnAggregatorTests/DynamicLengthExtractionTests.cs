@@ -21,6 +21,17 @@ public class DynamicLengthExtractionTests(ITestOutputHelper testOutputHelper)
         public sealed record ItemRecord(int Id, ImmutableArray<int> Scores, string Name);
         """;
 
+    // language=C#
+    private const string RangedArraySource = """
+        using System.Collections.Immutable;
+        using Sdp.Attributes;
+
+        namespace DynamicLength;
+
+        [StaticDataRecord("Book", "Items")]
+        public sealed record ItemRecord(int Id, [Length(1, 2)] ImmutableArray<int> Scores);
+        """;
+
     private const string RecordArraySource = """
         using System.Collections.Immutable;
         using Sdp.Attributes;
@@ -43,11 +54,38 @@ public class DynamicLengthExtractionTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
-    public void NoIndexedColumn_IsEmptyCollection()
+    public void NoIndexedColumn_IsRejected()
     {
-        var table = Extract(PrimitiveArraySource, ["Id", "Name"], [["1", "Potion"]]);
+        var ex = Record.Exception(() => Extract(PrimitiveArraySource, ["Id", "Name"], [["1", "Potion"]]));
 
-        Assert.Equal(["Id", "Name"], table.Headers);
+        Assert.IsType<ExtractionException>(ex);
+        Assert.Contains("Scores[0]", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void LengthRange_ColumnsAboveMaximum_AreRejected()
+    {
+        var ex = Record.Exception(() => Extract(RangedArraySource, ["Id", "Scores[0]", "Scores[1]", "Scores[2]"], [["1", "10", "20", "30"]]));
+
+        Assert.IsType<ExtractionException>(ex);
+        Assert.Contains("Scores[2]", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void LengthRange_ColumnsBelowMinimum_AreRejected()
+    {
+        var ex = Record.Exception(() => Extract(RangedArraySource, ["Id"], [["1"]]));
+
+        Assert.IsType<ExtractionException>(ex);
+        Assert.Contains("Scores[0]", ex.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void LengthRange_ColumnsWithinRange_AreExtracted()
+    {
+        var table = Extract(RangedArraySource, ["Id", "Scores[0]", "Scores[1]"], [["1", "10", "20"]]);
+
+        Assert.Equal(["Id", "Scores[0]", "Scores[1]"], table.Headers);
         Assert.Single(table.Rows);
     }
 

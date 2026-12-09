@@ -55,7 +55,7 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
     }
 
     [Fact]
-    public void Reports_SDP0015_when_CountRange_minimum_exceeds_maximum()
+    public void Reports_SDP0015_when_Length_minimum_exceeds_maximum()
     {
         var logger = CreateLogger();
 
@@ -68,7 +68,7 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [SingleColumnCollection(",")][CountRange(3, 1)] ImmutableArray<int> Tags);
+                [SingleColumnCollection(",")][Length(3, 1)] ImmutableArray<int> Tags);
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);
@@ -78,7 +78,7 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
     }
 
     [Fact]
-    public void Reports_SDP0019_when_CountRange_bound_is_negative()
+    public void Reports_SDP0019_when_Length_minimum_is_negative()
     {
         var logger = CreateLogger();
 
@@ -91,7 +91,7 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [SingleColumnCollection(",")][CountRange(-3, -1)] ImmutableArray<int> Tags);
+                [SingleColumnCollection(",")][Length(-1, 3)] ImmutableArray<int> Tags);
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);

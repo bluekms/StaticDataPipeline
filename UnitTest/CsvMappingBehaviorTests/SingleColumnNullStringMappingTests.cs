@@ -13,7 +13,7 @@ public partial class SingleColumnNullStringMappingTests(ITestOutputHelper testOu
     public sealed partial record DashRecord(
         int Id,
         [SingleColumnCollection(",")]
-        [CountRange(1, 5)]
+        [Length(1, 5)]
         [NullString("-")]
         ImmutableArray<int?> Values);
 
@@ -47,7 +47,7 @@ public partial class SingleColumnNullStringMappingTests(ITestOutputHelper testOu
     public sealed partial record EmptyRecord(
         int Id,
         [SingleColumnCollection(",")]
-        [CountRange(1, 5)]
+        [Length(1, 5)]
         [NullString("")]
         ImmutableArray<int?> Values);
 

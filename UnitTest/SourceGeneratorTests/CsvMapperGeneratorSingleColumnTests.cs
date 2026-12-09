@@ -51,7 +51,7 @@ public class CsvMapperGeneratorSingleColumnTests(ITestOutputHelper testOutputHel
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [SingleColumnCollection("|")][CountRange(1, 5)] FrozenSet<string> Labels);
+                [SingleColumnCollection("|")][Length(1, 5)] FrozenSet<string> Labels);
             """;
 
         var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
