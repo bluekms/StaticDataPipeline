@@ -60,6 +60,14 @@ public class DateCellFormatTests(ITestOutputHelper testOutputHelper)
         Assert.Contains("1899-12-31 13:45:30", exception.Message, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void TimeCell_InTimeSpanColumn_Fails()
+    {
+        var exception = Assert.Throws<ExtractionException>(() => Extract("c", ExcelTimeSerial(2, 30, 0), "TimeSpan", "HH:mm", "TimeSpanFormat"));
+
+        Assert.Contains("1899-12-31 02:30:00", exception.Message, StringComparison.Ordinal);
+    }
+
     private static double ExcelTimeSerial(int hour, int minute, int second)
     {
         return new TimeSpan(hour, minute, second).TotalDays;
@@ -69,7 +77,8 @@ public class DateCellFormatTests(ITestOutputHelper testOutputHelper)
         string format,
         XLCellValue cellValue,
         string type = "DateTime",
-        string? cellNumberFormat = null)
+        string? cellNumberFormat = null,
+        string formatAttribute = "DateTimeFormat")
     {
         // language=C#
         var recordSource = $$"""
@@ -78,7 +87,7 @@ public class DateCellFormatTests(ITestOutputHelper testOutputHelper)
             namespace DateCell;
 
             [StaticDataRecord("Dates", "Items")]
-            public sealed record ItemRecord([Key] int Id, [DateTimeFormat("{{format}}")] {{type}} SaleStart);
+            public sealed record ItemRecord([Key] int Id, [{{formatAttribute}}("{{format}}")] {{type}} SaleStart);
             """;
 
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
