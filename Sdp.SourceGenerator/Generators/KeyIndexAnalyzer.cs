@@ -8,17 +8,8 @@ internal static class KeyIndexAnalyzer
 {
     private static readonly string[] LookupNames = ["Get", "TryGet"];
 
-    public static KeyIndexInfo? Analyze(
-        INamedTypeSymbol table,
-        INamedTypeSymbol staticDataTableBase,
-        INamedTypeSymbol record)
+    public static KeyIndexInfo? Analyze(INamedTypeSymbol table, INamedTypeSymbol record)
     {
-        // 사용자 base 를 거쳐 상속한 테이블은 base 와 어느 쪽이 인덱스를 가질지 정할 수 없어 만들지 않는다.
-        if (!SymbolEqualityComparer.Default.Equals(table.BaseType, staticDataTableBase))
-        {
-            return null;
-        }
-
         if (HasNoKeyIndexAttribute(table))
         {
             return null;

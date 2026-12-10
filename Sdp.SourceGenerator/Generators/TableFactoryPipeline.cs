@@ -85,6 +85,17 @@ internal static class TableFactoryPipeline
                 symbol.ToDisplayString()));
         }
 
+        var directBase = symbol.BaseType;
+        var derivesDirectly = SymbolEqualityComparer.Default.Equals(directBase, baseType);
+        if (!derivesDirectly)
+        {
+            diagnostics.Add(Diagnostic.Create(
+                SdpDiagnostics.StaticDataTableMustDeriveDirectly,
+                classDecl.Identifier.GetLocation(),
+                symbol.ToDisplayString(),
+                directBase?.ToDisplayString()));
+        }
+
         var containingPartial = SymbolResolver.AreContainingTypesPartial(symbol, diagnostics);
 
         var recordSource = ExtractStaticDataRecordAttribute(recordType);
@@ -99,7 +110,7 @@ internal static class TableFactoryPipeline
             return new StaticDataTableAnalysis.DiagnosticsOnly(symbol, recordType, diagnostics);
         }
 
-        var canEmitFactory = isPartial && containingPartial;
+        var canEmitFactory = isPartial && containingPartial && derivesDirectly;
         if (!canEmitFactory)
         {
             return new StaticDataTableAnalysis.DiagnosticsOnly(symbol, recordType, diagnostics);
@@ -115,7 +126,7 @@ internal static class TableFactoryPipeline
             recordSource.ExcelFileName,
             recordSource.SheetName,
             hasUserDefinedConstructor,
-            KeyIndexAnalyzer.Analyze(symbol, baseType, recordType));
+            KeyIndexAnalyzer.Analyze(symbol, recordType));
     }
 
     private static INamedTypeSymbol? FindStaticDataTableBase(INamedTypeSymbol symbol)
