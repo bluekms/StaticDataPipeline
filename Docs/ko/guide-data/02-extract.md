@@ -120,7 +120,7 @@ Id,Name,Price,Category
 
 - 추출기의 모든 옵션은 [`ExcelColumnExtractor`](../reference/tools/ExcelColumnExtractor.md) 에서 설명합니다.
 - 추출과 로드에서 하는 검사의 전체 목록은 [유효성 검사](../reference/validation.md) 에서 설명합니다.
-- 헤더가 긴 시트는 [표준 헤더 생성과 사용](../guide-code/02-standard-header.md) 을 읽습니다.
+- 헤더가 긴 시트는 [표준 헤더 생성과 사용](../guide-common/standard-header.md) 을 읽습니다.
 
 ---
 

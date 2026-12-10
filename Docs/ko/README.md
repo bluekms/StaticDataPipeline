@@ -47,19 +47,20 @@ CSV 를 읽는 코드와 선언에 없는 `Get` 은 프로젝트를 빌드할 �
 
 - [시트 작성](./guide-data/01-sheet.md)
 - [추출해서 데이터 확인](./guide-data/02-extract.md)
-- [표준 헤더 생성과 사용](./guide-code/02-standard-header.md)
+- [표준 헤더 생성과 사용](./guide-common/standard-header.md)
 
 ### 4. 코드 작업자 안내
 
 데이터 구조를 합의한 뒤에는 데이터 작업자와 코드 작업자가 서로를 기다리지 않고 동시에 진행할 수 있습니다.
 
 - [레코드와 테이블 추가](./guide-code/01-record-and-table.md)
-- [표준 헤더 생성과 사용](./guide-code/02-standard-header.md)
-- [테이블 사이의 참조 검증](./guide-code/03-foreign-keys.md)
-- [로드 및 조회](./guide-code/04-load.md)
-- [뷰 정의](./guide-code/05-views.md)
-- [빌드 파이프라인 구성 방법](./guide-code/06-build-pipeline.md)
-- [유니티에서 사용](./guide-code/07-unity.md)
+- [테이블 사이의 참조 검증](./guide-code/02-foreign-keys.md)
+- [로드 및 조회](./guide-code/03-load.md)
+- [뷰 정의](./guide-code/04-views.md)
+- [빌드 파이프라인 구성 방법](./guide-code/05-build-pipeline.md)
+- [유니티에서 사용](./guide-code/06-unity.md)
+
+함께 읽는 문서: [표준 헤더 생성과 사용](./guide-common/standard-header.md)
 
 ### 5. 찾아보기
 
@@ -82,20 +83,21 @@ CSV 를 읽는 코드와 선언에 없는 `Get` 은 프로젝트를 빌드할 �
   1. [소개](./02-introduction.md)
   2. [시트 작성](./guide-data/01-sheet.md)
   3. [추출해서 데이터 확인](./guide-data/02-extract.md)
-  4. [표준 헤더 생성과 사용](./guide-code/02-standard-header.md)
+  4. [표준 헤더 생성과 사용](./guide-common/standard-header.md)
 - **코드 작업자**
   1. [소개](./02-introduction.md)
   2. [시작하기](./01-getting-started.md)
-  3. [레코드와 테이블 추가](./guide-code/01-record-and-table.md) 부터 [뷰 정의](./guide-code/05-views.md) 까지
-  4. 프로젝트 빌드가 `SDPxxxx` 오류로 멈추면 [진단 코드](./reference/diagnostics.md)
+  3. [레코드와 테이블 추가](./guide-code/01-record-and-table.md) 부터 [뷰 정의](./guide-code/04-views.md) 까지
+  4. 스키마가 복잡한 레코드라면 [표준 헤더 생성과 사용](./guide-common/standard-header.md)
+  5. 프로젝트 빌드가 `SDPxxxx` 오류로 멈추면 [진단 코드](./reference/diagnostics.md)
 - **빌드 파이프라인 담당**
-  1. [빌드 파이프라인 구성 방법](./guide-code/06-build-pipeline.md)
+  1. [빌드 파이프라인 구성 방법](./guide-code/05-build-pipeline.md)
   2. [`ExcelColumnExtractor`](./reference/tools/ExcelColumnExtractor.md), [`StaticDataHeaderGenerator`](./reference/tools/StaticDataHeaderGenerator.md)
   3. [유효성 검사](./reference/validation.md)
-  4. 유니티 프로젝트라면 [유니티에서 사용](./guide-code/07-unity.md)
+  4. 유니티 프로젝트라면 [유니티에서 사용](./guide-code/06-unity.md)
 - **런타임 통합 담당**
-  1. [로드 및 조회](./guide-code/04-load.md)
-  2. [뷰 정의](./guide-code/05-views.md)
+  1. [로드 및 조회](./guide-code/03-load.md)
+  2. [뷰 정의](./guide-code/04-views.md)
   3. [`StaticDataManager`](./reference/classes/StaticDataManager.md)
 
 ### 7. [라이선스](./reference/license.md)
