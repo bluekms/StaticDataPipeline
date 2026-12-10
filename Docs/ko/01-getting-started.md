@@ -220,11 +220,17 @@ Excel 이나 CSV 가 없어도 진행할 수 있습니다.
 
 ## 6. CSV 추출
 
-1단계에서 받은 추출기에 명령 인자로 레코드 폴더, Excel 폴더, 출력 폴더를 지정합니다. `MyGame` 폴더에서 실행합니다.
+1단계에서 받은 추출기를 `MyGame` 폴더에서 실행합니다.
 
 ```bash
 ./ExcelColumnExtractor.exe --record-path ./Records --excel-path ./Excels --output-path ./csv
 ```
+
+|인자|뜻|
+|-|-|
+|`--record-path`|레코드 `.cs` 파일이 있는 폴더|
+|`--excel-path`|Excel 파일이 있는 폴더|
+|`--output-path`|CSV 를 쓸 폴더|
 
 Linux 에서는 실행 파일 이름만 `ExcelColumnExtractor` 로 바꿉니다.
 

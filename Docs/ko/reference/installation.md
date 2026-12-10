@@ -52,15 +52,17 @@ apt-get install -y libicu74
 |OS 의 표시 언어|문구|
 |-|-|
 |한국어|한글|
+|영어|영문|
 |일본어|일문|
 |중국어 간체|중문 간체|
-|그 밖의 언어 (중국어 번체 포함)|영문|
+|중국어 번체|중문 번체|
+|그 밖의 언어|영문|
 
 한글이 기준입니다. 영문, 일문, 중문 문구는 AI 가 옮긴 것이라 어색한 곳이 있을 수 있습니다. 양해를 부탁드립니다.
 
 `--help` 가 보여 주는 옵션 설명도 표시 언어를 따릅니다. `--help` 의 첫 두 줄(도구 이름과 버전, Copyright)과 기본값 표시 `(Default: ...)` 만 언어와 상관없이 영문입니다.
 
-Linux 에서는 `LANG` 환경 변수를 따릅니다. `LANG=ko_KR.UTF-8` 이면 한글, `LANG=ja_JP.UTF-8` 이면 일문, `LANG=zh_CN.UTF-8` 이면 중문, `LANG=en_US.UTF-8` 이면 영문입니다. `LC_ALL` 이나 `LC_MESSAGES` 를 설정했다면 그 값을 `LANG` 보다 먼저 따릅니다.
+Linux 에서는 `LANG` 환경 변수를 따릅니다. `LANG=ko_KR.UTF-8` 이면 한글, `LANG=en_US.UTF-8` 이면 영문, `LANG=ja_JP.UTF-8` 이면 일문, `LANG=zh_CN.UTF-8` 이면 중문입니다. `LC_ALL` 이나 `LC_MESSAGES` 를 설정했다면 그 값을 `LANG` 보다 먼저 따릅니다.
 
 Windows 에서 OS 언어와 상관없이 영문으로 고정하려면 `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1` 환경 변수를 설정합니다. CI 로그를 영문으로 고정할 때 씁니다. 이 변수는 문구만이 아니라 도구 프로세스의 문화권 전체를 고정합니다.
 
