@@ -65,6 +65,7 @@ SDP0228 | Sdp.SourceGenerator | Error | SwitchForeignKey condition value cannot 
 SDP0229 | Sdp.SourceGenerator | Error | ForeignKey cannot be used inside a strongly typed wrapper
 SDP0230 | Sdp.SourceGenerator | Error | ForeignKey cannot be used on an ignored parameter
 SDP0231 | Sdp.SourceGenerator | Error | TableSet parameter cannot be nullable
+SDP0232 | Sdp.SourceGenerator | Error | Table must derive directly from StaticDataTable
 SDP0301 | Sdp.SourceGenerator | Error | ViewSet record must be partial
 SDP0302 | Sdp.SourceGenerator | Error | ViewSet parameter cannot be nullable
 SDP0303 | Sdp.SourceGenerator | Error | Type derived from StaticDataView must be partial

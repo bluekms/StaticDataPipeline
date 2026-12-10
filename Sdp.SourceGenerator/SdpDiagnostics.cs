@@ -486,6 +486,14 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor StaticDataTableMustDeriveDirectly = new(
+        id: "SDP0232",
+        title: "Table must derive directly from StaticDataTable",
+        messageFormat: "'{0}' 테이블은 StaticDataTable 을 직접 상속해야 합니다. '{1}' 타입을 거쳐 상속할 수 없습니다.",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor ViewSetRecordMustBePartial = new(
         id: "SDP0301",
         title: "ViewSet record must be partial",

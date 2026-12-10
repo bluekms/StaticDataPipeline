@@ -60,4 +60,4 @@ internal sealed record TableInfo(
     string ParameterName,
     INamedTypeSymbol TableSymbol,
     INamedTypeSymbol? RecordSymbol,
-    bool IsPartial);
+    bool HasFactory);
