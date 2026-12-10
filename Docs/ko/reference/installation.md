@@ -81,7 +81,7 @@ Windows 에서 OS 언어와 상관없이 영문으로 고정하려면 `DOTNET_SY
 ```
 
 - `Sdp.SourceGenerator.dll` 은 프로젝트를 빌드할 때 CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코드를 생성합니다. 레코드, 테이블, `StaticDataManager` 를 선언하는 프로젝트는 이 dll 을 **분석기로** 참조해야 합니다.
-- `<Reference HintPath>` 로 참조하면 `Sdp.dll` 이 의존하는 패키지가 함께 참조되지 않습니다. 그래서 `Microsoft.Extensions.Logging.Abstractions` (9.0.7) 를 직접 추가합니다. `netstandard2.1` 폴더의 `Sdp.dll` 을 쓸 때는 `System.Collections.Immutable` (9.0.7) 도 추가합니다.
+- `<Reference HintPath>` 로 참조하면 `Sdp.dll` 이 의존하는 패키지가 함께 참조되지 않습니다. 그래서 `Microsoft.Extensions.Logging.Abstractions` (9.0.7) 를 직접 추가합니다. `netstandard2.1` 폴더의 `Sdp.dll` 은 유니티에 맞춰 `Microsoft.Extensions.Logging.Abstractions` 8.0.0 과 `System.Collections.Immutable` 8.0.0 으로 빌드되어 있습니다. 이 dll 을 쓸 때는 `System.Collections.Immutable` (8.0.0 이상) 도 추가합니다.
 
 ### Sdp 가 내는 오류 문구의 언어
 

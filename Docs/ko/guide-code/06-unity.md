@@ -2,7 +2,14 @@
 
 유니티 프로젝트에 Sdp 를 넣고 CSV 를 로드하는 방법을 설명합니다. 레코드, 테이블, `GameStaticData` 를 선언하는 방법은 서버와 같으므로 [시작하기](../01-getting-started.md) 를 먼저 끝낸 뒤 읽기를 권합니다.
 
-Sdp 는 프로젝트를 빌드할 때 소스 제너레이터가 생성한 코드로 CSV 를 읽습니다. 실행 중에 리플렉션으로 타입을 조사하지 않으므로 IL2CPP 빌드와 코드 스트리핑에서도 그대로 동작합니다. Unity 2021.3, IL2CPP, Managed Stripping Level High 에서 `link.xml` 없이 로드와 조회가 되는 것을 확인했습니다.
+Sdp 는 프로젝트를 빌드할 때 소스 제너레이터가 생성한 코드로 CSV 를 읽습니다. 실행 중에 리플렉션으로 타입을 조사하지 않으므로 IL2CPP 빌드와 코드 스트리핑에서도 그대로 동작합니다. `link.xml` 은 필요하지 않습니다.
+
+다음 유니티 버전에서 로드와 조회가 되는 것을 확인했습니다.
+
+|유니티|확인한 구성|
+|-|-|
+|Unity 2021.3|IL2CPP, Managed Stripping Level High 빌드|
+|Unity 6000.6|에디터와 Mono 빌드|
 
 ## 유니티 버전에 따라 넣는 방법이 다릅니다
 
@@ -19,28 +26,30 @@ Sdp 는 프로젝트를 빌드할 때 소스 제너레이터가 생성한 코드
 
 [Releases 페이지](https://github.com/bluekms/StaticDataPipeline/releases) 에서 받은 `Sdp-v<버전>.zip` 의 `netstandard2.1` 폴더에 있는 `Sdp.dll` 을 `Assets` 아래의 폴더에 둡니다. `net10.0` 폴더의 `Sdp.dll` 은 유니티에서 쓰지 않습니다.
 
-`Sdp.dll` 이 쓰는 패키지의 dll 도 같은 폴더에 둡니다. zip 에는 들어 있지 않으므로 NuGet 패키지에서 꺼냅니다.
+`Sdp.dll` 은 다음 두 패키지를 씁니다. 유니티 버전에 따라 이 두 패키지의 dll 을 직접 넣어야 할 수도 있습니다.
 
-|dll|버전|
+|패키지|버전|
 |-|-|
-|`Microsoft.Extensions.Logging.Abstractions.dll`|9.0.7|
-|`System.Collections.Immutable.dll`|9.0.7|
+|`Microsoft.Extensions.Logging.Abstractions`|8.0.0|
+|`System.Collections.Immutable`|8.0.0|
 
-두 dll 이 의존하는 dll 도 함께 넣습니다. Unity 2021.3 에서 확인한 프로젝트에는 다음이 들어 있습니다.
+|유니티|넣는 dll|
+|-|-|
+|Unity 6000.6|`Sdp.dll` 하나. 두 패키지의 8.0 버전이 유니티 에디터에 들어 있습니다|
+|Unity 2021.3|`Sdp.dll` 과 두 패키지의 dll, 그리고 그 dll 이 의존하는 dll. zip 에는 들어 있지 않으므로 NuGet 패키지에서 꺼냅니다|
+
+Unity 2021.3 에서 확인한 프로젝트에는 다음이 들어 있습니다.
 
 ```
 Assets/Sdp/Plugins/
 ├── Sdp.dll
 ├── Microsoft.Extensions.Logging.Abstractions.dll
 ├── Microsoft.Extensions.DependencyInjection.Abstractions.dll
-├── Microsoft.Bcl.AsyncInterfaces.dll
 ├── System.Collections.Immutable.dll
-├── System.Diagnostics.DiagnosticSource.dll
 ├── System.Runtime.CompilerServices.Unsafe.dll
 ├── System.Memory.dll
 ├── System.Buffers.dll
-├── System.Numerics.Vectors.dll
-└── System.Threading.Tasks.Extensions.dll
+└── System.Numerics.Vectors.dll
 ```
 
 - 유니티에서는 Sdp 의 오류 문구가 영문으로 나옵니다. `netstandard2.1` 폴더에는 언어 리소스가 들어 있지 않습니다.
@@ -51,12 +60,14 @@ Assets/Sdp/Plugins/
 유니티의 컴파일러가 Roslyn 4.3 이상일 때의 방법입니다. `Sdp-v<버전>.zip` 의 `analyzers` 폴더에 있는 `Sdp.SourceGenerator.dll` 을 유니티가 분석기로 인식하게 합니다.
 
 1. `Sdp.SourceGenerator.dll` 을 `Assets` 아래의 폴더에 둡니다.
-2. 유니티 에디터에서 이 dll 을 선택하고 Inspector 의 플랫폼 선택을 모두 해제합니다. 빌드한 게임에는 들어가지 않아야 하기 때문입니다.
+2. 유니티 에디터에서 이 dll 을 선택하고 Inspector 의 플랫폼 선택을 모두 해제합니다. 빌드한 게임에는 들어가지 않아야 하기 때문입니다. 해제하지 않으면 유니티가 이 dll 을 게임 코드로 읽으려다 `Unable to resolve reference 'Microsoft.CodeAnalysis'` 오류를 냅니다.
 3. 같은 Inspector 의 Asset Labels 에 `RoslynAnalyzer` 라벨을 추가합니다.
 
 이렇게 두면 유니티가 스크립트를 컴파일할 때마다 코드가 생성됩니다. 레코드, 테이블, `GameStaticData` 는 이 dll 과 같은 어셈블리 정의 범위에 두어야 합니다. 선언이 잘못되었으면 유니티 콘솔에 `SDP` 로 시작하는 오류가 나옵니다. 각 오류의 뜻은 [진단 코드](../reference/diagnostics.md) 에서 설명합니다.
 
 쓰고 있는 유니티 버전의 컴파일러와 분석기 설정은 유니티 매뉴얼의 Roslyn analyzers and source generators 항목에서 확인합니다.
+
+Unity 6000.6 에서 이 절차로 코드가 생성되고 `SDP` 오류가 콘솔에 나오는 것을 확인했습니다.
 
 ## Unity 2021 LTS 에서 사용
 
@@ -93,7 +104,7 @@ flowchart LR
       <HintPath>libs\Sdp.dll</HintPath>
     </Reference>
     <Analyzer Include="libs\Sdp.SourceGenerator.dll" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.7" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
   </ItemGroup>
 
 </Project>
@@ -115,16 +126,16 @@ dotnet build Generator.csproj -c Release --no-incremental
 - 복사하기 전에 `Assets/Sdp/Generated` 의 기존 `.cs` 파일을 지웁니다. 지운 레코드의 코드가 남아 있으면 유니티에서 컴파일 오류가 납니다.
 - 레코드, 테이블, `GameStaticData` 를 고칠 때마다 다시 생성해야 합니다. 지우기, 빌드, 복사를 스크립트 하나로 묶어 둡니다.
 
-### C# 9 에 맞춰 선언하기
+## C# 9 에 맞춰 선언하기
 
-Unity 2021.3 의 컴파일러는 C# 9 까지 받고 런타임은 .NET Standard 2.1 입니다. 그 뒤에 나온 문법과 타입은 다음처럼 바꿔 적습니다.
+Unity 2021.3 과 Unity 6000.6 의 컴파일러는 C# 9 까지 지원하고 런타임은 .NET Standard 2.1 입니다. 소스 제너레이터를 넣는 방법과 상관없이 그 뒤에 나온 문법과 타입은 다음처럼 바꿔 적습니다.
 
-|쓸 수 없는 것|Unity 2021.3 에서|
+|쓸 수 없는 것|유니티에서|
 |-|-|
 |클래스의 기본 생성자 `class GameStaticData(ILogger logger)`|일반 생성자|
 |본문 없는 클래스 `class ItemTable : StaticDataTable<ItemRecord>;`|빈 중괄호를 적은 클래스|
 |파일 범위 네임스페이스 `namespace MyGame;`|중괄호 네임스페이스|
-|파라미터의 Attribute 안에서 같은 레코드의 파라미터를 가리키는 `nameof(Kind)`|문자열 `"Kind"`|
+|파라미터의 Attribute 안에서 같은 레코드의 파라미터를 가리키는 `nameof(Kind)`|문자열 `"Kind"`. Unity 2021.3 에서 확인한 제약입니다|
 |`DateOnly`, `TimeOnly`|`DateTime`. 앞의 두 타입은 .NET Standard 2.1 에 없습니다|
 
 ```csharp
@@ -146,7 +157,9 @@ public sealed partial class GameStaticData : StaticDataManager<GameStaticData.Ta
 }
 ```
 
-레코드를 컴파일하려면 `IsExternalInit` 타입이 필요한데 Unity 2021.3 에는 없습니다. 다음 파일을 유니티 프로젝트에 하나 둡니다.
+`using UnityEngine;` 이 있는 파일에서는 `ILogger` 가 `UnityEngine.ILogger` 와 겹쳐 컴파일 오류가 납니다. 그런 파일에서는 `Microsoft.Extensions.Logging.ILogger` 로 풀어 적습니다.
+
+레코드를 컴파일하려면 `IsExternalInit` 타입이 필요한데 Unity 2021.3 과 Unity 6000.6 에는 없습니다. 다음 파일을 유니티 프로젝트에 하나 둡니다.
 
 ```csharp
 namespace System.Runtime.CompilerServices
@@ -240,11 +253,17 @@ public sealed class StaticDataLoader : MonoBehaviour
 
 ## 메인 스레드와 로드
 
-Sdp 는 읽기 델리게이트가 돌려준 `Task` 를 기다린 뒤 CSV 파싱과 검증을 이어서 합니다. 이 파싱과 검증은 `LoadAsync` 를 호출한 스레드로 돌아가지 않고 실행됩니다.
+Sdp 는 읽기 델리게이트가 돌려준 `Task` 를 기다린 뒤 CSV 파싱과 검증을 이어서 합니다. 위 예제를 Unity 2021.3 의 에디터와 IL2CPP 빌드에서 돌려 각 일이 어느 스레드에서 실행되는지 확인했습니다.
 
-`UnityWebRequest` 의 `completed` 는 메인 스레드에서 호출됩니다. 위 예제는 `TaskCompletionSource` 를 `TaskCreationOptions.RunContinuationsAsynchronously` 로 만들어 파싱과 검증이 메인 스레드가 아니라 스레드 풀에서 실행되게 했습니다. 그래서 로드하는 동안 메인 스레드가 멈추지 않고 테이블끼리 병렬로 로드됩니다.
+|하는 일|실행되는 스레드|
+|-|-|
+|읽기 델리게이트 호출|메인 스레드|
+|CSV 파싱과 검증|스레드 풀의 여러 스레드. 테이블끼리 병렬로 로드됩니다|
+|`await staticData.LoadAsync(...)` 뒤의 코드|메인 스레드|
 
-`Start` 안에서 `await staticData.LoadAsync(...)` 뒤에 오는 코드는 메인 스레드에서 실행됩니다. 로드가 끝난 뒤 유니티 오브젝트를 다루는 코드를 이어서 적어도 됩니다.
+로드하는 동안 메인 스레드는 멈추지 않습니다. 로드가 끝난 뒤에는 유니티 오브젝트를 다루는 코드를 바로 적어도 됩니다.
+
+예제의 `TaskCreationOptions.RunContinuationsAsynchronously` 는 `Task` 를 끝내는 `completed` 콜백 안에서 파싱이 이어서 실행되지 않도록 명시한 것입니다. 이 옵션을 빼고 실행했을 때도 결과는 같았습니다.
 
 처음 로드가 끝나기 전에는 `Current` 가 `null` 입니다. `LoadAsync` 를 `await` 한 뒤에 조회합니다.
 
