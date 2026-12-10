@@ -27,7 +27,7 @@ public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
 |규칙|어기면 나는 오류|
 |-|-|
 |`StaticDataManager` 를 상속한 타입은 `partial` 로 선언합니다|`SDP0219`|
-|TableSet 은 `partial record` 로 선언합니다|`SDP0202`|
+|TableSet 은 record 로 선언하고 `partial` 을 붙입니다|record 가 아니면 `SDP0216`, `partial` 이 없으면 `SDP0202`|
 |TableSet 의 테이블 파라미터에는 `?` 를 붙이지 않습니다. TableSet 에 적은 테이블은 언제나 모두 로드합니다|`SDP0231`|
 |TableSet 과 테이블은 `StaticDataManager` 를 상속한 타입과 같은 프로젝트에 선언합니다|`SDP0216`, `SDP0217`|
 
@@ -56,7 +56,7 @@ await staticData.LoadAsync(fileName => File.ReadAllTextAsync(Path.Combine("./csv
 ```
 
 - 델리게이트는 파일마다 한 번씩 호출됩니다.
-- 호출은 모두 `LoadAsync` 를 부른 스레드에서 일어납니다.
+- 호출은 모두 `LoadAsync` 를 부른 스레드에서 일어납니다. 읽은 뒤의 파싱과 검사는 그 스레드로 돌아오지 않고 실행됩니다.
 - 유니티에서 쓰는 예는 [유니티에서 사용](./06-unity.md) 에서 설명합니다.
 
 ## 로드가 하는 일
@@ -80,7 +80,7 @@ flowchart LR
 |3|`StaticDataManager` 를 상속한 타입에 `Validate` 를 재정의했다면 호출합니다|
 |4|`Current` 를 새 TableSet 으로 교체하고 걸린 시간을 로그에 남깁니다|
 
-- 1번은 테이블을 하나씩 차례로 끝내지 않습니다. 모든 테이블의 읽기를 먼저 시작해 두고 한꺼번에 기다립니다.
+- 1번 단계에서는 테이블을 하나씩 차례로 끝내지 않습니다. 모든 테이블의 읽기를 먼저 시작해 두고 한꺼번에 기다립니다.
 - 한 테이블이 실패해도 나머지 테이블을 끝까지 로드합니다. 그래서 실패한 테이블이 여럿이면 오류도 한 번에 모두 볼 수 있습니다.
 - 컬럼의 조건은 CSV 를 추출할 때와 로드할 때 둘 다 검사합니다. 추출한 뒤에 CSV 가 바뀌었더라도 잘못된 값은 로드에서 걸립니다.
 
@@ -88,7 +88,7 @@ flowchart LR
 
 ### 여러 테이블을 함께 보는 검증
 
-여러 테이블을 함께 봐야 하는 규칙은 `StaticDataManager` 를 상속한 타입의 `Validate` 에 적습니다. 외래 키 검사까지 통과한 TableSet 을 받으므로 `[ForeignKey]` 를 붙인 컬럼의 값으로 다른 테이블의 레코드를 찾아도 됩니다. 아래는 `RewardItemId` 에 `[ForeignKey("ItemTable", "Id")]` 를 붙여 둔 프로젝트에서 가격이 0 인 아이템은 퀘스트 보상이 될 수 없다는 규칙의 예입니다.
+여러 테이블을 함께 봐야 하는 규칙은 `StaticDataManager` 를 상속한 타입의 `Validate` 에 적습니다. 외래 키 검사까지 통과한 TableSet 을 받으므로 `[ForeignKey]` 를 붙인 컬럼의 값으로 다른 테이블의 레코드를 찾아도 됩니다. 아래는 가격이 0 인 아이템은 퀘스트 보상이 될 수 없다는 규칙의 예입니다. 이 프로젝트에서는 `RewardItemId` 에 `[ForeignKey("ItemTable", "Id")]` 를 붙여 두었습니다.
 
 ```csharp
 public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
@@ -113,7 +113,7 @@ public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
 }
 ```
 
-규칙에 어긋나면 예외를 던집니다. 던진 예외는 `LoadAsync` 를 호출한 곳으로 그대로 전달되고 `Current` 는 교체되지 않습니다.
+규칙에 어긋나면 `Validate` 에서 예외를 던집니다. 던진 예외는 `LoadAsync` 를 호출한 곳으로 그대로 전달되고 `Current` 는 교체되지 않습니다.
 
 ## Current 로 조회
 
@@ -146,7 +146,7 @@ var itemTable = staticData.Current.ItemTable;
 - 한 번 받은 TableSet 과 그 안의 테이블, 레코드는 바뀌지 않습니다. 여러 스레드에서 동시에 읽어도 됩니다.
 - 첫 로드가 끝나기 전의 `Current` 는 `null` 입니다. 로드가 끝났는지 알려 주는 프로퍼티는 따로 없으므로 첫 `LoadAsync` 가 끝난 뒤에 조회를 시작합니다.
 
-뷰를 함께 선언한 프로젝트에서는 `Current.Tables` 와 `Current.Views` 로 나뉩니다. [뷰 정의](./04-views.md) 에서 설명합니다.
+뷰를 함께 선언한 프로젝트에서는 `Current` 가 `Current.Tables` 와 `Current.Views` 로 나뉩니다. [뷰 정의](./04-views.md) 에서 설명합니다.
 
 ## 다시 로드
 
@@ -171,13 +171,13 @@ LoadAsync가 이미 실행 중입니다. 동시 로드는 지원하지 않습니
 
 로드가 실패하면 `LoadAsync` 가 예외를 던집니다. 어느 단계에서 실패했는지에 따라 예외가 다릅니다.
 
-|실패한 곳|예외|예외의 문구|
+|실패한 곳|예외|예외의 문구가 시작하는 말|
 |-|-|-|
 |테이블 로드|`AggregateException`|`하나 이상의 테이블 로드에 실패했습니다.`|
 |외래 키 검사|`AggregateException`|`외래 키 검증에 실패했습니다.`|
 |재정의한 `Validate`|`Validate` 에서 던진 예외|직접 적은 문구|
 
-`AggregateException` 의 `InnerExceptions` 에 오류가 하나씩 들어 있습니다. 테이블 로드에서는 실패한 테이블마다 하나, 외래 키 검사에서는 가리키는 테이블에 없는 값마다 하나입니다. CSV 파일이 없는 테이블의 오류는 `FileNotFoundException` 입니다.
+`AggregateException` 의 `Message` 는 위 문구 뒤에 안쪽 예외의 문구가 괄호로 붙은 모양입니다. 오류는 `InnerExceptions` 에 하나씩 들어 있습니다. 테이블 로드에서는 실패한 테이블마다 하나, 외래 키 검사에서는 가리키는 테이블에 없는 값마다 하나입니다. CSV 파일이 없는 테이블의 오류는 `FileNotFoundException` 입니다.
 
 ```csharp
 try
@@ -208,14 +208,15 @@ catch (AggregateException error)
 
 ## 로그
 
-로드가 성공하면 생성자에 넘긴 `ILogger` 에 두 가지가 남습니다.
+로드가 성공하면 생성자에 넘긴 `ILogger` 에 다음이 남습니다.
 
 |레벨|문구|언제|
 |-|-|-|
 |`Information`|`LoadAsync 완료 (12ms)`|`Current` 를 교체한 뒤 한 번|
 |`Trace`|`'ItemTable' 테이블 로드 완료 (3ms)`|테이블 하나를 로드할 때마다|
+|`Trace`|`'QuestRewardView' 뷰 빌드 완료 (1ms)`|뷰 하나를 만들 때마다. 뷰를 선언한 프로젝트에서만 남습니다|
 
-테이블마다 걸린 시간을 보려면 로그의 최소 레벨을 `Trace` 로 낮춥니다. 문구 안의 이름은 TableSet 의 파라미터 이름입니다.
+테이블마다 걸린 시간을 보려면 로그의 최소 레벨을 `Trace` 로 낮춥니다. 문구 안의 이름은 TableSet 과 ViewSet 의 파라미터 이름입니다.
 
 ## 서버에서 사용
 

@@ -2,7 +2,7 @@
 
 유니티 프로젝트에 Sdp 를 넣고 CSV 를 로드하는 방법을 설명합니다. 레코드, 테이블, `GameStaticData` 를 선언하는 방법은 서버와 같으므로 [시작하기](../01-getting-started.md) 를 먼저 끝낸 뒤 읽기를 권합니다.
 
-Sdp 는 프로젝트를 빌드할 때 소스 제너레이터가 생성한 코드로 CSV 를 읽습니다. 실행 중에 리플렉션으로 타입을 조사하지 않으므로 IL2CPP 빌드와 코드 스트리핑에서도 그대로 동작합니다. Unity 2021.3, IL2CPP, Managed Stripping Level High, `link.xml` 없이 로드와 조회가 되는 것을 확인했습니다.
+Sdp 는 프로젝트를 빌드할 때 소스 제너레이터가 생성한 코드로 CSV 를 읽습니다. 실행 중에 리플렉션으로 타입을 조사하지 않으므로 IL2CPP 빌드와 코드 스트리핑에서도 그대로 동작합니다. Unity 2021.3, IL2CPP, Managed Stripping Level High 에서 `link.xml` 없이 로드와 조회가 되는 것을 확인했습니다.
 
 ## 유니티 버전에 따라 넣는 방법이 다릅니다
 
@@ -54,13 +54,13 @@ Assets/Sdp/Plugins/
 2. 유니티 에디터에서 이 dll 을 선택하고 Inspector 의 플랫폼 선택을 모두 해제합니다. 빌드한 게임에는 들어가지 않아야 하기 때문입니다.
 3. 같은 Inspector 의 Asset Labels 에 `RoslynAnalyzer` 라벨을 추가합니다.
 
-이렇게 두면 유니티가 스크립트를 컴파일할 때마다 코드가 생성됩니다. 레코드, 테이블, `GameStaticData` 는 이 dll 과 같은 어셈블리 정의 범위에 두어야 합니다. 선언에 결함이 있으면 유니티 콘솔에 `SDP` 로 시작하는 오류가 나옵니다. 각 오류의 뜻은 [진단 코드](../reference/diagnostics.md) 에서 설명합니다.
+이렇게 두면 유니티가 스크립트를 컴파일할 때마다 코드가 생성됩니다. 레코드, 테이블, `GameStaticData` 는 이 dll 과 같은 어셈블리 정의 범위에 두어야 합니다. 선언이 잘못되었으면 유니티 콘솔에 `SDP` 로 시작하는 오류가 나옵니다. 각 오류의 뜻은 [진단 코드](../reference/diagnostics.md) 에서 설명합니다.
 
-자기 유니티 버전이 쓰는 컴파일러와 분석기 설정은 유니티 매뉴얼의 Roslyn analyzers and source generators 항목에서 확인합니다.
+쓰고 있는 유니티 버전의 컴파일러와 분석기 설정은 유니티 매뉴얼의 Roslyn analyzers and source generators 항목에서 확인합니다.
 
 ## Unity 2021 LTS 에서 사용
 
-Unity 2021.3 은 소스 제너레이터를 실행할 수 없습니다. 그래서 유니티 밖에 .NET 프로젝트를 하나 두고 거기서 코드를 생성해 유니티 프로젝트에 복사합니다.
+Unity 2021.3 의 컴파일러에서는 Sdp 의 소스 제너레이터를 실행할 수 없습니다. 그래서 유니티 밖에 .NET 프로젝트를 하나 두고 거기서 코드를 생성해 유니티 프로젝트에 복사합니다.
 
 ```mermaid
 flowchart LR
@@ -100,39 +100,36 @@ flowchart LR
 ```
 
 - `<Compile Include>` 로 유니티 쪽 소스를 그대로 읽습니다. 선언은 유니티 프로젝트 한 곳에만 둡니다.
-- `<LangVersion>9.0</LangVersion>` 은 Unity 2021.3 과 같은 C# 9 로 컴파일하게 합니다. 여기서 빌드되면 유니티에서도 컴파일됩니다.
+- `<LangVersion>9.0</LangVersion>` 은 Unity 2021.3 처럼 C# 9 로 컴파일하게 합니다. 여기서 빌드되면 유니티에서도 컴파일됩니다.
 - `<EmitCompilerGeneratedFiles>` 는 생성된 코드를 파일로 내보내게 합니다.
 
 ### 코드 생성과 복사
 
 ```bash
-dotnet build Generator.csproj -c Release
+dotnet build Generator.csproj -c Release --no-incremental
 ```
 
 생성된 파일은 `obj/Release/net10.0/generated/Sdp.SourceGenerator/Sdp.SourceGenerator.SdpIncrementalGenerator/` 에 만들어집니다. 이 폴더의 `.cs` 파일을 모두 `Assets/Sdp/Generated` 에 복사합니다.
 
+- 빌드하기 전에 위의 `generated` 폴더를 지웁니다. 레코드를 지워도 그 레코드의 파일이 이 폴더에 남아 있을 수 있습니다.
 - 복사하기 전에 `Assets/Sdp/Generated` 의 기존 `.cs` 파일을 지웁니다. 지운 레코드의 코드가 남아 있으면 유니티에서 컴파일 오류가 납니다.
-- 레코드, 테이블, `GameStaticData` 를 고칠 때마다 다시 생성해야 합니다. 빌드와 복사를 스크립트 하나로 묶어 두거나 [빌드 파이프라인](./05-build-pipeline.md) 의 한 단계로 둡니다.
+- 레코드, 테이블, `GameStaticData` 를 고칠 때마다 다시 생성해야 합니다. 지우기, 빌드, 복사를 스크립트 하나로 묶어 둡니다.
 
 ### C# 9 에 맞춰 선언하기
 
-Unity 2021.3 의 컴파일러는 C# 9 까지 받습니다. 이 문서 밖의 예제는 그 뒤에 나온 문법을 쓰므로 다음처럼 바꿔 적습니다.
+Unity 2021.3 의 컴파일러는 C# 9 까지 받고 런타임은 .NET Standard 2.1 입니다. 그 뒤에 나온 문법과 타입은 다음처럼 바꿔 적습니다.
 
-|다른 문서의 예제|Unity 2021.3 에서|
+|쓸 수 없는 것|Unity 2021.3 에서|
 |-|-|
 |클래스의 기본 생성자 `class GameStaticData(ILogger logger)`|일반 생성자|
-|본문 없는 클래스 `class ItemTable : StaticDataTable<ItemRecord>;`|생성자를 적은 클래스|
+|본문 없는 클래스 `class ItemTable : StaticDataTable<ItemRecord>;`|빈 중괄호를 적은 클래스|
 |파일 범위 네임스페이스 `namespace MyGame;`|중괄호 네임스페이스|
-|`record struct`|`sealed record`|
-|`DateOnly`, `TimeOnly`|`DateTime`. .NET Standard 2.1 에 없는 타입입니다|
+|파라미터의 Attribute 안에서 같은 레코드의 파라미터를 가리키는 `nameof(Kind)`|문자열 `"Kind"`|
+|`DateOnly`, `TimeOnly`|`DateTime`. 앞의 두 타입은 .NET Standard 2.1 에 없습니다|
 
 ```csharp
 public sealed partial class ItemTable : StaticDataTable<ItemRecord>
 {
-    public ItemTable(ImmutableArray<ItemRecord> records)
-        : base(records)
-    {
-    }
 }
 
 public sealed partial class GameStaticData : StaticDataManager<GameStaticData.TableSet>
@@ -162,7 +159,7 @@ namespace System.Runtime.CompilerServices
 
 ## CSV 로드
 
-추출한 CSV 는 `Assets/StreamingAssets` 아래에 둡니다. 읽는 방법은 플랫폼에 따라 둘입니다.
+추출한 CSV 는 `Assets/StreamingAssets` 아래에 둡니다. 플랫폼에 따라 두 가지 방법으로 읽습니다.
 
 |방법|쓸 수 있는 곳|
 |-|-|
@@ -238,14 +235,14 @@ public sealed class StaticDataLoader : MonoBehaviour
 
 - Sdp 는 읽기 델리게이트를 CSV 파일마다 한 번 호출합니다. 같은 CSV 를 읽는 테이블이 여럿이어도 한 번입니다.
 - 읽기 델리게이트는 모두 `LoadAsync` 를 호출한 스레드에서 호출됩니다. `Start` 에서 호출했다면 메인 스레드이므로 `UnityWebRequest` 를 쓸 수 있습니다.
-- 읽기 델리게이트가 던진 예외는 `LoadAsync` 가 던지는 `AggregateException` 에 그대로 담깁니다. Sdp 가 파일 이름을 붙여 주지 않으므로 위 예제처럼 주소를 넣어 던집니다.
+- 읽기 델리게이트가 던진 예외는 `LoadAsync` 가 던지는 `AggregateException` 에 그대로 담깁니다. Sdp 가 파일 이름을 붙여 주지 않으므로 위 예제처럼 예외에 주소를 넣어 던집니다.
 - `UnityDebugLogger` 는 `Microsoft.Extensions.Logging.ILogger` 를 구현해 `Debug.Log` 로 내보내는 클래스입니다. 프로젝트에서 직접 만듭니다.
 
 ## 메인 스레드와 로드
 
-Sdp 는 읽기 델리게이트가 돌려준 `Task` 를 끝낸 스레드에서 CSV 파싱과 검증을 이어서 합니다.
+Sdp 는 읽기 델리게이트가 돌려준 `Task` 를 기다린 뒤 CSV 파싱과 검증을 이어서 합니다. 이 파싱과 검증은 `LoadAsync` 를 호출한 스레드로 돌아가지 않고 실행됩니다.
 
-`UnityWebRequest` 의 `completed` 는 메인 스레드에서 호출됩니다. 여기서 `Task` 를 그냥 끝내면 파싱과 검증이 메인 스레드에서 실행되어 그동안 화면이 멈춥니다. 위 예제처럼 `TaskCompletionSource` 를 `TaskCreationOptions.RunContinuationsAsynchronously` 로 만들면 이어지는 일이 스레드 풀로 넘어갑니다. 메인 스레드가 멈추지 않고 테이블끼리 병렬로 로드됩니다.
+`UnityWebRequest` 의 `completed` 는 메인 스레드에서 호출됩니다. 위 예제는 `TaskCompletionSource` 를 `TaskCreationOptions.RunContinuationsAsynchronously` 로 만들어 파싱과 검증이 메인 스레드가 아니라 스레드 풀에서 실행되게 했습니다. 그래서 로드하는 동안 메인 스레드가 멈추지 않고 테이블끼리 병렬로 로드됩니다.
 
 `Start` 안에서 `await staticData.LoadAsync(...)` 뒤에 오는 코드는 메인 스레드에서 실행됩니다. 로드가 끝난 뒤 유니티 오브젝트를 다루는 코드를 이어서 적어도 됩니다.
 
@@ -254,7 +251,7 @@ Sdp 는 읽기 델리게이트가 돌려준 `Task` 를 끝낸 스레드에서 CS
 ## 다음에 읽을 것
 
 - `LoadAsync` 와 `Current`, 다시 로드하는 방법은 [로드 및 조회](./03-load.md) 에서 설명합니다.
-- 추출과 코드 생성을 자동으로 실행하는 방법은 [빌드 파이프라인 구성 방법](./05-build-pipeline.md) 에서 설명합니다.
+- 추출과 로드 검사를 자동으로 실행하는 방법은 [빌드 파이프라인 구성 방법](./05-build-pipeline.md) 에서 설명합니다.
 - 생성되는 코드의 종류와 확인하는 방법은 [소스 제너레이터](../reference/source-generator.md) 에서 설명합니다.
 - Releases 에서 받는 파일은 [설치](../reference/installation.md) 에서 설명합니다.
 

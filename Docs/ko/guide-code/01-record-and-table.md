@@ -24,7 +24,7 @@ public sealed partial record ItemRecord(
 
 - 첫 인자는 확장자를 뺀 Excel 파일 이름이고 둘째 인자는 시트 이름입니다. 추출한 CSV 의 이름은 `GameItems.Items.csv` 가 됩니다.
 - 파라미터 이름이 시트의 헤더 이름입니다. 대소문자까지 같아야 합니다.
-- 시트에 레코드에 없는 컬럼이 더 있어도 됩니다. 추출기는 레코드에 있는 컬럼만 추출합니다.
+- 시트에는 레코드에 없는 컬럼이 더 있어도 됩니다. 추출기는 레코드에 있는 컬럼만 추출합니다.
 - `partial` 은 꼭 붙입니다. 소스 제너레이터가 CSV 를 읽는 코드를 이 레코드에 덧붙입니다.
 
 ### 시트마다 헤더가 시작하는 셀이 다를 때
@@ -61,6 +61,17 @@ public sealed partial record ItemRecord(
     ItemCategory Category,
     [NullString("-")] string? Description);
 ```
+
+이 레코드가 읽는 `Items` 시트는 다음과 같습니다. [시작하기](../01-getting-started.md) 의 시트에서 `Name` 헤더를 `ItemName` 으로 바꾸고 `Description` 과 `Memo` 컬럼을 더했습니다.
+
+|       | **A** | **B**    | **C** | **D**      | **E**       | **F**        |
+|-------|-------|----------|-------|------------|-------------|--------------|
+| **1** | Id    | ItemName | Price | Category   | Description | Memo         |
+| **2** | 1     | Potion   | 100   | Consumable | Heals 50 HP | 초반 보상    |
+| **3** | 2     | Sword    | 5000  | Weapon     | -           |              |
+| **4** | 3     | Shield   | 4000  | Armor      | -           | 밸런스 확인  |
+
+`Memo` 는 레코드에 없는 컬럼입니다. 시트에 두어도 추출되지 않습니다.
 
 |선언|뜻|
 |-|-|
@@ -107,7 +118,7 @@ public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
 
 ## 키로 찾기
 
-레코드의 파라미터 하나에 `[Key]` 를 붙이면 소스 제너레이터가 테이블에 `Get` 과 `TryGet` 을 만듭니다. 테이블에는 아무것도 적지 않습니다.
+레코드의 파라미터 하나에 `[Key]` 를 붙이면 소스 제너레이터가 테이블에 `Get` 과 `TryGet` 을 만듭니다. 테이블에는 따로 적을 것이 없습니다.
 
 ```csharp
 var tables = staticData.Current;
@@ -133,7 +144,7 @@ if (tables.ItemTable.TryGet(99, out var item))
 
 - `[Key]` 는 레코드마다 파라미터 하나에만 붙일 수 있고 nullable 파라미터에는 붙일 수 없습니다.
 - `[Key]` 를 붙인 컬럼은 값이 행마다 달라야 합니다. 같은 값이 두 번 있으면 추출과 로드가 실패합니다.
-- `[Key]` 가 없는 레코드의 테이블에는 `Get` 과 `TryGet` 을 만들지 않습니다.
+- 소스 제너레이터는 `[Key]` 가 없는 레코드의 테이블에는 `Get` 과 `TryGet` 을 만들지 않습니다.
 - 테이블에 키 타입을 받는 `Get` 이나 `TryGet` 을 직접 선언했다면 만들지 않습니다.
 - `StaticDataTable` 을 직접 상속하지 않고 다른 테이블을 거쳐 상속한 테이블에도 만들지 않습니다.
 
@@ -195,7 +206,7 @@ var weapons = tables.ItemTable.GetByCategory(ItemCategory.Weapon);
 - 인덱스는 생성자에서 만듭니다. 생성자는 `ImmutableArray<ItemRecord>` 하나를 받아 `base` 에 넘깁니다.
 - `[Key]` 로 만들어지는 `Get`, `TryGet` 은 인덱스를 직접 둔 테이블에서도 그대로 쓸 수 있습니다.
 - `UniqueIndex` 에도 `TryGet` 이 있습니다. 값이 없을 수 있는 조회에는 `TryGet` 을 노출합니다.
-- `UniqueIndex` 는 만들 때 값이 중복인지 검사합니다. 같은 이름의 아이템이 둘이면 `InvalidOperationException` 을 던지고 로드가 실패합니다.
+- `UniqueIndex` 는 만들 때 값이 중복인지 검사합니다. 같은 이름의 아이템이 둘이면 `InvalidOperationException` 을 던지고 로드가 실패합니다. `LoadAsync` 는 이 예외를 `AggregateException` 의 `InnerExceptions` 에 담아 던집니다.
 
 ```
 'ItemRecord'에 'Sword' 키가 중복되어 있습니다.
@@ -223,7 +234,7 @@ public sealed partial class ItemTable : StaticDataTable<ItemRecord>
 }
 ```
 
-- `Validate` 는 테이블이 만들어진 바로 뒤에 호출됩니다. 예외를 던지면 로드가 실패합니다.
+- `Validate` 는 테이블이 만들어진 바로 뒤에 호출됩니다. 예외를 던지면 로드가 실패합니다. 던진 예외는 `LoadAsync` 가 던지는 `AggregateException` 의 `InnerExceptions` 에 들어 있습니다.
 - `Validate` 는 로드할 때만 실행됩니다. 추출기는 이 검사를 하지 않습니다. 컬럼 하나로 검사할 수 있는 규칙은 Attribute 로 선언해야 데이터 작업자가 추출할 때 미리 확인할 수 있습니다.
 - 다른 테이블의 값을 가리키는 컬럼은 `Validate` 가 아니라 `[ForeignKey]` 로 검사합니다. 방법은 [테이블 사이의 참조 검증](./02-foreign-keys.md) 에서 설명합니다.
 
@@ -237,7 +248,7 @@ public sealed partial class ItemTable : StaticDataTable<ItemRecord>
 |`SDP0203`|테이블에 `partial` 이 없습니다|테이블을 `partial class` 로 선언합니다|
 |`SDP0016`|파라미터의 타입에 붙일 수 없는 Attribute 를 붙였습니다|Attribute 를 지우거나 타입을 고칩니다|
 
-빌드 출력에는 오류 코드 뒤에 어느 타입의 어느 파라미터인지가 나옵니다.
+빌드 출력에는 오류 코드 뒤에 문제가 있는 타입의 이름이 나옵니다. 파라미터의 문제이면 파라미터 이름도 함께 나옵니다.
 
 ```
 error SDP0001: [StaticDataRecord] 를 붙인 'ItemRecord' 레코드는 partial 로 선언해야 합니다
@@ -245,7 +256,7 @@ error SDP0203: StaticDataTable 을 상속한 'ItemTable' 테이블은 partial �
 error SDP0016: 레코드 'ItemRecord'의 파라미터 'Name': 'string' 타입에는 [Range] Attribute 를 붙일 수 없습니다
 ```
 
-실제 출력에는 줄마다 앞에 파일 경로와 줄 번호가 붙습니다. 이 문서의 예에서는 뺐습니다. 모든 오류의 뜻과 고치는 방법은 [진단 코드](../reference/diagnostics.md) 에서 설명합니다.
+실제 출력에는 줄 앞에 파일 경로와 줄 번호가 붙습니다. 이 문서의 예에서는 뺐습니다. 모든 오류의 뜻과 고치는 방법은 [진단 코드](../reference/diagnostics.md) 에서 설명합니다.
 
 ## 다음에 읽을 것
 
