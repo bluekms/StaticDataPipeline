@@ -13,15 +13,9 @@ namespace UnitTest.DocSampleTests;
 // Docs/ko/guide-code/01-record-and-table.md 의 선언과 오류 문구를 검증한다.
 public sealed partial class RecordAndTableDocTests : IDisposable
 {
-    public RecordAndTableDocTests()
-    {
-        savedCulture = CultureInfo.CurrentUICulture;
-        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ko-KR");
-    }
-
     public void Dispose()
     {
-        CultureInfo.CurrentUICulture = savedCulture;
+        korean.Dispose();
     }
 
     private enum ItemCategory
@@ -135,7 +129,7 @@ public sealed partial class RecordAndTableDocTests : IDisposable
 
     private static readonly int[] ExpectedWeaponIds = [2, 4];
 
-    private readonly CultureInfo savedCulture;
+    private readonly KoreanUiCulture korean = new();
 
     [Fact]
     public async Task Load_ReadsRenamedColumnAndNullString()
@@ -195,17 +189,21 @@ public sealed partial class RecordAndTableDocTests : IDisposable
     [Fact]
     public async Task Load_DuplicateNameInUniqueIndex_FailsWithDocumentedMessage()
     {
-        var ex = await Assert.ThrowsAnyAsync<Exception>(() => LoadAsync(ItemsWithDuplicateNameCsv));
+        var ex = await Assert.ThrowsAsync<AggregateException>(() => LoadAsync(ItemsWithDuplicateNameCsv));
 
-        Assert.Contains("'ItemRecord'에 'Sword' 키가 중복되어 있습니다.", ex.ToString(), StringComparison.Ordinal);
+        var inner = Assert.Single(ex.InnerExceptions);
+        Assert.IsType<InvalidOperationException>(inner);
+        Assert.Equal("'ItemRecord'에 'Sword' 키가 중복되어 있습니다.", inner.Message);
     }
 
     [Fact]
     public async Task Load_ValidateThrows_Fails()
     {
-        var ex = await Assert.ThrowsAnyAsync<Exception>(() => LoadAsync(ItemsWithoutArmorCsv));
+        var ex = await Assert.ThrowsAsync<AggregateException>(() => LoadAsync(ItemsWithoutArmorCsv));
 
-        Assert.Contains("'Armor' 분류의 아이템이 없습니다.", ex.ToString(), StringComparison.Ordinal);
+        var inner = Assert.Single(ex.InnerExceptions);
+        Assert.IsType<InvalidOperationException>(inner);
+        Assert.Equal("'Armor' 분류의 아이템이 없습니다.", inner.Message);
     }
 
     [Theory]

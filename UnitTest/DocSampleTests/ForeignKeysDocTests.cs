@@ -11,7 +11,7 @@ using UnitTest.Utility;
 
 namespace UnitTest.DocSampleTests;
 
-// Docs/ko/guide-code/02-foreign-keys.md 의 선언과 오류 문구를 그대로 옮겨 검증한다.
+// Docs/ko/guide-code/02-foreign-keys.md 의 선언과 오류 문구를 검증한다.
 public partial class ForeignKeysDocTests
 {
     private enum RewardKind
@@ -262,18 +262,10 @@ public partial class ForeignKeysDocTests
         return staticData;
     }
 
-    // 문서의 오류 예가 한글이라 문구 언어를 한국어로 고정하고 끝나면 되돌린다.
     private static async Task<AggregateException> LoadAndCatchAsync(string heroesCsv, string questsCsv, string rewardsCsv)
     {
-        var savedCulture = CultureInfo.CurrentUICulture;
-        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ko");
-        try
-        {
-            return await Assert.ThrowsAsync<AggregateException>(() => LoadAsync(heroesCsv, questsCsv, rewardsCsv));
-        }
-        finally
-        {
-            CultureInfo.CurrentUICulture = savedCulture;
-        }
+        using var korean = new KoreanUiCulture();
+
+        return await Assert.ThrowsAsync<AggregateException>(() => LoadAsync(heroesCsv, questsCsv, rewardsCsv));
     }
 }

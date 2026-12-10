@@ -1,5 +1,3 @@
-using System.Collections.Concurrent;
-using System.Globalization;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
@@ -7,13 +5,11 @@ using Sdp.Attributes;
 using Sdp.Manager;
 using Sdp.Table;
 using UnitTest.Utility;
-using Xunit.Abstractions;
 
 namespace UnitTest.DocSampleTests;
 
 // Docs/ko/guide-code/03-load.md 의 선언과 오류 문구를 검증한다.
-// 문서의 문구가 한글이라 문구를 단언하는 테스트는 표시 언어를 ko 로 바꿔 실행한다.
-public partial class LoadDocTests(ITestOutputHelper testOutputHelper)
+public partial class LoadDocTests
 {
     private enum ItemCategory
     {
@@ -294,7 +290,7 @@ public partial class LoadDocTests(ITestOutputHelper testOutputHelper)
     {
         using var korean = new KoreanUiCulture();
         using var dir = WriteValidCsv();
-        var logger = new ConcurrentLogger();
+        var logger = new ConcurrentTestLogger<GameStaticData>();
 
         var staticData = new GameStaticData(logger);
         await staticData.LoadAsync(dir.Path);
@@ -314,7 +310,7 @@ public partial class LoadDocTests(ITestOutputHelper testOutputHelper)
     public async Task LoadAsync_Fails_LogsNothing()
     {
         using var dir = new CsvTestDirectory();
-        var logger = new TestOutputLogger<GameStaticData>(testOutputHelper, LogLevel.Warning);
+        var logger = new ConcurrentTestLogger<GameStaticData>();
 
         var staticData = new GameStaticData(logger);
         await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
@@ -372,44 +368,5 @@ public partial class LoadDocTests(ITestOutputHelper testOutputHelper)
         }
 
         return dir;
-    }
-
-    // 테이블은 병렬로 로드되어 Trace 로그가 여러 스레드에서 동시에 온다.
-    private sealed class ConcurrentLogger : ILogger<GameStaticData>
-    {
-        public ConcurrentQueue<LoggedMessage> Logs { get; } = new();
-
-        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
-        {
-            Logs.Enqueue(new LoggedMessage(logLevel, formatter(state, exception)));
-        }
-
-        public bool IsEnabled(LogLevel logLevel)
-        {
-            return true;
-        }
-
-        public IDisposable? BeginScope<TState>(TState state)
-            where TState : notnull
-        {
-            return null;
-        }
-    }
-
-    private sealed record LoggedMessage(LogLevel LogLevel, string Message);
-
-    private sealed class KoreanUiCulture : IDisposable
-    {
-        private readonly CultureInfo saved = CultureInfo.CurrentUICulture;
-
-        public KoreanUiCulture()
-        {
-            CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("ko");
-        }
-
-        public void Dispose()
-        {
-            CultureInfo.CurrentUICulture = saved;
-        }
     }
 }
