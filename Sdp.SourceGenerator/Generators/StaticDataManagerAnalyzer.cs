@@ -142,7 +142,7 @@ internal static class StaticDataManagerAnalyzer
             && tableSetOuterPartial
             && allParametersValid
             && foreignKeysValid
-            && tableInfos.All(static tableInfo => tableInfo.IsPartial);
+            && tableInfos.All(static tableInfo => tableInfo.HasFactory);
 
         var staticDataManagerDiagnostics = new List<Diagnostic>();
         var staticDataManagerIsPartial = classDecl.Modifiers
@@ -272,8 +272,9 @@ internal static class StaticDataManagerAnalyzer
                     tableSymbol.ToDisplayString()));
             }
 
+            var derivesDirectly = TableFactoryPipeline.IsStaticDataTable(tableSymbol.BaseType);
             var recordType = ExtractRecordType(tableSymbol);
-            builder.Add(new TableInfo(param.Name, tableSymbol, recordType, isPartial));
+            builder.Add(new TableInfo(param.Name, tableSymbol, recordType, isPartial && derivesDirectly));
         }
 
         return builder.ToImmutable();
@@ -283,9 +284,7 @@ internal static class StaticDataManagerAnalyzer
     {
         for (var type = tableSymbol.BaseType; type is not null; type = type.BaseType)
         {
-            if (type.ContainingNamespace?.ToDisplayString() == "Sdp.Table"
-                && type.Name == "StaticDataTable"
-                && type.TypeArguments.Length >= 1)
+            if (TableFactoryPipeline.IsStaticDataTable(type) && type.TypeArguments.Length >= 1)
             {
                 return type.TypeArguments[0] as INamedTypeSymbol;
             }
@@ -298,8 +297,7 @@ internal static class StaticDataManagerAnalyzer
     {
         for (var type = symbol.BaseType; type is not null; type = type.BaseType)
         {
-            if (type.ContainingNamespace?.ToDisplayString() == "Sdp.Table"
-                && type.Name == "StaticDataTable")
+            if (TableFactoryPipeline.IsStaticDataTable(type))
             {
                 return true;
             }

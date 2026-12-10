@@ -51,7 +51,13 @@ internal static class TableFactoryPipeline
             return null;
         }
 
-        var baseType = FindStaticDataTableBase(symbol);
+        var directBase = symbol.BaseType;
+        if (directBase is null)
+        {
+            return null;
+        }
+
+        var baseType = FindStaticDataTableBase(directBase);
         if (baseType is null)
         {
             return null;
@@ -85,7 +91,6 @@ internal static class TableFactoryPipeline
                 symbol.ToDisplayString()));
         }
 
-        var directBase = symbol.BaseType;
         var derivesDirectly = SymbolEqualityComparer.Default.Equals(directBase, baseType);
         if (!derivesDirectly)
         {
@@ -93,7 +98,7 @@ internal static class TableFactoryPipeline
                 SdpDiagnostics.StaticDataTableMustDeriveDirectly,
                 classDecl.Identifier.GetLocation(),
                 symbol.ToDisplayString(),
-                directBase?.ToDisplayString()));
+                directBase.ToDisplayString()));
         }
 
         var containingPartial = SymbolResolver.AreContainingTypesPartial(symbol, diagnostics);
@@ -129,17 +134,24 @@ internal static class TableFactoryPipeline
             KeyIndexAnalyzer.Analyze(symbol, recordType));
     }
 
-    private static INamedTypeSymbol? FindStaticDataTableBase(INamedTypeSymbol symbol)
+    private static INamedTypeSymbol? FindStaticDataTableBase(INamedTypeSymbol directBase)
     {
-        for (var type = symbol.BaseType; type is not null; type = type.BaseType)
+        for (var type = directBase; type is not null; type = type.BaseType)
         {
-            if (type.ContainingNamespace?.ToDisplayString() == "Sdp.Table" && type.Name == "StaticDataTable")
+            if (IsStaticDataTable(type))
             {
                 return type;
             }
         }
 
         return null;
+    }
+
+    internal static bool IsStaticDataTable(INamedTypeSymbol? type)
+    {
+        return type is not null
+            && type.ContainingNamespace?.ToDisplayString() == "Sdp.Table"
+            && type.Name == "StaticDataTable";
     }
 
     internal static StaticDataRecordSource? ExtractStaticDataRecordAttribute(INamedTypeSymbol recordType)
