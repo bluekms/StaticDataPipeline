@@ -51,8 +51,10 @@ pause
 마지막 줄에 완료 문구가 나옵니다.
 
 ```
-2026-12-08 17:53:25 [Information] 추출 완료 (1061ms)
+[Information] 추출 완료 (1061ms)
 ```
+
+실제 출력에는 줄마다 앞에 시각이 붙습니다. 이 문서의 예에서는 시각을 뺐습니다.
 
 출력 폴더에는 시트마다 `{파일}.{시트}.csv` 가 만들어집니다. 열어 보면 프로그램이 사용하는 컬럼만 들어 있습니다.
 
@@ -111,7 +113,7 @@ Id,Name,Price,Category
 이 검사는 데이터를 로드할 때 합니다. 추출이 성공했는데 올린 뒤에 이런 오류가 나왔다면 가리키는 쪽과 가리켜지는 쪽 시트의 값을 함께 확인합니다. 오류는 추출기와 같은 모양으로 어느 시트의 어느 값인지 알려 줍니다.
 
 ```
-'Excel' Excel 파일의 'Teacher' 시트: 'TeacherRecord.SchoolName'의 'Nowhere University' 값이 'SchoolTable.Name'에 없습니다.
+'GameItems' Excel 파일의 'Quests' 시트: 'QuestRecord.RewardItemId'의 '9' 값이 'ItemTable.Id'에 없습니다.
 ```
 
 ## 다음에 읽을 것
