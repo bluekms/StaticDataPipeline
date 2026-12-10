@@ -19,11 +19,17 @@ flowchart LR
 
 ## 실행
 
-레코드 폴더, Excel 폴더, CSV 를 내보낼 폴더를 지정합니다.
+추출기에 폴더 셋을 알려 주고 실행합니다.
 
 ```bash
 ./ExcelColumnExtractor.exe --record-path ./Records --excel-path ./Excels --output-path ./csv
 ```
+
+|인자|뜻|
+|-|-|
+|`--record-path`|레코드 `.cs` 파일이 있는 폴더|
+|`--excel-path`|Excel 파일이 있는 폴더|
+|`--output-path`|CSV 를 쓸 폴더|
 
 헤더가 `A1` 이 아닌 셀에서 시작하는 프로젝트라면 스키마에서 정한 셀을 `--start-cell` 로 지정합니다.
 
