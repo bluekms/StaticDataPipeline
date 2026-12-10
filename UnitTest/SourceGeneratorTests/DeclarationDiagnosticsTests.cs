@@ -73,7 +73,7 @@ public class DeclarationDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [InlineData("SDP0202", "public partial class GenManager(ILogger logger) : StaticDataManager<GenManager.TableSet>(logger) { public sealed record TableSet(TargetTable Target); }")]
     [InlineData("SDP0203", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id); public sealed class FooTable(ImmutableArray<Foo> records) : StaticDataTable<Foo>(records); public partial class GenManager(ILogger logger) : StaticDataManager<GenManager.TableSet>(logger) { public sealed partial record TableSet(FooTable Foo); }")]
     [InlineData("SDP0232", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id); public abstract class SharedTable<TRecord>(ImmutableArray<TRecord> records) : StaticDataTable<TRecord>(records); public sealed partial class FooTable(ImmutableArray<Foo> records) : SharedTable<Foo>(records);")]
-    [InlineData("SDP0232", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id); public abstract partial class FooTableBase(ImmutableArray<Foo> records) : StaticDataTable<Foo>(records); public sealed partial class FooTable(ImmutableArray<Foo> records) : FooTableBase(records);")]
+    [InlineData("SDP0232", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id); public partial class FooTableBase(ImmutableArray<Foo> records) : StaticDataTable<Foo>(records); public sealed partial class FooTable(ImmutableArray<Foo> records) : FooTableBase(records);")]
     [InlineData("SDP0215", "public sealed partial record Plain(int Id); public sealed partial class PlainTable(ImmutableArray<Plain> records) : StaticDataTable<Plain>(records); public partial class GenManager(ILogger logger) : StaticDataManager<GenManager.TableSet>(logger) { public sealed partial record TableSet(PlainTable Plain); }")]
     [InlineData("SDP0216", "public sealed partial class SetClass(TargetTable target) { public TargetTable Target { get; } = target; } public partial class GenManager(ILogger logger) : StaticDataManager<SetClass>(logger);")]
     public void TableSet_and_table_declaration_mistakes_are_reported(string diagnosticId, string source)
@@ -191,9 +191,9 @@ public class DeclarationDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
             public abstract class SharedTable<TRecord>(ImmutableArray<TRecord> records) : StaticDataTable<TRecord>(records);
 
-            public sealed partial class IndirectTable(ImmutableArray<Foo> records) : SharedTable<Foo>(records);
+            public sealed partial class ViaSharedTable(ImmutableArray<Foo> records) : SharedTable<Foo>(records);
 
-            public sealed partial class DirectTable(ImmutableArray<Foo> records) : StaticDataTable<Foo>(records);
+            public sealed partial class PlainTable(ImmutableArray<Foo> records) : StaticDataTable<Foo>(records);
             """;
 
         var results = SourceGeneratorTestHelper.Run(Header + source).Results;
@@ -207,9 +207,44 @@ public class DeclarationDiagnosticsTests(ITestOutputHelper testOutputHelper)
             .ToList();
 
         var diagnostic = Assert.Single(reported);
-        Assert.Contains("'Test.IndirectTable'", diagnostic.GetMessage(CultureInfo.InvariantCulture), StringComparison.Ordinal);
-        Assert.Contains(generatedHintNames, name => name.Contains("DirectTable.TableFactory", StringComparison.Ordinal) && !name.Contains("IndirectTable", StringComparison.Ordinal));
-        Assert.DoesNotContain(generatedHintNames, name => name.Contains("IndirectTable", StringComparison.Ordinal));
+        Assert.Contains("'Test.ViaSharedTable'", diagnostic.GetMessage(CultureInfo.InvariantCulture), StringComparison.Ordinal);
+        Assert.Contains(generatedHintNames, name => name.Contains("PlainTable.TableFactory", StringComparison.Ordinal));
+        Assert.DoesNotContain(generatedHintNames, name => name.Contains("ViaSharedTable", StringComparison.Ordinal));
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Does_not_generate_a_TableSet_loader_when_a_table_derives_through_another_class()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            [StaticDataRecord("F", "S")]
+            public sealed partial record Foo([Key] int Id);
+
+            public abstract class SharedTable<TRecord>(ImmutableArray<TRecord> records) : StaticDataTable<TRecord>(records);
+
+            public sealed partial class ViaSharedTable(ImmutableArray<Foo> records) : SharedTable<Foo>(records);
+
+            public partial class GenManager(ILogger logger) : StaticDataManager<GenManager.TableSet>(logger)
+            {
+                public sealed partial record TableSet(ViaSharedTable Foo);
+            }
+            """;
+
+        var results = SourceGeneratorTestHelper.Run(Header + source).Results;
+        var reportedIds = results
+            .SelectMany(r => r.Diagnostics)
+            .Select(d => d.Id)
+            .ToList();
+        var generatedHintNames = results
+            .SelectMany(r => r.GeneratedSources)
+            .Select(s => s.HintName)
+            .ToList();
+
+        Assert.Contains("SDP0232", reportedIds);
+        Assert.DoesNotContain(generatedHintNames, name => name.Contains("TableSetLoader", StringComparison.Ordinal));
         Assert.Empty(logger.Logs);
     }
 
