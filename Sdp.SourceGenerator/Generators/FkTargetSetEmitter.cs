@@ -16,6 +16,7 @@ internal static class FkTargetSetEmitter
         foreach (var fkParameter in fkParameters)
         {
             var valueTypeName = fkParameter.ValueType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            var isValueNullable = TypeClassifier.IsNullable(fkParameter.ValueType);
             foreach (var branch in fkParameter.Branches)
             {
                 if (targetSets.Contains(branch, valueTypeName))
@@ -29,7 +30,7 @@ internal static class FkTargetSetEmitter
                 var targetRecords = isSelfReference
                     ? "__records"
                     : "tableSet." + EmitHelper.EscapeIdentifier(branch.TableSetParameter) + ".Records";
-                EmitFkTargetSet(sb, branch, valueTypeName, setVariable, targetRecords, indent);
+                EmitFkTargetSet(sb, branch, valueTypeName, isValueNullable, setVariable, targetRecords, indent);
             }
         }
 
@@ -40,37 +41,103 @@ internal static class FkTargetSetEmitter
         StringBuilder sb,
         FkBranch branch,
         string valueTypeName,
+        bool isValueNullable,
         string setVariable,
         string targetRecords,
         string indent)
     {
+        // string 컬럼이 enum 키를 가리키면 집합은 enum 값으로 모으고, 행을 검사할 때 셀을 enum 값으로 바꿔 찾는다.
+        var enumType = branch.Target.TargetEnumParsedFromString;
+        var elementTypeName = enumType is null
+            ? valueTypeName
+            : enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         sb.Append(indent).Append("var ").Append(setVariable)
-            .Append(" = new global::System.Collections.Generic.HashSet<").Append(valueTypeName).AppendLine(">();");
+            .Append(" = new global::System.Collections.Generic.HashSet<").Append(elementTypeName).AppendLine(">();");
         sb.Append(indent).Append("foreach (var __t in ").Append(targetRecords).AppendLine(")");
         sb.Append(indent).AppendLine("{");
-        sb.Append(indent).Append("    ").Append(setVariable).Append(".Add(")
-            .Append(BuildTargetValueAccess(branch, valueTypeName)).AppendLine(");");
-        sb.Append(indent).AppendLine("}");
-        sb.AppendLine();
-    }
 
-    private static string BuildTargetValueAccess(FkBranch branch, string valueTypeName)
-    {
-        var access = BuildTargetMemberAccess(branch);
-        if (!branch.CastsTargetEnumToValueType)
+        // 외래 키 컬럼이 non-nullable 인데 타겟 값이 비어 있을 수 있으면([SwitchForeignKey] 만 가능) 빈 행을 건너뛴다.
+        // enum 값의 집합도 null 을 담지 못하므로 같은 방식으로 건너뛴다.
+        var inner = indent + "    ";
+        var skipsNullTarget = branch.Target.TargetValueMayBeNull && (!isValueNullable || enumType is not null);
+        var key = BuildTargetMemberAccess(branch);
+        if (skipsNullTarget)
         {
-            return access;
+            sb.Append(inner).Append("if (").Append(BuildNullableTargetAccess(branch)).AppendLine(" is not { } __k)");
+            sb.Append(inner).AppendLine("{");
+            sb.Append(inner).AppendLine("    continue;");
+            sb.Append(inner).AppendLine("}");
+            sb.AppendLine();
+            key = "__k";
         }
 
-        return "(" + valueTypeName + ")(" + access + ")";
+        var value = branch.Target.CastsTargetEnumToValueType
+            ? "(" + valueTypeName + ")(" + key + ")"
+            : key;
+        sb.Append(inner).Append(setVariable).Append(".Add(").Append(value).AppendLine(");");
+        sb.Append(indent).AppendLine("}");
+        sb.AppendLine();
+
+        if (enumType is not null)
+        {
+            EmitEnumCellParser(sb, enumType, EnumCellParserName(setVariable), indent);
+        }
+    }
+
+    public static string EnumCellParserName(string setVariable)
+    {
+        return setVariable + "_TryParse";
+    }
+
+    // enum 셀과 같은 규칙으로 string 셀을 enum 값으로 바꾼다: 멤버 이름, 멤버의 숫자 표기, 그 밖의 정수.
+    // Enum.TryParse 는 AOT 빌드에서 리플렉션이 제거되어 동작하지 않으므로 switch 로 쓴다.
+    private static void EmitEnumCellParser(StringBuilder sb, INamedTypeSymbol enumType, string parserName, string indent)
+    {
+        var enumTypeName = enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        var underlyingTypeName = enumType.EnumUnderlyingType!.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        var members = enumType.GetMembers()
+            .OfType<IFieldSymbol>()
+            .Where(member => member.IsConst)
+            .ToList();
+
+        sb.Append(indent).Append("static bool ").Append(parserName).Append("(string value, out ")
+            .Append(enumTypeName).AppendLine(" result)");
+        sb.Append(indent).AppendLine("{");
+        sb.Append(indent).AppendLine("    switch (value)");
+        sb.Append(indent).AppendLine("    {");
+
+        var seenNumeric = new HashSet<string>();
+        foreach (var member in members)
+        {
+            sb.Append(indent).Append("        case \"").Append(member.Name).AppendLine("\":");
+            var numeric = CsvMapperEmitter.EnumMemberNumericLiteral(member.ConstantValue);
+            if (numeric is not null && seenNumeric.Add(numeric))
+            {
+                sb.Append(indent).Append("        case \"").Append(numeric).AppendLine("\":");
+            }
+
+            var memberName = EmitHelper.EscapeIdentifier(member.Name);
+            sb.Append(indent).Append("            result = ").Append(enumTypeName).Append('.').Append(memberName).AppendLine(";");
+            sb.Append(indent).AppendLine("            return true;");
+        }
+
+        sb.Append(indent).AppendLine("        default:");
+        sb.Append(indent).Append("            var __parsed = ").Append(underlyingTypeName)
+            .Append(".TryParse(value, global::System.Globalization.NumberStyles.Integer, ")
+            .AppendLine("global::System.Globalization.CultureInfo.InvariantCulture, out var __number);");
+        sb.Append(indent).Append("            result = (").Append(enumTypeName).AppendLine(")__number;");
+        sb.Append(indent).AppendLine("            return __parsed;");
+        sb.Append(indent).AppendLine("    }");
+        sb.Append(indent).AppendLine("}");
+        sb.AppendLine();
     }
 
     private static string BuildTargetMemberAccess(FkBranch branch)
     {
         var access = "__t." + EmitHelper.EscapeIdentifier(branch.TargetColumn);
-        if (!branch.IsTargetNullable)
+        if (!branch.Target.IsTargetNullable)
         {
-            if (branch.TargetUnwrapMember is { } unwrapMember)
+            if (branch.Target.TargetUnwrapMember is { } unwrapMember)
             {
                 access += "." + EmitHelper.EscapeIdentifier(unwrapMember);
             }
@@ -80,11 +147,24 @@ internal static class FkTargetSetEmitter
 
         // 타겟 컬럼이 nullable 이고 값이 참조 타입이면 HashSet<T>.Add 가 CS8604 경고를 낸다.
         // null 이 집합에 들어가도 외래 키 값이 null 인 행은 검사를 건너뛰므로 결과는 같다.
-        if (branch.TargetUnwrapMember is { } nullableUnwrapMember)
+        if (branch.Target.TargetUnwrapMember is { } nullableUnwrapMember)
         {
             return "(" + access + "?." + EmitHelper.EscapeIdentifier(nullableUnwrapMember) + ")!";
         }
 
         return access + "!";
+    }
+
+    private static string BuildNullableTargetAccess(FkBranch branch)
+    {
+        var access = "__t." + EmitHelper.EscapeIdentifier(branch.TargetColumn);
+        if (branch.Target.TargetUnwrapMember is not { } unwrapMember)
+        {
+            return access;
+        }
+
+        var memberAccess = branch.Target.IsTargetNullable ? "?." : ".";
+
+        return access + memberAccess + EmitHelper.EscapeIdentifier(unwrapMember);
     }
 }

@@ -108,10 +108,22 @@ internal sealed class FkParameterCheckEmitter(
     {
         var setVariable = targetSets.Find(branch, valueTypeName);
 
-        sb.Append(body).Append("    if (!").Append(setVariable).AppendLine(".Contains(__v))");
+        sb.Append(body).Append("    if (!").Append(BuildContainsExpression(branch, setVariable)).AppendLine(")");
         sb.Append(body).AppendLine("    {");
         AppendValueNotFoundError(body + "        ", branch.TableSetParameter + "." + branch.TargetColumn);
         sb.Append(body).AppendLine("    }");
+    }
+
+    private static string BuildContainsExpression(FkBranch branch, string setVariable)
+    {
+        if (branch.Target.TargetEnumParsedFromString is null)
+        {
+            return setVariable + ".Contains(__v)";
+        }
+
+        var parserName = FkTargetSetEmitter.EnumCellParserName(setVariable);
+
+        return "(" + parserName + "(__v, out var __e) && " + setVariable + ".Contains(__e))";
     }
 
     private void EmitSwitchBranches(ImmutableArray<FkBranch> switchBranches, string body)
@@ -135,7 +147,7 @@ internal sealed class FkParameterCheckEmitter(
             sb.Append(body).Append("    if (!__matched && ").Append(conditionExpression).AppendLine(")");
             sb.Append(body).AppendLine("    {");
             sb.Append(body).AppendLine("        __matched = true;");
-            sb.Append(body).Append("        if (!").Append(setVariable).AppendLine(".Contains(__v))");
+            sb.Append(body).Append("        if (!").Append(BuildContainsExpression(branch, setVariable)).AppendLine(")");
             sb.Append(body).AppendLine("        {");
             AppendSwitchValueNotFoundError(body + "            ", branch, conditionColumnLiteral, conditionDisplay);
             sb.Append(body).AppendLine("        }");

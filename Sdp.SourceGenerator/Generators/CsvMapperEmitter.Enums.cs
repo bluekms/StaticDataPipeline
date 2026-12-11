@@ -73,7 +73,7 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("}");
     }
 
-    private static string? EnumMemberNumericLiteral(object? constantValue)
+    internal static string? EnumMemberNumericLiteral(object? constantValue)
     {
         // 컴파일 오류
         if (constantValue is null)
