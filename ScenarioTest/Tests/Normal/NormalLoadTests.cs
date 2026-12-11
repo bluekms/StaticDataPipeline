@@ -140,7 +140,9 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         Assert.Equal("고블린 숲", goblinStage.Name);
         Assert.Null(goblinStage.Bgm);
         Assert.Equal(5, goblinStage.RequiredLevel);
-        Assert.Equal(MonsterId.Goblin, goblinStage.Boss);
+
+        // 몬스터 시트에는 고블린의 Id 가 숫자 1002 로 적혀 있고, 클라이언트는 Boss 를 string 으로 읽어 이름으로 가리킨다.
+        Assert.Equal("Goblin", goblinStage.Boss);
         Assert.Equal(3u, clientStages.Get(new StageClientRecord.StageId(3)).DailyLimit);
 
         Assert.Equal(2, tables.BuffTable.Records.Length);
@@ -149,6 +151,12 @@ public class NormalLoadTests(ExtractedCsvFixture fixture)
         Assert.False(tables.BuffTable.TryGet(new BuffRecord.BuffId(3), out _));
         Assert.Equal(3, tables.SkillTable.Records.Length);
         Assert.Null(tables.SkillTable.Get((SkillId)1003).Cooldown);
+
+        // 스킬 보상의 TargetId 는 int 이고, enum 키인 SkillTable.Id 를 숫자로 가리킨다.
+        Assert.Equal(4, tables.RewardTable.Records.Length);
+        var skillReward = tables.RewardTable.Get(4);
+        Assert.Equal(RewardKind.Skill, skillReward.Kind);
+        Assert.Equal("화염구", tables.SkillTable.Get((SkillId)skillReward.TargetId).Name);
 
         var items = tables.ItemTable;
         Assert.Equal(["healing", "consumable", "starter"], items.Records[0].Tags.ToArray());

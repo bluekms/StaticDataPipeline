@@ -18,7 +18,7 @@ internal static class ForeignKeyTargetValidator
             return;
         }
 
-        ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics);
+        ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics, allowsNullableTarget: false);
     }
 
     public static void ValidateColumn(
@@ -26,7 +26,8 @@ internal static class ForeignKeyTargetValidator
         string columnName,
         IParameterSymbol param,
         Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
-        List<Diagnostic> diagnostics)
+        List<Diagnostic> diagnostics,
+        bool allowsNullableTarget)
     {
         var declaringRecord = param.ContainingType.ToDisplayString();
         if (!recordsByTableSetParameter.TryGetValue(tableSetName, out var targetRecord) || targetRecord is null)
@@ -94,8 +95,8 @@ internal static class ForeignKeyTargetValidator
             return;
         }
 
-        var brandingValue = FkTargetResolver.ResolveTargetBrandingValue(fkValueType, targetParam.Type);
-        if (!SymbolEqualityComparer.Default.Equals(fkType, targetType) && brandingValue is null)
+        var conversion = FkTargetResolver.ResolveTargetConversion(fkValueType, targetParam.Type);
+        if (conversion is null)
         {
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.ForeignKeyColumnTypeMismatch,
@@ -104,11 +105,19 @@ internal static class ForeignKeyTargetValidator
                 fkType.ToDisplayString(),
                 columnName,
                 targetRecord.ToDisplayString(),
-                targetType.ToDisplayString(),
+                DisplayWithEnumUnderlyingType(targetType),
                 declaringRecord));
 
             return;
         }
+
+        // [SwitchForeignKey] 는 컬럼 하나가 여러 타겟을 가리켜 타겟마다 nullable 을 맞출 수 없으므로 nullable 타겟을 받는다.
+        if (allowsNullableTarget)
+        {
+            return;
+        }
+
+        var brandingValue = conversion.BrandingValue;
 
         // FK, Target
         // int, int 통과
@@ -134,6 +143,17 @@ internal static class ForeignKeyTargetValidator
                 targetTypeDisplay,
                 declaringRecord));
         }
+    }
+
+    private static string DisplayWithEnumUnderlyingType(ITypeSymbol type)
+    {
+        var display = type.ToDisplayString();
+        if (type is not INamedTypeSymbol { TypeKind: TypeKind.Enum, EnumUnderlyingType: { } underlyingType })
+        {
+            return display;
+        }
+
+        return display + "(" + underlyingType.ToDisplayString() + ")";
     }
 
     private static Location ParameterLocation(IParameterSymbol param)

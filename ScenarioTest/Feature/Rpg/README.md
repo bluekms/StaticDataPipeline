@@ -57,6 +57,8 @@ erDiagram
 
 `StageServerTable` 과 `StageClientTable` 은 서로 가리키지 않는다. Stages 시트 하나를 서버와 클라이언트가 각자 필요한 컬럼만 읽는다.
 
+Boss 컬럼은 서버가 `MonsterId` 로, 클라이언트가 `string` 으로 읽는다. `MonsterTable` 의 키는 enum 이고 클라이언트의 Boss 는 enum 셀처럼 멤버 이름이나 숫자로 가리킨다.
+
 ```mermaid
 erDiagram
     ItemTable ||--o{ MonsterTable : "Drops[].ItemId"
@@ -91,26 +93,32 @@ erDiagram
     }
     StageClientTable {
         StageId Id PK
-        MonsterId Boss FK
+        string Boss FK
     }
 ```
 
 ### 보상
 
-한 컬럼이 아이템을 가리킬 수도, 재화를 가리킬 수도 있는 테이블이다.
+한 컬럼이 아이템, 재화, 스킬 가운데 하나를 가리키는 테이블이다.
 
-`RewardTable.TargetId` 는 `Kind` 가 Item 이면 `ItemTable`, Currency 면 `CurrencyTable` 을 가리킨다(`[SwitchForeignKey]`).
+`RewardTable.TargetId` 는 `Kind` 가 Item 이면 `ItemTable`, Currency 면 `CurrencyTable`, Skill 이면 `SkillTable` 을 가리킨다(`[SwitchForeignKey]`).
+
+`SkillTable` 의 키는 enum 인 `SkillId` 다. `TargetId` 는 int 이므로 스킬 보상의 셀에는 스킬 이름이 아니라 숫자(Fireball 이면 1001)를 적는다.
 
 ```mermaid
 erDiagram
     ItemTable |o..o{ RewardTable : "TargetId (Kind=Item)"
     CurrencyTable |o..o{ RewardTable : "TargetId (Kind=Currency)"
+    SkillTable |o..o{ RewardTable : "TargetId (Kind=Skill)"
 
     ItemTable {
         ItemId Id PK
     }
     CurrencyTable {
         CurrencyId Id PK
+    }
+    SkillTable {
+        SkillId Id PK
     }
     RewardTable {
         int Id PK

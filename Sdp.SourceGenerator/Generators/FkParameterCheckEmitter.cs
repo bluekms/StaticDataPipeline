@@ -107,11 +107,24 @@ internal sealed class FkParameterCheckEmitter(
     private void EmitForeignKeyBranch(FkBranch branch, string body)
     {
         var setVariable = targetSets.Find(branch, valueTypeName);
+        var containsExpression = BuildContainsExpression(branch, setVariable);
 
-        sb.Append(body).Append("    if (!").Append(setVariable).AppendLine(".Contains(__v))");
+        sb.Append(body).Append("    if (!").Append(containsExpression).AppendLine(")");
         sb.Append(body).AppendLine("    {");
         AppendValueNotFoundError(body + "        ", branch.TableSetParameter + "." + branch.TargetColumn);
         sb.Append(body).AppendLine("    }");
+    }
+
+    private static string BuildContainsExpression(FkBranch branch, string setVariable)
+    {
+        if (branch.Target.TargetEnumParsedFromString is null)
+        {
+            return setVariable + ".Contains(__v)";
+        }
+
+        var parserName = FkTargetSetEmitter.EnumCellParserName(setVariable);
+
+        return "(" + parserName + "(__v, out var __e) && " + setVariable + ".Contains(__e))";
     }
 
     private void EmitSwitchBranches(ImmutableArray<FkBranch> switchBranches, string body)
@@ -132,10 +145,11 @@ internal sealed class FkParameterCheckEmitter(
             var conditionExpression = conditionAccess + " == " + conditionOperand;
 
             var setVariable = targetSets.Find(branch, valueTypeName);
+            var containsExpression = BuildContainsExpression(branch, setVariable);
             sb.Append(body).Append("    if (!__matched && ").Append(conditionExpression).AppendLine(")");
             sb.Append(body).AppendLine("    {");
             sb.Append(body).AppendLine("        __matched = true;");
-            sb.Append(body).Append("        if (!").Append(setVariable).AppendLine(".Contains(__v))");
+            sb.Append(body).Append("        if (!").Append(containsExpression).AppendLine(")");
             sb.Append(body).AppendLine("        {");
             AppendSwitchValueNotFoundError(body + "            ", branch, conditionColumnLiteral, conditionDisplay);
             sb.Append(body).AppendLine("        }");

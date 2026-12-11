@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 using UnitTest.Utility;
@@ -494,14 +495,26 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(diagnostics);
     }
 
+    [Fact]
+    public void Reports_SDP0211_when_non_nullable_ForeignKey_column_references_nullable_target()
+    {
+        var source = BuildNullableTargetSource("[ForeignKey(\"NullableTarget\", \"ParentId\")] int RefId");
+
+        AssertReportedAsError(source, "SDP0211");
+    }
+
     [Theory]
-    [InlineData("[ForeignKey(\"NullableTarget\", \"ParentId\")] int RefId")]
     [InlineData("[SwitchForeignKey(\"Kind\", \"Item\", \"NullableTarget\", \"ParentId\")] int RefId")]
-    public void Reports_SDP0211_when_non_nullable_column_references_nullable_target(string parameterDeclaration)
+    public void Allows_non_nullable_SwitchForeignKey_column_to_reference_nullable_target(string parameterDeclaration)
     {
         var source = BuildNullableTargetSource(parameterDeclaration);
 
-        AssertReportedAsError(source, "SDP0211");
+        var output = SourceGeneratorTestHelper.RunWithFinal(Header + source);
+        var diagnostics = output.Run.Results
+            .SelectMany(r => r.Diagnostics)
+            .ToList();
+        Assert.Empty(diagnostics);
+        Assert.Empty(SourceGeneratorTestHelper.GetCompilationErrors(output.Final));
     }
 
     [Theory]
@@ -802,6 +815,143 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         var diagnostics = RunDiagnostics(source);
         Assert.Empty(diagnostics);
+        Assert.Empty(logger.Logs);
+    }
+
+    // language=C#
+    private const string EnumKeyTargets =
+        """
+        public enum CurrencyKind
+        {
+            Gold = 1,
+            Coin = 1,
+            Gem = 2,
+        }
+
+        public enum GradeKind : byte
+        {
+            Normal = 1,
+            Rare = 2,
+        }
+
+        [StaticDataRecord("Item", "S")]
+        public sealed partial record ItemRec([Key] int Id, string Name);
+
+        public sealed partial class ItemTable(ImmutableArray<ItemRec> records)
+            : StaticDataTable<ItemRec>(records);
+
+        [StaticDataRecord("Currency", "S")]
+        public sealed partial record CurrencyRec(
+            [Key] CurrencyKind Id,
+            [NullString("")] CurrencyKind? Substitute);
+
+        public sealed partial class CurrencyTable(ImmutableArray<CurrencyRec> records)
+            : StaticDataTable<CurrencyRec>(records);
+
+        [StaticDataRecord("Grade", "S")]
+        public sealed partial record GradeRec([Key] GradeKind Id, string Name);
+
+        public sealed partial class GradeTable(ImmutableArray<GradeRec> records)
+            : StaticDataTable<GradeRec>(records);
+
+        [StaticDataRecord("Wallet", "S")]
+        public sealed partial record WalletRec(
+            [Key] WalletRec.WalletId Id,
+            [NullString("")] WalletRec.WalletId? Backup)
+        {
+            public readonly record struct WalletId(CurrencyKind Value);
+        }
+
+        public sealed partial class WalletTable(ImmutableArray<WalletRec> records)
+            : StaticDataTable<WalletRec>(records);
+
+        """;
+
+    private static string BuildEnumKeySource(string consumerParameters)
+    {
+        // language=C#
+        const string template =
+            """
+            [StaticDataRecord("Consumer", "S")]
+            public sealed partial record ConsumerRec(
+                int Id,
+                {{CONSUMER_PARAMETERS}});
+
+            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+                : StaticDataTable<ConsumerRec>(records);
+
+            public partial class GenManager(ILogger logger)
+                : StaticDataManager<GenManager.TableSet>(logger)
+            {
+                public sealed partial record TableSet(
+                    TargetTable Target,
+                    ItemTable Item,
+                    CurrencyTable Currency,
+                    GradeTable Grade,
+                    WalletTable Wallet,
+                    ConsumerTable Consumer);
+            }
+            """;
+
+        return EnumKeyTargets + template.Replace("{{CONSUMER_PARAMETERS}}", consumerParameters, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("[ForeignKey(\"Currency\", \"Id\")] int CurrencyId")]
+    [InlineData("[ForeignKey(\"Grade\", \"Id\")] byte GradeId")]
+    [InlineData("[ForeignKey(\"Wallet\", \"Id\")] int WalletId")]
+    [InlineData("[ForeignKey(\"Currency\", \"Id\")] [NullString(\"\")] int? CurrencyId")]
+    [InlineData("[ForeignKey(\"Currency\", \"Substitute\")] [NullString(\"\")] int? SubstituteId")]
+    [InlineData("[ForeignKey(\"Wallet\", \"Backup\")] [NullString(\"\")] int? BackupId")]
+    [InlineData("[ForeignKey(\"Currency\", \"Id\")] [Length(2)] FrozenSet<int> CurrencyIds")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Item\", \"Id\")] [SwitchForeignKey(\"Kind\", \"Character\", \"Currency\", \"Id\")] int TargetId")]
+    [InlineData("[ForeignKey(\"Grade\", \"Id\")] string GradeName")]
+    [InlineData("[ForeignKey(\"Currency\", \"Id\")] [Length(2)] FrozenSet<string> CurrencyNames")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Currency\", \"Substitute\")] int SubstituteId")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Currency\", \"Substitute\")] string SubstituteName")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Wallet\", \"Backup\")] int BackupId")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Wallet\", \"Backup\")] string BackupName")]
+    public void Allows_underlying_type_or_string_column_to_reference_enum_key(string consumerParameters)
+    {
+        var logger = CreateLogger();
+
+        var source = BuildEnumKeySource(consumerParameters);
+
+        var output = SourceGeneratorTestHelper.RunWithFinal(Header + source);
+        var diagnostics = output.Run.Results
+            .SelectMany(r => r.Diagnostics)
+            .ToList();
+        Assert.Empty(diagnostics);
+        Assert.Empty(SourceGeneratorTestHelper.GetCompilationErrors(output.Final));
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("[ForeignKey(\"Currency\", \"Id\")] long CurrencyId")]
+    [InlineData("[ForeignKey(\"Grade\", \"Id\")] int GradeId")]
+    [InlineData("[ForeignKey(\"Wallet\", \"Id\")] long WalletId")]
+    [InlineData("[ForeignKey(\"Currency\", \"Substitute\")] int SubstituteId")]
+    [InlineData("[ForeignKey(\"Item\", \"Id\")] CurrencyKind ItemKind")]
+    public void Reports_SDP0211_when_column_type_cannot_reference_the_key(string consumerParameters)
+    {
+        var logger = CreateLogger();
+
+        var source = BuildEnumKeySource(consumerParameters);
+
+        AssertReportedAsError(source, "SDP0211");
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void SDP0211_message_shows_the_underlying_type_of_enum_key()
+    {
+        var logger = CreateLogger();
+
+        var source = BuildEnumKeySource("[ForeignKey(\"Grade\", \"Id\")] int GradeId");
+
+        var diagnostic = Assert.Single(RunDiagnostics(source), d => d.Id == "SDP0211");
+        var message = diagnostic.GetMessage(CultureInfo.InvariantCulture);
+        Assert.Contains("'Test.GradeKind(byte)'", message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 
