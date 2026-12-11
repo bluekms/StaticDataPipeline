@@ -89,16 +89,16 @@ internal static class FkTargetSetEmitter
         return setVariable + "_TryParse";
     }
 
-    // enum 셀과 같은 규칙으로 string 셀을 enum 값으로 바꾼다: 멤버 이름, 멤버의 숫자 표기, 그 밖의 정수.
+    // enum 셀과 같은 규칙으로 string 셀을 enum 값으로 바꾼다. 받는 표기는 CsvMapperEmitter.BuildEnumCellCases 와 그 밖의 정수다.
     // Enum.TryParse 는 AOT 빌드에서 리플렉션이 제거되어 동작하지 않으므로 switch 로 쓴다.
-    private static void EmitEnumCellParser(StringBuilder sb, INamedTypeSymbol enumType, string parserName, string indent)
+    private static void EmitEnumCellParser(
+        StringBuilder sb,
+        INamedTypeSymbol enumType,
+        string parserName,
+        string indent)
     {
         var enumTypeName = enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         var underlyingTypeName = enumType.EnumUnderlyingType!.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-        var members = enumType.GetMembers()
-            .OfType<IFieldSymbol>()
-            .Where(member => member.IsConst)
-            .ToList();
 
         sb.Append(indent).Append("static bool ").Append(parserName).Append("(string value, out ")
             .Append(enumTypeName).AppendLine(" result)");
@@ -106,18 +106,17 @@ internal static class FkTargetSetEmitter
         sb.Append(indent).AppendLine("    switch (value)");
         sb.Append(indent).AppendLine("    {");
 
-        var seenNumeric = new HashSet<string>();
-        foreach (var member in members)
+        foreach (var cellCase in CsvMapperEmitter.BuildEnumCellCases(enumType))
         {
-            sb.Append(indent).Append("        case \"").Append(member.Name).AppendLine("\":");
-            var numeric = CsvMapperEmitter.EnumMemberNumericLiteral(member.ConstantValue);
-            if (numeric is not null && seenNumeric.Add(numeric))
+            sb.Append(indent).Append("        case \"").Append(cellCase.MemberName).AppendLine("\":");
+            if (cellCase.NumericLabel is not null)
             {
-                sb.Append(indent).Append("        case \"").Append(numeric).AppendLine("\":");
+                sb.Append(indent).Append("        case \"").Append(cellCase.NumericLabel).AppendLine("\":");
             }
 
-            var memberName = EmitHelper.EscapeIdentifier(member.Name);
-            sb.Append(indent).Append("            result = ").Append(enumTypeName).Append('.').Append(memberName).AppendLine(";");
+            var memberName = EmitHelper.EscapeIdentifier(cellCase.MemberName);
+            sb.Append(indent).Append("            result = ").Append(enumTypeName).Append('.').Append(memberName)
+                .AppendLine(";");
             sb.Append(indent).AppendLine("            return true;");
         }
 

@@ -5,6 +5,8 @@ using Microsoft.CodeAnalysis.CSharp;
 
 namespace Sdp.SourceGenerator.Generators;
 
+internal sealed record EnumCellCase(string MemberName, string? NumericLabel);
+
 internal static partial class CsvMapperEmitter
 {
     // Enum.Parse(TryParse) 는 AOT 빌드 시점에 리플렉션이 제거되어 동작하지 않으므로 switch 문으로 전개
@@ -32,11 +34,6 @@ internal static partial class CsvMapperEmitter
     {
         var enumFullName = enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         var underlyingKind = TypeClassifier.ClassifyScalar(enumType.EnumUnderlyingType!);
-        var members = enumType
-            .GetMembers()
-            .OfType<IFieldSymbol>()
-            .Where(static f => f.IsConst)
-            .ToList();
 
         sb.Append(indent).Append("private static ").Append(enumFullName).Append(' ')
             .Append(helperName).AppendLine("(string value, string column)");
@@ -44,17 +41,16 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("    switch (value)");
         sb.Append(indent).AppendLine("    {");
 
-        var seenNumeric = new HashSet<string>();
-        foreach (var member in members)
+        foreach (var cellCase in BuildEnumCellCases(enumType))
         {
-            sb.Append(indent).Append("        case \"").Append(member.Name).AppendLine("\":");
-            var numeric = EnumMemberNumericLiteral(member.ConstantValue);
-            if (numeric is not null && seenNumeric.Add(numeric))
+            sb.Append(indent).Append("        case \"").Append(cellCase.MemberName).AppendLine("\":");
+            if (cellCase.NumericLabel is not null)
             {
-                sb.Append(indent).Append("        case \"").Append(numeric).AppendLine("\":");
+                sb.Append(indent).Append("        case \"").Append(cellCase.NumericLabel).AppendLine("\":");
             }
 
-            sb.Append(indent).Append("            return ").Append(enumFullName).Append('.').Append(member.Name).AppendLine(";");
+            sb.Append(indent).Append("            return ").Append(enumFullName).Append('.').Append(cellCase.MemberName)
+                .AppendLine(";");
         }
 
         sb.Append(indent).AppendLine("        default:");
@@ -73,7 +69,29 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("}");
     }
 
-    internal static string? EnumMemberNumericLiteral(object? constantValue)
+    // enum 셀이 글자 그대로 받는 표기다. 멤버마다 이름을 받고, 숫자 표기는 그 값을 가진 첫 멤버가 받는다.
+    // string 외래 키가 enum 키를 찾을 때도 이 목록을 쓴다(FkTargetSetEmitter).
+    internal static List<EnumCellCase> BuildEnumCellCases(INamedTypeSymbol enumType)
+    {
+        var members = enumType
+            .GetMembers()
+            .OfType<IFieldSymbol>()
+            .Where(static f => f.IsConst)
+            .ToList();
+
+        var cases = new List<EnumCellCase>();
+        var seenNumeric = new HashSet<string>();
+        foreach (var member in members)
+        {
+            var numeric = EnumMemberNumericLiteral(member.ConstantValue);
+            var isFirstWithValue = numeric is not null && seenNumeric.Add(numeric);
+            cases.Add(new EnumCellCase(member.Name, isFirstWithValue ? numeric : null));
+        }
+
+        return cases;
+    }
+
+    private static string? EnumMemberNumericLiteral(object? constantValue)
     {
         // 컴파일 오류
         if (constantValue is null)

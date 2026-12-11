@@ -107,8 +107,9 @@ internal sealed class FkParameterCheckEmitter(
     private void EmitForeignKeyBranch(FkBranch branch, string body)
     {
         var setVariable = targetSets.Find(branch, valueTypeName);
+        var containsExpression = BuildContainsExpression(branch, setVariable);
 
-        sb.Append(body).Append("    if (!").Append(BuildContainsExpression(branch, setVariable)).AppendLine(")");
+        sb.Append(body).Append("    if (!").Append(containsExpression).AppendLine(")");
         sb.Append(body).AppendLine("    {");
         AppendValueNotFoundError(body + "        ", branch.TableSetParameter + "." + branch.TargetColumn);
         sb.Append(body).AppendLine("    }");
@@ -144,10 +145,11 @@ internal sealed class FkParameterCheckEmitter(
             var conditionExpression = conditionAccess + " == " + conditionOperand;
 
             var setVariable = targetSets.Find(branch, valueTypeName);
+            var containsExpression = BuildContainsExpression(branch, setVariable);
             sb.Append(body).Append("    if (!__matched && ").Append(conditionExpression).AppendLine(")");
             sb.Append(body).AppendLine("    {");
             sb.Append(body).AppendLine("        __matched = true;");
-            sb.Append(body).Append("        if (!").Append(BuildContainsExpression(branch, setVariable)).AppendLine(")");
+            sb.Append(body).Append("        if (!").Append(containsExpression).AppendLine(")");
             sb.Append(body).AppendLine("        {");
             AppendSwitchValueNotFoundError(body + "            ", branch, conditionColumnLiteral, conditionDisplay);
             sb.Append(body).AppendLine("        }");
