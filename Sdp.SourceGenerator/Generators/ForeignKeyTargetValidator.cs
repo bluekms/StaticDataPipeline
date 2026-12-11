@@ -104,7 +104,7 @@ internal static class ForeignKeyTargetValidator
                 fkType.ToDisplayString(),
                 columnName,
                 targetRecord.ToDisplayString(),
-                targetType.ToDisplayString(),
+                DisplayWithEnumUnderlyingType(targetType),
                 declaringRecord));
 
             return;
@@ -136,6 +136,17 @@ internal static class ForeignKeyTargetValidator
                 targetTypeDisplay,
                 declaringRecord));
         }
+    }
+
+    private static string DisplayWithEnumUnderlyingType(ITypeSymbol type)
+    {
+        var display = type.ToDisplayString();
+        if (type is not INamedTypeSymbol { TypeKind: TypeKind.Enum, EnumUnderlyingType: { } underlyingType })
+        {
+            return display;
+        }
+
+        return display + "(" + underlyingType.ToDisplayString() + ")";
     }
 
     private static Location ParameterLocation(IParameterSymbol param)

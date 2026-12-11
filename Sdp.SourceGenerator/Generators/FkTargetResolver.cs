@@ -2,7 +2,10 @@ using Microsoft.CodeAnalysis;
 
 namespace Sdp.SourceGenerator.Generators;
 
-internal sealed record FkTargetResolution(string? TargetUnwrapMember, bool CastsTargetEnumToValueType, bool IsTargetNullable);
+internal sealed record FkTargetResolution(
+    string? TargetUnwrapMember,
+    bool CastsTargetEnumToValueType,
+    bool IsTargetNullable);
 
 internal sealed record FkTargetConversion(IParameterSymbol? BrandingValue, bool CastsEnumToValueType);
 
