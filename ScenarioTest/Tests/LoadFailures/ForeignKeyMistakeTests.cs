@@ -14,6 +14,7 @@ public class ForeignKeyMistakeTests(ExtractedCsvFixture fixture)
     [InlineData("Rpg.Shop.csv", "Id", "1", "Prices[1].Key.Currency", "999", "Value '999' of 'ShopRecord[Id=1].Prices[Key.Currency=999, Key.Kind=Sale].Key.Currency'", "'CurrencyTable.Id'")]
     [InlineData("Rpg.Rewards.csv", "Id", "3", "TargetId", "10001", "Value '10001' of 'RewardRecord[Id=3]", ".TargetId'", "(when column 'Kind' is 'Currency')")]
     [InlineData("Rpg.Rewards.csv", "Id", "1", "TargetId", "77777", "Value '77777' of 'RewardRecord[Id=1].TargetId'", "'ItemTable.Id'", "(when column 'Kind' is 'Item')")]
+    [InlineData("Rpg.Rewards.csv", "Id", "4", "TargetId", "1009", "Value '1009' of 'RewardRecord[Id=4].TargetId'", "'SkillTable.Id'", "(when column 'Kind' is 'Skill')")]
     [InlineData("Rpg.SeasonPass.csv", "Id", "2", "RewardId", "99", "Value '99' of 'SeasonPassRecord[Id=2].RewardId'", "'PremiumRewardTable.Id'", "(when column 'IsPremium' is 'true')")]
     [InlineData("Rpg.SeasonRewards.csv", "Id", "1", "SeasonStartDay", "2026-07-01", "no [SwitchForeignKey] condition matches value '2026-07-01' in column 'SeasonStartDay'")]
     [InlineData("Rpg.SeasonRewards.csv", "Id", "1", "ItemId", "29999", "SeasonRewardRecord", "ItemId", "29999", "SeasonItemTable.Id", "(when column 'SeasonStartDay' is '2026-06-01')")]
