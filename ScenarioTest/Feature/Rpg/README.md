@@ -57,7 +57,7 @@ erDiagram
 
 `StageServerTable` 과 `StageClientTable` 은 서로 가리키지 않는다. Stages 시트 하나를 서버와 클라이언트가 각자 필요한 컬럼만 읽는다.
 
-Boss 컬럼은 서버가 `MonsterId` 로, 클라이언트가 `string` 으로 읽는다. `MonsterTable` 의 키는 enum 이고 클라이언트의 Boss 는 그 멤버 이름으로 가리킨다.
+Boss 컬럼은 서버가 `MonsterId` 로, 클라이언트가 `string` 으로 읽는다. `MonsterTable` 의 키는 enum 이고 클라이언트의 Boss 는 enum 셀처럼 멤버 이름이나 숫자로 가리킨다.
 
 ```mermaid
 erDiagram
