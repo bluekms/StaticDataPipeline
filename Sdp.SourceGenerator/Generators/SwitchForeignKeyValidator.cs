@@ -17,7 +17,7 @@ internal static class SwitchForeignKeyValidator
             return;
         }
 
-        ForeignKeyTargetValidator.ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics);
+        ForeignKeyTargetValidator.ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics, allowsNullableTarget: true);
     }
 
     public static void ValidateConditionUniqueness(

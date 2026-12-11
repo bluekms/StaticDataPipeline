@@ -168,7 +168,7 @@ internal static class ForeignKeyAnalyzer
                 args[0].Value is string tableSetName &&
                 args[1].Value is string columnName)
             {
-                var resolution = FkTargetResolver.ResolveFkTarget(param.Type, recordsByTableSetParameter, tableSetName, columnName);
+                var resolution = FkTargetResolver.ResolveFkTarget(param.Type, recordsByTableSetParameter, tableSetName, columnName, allowsNullableTarget: false);
                 if (resolution is null)
                 {
                     continue;
@@ -189,7 +189,7 @@ internal static class ForeignKeyAnalyzer
                     continue;
                 }
 
-                var switchResolution = FkTargetResolver.ResolveFkTarget(param.Type, recordsByTableSetParameter, switchTableSetName, switchColumnName);
+                var switchResolution = FkTargetResolver.ResolveFkTarget(param.Type, recordsByTableSetParameter, switchTableSetName, switchColumnName, allowsNullableTarget: true);
                 if (switchResolution is null)
                 {
                     continue;

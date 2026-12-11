@@ -18,7 +18,7 @@ internal static class ForeignKeyTargetValidator
             return;
         }
 
-        ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics);
+        ValidateColumn(tableSetName, columnName, param, recordsByTableSetParameter, diagnostics, allowsNullableTarget: false);
     }
 
     public static void ValidateColumn(
@@ -26,7 +26,8 @@ internal static class ForeignKeyTargetValidator
         string columnName,
         IParameterSymbol param,
         Dictionary<string, INamedTypeSymbol?> recordsByTableSetParameter,
-        List<Diagnostic> diagnostics)
+        List<Diagnostic> diagnostics,
+        bool allowsNullableTarget)
     {
         var declaringRecord = param.ContainingType.ToDisplayString();
         if (!recordsByTableSetParameter.TryGetValue(tableSetName, out var targetRecord) || targetRecord is null)
@@ -107,6 +108,12 @@ internal static class ForeignKeyTargetValidator
                 DisplayWithEnumUnderlyingType(targetType),
                 declaringRecord));
 
+            return;
+        }
+
+        // [SwitchForeignKey] 는 컬럼 하나가 여러 타겟을 가리켜 타겟마다 nullable 을 맞출 수 없으므로 nullable 타겟을 받는다.
+        if (allowsNullableTarget)
+        {
             return;
         }
 
