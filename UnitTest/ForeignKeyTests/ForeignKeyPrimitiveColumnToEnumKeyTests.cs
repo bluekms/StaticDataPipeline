@@ -32,6 +32,7 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     private enum CurrencyKind
     {
         Gold = 1,
+        Coin = Gold,
         Gem = 2,
     }
 
@@ -81,6 +82,21 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         [Length(2)] [ForeignKey("Currency", "Id")] ImmutableArray<int> CurrencyIds,
         [NullString("")] [ForeignKey("Currency", "Id")] int? BonusCurrencyId);
 
+    [StaticDataRecord("Label", "Sheet1")]
+    private partial record LabelRecord(
+        int Id,
+        [ForeignKey("Currency", "Id")] string CurrencyName,
+        [NullString("")] [ForeignKey("Currency", "Substitute")] string? SubstituteName,
+        [NullString("")] [ForeignKey("Equip", "Id")] string? EquipName);
+
+    [StaticDataRecord("NamedReward", "Sheet1")]
+    private partial record NamedRewardRecord(
+        int Id,
+        RewardKind Kind,
+        [SwitchForeignKey(nameof(Kind), "Currency", "Currency", "Id")]
+        [SwitchForeignKey(nameof(Kind), "Equip", "Equip", "Id")]
+        string TargetName);
+
     private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
@@ -99,6 +115,12 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     private sealed partial class BundleTable(ImmutableArray<BundleRecord> records)
         : StaticDataTable<BundleRecord>(records);
 
+    private sealed partial class LabelTable(ImmutableArray<LabelRecord> records)
+        : StaticDataTable<LabelRecord>(records);
+
+    private sealed partial class NamedRewardTable(ImmutableArray<NamedRewardRecord> records)
+        : StaticDataTable<NamedRewardRecord>(records);
+
     private sealed partial class PrimitiveToEnumStaticData(ILogger logger)
         : StaticDataManager<PrimitiveToEnumStaticData.TableSet>(logger)
     {
@@ -108,7 +130,9 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
             EquipTable Equip,
             PriceTable Price,
             RewardTable Reward,
-            BundleTable Bundle);
+            BundleTable Bundle,
+            LabelTable Label,
+            NamedRewardTable NamedReward);
     }
 
     private const string ItemCsv =
@@ -123,6 +147,24 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         Id,Name,Substitute
         Gold,Coin,Gem
         Gem,Jewel,
+        99,Token,
+        """;
+
+    // enum 셀이 받는 표기를 모두 쓴다: 이름(Gold), 값이 같은 다른 이름(Coin), 멤버의 숫자(2), 멤버에 없는 숫자 키(99, 099).
+    private const string ValidLabelCsv =
+        """
+        Id,CurrencyName,SubstituteName,EquipName
+        1,Gold,Gem,Weapon
+        2,Coin,2,Armor
+        3,99,,2
+        4,099,,
+        """;
+
+    private const string ValidNamedRewardCsv =
+        """
+        Id,Kind,TargetName
+        1,Currency,Gem
+        2,Equip,Armor
         """;
 
     private const string EquipCsv =
@@ -199,6 +241,21 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
 
     private static CsvTestDirectory CreateDirectory(string priceCsv, string rewardCsv, string bundleCsv)
     {
+        return CreateDirectory(priceCsv, rewardCsv, bundleCsv, ValidLabelCsv, ValidNamedRewardCsv);
+    }
+
+    private static CsvTestDirectory CreateStringColumnDirectory(string labelCsv, string namedRewardCsv)
+    {
+        return CreateDirectory(ValidPriceCsv, ValidRewardCsv, ValidBundleCsv, labelCsv, namedRewardCsv);
+    }
+
+    private static CsvTestDirectory CreateDirectory(
+        string priceCsv,
+        string rewardCsv,
+        string bundleCsv,
+        string labelCsv,
+        string namedRewardCsv)
+    {
         var dir = new CsvTestDirectory();
         dir.Write("Item.Sheet1.csv", ItemCsv);
         dir.Write("Currency.Sheet1.csv", CurrencyCsv);
@@ -206,6 +263,8 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         dir.Write("Price.Sheet1.csv", priceCsv);
         dir.Write("Reward.Sheet1.csv", rewardCsv);
         dir.Write("Bundle.Sheet1.csv", bundleCsv);
+        dir.Write("Label.Sheet1.csv", labelCsv);
+        dir.Write("NamedReward.Sheet1.csv", namedRewardCsv);
 
         return dir;
     }
@@ -223,6 +282,8 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         Assert.Equal(2, staticData.Current.Price.Records.Length);
         Assert.Equal(3, staticData.Current.Reward.Records.Length);
         Assert.Equal(2, staticData.Current.Bundle.Records.Length);
+        Assert.Equal(4, staticData.Current.Label.Records.Length);
+        Assert.Equal(2, staticData.Current.NamedReward.Records.Length);
         Assert.Empty(logger.Logs);
     }
 
@@ -244,6 +305,34 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         var logger = CreateLogger();
 
         using var dir = CreateDirectory(priceCsv, rewardCsv, bundleCsv);
+
+        var staticData = new PrimitiveToEnumStaticData(logger);
+
+        var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
+
+        var inner = Assert.Single(ex.InnerExceptions);
+        Assert.Contains(expectedColumn, inner.Message, StringComparison.Ordinal);
+        Assert.Contains("'" + expectedValue + "'", inner.Message, StringComparison.Ordinal);
+        Assert.Empty(logger.Logs);
+    }
+
+    // 멤버에 없는 이름, 키에 없는 숫자, 대소문자가 다른 이름, 다른 테이블의 이름은 받지 않는다.
+    [Theory]
+    [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,Silver,,", ValidNamedRewardCsv, "CurrencyName", "Silver")]
+    [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,3,,", ValidNamedRewardCsv, "CurrencyName", "3")]
+    [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,gold,,", ValidNamedRewardCsv, "CurrencyName", "gold")]
+    [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,Gold,Gold,", ValidNamedRewardCsv, "SubstituteName", "Gold")]
+    [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,Gold,,Gold", ValidNamedRewardCsv, "EquipName", "Gold")]
+    [InlineData(ValidLabelCsv, "Id,Kind,TargetName\n1,Currency,Weapon", "TargetName", "Weapon")]
+    public async Task Load_StringColumnValueMissingFromEnumKeys_ThrowsAggregateException(
+        string labelCsv,
+        string namedRewardCsv,
+        string expectedColumn,
+        string expectedValue)
+    {
+        var logger = CreateLogger();
+
+        using var dir = CreateStringColumnDirectory(labelCsv, namedRewardCsv);
 
         var staticData = new PrimitiveToEnumStaticData(logger);
 

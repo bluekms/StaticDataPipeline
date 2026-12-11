@@ -495,14 +495,26 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(diagnostics);
     }
 
+    [Fact]
+    public void Reports_SDP0211_when_non_nullable_ForeignKey_column_references_nullable_target()
+    {
+        var source = BuildNullableTargetSource("[ForeignKey(\"NullableTarget\", \"ParentId\")] int RefId");
+
+        AssertReportedAsError(source, "SDP0211");
+    }
+
     [Theory]
-    [InlineData("[ForeignKey(\"NullableTarget\", \"ParentId\")] int RefId")]
     [InlineData("[SwitchForeignKey(\"Kind\", \"Item\", \"NullableTarget\", \"ParentId\")] int RefId")]
-    public void Reports_SDP0211_when_non_nullable_column_references_nullable_target(string parameterDeclaration)
+    public void Allows_non_nullable_SwitchForeignKey_column_to_reference_nullable_target(string parameterDeclaration)
     {
         var source = BuildNullableTargetSource(parameterDeclaration);
 
-        AssertReportedAsError(source, "SDP0211");
+        var output = SourceGeneratorTestHelper.RunWithFinal(Header + source);
+        var diagnostics = output.Run.Results
+            .SelectMany(r => r.Diagnostics)
+            .ToList();
+        Assert.Empty(diagnostics);
+        Assert.Empty(SourceGeneratorTestHelper.GetCompilationErrors(output.Final));
     }
 
     [Theory]
@@ -812,6 +824,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
         public enum CurrencyKind
         {
             Gold = 1,
+            Coin = 1,
             Gem = 2,
         }
 
@@ -892,7 +905,13 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [InlineData("[ForeignKey(\"Wallet\", \"Backup\")] [NullString(\"\")] int? BackupId")]
     [InlineData("[ForeignKey(\"Currency\", \"Id\")] [Length(2)] FrozenSet<int> CurrencyIds")]
     [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Item\", \"Id\")] [SwitchForeignKey(\"Kind\", \"Character\", \"Currency\", \"Id\")] int TargetId")]
-    public void Allows_underlying_type_column_to_reference_enum_key(string consumerParameters)
+    [InlineData("[ForeignKey(\"Grade\", \"Id\")] string GradeName")]
+    [InlineData("[ForeignKey(\"Currency\", \"Id\")] [Length(2)] FrozenSet<string> CurrencyNames")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Currency\", \"Substitute\")] int SubstituteId")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Currency\", \"Substitute\")] string SubstituteName")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Wallet\", \"Backup\")] int BackupId")]
+    [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Wallet\", \"Backup\")] string BackupName")]
+    public void Allows_underlying_type_or_string_column_to_reference_enum_key(string consumerParameters)
     {
         var logger = CreateLogger();
 
@@ -910,11 +929,10 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [Theory]
     [InlineData("[ForeignKey(\"Currency\", \"Id\")] long CurrencyId")]
     [InlineData("[ForeignKey(\"Grade\", \"Id\")] int GradeId")]
-    [InlineData("[ForeignKey(\"Currency\", \"Id\")] string CurrencyName")]
     [InlineData("[ForeignKey(\"Wallet\", \"Id\")] long WalletId")]
     [InlineData("[ForeignKey(\"Currency\", \"Substitute\")] int SubstituteId")]
     [InlineData("[ForeignKey(\"Item\", \"Id\")] CurrencyKind ItemKind")]
-    public void Reports_SDP0211_when_column_type_is_not_the_underlying_type_of_enum_key(string consumerParameters)
+    public void Reports_SDP0211_when_column_type_cannot_reference_the_key(string consumerParameters)
     {
         var logger = CreateLogger();
 
