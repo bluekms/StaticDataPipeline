@@ -950,7 +950,8 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
         var source = BuildEnumKeySource("[ForeignKey(\"Grade\", \"Id\")] int GradeId");
 
         var diagnostic = Assert.Single(RunDiagnostics(source), d => d.Id == "SDP0211");
-        Assert.Contains("'Test.GradeKind(byte)'", diagnostic.GetMessage(CultureInfo.InvariantCulture), StringComparison.Ordinal);
+        var message = diagnostic.GetMessage(CultureInfo.InvariantCulture);
+        Assert.Contains("'Test.GradeKind(byte)'", message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 

@@ -93,6 +93,7 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     private partial record NamedRewardRecord(
         int Id,
         RewardKind Kind,
+        [SwitchForeignKey(nameof(Kind), "Item", "Item", "Name")]
         [SwitchForeignKey(nameof(Kind), "Currency", "Currency", "Id")]
         [SwitchForeignKey(nameof(Kind), "Equip", "Equip", "Id")]
         string TargetName);
@@ -160,11 +161,13 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         4,099,,
         """;
 
+    // Item 갈래의 타겟은 string 컬럼이라 글자 그대로 찾고, 나머지 갈래의 타겟은 enum 키라 enum 값으로 바꿔 찾는다.
     private const string ValidNamedRewardCsv =
         """
         Id,Kind,TargetName
         1,Currency,Gem
         2,Equip,Armor
+        3,Item,Sword
         """;
 
     private const string EquipCsv =
@@ -283,7 +286,7 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         Assert.Equal(3, staticData.Current.Reward.Records.Length);
         Assert.Equal(2, staticData.Current.Bundle.Records.Length);
         Assert.Equal(4, staticData.Current.Label.Records.Length);
-        Assert.Equal(2, staticData.Current.NamedReward.Records.Length);
+        Assert.Equal(3, staticData.Current.NamedReward.Records.Length);
         Assert.Empty(logger.Logs);
     }
 
@@ -324,6 +327,7 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,Gold,Gold,", ValidNamedRewardCsv, "SubstituteName", "Gold")]
     [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,Gold,,Gold", ValidNamedRewardCsv, "EquipName", "Gold")]
     [InlineData(ValidLabelCsv, "Id,Kind,TargetName\n1,Currency,Weapon", "TargetName", "Weapon")]
+    [InlineData(ValidLabelCsv, "Id,Kind,TargetName\n1,Item,Gem", "TargetName", "Gem")]
     public async Task Load_StringColumnValueMissingFromEnumKeys_ThrowsAggregateException(
         string labelCsv,
         string namedRewardCsv,
