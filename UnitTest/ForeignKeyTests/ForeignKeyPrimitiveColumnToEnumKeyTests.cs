@@ -45,10 +45,16 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     private partial record ItemRecord([Key] int Id, string Name);
 
     [StaticDataRecord("Currency", "Sheet1")]
-    private partial record CurrencyRecord([Key] CurrencyKind Id, string Name);
+    private partial record CurrencyRecord(
+        [Key] CurrencyKind Id,
+        string Name,
+        [NullString("")] CurrencyKind? Substitute);
 
     [StaticDataRecord("Equip", "Sheet1")]
-    private partial record EquipRecord([Key] EquipRecord.EquipId Id, string Name)
+    private partial record EquipRecord(
+        [Key] EquipRecord.EquipId Id,
+        string Name,
+        [NullString("")] EquipRecord.EquipId? Backup)
     {
         public readonly record struct EquipId(EquipSlot Value);
     }
@@ -56,7 +62,9 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     [StaticDataRecord("Price", "Sheet1")]
     private partial record PriceRecord(
         int Id,
-        [ForeignKey("Currency", "Id")] int CurrencyId);
+        [ForeignKey("Currency", "Id")] int CurrencyId,
+        [NullString("")] [ForeignKey("Currency", "Substitute")] int? SubstituteId,
+        [NullString("")] [ForeignKey("Equip", "Backup")] int? BackupEquipId);
 
     [StaticDataRecord("Reward", "Sheet1")]
     private partial record RewardRecord(
@@ -112,30 +120,42 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
 
     private const string CurrencyCsv =
         """
-        Id,Name
-        Gold,Coin
-        Gem,Jewel
+        Id,Name,Substitute
+        Gold,Coin,Gem
+        Gem,Jewel,
         """;
 
     private const string EquipCsv =
         """
-        Id,Name
-        Weapon,Blade
-        Armor,Plate
+        Id,Name,Backup
+        Weapon,Blade,
+        Armor,Plate,Weapon
         """;
 
     private const string ValidPriceCsv =
         """
-        Id,CurrencyId
-        1,1
-        2,2
+        Id,CurrencyId,SubstituteId,BackupEquipId
+        1,1,2,1
+        2,2,,
         """;
 
     private const string MissingPriceCsv =
         """
-        Id,CurrencyId
-        1,1
-        2,3
+        Id,CurrencyId,SubstituteId,BackupEquipId
+        1,1,,
+        2,3,,
+        """;
+
+    private const string MissingSubstitutePriceCsv =
+        """
+        Id,CurrencyId,SubstituteId,BackupEquipId
+        1,1,1,
+        """;
+
+    private const string MissingBackupEquipPriceCsv =
+        """
+        Id,CurrencyId,SubstituteId,BackupEquipId
+        1,1,,2
         """;
 
     private const string ValidRewardCsv =
@@ -208,6 +228,8 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
 
     [Theory]
     [InlineData(MissingPriceCsv, ValidRewardCsv, ValidBundleCsv, "CurrencyId", "3")]
+    [InlineData(MissingSubstitutePriceCsv, ValidRewardCsv, ValidBundleCsv, "SubstituteId", "1")]
+    [InlineData(MissingBackupEquipPriceCsv, ValidRewardCsv, ValidBundleCsv, "BackupEquipId", "2")]
     [InlineData(ValidPriceCsv, OtherBranchRewardCsv, ValidBundleCsv, "TargetId", "10001")]
     [InlineData(ValidPriceCsv, MissingEquipRewardCsv, ValidBundleCsv, "TargetId", "9")]
     [InlineData(ValidPriceCsv, ValidRewardCsv, MissingElementBundleCsv, "CurrencyIds[1]", "5")]

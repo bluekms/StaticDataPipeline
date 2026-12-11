@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 using UnitTest.Utility;
@@ -841,7 +842,9 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             : StaticDataTable<GradeRec>(records);
 
         [StaticDataRecord("Wallet", "S")]
-        public sealed partial record WalletRec([Key] WalletRec.WalletId Id, string Name)
+        public sealed partial record WalletRec(
+            [Key] WalletRec.WalletId Id,
+            [NullString("")] WalletRec.WalletId? Backup)
         {
             public readonly record struct WalletId(CurrencyKind Value);
         }
@@ -886,6 +889,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [InlineData("[ForeignKey(\"Wallet\", \"Id\")] int WalletId")]
     [InlineData("[ForeignKey(\"Currency\", \"Id\")] [NullString(\"\")] int? CurrencyId")]
     [InlineData("[ForeignKey(\"Currency\", \"Substitute\")] [NullString(\"\")] int? SubstituteId")]
+    [InlineData("[ForeignKey(\"Wallet\", \"Backup\")] [NullString(\"\")] int? BackupId")]
     [InlineData("[ForeignKey(\"Currency\", \"Id\")] [Length(2)] FrozenSet<int> CurrencyIds")]
     [InlineData("RewardKind Kind, [SwitchForeignKey(\"Kind\", \"Item\", \"Item\", \"Id\")] [SwitchForeignKey(\"Kind\", \"Character\", \"Currency\", \"Id\")] int TargetId")]
     public void Allows_underlying_type_column_to_reference_enum_key(string consumerParameters)
@@ -917,6 +921,18 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
         var source = BuildEnumKeySource(consumerParameters);
 
         AssertReportedAsError(source, "SDP0211");
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void SDP0211_message_shows_the_underlying_type_of_enum_key()
+    {
+        var logger = CreateLogger();
+
+        var source = BuildEnumKeySource("[ForeignKey(\"Grade\", \"Id\")] int GradeId");
+
+        var diagnostic = Assert.Single(RunDiagnostics(source), d => d.Id == "SDP0211");
+        Assert.Contains("'Test.GradeKind(byte)'", diagnostic.GetMessage(CultureInfo.InvariantCulture), StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 
