@@ -94,8 +94,8 @@ internal static class ForeignKeyTargetValidator
             return;
         }
 
-        var brandingValue = FkTargetResolver.ResolveTargetBrandingValue(fkValueType, targetParam.Type);
-        if (!SymbolEqualityComparer.Default.Equals(fkType, targetType) && brandingValue is null)
+        var conversion = FkTargetResolver.ResolveTargetConversion(fkValueType, targetParam.Type);
+        if (conversion is null)
         {
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.ForeignKeyColumnTypeMismatch,
@@ -109,6 +109,8 @@ internal static class ForeignKeyTargetValidator
 
             return;
         }
+
+        var brandingValue = conversion.BrandingValue;
 
         // FK, Target
         // int, int 통과

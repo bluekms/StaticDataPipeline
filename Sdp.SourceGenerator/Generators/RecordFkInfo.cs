@@ -112,6 +112,7 @@ internal sealed record FkBranch(
     string? ConditionDisplayFormat,
     FkConditionDisplayKind ConditionDisplayKind,
     string? TargetUnwrapMember,
+    bool CastsTargetEnumToValueType,
     bool IsTargetNullable)
 {
     public static FkBranch ForeignKey(string tableSetParameter, string targetColumn, FkTargetResolution target)
@@ -126,6 +127,7 @@ internal sealed record FkBranch(
             ConditionDisplayFormat: null,
             ConditionDisplayKind: FkConditionDisplayKind.Default,
             target.TargetUnwrapMember,
+            target.CastsTargetEnumToValueType,
             target.IsTargetNullable);
     }
 
@@ -150,6 +152,7 @@ internal sealed record FkBranch(
             conditionDisplayFormat,
             conditionDisplayKind,
             target.TargetUnwrapMember,
+            target.CastsTargetEnumToValueType,
             target.IsTargetNullable);
     }
 }

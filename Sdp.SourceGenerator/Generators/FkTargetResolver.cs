@@ -2,7 +2,9 @@ using Microsoft.CodeAnalysis;
 
 namespace Sdp.SourceGenerator.Generators;
 
-internal sealed record FkTargetResolution(string? TargetUnwrapMember, bool IsTargetNullable);
+internal sealed record FkTargetResolution(string? TargetUnwrapMember, bool CastsTargetEnumToValueType, bool IsTargetNullable);
+
+internal sealed record FkTargetConversion(IParameterSymbol? BrandingValue, bool CastsEnumToValueType);
 
 internal sealed record FkValueShape(ITypeSymbol ValueType, FkCollectionKind Collection, string? ValueDisplayMember);
 
@@ -110,13 +112,18 @@ internal static class FkTargetResolver
         return valueParam;
     }
 
-    public static IParameterSymbol? ResolveTargetBrandingValue(ITypeSymbol fkValueType, ITypeSymbol targetType)
+    public static FkTargetConversion? ResolveTargetConversion(ITypeSymbol fkValueType, ITypeSymbol targetType)
     {
         var unwrappedFk = TypeClassifier.UnwrapNullable(fkValueType);
         var unwrappedTarget = TypeClassifier.UnwrapNullable(targetType);
         if (SymbolEqualityComparer.Default.Equals(unwrappedFk, unwrappedTarget))
         {
-            return null;
+            return new FkTargetConversion(BrandingValue: null, CastsEnumToValueType: false);
+        }
+
+        if (IsEnumWithUnderlyingType(unwrappedTarget, unwrappedFk))
+        {
+            return new FkTargetConversion(BrandingValue: null, CastsEnumToValueType: true);
         }
 
         var brandingValue = FindBrandingValueParameter(unwrappedTarget);
@@ -126,12 +133,27 @@ internal static class FkTargetResolver
         }
 
         var unwrappedBrandingValue = TypeClassifier.UnwrapNullable(brandingValue.Type);
-        if (!SymbolEqualityComparer.Default.Equals(unwrappedFk, unwrappedBrandingValue))
+        if (SymbolEqualityComparer.Default.Equals(unwrappedFk, unwrappedBrandingValue))
         {
-            return null;
+            return new FkTargetConversion(brandingValue, CastsEnumToValueType: false);
         }
 
-        return brandingValue;
+        if (IsEnumWithUnderlyingType(unwrappedBrandingValue, unwrappedFk))
+        {
+            return new FkTargetConversion(brandingValue, CastsEnumToValueType: true);
+        }
+
+        return null;
+    }
+
+    private static bool IsEnumWithUnderlyingType(ITypeSymbol type, ITypeSymbol underlyingType)
+    {
+        if (type is not INamedTypeSymbol { TypeKind: TypeKind.Enum } enumType)
+        {
+            return false;
+        }
+
+        return SymbolEqualityComparer.Default.Equals(enumType.EnumUnderlyingType, underlyingType);
     }
 
     public static bool IsNullabilityCompatible(
@@ -172,20 +194,20 @@ internal static class FkTargetResolver
         }
 
         var valueType = ResolveFkValueType(parameterType);
-        var brandingValue = ResolveTargetBrandingValue(valueType, targetParam.Type);
-        var unwrappedValue = TypeClassifier.UnwrapNullable(valueType);
-        var isSameType = SymbolEqualityComparer.Default.Equals(unwrappedValue, unwrappedTarget);
-        if (!isSameType && brandingValue is null)
+        var conversion = ResolveTargetConversion(valueType, targetParam.Type);
+        if (conversion is null)
         {
             return null;
         }
 
-        var isNullabilityCompatible = IsNullabilityCompatible(valueType, targetParam.Type, brandingValue);
+        var isNullabilityCompatible = IsNullabilityCompatible(valueType, targetParam.Type, conversion.BrandingValue);
         if (!isNullabilityCompatible)
         {
             return null;
         }
 
-        return new FkTargetResolution(brandingValue?.Name, TypeClassifier.IsNullable(targetParam.Type));
+        var isTargetNullable = TypeClassifier.IsNullable(targetParam.Type);
+
+        return new FkTargetResolution(conversion.BrandingValue?.Name, conversion.CastsEnumToValueType, isTargetNullable);
     }
 }

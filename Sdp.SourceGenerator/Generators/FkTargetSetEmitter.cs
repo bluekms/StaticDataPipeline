@@ -49,12 +49,23 @@ internal static class FkTargetSetEmitter
         sb.Append(indent).Append("foreach (var __t in ").Append(targetRecords).AppendLine(")");
         sb.Append(indent).AppendLine("{");
         sb.Append(indent).Append("    ").Append(setVariable).Append(".Add(")
-            .Append(BuildTargetValueAccess(branch)).AppendLine(");");
+            .Append(BuildTargetValueAccess(branch, valueTypeName)).AppendLine(");");
         sb.Append(indent).AppendLine("}");
         sb.AppendLine();
     }
 
-    private static string BuildTargetValueAccess(FkBranch branch)
+    private static string BuildTargetValueAccess(FkBranch branch, string valueTypeName)
+    {
+        var access = BuildTargetMemberAccess(branch);
+        if (!branch.CastsTargetEnumToValueType)
+        {
+            return access;
+        }
+
+        return "(" + valueTypeName + ")(" + access + ")";
+    }
+
+    private static string BuildTargetMemberAccess(FkBranch branch)
     {
         var access = "__t." + EmitHelper.EscapeIdentifier(branch.TargetColumn);
         if (!branch.IsTargetNullable)
