@@ -36,16 +36,16 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
         HintTarget Kind,
         [NullString("")] [SwitchForeignKey(nameof(Kind), "Quest", "Quest", "Id")] QuestId? Target);
 
-    private sealed partial class HintTable(ImmutableArray<HintRecord> records)
+    private partial class HintTable(ImmutableArray<HintRecord> records)
         : StaticDataTable<HintRecord>(records);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class QuestTable(ImmutableArray<QuestRecord> records)
+    private partial class QuestTable(ImmutableArray<QuestRecord> records)
         : StaticDataTable<QuestRecord>(records);
 
-    private sealed partial class QuestStaticData(ILogger logger)
+    private partial class QuestStaticData(ILogger logger)
         : StaticDataManager<QuestStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(ItemTable Item, QuestTable Quest, HintTable Hint);

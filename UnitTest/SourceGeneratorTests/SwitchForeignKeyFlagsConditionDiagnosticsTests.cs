@@ -31,7 +31,7 @@ public class SwitchForeignKeyFlagsConditionDiagnosticsTests(ITestOutputHelper te
         [StaticDataRecord("Target", "S")]
         public sealed partial record TargetRec(int Id, string Name);
 
-        public sealed partial class TargetTable(ImmutableArray<TargetRec> records)
+        public partial class TargetTable(ImmutableArray<TargetRec> records)
             : StaticDataTable<TargetRec>(records);
 
         """;
@@ -45,7 +45,7 @@ public class SwitchForeignKeyFlagsConditionDiagnosticsTests(ITestOutputHelper te
             Access Access,
             [SwitchForeignKey("Access", "{COND}", "Target", "Id")] int RefId);
 
-        public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+        public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
             : StaticDataTable<ConsumerRec>(records);
 
         public partial class GenManager(ILogger logger)

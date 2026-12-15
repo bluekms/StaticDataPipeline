@@ -229,10 +229,10 @@ public class CsvMapperGeneratorNullableBrandingTests(ITestOutputHelper testOutpu
                 [Key] QuestId Id,
                 [NullString("")] [ForeignKey("Quest", "Id")] QuestId? PrevQuestId);
 
-            public sealed partial class QuestTable(ImmutableArray<QuestRecord> records)
+            public partial class QuestTable(ImmutableArray<QuestRecord> records)
                 : StaticDataTable<QuestRecord>(records);
 
-            public sealed partial class QuestStaticData(ILogger logger)
+            public partial class QuestStaticData(ILogger logger)
                 : StaticDataManager<QuestStaticData.TableSet>(logger)
             {
                 public sealed partial record TableSet(QuestTable Quest);
@@ -282,13 +282,13 @@ public class CsvMapperGeneratorNullableBrandingTests(ITestOutputHelper testOutpu
                 [Key] int Id,
                 [NullString("")] [ForeignKey("Items", "Alias")] __FK_TYPE__ AliasValue);
 
-            public sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+            public partial class ItemTable(ImmutableArray<ItemRecord> records)
                 : StaticDataTable<ItemRecord>(records);
 
-            public sealed partial class UsageTable(ImmutableArray<UsageRecord> records)
+            public partial class UsageTable(ImmutableArray<UsageRecord> records)
                 : StaticDataTable<UsageRecord>(records);
 
-            public sealed partial class GameStaticData(ILogger logger)
+            public partial class GameStaticData(ILogger logger)
                 : StaticDataManager<GameStaticData.TableSet>(logger)
             {
                 public sealed partial record TableSet(ItemTable Items, UsageTable Usages);

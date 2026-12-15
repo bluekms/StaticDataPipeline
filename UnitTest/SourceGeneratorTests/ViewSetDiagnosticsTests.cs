@@ -22,7 +22,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
         [StaticDataRecord("F", "S")]
         public sealed partial record Rec(int Id);
 
-        public sealed partial class RecTable(ImmutableArray<Rec> records)
+        public partial class RecTable(ImmutableArray<Rec> records)
             : StaticDataTable<Rec>(records);
 
         """;
@@ -34,7 +34,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView(GenManager.TableSet tables)
+            public partial class SomeView(GenManager.TableSet tables)
                 : StaticDataView<GenManager.TableSet>(tables);
 
             public partial class GenManager(ILogger logger)
@@ -57,7 +57,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView(GenManager.TableSet tables)
+            public partial class SomeView(GenManager.TableSet tables)
                 : StaticDataView<GenManager.TableSet>(tables);
 
             public partial class GenManager(ILogger logger)
@@ -80,7 +80,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed class SomeView : StaticDataView<GenManager.TableSet>
+            public class SomeView : StaticDataView<GenManager.TableSet>
             {
                 public SomeView(GenManager.TableSet tables) : base(tables) { }
             }
@@ -108,7 +108,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
         const string source = """
             public static class Outer
             {
-                public sealed partial class SomeView(GenManager.TableSet tables)
+                public partial class SomeView(GenManager.TableSet tables)
                     : StaticDataView<GenManager.TableSet>(tables);
             }
 
@@ -133,7 +133,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView : StaticDataView<GenManager.TableSet>
+            public partial class SomeView : StaticDataView<GenManager.TableSet>
             {
                 public SomeView() : base(null!) { }
             }
@@ -159,7 +159,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed class SomeView : StaticDataView<GenManager.TableSet>
+            public class SomeView : StaticDataView<GenManager.TableSet>
             {
                 public SomeView() : base(null!) { }
             }
@@ -185,7 +185,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView(ManagerA.TableSet tables)
+            public partial class SomeView(ManagerA.TableSet tables)
                 : StaticDataView<ManagerA.TableSet>(tables);
 
             public sealed partial record SharedViewSet(SomeView V);
@@ -219,7 +219,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public sealed partial record TableSetB(RecTable Recs);
             public sealed partial record TableSetC(RecTable Recs);
 
-            public sealed partial class SomeView(TableSetA tables)
+            public partial class SomeView(TableSetA tables)
                 : StaticDataView<TableSetA>(tables);
 
             public sealed partial record SharedViewSet(SomeView V);
@@ -255,7 +255,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 public sealed partial record TableSet(RecTable Recs);
             }
 
-            public sealed partial class SomeView(OtherManager.TableSet tables)
+            public partial class SomeView(OtherManager.TableSet tables)
                 : StaticDataView<OtherManager.TableSet>(tables);
 
             public partial class GenManager(ILogger logger)
@@ -278,7 +278,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView(GenManager.TableSet tables)
+            public partial class SomeView(GenManager.TableSet tables)
                 : StaticDataView<GenManager.TableSet>(tables);
 
             public partial class GenManager(ILogger logger)
@@ -311,7 +311,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
             public sealed record ExternalTableSet(int Dummy);
 
-            public sealed partial class ExternalView(ExternalTableSet tables)
+            public partial class ExternalView(ExternalTableSet tables)
                 : StaticDataView<ExternalTableSet>(tables);
             """;
 
@@ -344,7 +344,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView(GenManager.TableSet tables)
+            public partial class SomeView(GenManager.TableSet tables)
                 : StaticDataView<GenManager.TableSet>(tables);
 
             public partial class GenManager(ILogger logger)
@@ -393,7 +393,7 @@ public class ViewSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
         const string source = """
             public sealed partial record SharedTableSet(RecTable Recs);
 
-            public sealed partial class SomeView(SharedTableSet tables)
+            public partial class SomeView(SharedTableSet tables)
                 : StaticDataView<SharedTableSet>(tables);
 
             public sealed partial record SharedViewSet(SomeView? V);

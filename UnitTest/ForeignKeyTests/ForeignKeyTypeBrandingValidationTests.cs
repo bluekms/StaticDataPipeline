@@ -42,13 +42,13 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         int QuestId,
         [ForeignKey("Hero", "Id")] HeroId AssignedTo);
 
-    private sealed partial class HeroTable(ImmutableArray<HeroRecord> records)
+    private partial class HeroTable(ImmutableArray<HeroRecord> records)
         : StaticDataTable<HeroRecord>(records);
 
-    private sealed partial class HeroQuestTable(ImmutableArray<HeroQuestRecord> records)
+    private partial class HeroQuestTable(ImmutableArray<HeroQuestRecord> records)
         : StaticDataTable<HeroQuestRecord>(records);
 
-    private sealed partial class EnumBrandedStaticData(ILogger logger)
+    private partial class EnumBrandedStaticData(ILogger logger)
         : StaticDataManager<EnumBrandedStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(HeroTable Hero, HeroQuestTable HeroQuest);
@@ -131,13 +131,13 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         int QuestId,
         [ForeignKey("Character", "Id")] CharId AssignedTo);
 
-    private sealed partial class CharacterTable(ImmutableArray<CharacterRecord> records)
+    private partial class CharacterTable(ImmutableArray<CharacterRecord> records)
         : StaticDataTable<CharacterRecord>(records);
 
-    private sealed partial class CharacterQuestTable(ImmutableArray<CharacterQuestRecord> records)
+    private partial class CharacterQuestTable(ImmutableArray<CharacterQuestRecord> records)
         : StaticDataTable<CharacterQuestRecord>(records);
 
-    private sealed partial class RecordBrandedStaticData(ILogger logger)
+    private partial class RecordBrandedStaticData(ILogger logger)
         : StaticDataManager<RecordBrandedStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(CharacterTable Character, CharacterQuestTable CharacterQuest);
@@ -238,16 +238,16 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         [SwitchForeignKey("Category", "Pc", "PcFace", "Id")]
         FaceId FaceId);
 
-    private sealed partial class NpcFaceTable(ImmutableArray<NpcFaceRecord> records)
+    private partial class NpcFaceTable(ImmutableArray<NpcFaceRecord> records)
         : StaticDataTable<NpcFaceRecord>(records);
 
-    private sealed partial class PcFaceTable(ImmutableArray<PcFaceRecord> records)
+    private partial class PcFaceTable(ImmutableArray<PcFaceRecord> records)
         : StaticDataTable<PcFaceRecord>(records);
 
-    private sealed partial class FaceLookupTable(ImmutableArray<FaceLookupRecord> records)
+    private partial class FaceLookupTable(ImmutableArray<FaceLookupRecord> records)
         : StaticDataTable<FaceLookupRecord>(records);
 
-    private sealed partial class EnumBrandedSfkStaticData(ILogger logger)
+    private partial class EnumBrandedSfkStaticData(ILogger logger)
         : StaticDataManager<EnumBrandedSfkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
@@ -352,16 +352,16 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
         [SwitchForeignKey("Kind", "Wood", "WoodPart", "Id")]
         PartId PartId);
 
-    private sealed partial class MetalPartTable(ImmutableArray<MetalPartRecord> records)
+    private partial class MetalPartTable(ImmutableArray<MetalPartRecord> records)
         : StaticDataTable<MetalPartRecord>(records);
 
-    private sealed partial class WoodPartTable(ImmutableArray<WoodPartRecord> records)
+    private partial class WoodPartTable(ImmutableArray<WoodPartRecord> records)
         : StaticDataTable<WoodPartRecord>(records);
 
-    private sealed partial class PartLookupTable(ImmutableArray<PartLookupRecord> records)
+    private partial class PartLookupTable(ImmutableArray<PartLookupRecord> records)
         : StaticDataTable<PartLookupRecord>(records);
 
-    private sealed partial class RecordBrandedSfkStaticData(ILogger logger)
+    private partial class RecordBrandedSfkStaticData(ILogger logger)
         : StaticDataManager<RecordBrandedSfkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

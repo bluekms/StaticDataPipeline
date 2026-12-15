@@ -23,14 +23,14 @@ public class ForeignKeyBrandingTargetEmissionTests(ITestOutputHelper testOutputH
             public readonly record struct ItemId(int Value);
         }
 
-        public sealed partial class ItemTable : StaticDataTable<ItemRec>;
+        public partial class ItemTable : StaticDataTable<ItemRec>;
 
         [StaticDataRecord("Consumer", "S")]
         public sealed partial record ConsumerRec(
             int Id,
             [ForeignKey("Item", "Id")] {{COLUMN_TYPE}} ItemId);
 
-        public sealed partial class ConsumerTable : StaticDataTable<ConsumerRec>;
+        public partial class ConsumerTable : StaticDataTable<ConsumerRec>;
 
         public partial class GenManager(ILogger logger)
             : StaticDataManager<GenManager.TableSet>(logger)
@@ -104,14 +104,14 @@ public class ForeignKeyBrandingTargetEmissionTests(ITestOutputHelper testOutputH
                 public readonly record struct ItemId(int Value);
             }
 
-            public sealed partial class ItemTable : StaticDataTable<ItemRec>;
+            public partial class ItemTable : StaticDataTable<ItemRec>;
 
             [StaticDataRecord("Gacha", "S")]
             public sealed partial record GachaRec(
                 int Id,
                 [Length(2)] [ForeignKey("Item", "Id")] FrozenSet<ItemRec.ItemId> PickupItemIds);
 
-            public sealed partial class GachaTable : StaticDataTable<GachaRec>;
+            public partial class GachaTable : StaticDataTable<GachaRec>;
 
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)

@@ -58,15 +58,15 @@ public partial class SwitchForeignKeyTimeConditionTests(ITestOutputHelper testOu
     [StaticDataRecord("Character", "Sheet1")]
     private sealed partial record CharacterRecord(int Id, string Name);
 
-    private sealed partial class EventTable : StaticDataTable<EventRecord>;
+    private partial class EventTable : StaticDataTable<EventRecord>;
 
-    private sealed partial class SaleTable : StaticDataTable<SaleRecord>;
+    private partial class SaleTable : StaticDataTable<SaleRecord>;
 
-    private sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+    private partial class ItemTable : StaticDataTable<ItemRecord>;
 
-    private sealed partial class CharacterTable : StaticDataTable<CharacterRecord>;
+    private partial class CharacterTable : StaticDataTable<CharacterRecord>;
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

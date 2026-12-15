@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class BuffTable(ImmutableArray<BuffRecord> records)
+public partial class BuffTable(ImmutableArray<BuffRecord> records)
     : StaticDataTable<BuffRecord>(records.Where(x => !x.IsDebuff).ToImmutableArray());

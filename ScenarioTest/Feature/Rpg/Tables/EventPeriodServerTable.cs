@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class EventPeriodServerTable(ImmutableArray<EventPeriodServerRecord> records)
+public partial class EventPeriodServerTable(ImmutableArray<EventPeriodServerRecord> records)
     : StaticDataTable<EventPeriodServerRecord>(records);

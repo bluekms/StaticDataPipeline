@@ -29,13 +29,13 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         [RegularExpression(@"^icons/[a-z]+\.png$")] string IconPath,
         [NullString("NULL")] string? Description);
 
-    private sealed partial class CategoryTable(ImmutableArray<CategoryRecord> records)
+    private partial class CategoryTable(ImmutableArray<CategoryRecord> records)
         : StaticDataTable<CategoryRecord>(records);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class GameStaticData(ILogger logger)
+    private partial class GameStaticData(ILogger logger)
         : StaticDataManager<GameStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

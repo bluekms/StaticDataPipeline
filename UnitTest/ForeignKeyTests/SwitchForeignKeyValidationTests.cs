@@ -106,19 +106,19 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
     [StaticDataRecord("Currency", "Sheet1")]
     private sealed partial record CurrencyRecord(int Id, string Name);
 
-    private sealed partial class QuestTable(ImmutableArray<QuestRecord> records)
+    private partial class QuestTable(ImmutableArray<QuestRecord> records)
         : StaticDataTable<QuestRecord>(records);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class CharacterTable(ImmutableArray<CharacterRecord> records)
+    private partial class CharacterTable(ImmutableArray<CharacterRecord> records)
         : StaticDataTable<CharacterRecord>(records);
 
-    private sealed partial class CurrencyTable(ImmutableArray<CurrencyRecord> records)
+    private partial class CurrencyTable(ImmutableArray<CurrencyRecord> records)
         : StaticDataTable<CurrencyRecord>(records);
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
@@ -305,13 +305,13 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
     [StaticDataRecord("Target", "Sheet1")]
     private sealed partial record TargetRecord(int Id);
 
-    private sealed partial class BadConditionQuestTable(ImmutableArray<BadConditionQuestRecord> records)
+    private partial class BadConditionQuestTable(ImmutableArray<BadConditionQuestRecord> records)
         : StaticDataTable<BadConditionQuestRecord>(records);
 
-    private sealed partial class TargetTable(ImmutableArray<TargetRecord> records)
+    private partial class TargetTable(ImmutableArray<TargetRecord> records)
         : StaticDataTable<TargetRecord>(records);
 
-    private sealed partial class ConditionColumnStaticData(ILogger logger)
+    private partial class ConditionColumnStaticData(ILogger logger)
         : StaticDataManager<ConditionColumnStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(BadConditionQuestTable Quest, TargetTable Target);
@@ -340,10 +340,10 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
         int RewardId);
 #pragma warning restore SDP0205
 
-    private sealed partial class BadTargetQuestTable(ImmutableArray<BadTargetQuestRecord> records)
+    private partial class BadTargetQuestTable(ImmutableArray<BadTargetQuestRecord> records)
         : StaticDataTable<BadTargetQuestRecord>(records);
 
-    private sealed partial class TargetTableStaticData(ILogger logger)
+    private partial class TargetTableStaticData(ILogger logger)
         : StaticDataManager<TargetTableStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(BadTargetQuestTable Quest);

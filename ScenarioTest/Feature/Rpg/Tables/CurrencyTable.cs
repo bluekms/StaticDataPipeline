@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class CurrencyTable(ImmutableArray<CurrencyRecord> records)
+public partial class CurrencyTable(ImmutableArray<CurrencyRecord> records)
     : StaticDataTable<CurrencyRecord>(records);

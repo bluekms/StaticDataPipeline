@@ -5,7 +5,7 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class ShopTable(ImmutableArray<ShopRecord> records)
+public partial class ShopTable(ImmutableArray<ShopRecord> records)
     : StaticDataTable<ShopRecord>(records)
 {
     protected override void Validate()

@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class ClubTable(ImmutableArray<ClubRecord> records)
+public partial class ClubTable(ImmutableArray<ClubRecord> records)
     : StaticDataTable<ClubRecord>(records);

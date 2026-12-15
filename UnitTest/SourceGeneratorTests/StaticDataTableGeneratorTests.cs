@@ -20,7 +20,7 @@ public class StaticDataTableGeneratorTests(ITestOutputHelper testOutputHelper)
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(int Id);
 
-            public sealed partial class FooTable : StaticDataTable<Foo>;
+            public partial class FooTable : StaticDataTable<Foo>;
             """;
 
         var output = SourceGeneratorTestHelper.RunWithFinal(source);
@@ -49,7 +49,7 @@ public class StaticDataTableGeneratorTests(ITestOutputHelper testOutputHelper)
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(int Id);
 
-            public sealed partial class FooTable(ImmutableArray<Foo> records)
+            public partial class FooTable(ImmutableArray<Foo> records)
                 : StaticDataTable<Foo>(records);
             """;
 
@@ -78,7 +78,7 @@ public class StaticDataTableGeneratorTests(ITestOutputHelper testOutputHelper)
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(int Id);
 
-            public sealed partial class FooTable : StaticDataTable<Foo>
+            public partial class FooTable : StaticDataTable<Foo>
             {
                 public FooTable(ImmutableArray<Foo> records)
                     : base(records)

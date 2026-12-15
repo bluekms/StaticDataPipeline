@@ -14,15 +14,15 @@ public partial class StaticDataManagerTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("Fake", "Sheet1")]
     private sealed partial record FakeRecord(int Id);
 
-    private sealed partial class FakeTable : StaticDataTable<FakeRecord>;
+    private partial class FakeTable : StaticDataTable<FakeRecord>;
 
-    private sealed partial class FakeManager(ILogger logger)
+    private partial class FakeManager(ILogger logger)
         : StaticDataManager<FakeManager.TableSet>(logger)
     {
         public sealed partial record TableSet(FakeTable Items);
     }
 
-    private sealed partial class BlockingFakeStaticData(
+    private partial class BlockingFakeStaticData(
         ILogger logger,
         ManualResetEventSlim started,
         ManualResetEventSlim gate)

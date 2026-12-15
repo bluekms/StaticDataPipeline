@@ -9,10 +9,10 @@ public partial class StaticDataTableTests
     [StaticDataRecord("Item", "Main")]
     private sealed partial record ItemRecord(int Id, string Name);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class IndexedItemTable : StaticDataTable<ItemRecord>
+    private partial class IndexedItemTable : StaticDataTable<ItemRecord>
     {
         private readonly UniqueIndex<int, ItemRecord> byId;
 

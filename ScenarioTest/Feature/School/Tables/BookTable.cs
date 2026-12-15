@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class BookTable(ImmutableArray<BookRecord> records)
+public partial class BookTable(ImmutableArray<BookRecord> records)
     : StaticDataTable<BookRecord>(records);

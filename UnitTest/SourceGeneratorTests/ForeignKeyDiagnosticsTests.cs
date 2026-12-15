@@ -35,7 +35,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             int Id,
             [SingleColumnCollection(",")] ImmutableArray<string> Tags);
 
-        public sealed partial class TargetTable(ImmutableArray<TargetRec> records)
+        public partial class TargetTable(ImmutableArray<TargetRec> records)
             : StaticDataTable<TargetRec>(records);
 
         """;
@@ -75,7 +75,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 [SwitchForeignKey("Kind", "Item", "Target", "Id")]
                 int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -102,7 +102,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 [ForeignKey("NonExistentTarget", "Id")] int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -129,7 +129,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 [ForeignKey("Target", "NoSuchColumn")] int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -156,7 +156,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 [ForeignKey("Target", "Tags")] string RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -186,7 +186,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 [SwitchForeignKey("Kind", "Item", "Target", "Id")]
                 int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -213,7 +213,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 [SwitchForeignKey("NoSuchColumn", "Item", "Target", "Id")] int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -244,7 +244,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 [SwitchForeignKey("KindB", "Item", "Target", "Id")]
                 int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -271,7 +271,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 [ForeignKey("Target", "Id")] string RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -302,7 +302,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 [SwitchForeignKey("Kind", "0", "Target", "Id")]
                 int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -331,7 +331,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 [ForeignKey("Target", "Id")]
                 int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -361,7 +361,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 KindId Kind,
                 [SwitchForeignKey("Kind", "1", "Target", "Id")] int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -394,7 +394,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 {{conditionParameter}},
                 [SwitchForeignKey("Kind", "{{conditionValue}}", "Target", "Id")] int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -422,7 +422,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 [SwitchForeignKey("Tier", "1.0", "Target", "Id")]
                 [SwitchForeignKey("Tier", "1", "Target", "Id")] int RefId);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -452,7 +452,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 [ForeignKey("Target", "Id")] {{parameterDeclaration}});
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -481,7 +481,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 [ForeignKey("Target", "Id")] {{parameterDeclaration}});
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -537,7 +537,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 [NullString("")] int? ParentId);
 
-            public sealed partial class NullableTargetTable(ImmutableArray<NullableTargetRec> records)
+            public partial class NullableTargetTable(ImmutableArray<NullableTargetRec> records)
                 : StaticDataTable<NullableTargetRec>(records);
 
             [StaticDataRecord("Consumer", "S")]
@@ -546,7 +546,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 RewardKind Kind,
                 {{parameterDeclaration}});
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -572,7 +572,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public readonly record struct ItemId(int Value);
         }
 
-        public sealed partial class ItemTable(ImmutableArray<ItemRec> records)
+        public partial class ItemTable(ImmutableArray<ItemRec> records)
             : StaticDataTable<ItemRec>(records);
 
         [StaticDataRecord("Currency", "S")]
@@ -581,7 +581,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public readonly record struct CurrencyId(int Value);
         }
 
-        public sealed partial class CurrencyTable(ImmutableArray<CurrencyRec> records)
+        public partial class CurrencyTable(ImmutableArray<CurrencyRec> records)
             : StaticDataTable<CurrencyRec>(records);
 
         """;
@@ -596,7 +596,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 {{CONSUMER_PARAMETERS}});
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -781,13 +781,13 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 public readonly record struct ItemId(int Value);
             }
 
-            public sealed partial class ItemTable(ImmutableArray<ItemRec> records)
+            public partial class ItemTable(ImmutableArray<ItemRec> records)
                 : StaticDataTable<ItemRec>(records);
 
             [StaticDataRecord("Season1Item", "S")]
             public sealed partial record Season1ItemRec([Key] ItemRec.ItemId Id, string Name);
 
-            public sealed partial class Season1ItemTable(ImmutableArray<Season1ItemRec> records)
+            public partial class Season1ItemTable(ImmutableArray<Season1ItemRec> records)
                 : StaticDataTable<Season1ItemRec>(records);
 
             [StaticDataRecord("Consumer", "S")]
@@ -799,7 +799,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 [Length(2)]
                 FrozenSet<ItemRec.ItemId> PickupItemIds);
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)
@@ -837,7 +837,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
         [StaticDataRecord("Item", "S")]
         public sealed partial record ItemRec([Key] int Id, string Name);
 
-        public sealed partial class ItemTable(ImmutableArray<ItemRec> records)
+        public partial class ItemTable(ImmutableArray<ItemRec> records)
             : StaticDataTable<ItemRec>(records);
 
         [StaticDataRecord("Currency", "S")]
@@ -845,13 +845,13 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             [Key] CurrencyKind Id,
             [NullString("")] CurrencyKind? Substitute);
 
-        public sealed partial class CurrencyTable(ImmutableArray<CurrencyRec> records)
+        public partial class CurrencyTable(ImmutableArray<CurrencyRec> records)
             : StaticDataTable<CurrencyRec>(records);
 
         [StaticDataRecord("Grade", "S")]
         public sealed partial record GradeRec([Key] GradeKind Id, string Name);
 
-        public sealed partial class GradeTable(ImmutableArray<GradeRec> records)
+        public partial class GradeTable(ImmutableArray<GradeRec> records)
             : StaticDataTable<GradeRec>(records);
 
         [StaticDataRecord("Wallet", "S")]
@@ -862,7 +862,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
             public readonly record struct WalletId(CurrencyKind Value);
         }
 
-        public sealed partial class WalletTable(ImmutableArray<WalletRec> records)
+        public partial class WalletTable(ImmutableArray<WalletRec> records)
             : StaticDataTable<WalletRec>(records);
 
         """;
@@ -877,7 +877,7 @@ public class ForeignKeyDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 int Id,
                 {{CONSUMER_PARAMETERS}});
 
-            public sealed partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
+            public partial class ConsumerTable(ImmutableArray<ConsumerRec> records)
                 : StaticDataTable<ConsumerRec>(records);
 
             public partial class GenManager(ILogger logger)

@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class MonsterTable(ImmutableArray<MonsterRecord> records)
+public partial class MonsterTable(ImmutableArray<MonsterRecord> records)
     : StaticDataTable<MonsterRecord>(records);

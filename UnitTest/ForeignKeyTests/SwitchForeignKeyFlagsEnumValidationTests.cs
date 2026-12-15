@@ -66,16 +66,16 @@ public partial class SwitchForeignKeyFlagsEnumValidationTests(ITestOutputHelper 
     [StaticDataRecord("Character", "Sheet1")]
     private sealed partial record CharacterRecord(int Id, string Name);
 
-    private sealed partial class GrantTable(ImmutableArray<GrantRecord> records)
+    private partial class GrantTable(ImmutableArray<GrantRecord> records)
         : StaticDataTable<GrantRecord>(records);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class CharacterTable(ImmutableArray<CharacterRecord> records)
+    private partial class CharacterTable(ImmutableArray<CharacterRecord> records)
         : StaticDataTable<CharacterRecord>(records);
 
-    private sealed partial class FlagsStaticData(ILogger logger)
+    private partial class FlagsStaticData(ILogger logger)
         : StaticDataManager<FlagsStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

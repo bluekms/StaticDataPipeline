@@ -17,7 +17,7 @@ public sealed partial record ItemRecord(
     string Name,
     [Range(0, 1_000_000)] int Price);
 
-public sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+public partial class ItemTable : StaticDataTable<ItemRecord>;
 ```
 
 ```csharp

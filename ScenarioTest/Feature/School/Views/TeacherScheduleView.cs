@@ -7,7 +7,7 @@ using Sdp.View;
 
 namespace ScenarioTest.Views;
 
-public sealed partial class TeacherScheduleView : StaticDataView<SchoolStaticData.TableSet>
+public partial class TeacherScheduleView : StaticDataView<SchoolStaticData.TableSet>
 {
     private readonly TeacherTable teachers;
     private readonly MultiIndex<TeacherRecord.TeacherId, TimetableRecord> byTeacher;

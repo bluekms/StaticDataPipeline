@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class QuestTable(ImmutableArray<QuestRecord> records)
+public partial class QuestTable(ImmutableArray<QuestRecord> records)
     : StaticDataTable<QuestRecord>(records);

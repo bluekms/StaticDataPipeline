@@ -28,11 +28,11 @@ public partial class CsvReaderLoadTests
     [StaticDataRecord("Student", "Sheet1")]
     private sealed partial record StudentRecord(int Id, string Name);
 
-    private sealed partial class SchoolTable : StaticDataTable<SchoolRecord>;
+    private partial class SchoolTable : StaticDataTable<SchoolRecord>;
 
-    private sealed partial class StudentTable : StaticDataTable<StudentRecord>;
+    private partial class StudentTable : StaticDataTable<StudentRecord>;
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
@@ -40,13 +40,13 @@ public partial class CsvReaderLoadTests
             StudentTable Student);
     }
 
-    private sealed partial class StudentNameView(StaticDataWithView.TableSet tables)
+    private partial class StudentNameView(StaticDataWithView.TableSet tables)
         : StaticDataView<StaticDataWithView.TableSet>(tables)
     {
         public List<string> Names { get; } = tables.Student.Records.Select(x => x.Name).ToList();
     }
 
-    private sealed partial class StaticDataWithView(ILogger logger)
+    private partial class StaticDataWithView(ILogger logger)
         : StaticDataManager<StaticDataWithView.TableSet, StaticDataWithView.ViewSet>(logger)
     {
         public sealed partial record TableSet(
@@ -56,7 +56,7 @@ public partial class CsvReaderLoadTests
         public sealed partial record ViewSet(StudentNameView StudentNames);
     }
 
-    private sealed partial class ThreadRecordingTable : StaticDataTable<SchoolRecord>
+    private partial class ThreadRecordingTable : StaticDataTable<SchoolRecord>
     {
         public int ValidatedThreadId { get; private set; }
 
@@ -66,15 +66,15 @@ public partial class CsvReaderLoadTests
         }
     }
 
-    private sealed partial class ThreadRecordingStaticData(ILogger logger)
+    private partial class ThreadRecordingStaticData(ILogger logger)
         : StaticDataManager<ThreadRecordingStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(ThreadRecordingTable School);
     }
 
-    private sealed partial class SchoolLookupTable : StaticDataTable<SchoolRecord>;
+    private partial class SchoolLookupTable : StaticDataTable<SchoolRecord>;
 
-    private sealed partial class SharedCsvStaticData(ILogger logger)
+    private partial class SharedCsvStaticData(ILogger logger)
         : StaticDataManager<SharedCsvStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

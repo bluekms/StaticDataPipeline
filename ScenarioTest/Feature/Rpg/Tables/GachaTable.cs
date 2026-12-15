@@ -5,7 +5,7 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class GachaTable(ImmutableArray<GachaRecord> records)
+public partial class GachaTable(ImmutableArray<GachaRecord> records)
     : StaticDataTable<GachaRecord>(records)
 {
     protected override void Validate()

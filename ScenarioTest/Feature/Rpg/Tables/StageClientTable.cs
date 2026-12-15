@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class StageClientTable(ImmutableArray<StageClientRecord> records)
+public partial class StageClientTable(ImmutableArray<StageClientRecord> records)
     : StaticDataTable<StageClientRecord>(records);

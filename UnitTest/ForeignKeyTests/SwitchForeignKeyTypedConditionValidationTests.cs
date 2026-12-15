@@ -63,15 +63,15 @@ public partial class SwitchForeignKeyTypedConditionValidationTests(ITestOutputHe
     [StaticDataRecord("Character", "Sheet1")]
     private sealed partial record CharacterRecord(int Id, string Name);
 
-    private sealed partial class RewardTable : StaticDataTable<RewardRecord>;
+    private partial class RewardTable : StaticDataTable<RewardRecord>;
 
-    private sealed partial class SeasonTable : StaticDataTable<SeasonRecord>;
+    private partial class SeasonTable : StaticDataTable<SeasonRecord>;
 
-    private sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+    private partial class ItemTable : StaticDataTable<ItemRecord>;
 
-    private sealed partial class CharacterTable : StaticDataTable<CharacterRecord>;
+    private partial class CharacterTable : StaticDataTable<CharacterRecord>;
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

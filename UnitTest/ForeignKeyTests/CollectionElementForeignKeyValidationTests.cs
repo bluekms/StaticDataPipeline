@@ -59,13 +59,13 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
         [Key] int Id,
         [SingleColumnCollection(",")] [ForeignKey("Hero", "Id")] ImmutableArray<int> HeroIds);
 
-    private sealed partial class SkillTable : StaticDataTable<SkillRecord>;
+    private partial class SkillTable : StaticDataTable<SkillRecord>;
 
-    private sealed partial class HeroTable : StaticDataTable<HeroRecord>;
+    private partial class HeroTable : StaticDataTable<HeroRecord>;
 
-    private sealed partial class PartyTable : StaticDataTable<PartyRecord>;
+    private partial class PartyTable : StaticDataTable<PartyRecord>;
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(SkillTable Skill, HeroTable Hero, PartyTable Party);

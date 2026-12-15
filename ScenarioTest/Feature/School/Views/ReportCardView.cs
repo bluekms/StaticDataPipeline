@@ -10,7 +10,7 @@ namespace ScenarioTest.Views;
 
 public sealed record ReportCard(StudentRecord Student, ClassRoomRecord ClassRoom, GradeRecord? Grade);
 
-public sealed partial class ReportCardView : StaticDataView<SchoolStaticData.TableSet>
+public partial class ReportCardView : StaticDataView<SchoolStaticData.TableSet>
 {
     private readonly ClassRoomTable classRooms;
     private readonly UniqueIndex<StudentRecord.StudentId, ReportCard> byStudent;

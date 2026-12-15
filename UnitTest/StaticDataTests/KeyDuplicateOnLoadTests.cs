@@ -42,37 +42,37 @@ public partial class KeyDuplicateOnLoadTests
     [StaticDataRecord("Filtered", "Sheet1")]
     private sealed partial record FilteredRecord([Key] int Id, string Name, bool IsHidden);
 
-    private sealed partial class KeyedTable(ImmutableArray<KeyedRecord> records)
+    private partial class KeyedTable(ImmutableArray<KeyedRecord> records)
         : StaticDataTable<KeyedRecord>(records);
 
-    private sealed partial class BrandedTable(ImmutableArray<BrandedRecord> records)
+    private partial class BrandedTable(ImmutableArray<BrandedRecord> records)
         : StaticDataTable<BrandedRecord>(records);
 
-    private sealed partial class KeylessTable(ImmutableArray<KeylessRecord> records)
+    private partial class KeylessTable(ImmutableArray<KeylessRecord> records)
         : StaticDataTable<KeylessRecord>(records);
 
-    private sealed partial class VisibleTable(ImmutableArray<FilteredRecord> records)
+    private partial class VisibleTable(ImmutableArray<FilteredRecord> records)
         : StaticDataTable<FilteredRecord>(records.Where(x => !x.IsHidden).ToImmutableArray());
 
-    private sealed partial class KeyedStaticData(ILogger logger)
+    private partial class KeyedStaticData(ILogger logger)
         : StaticDataManager<KeyedStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(KeyedTable Keyed);
     }
 
-    private sealed partial class BrandedStaticData(ILogger logger)
+    private partial class BrandedStaticData(ILogger logger)
         : StaticDataManager<BrandedStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(BrandedTable Branded);
     }
 
-    private sealed partial class KeylessStaticData(ILogger logger)
+    private partial class KeylessStaticData(ILogger logger)
         : StaticDataManager<KeylessStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(KeylessTable Keyless);
     }
 
-    private sealed partial class VisibleStaticData(ILogger logger)
+    private partial class VisibleStaticData(ILogger logger)
         : StaticDataManager<VisibleStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(VisibleTable Visible);

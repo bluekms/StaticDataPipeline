@@ -58,16 +58,16 @@ public partial class SwitchForeignKeyNonKeyValidationTests(ITestOutputHelper tes
     [StaticDataRecord("Designer", "Sheet1")]
     private sealed partial record DesignerRecord(int Id, string Name);
 
-    private sealed partial class StaffTable(ImmutableArray<StaffRecord> records)
+    private partial class StaffTable(ImmutableArray<StaffRecord> records)
         : StaticDataTable<StaffRecord>(records);
 
-    private sealed partial class EngineerTable(ImmutableArray<EngineerRecord> records)
+    private partial class EngineerTable(ImmutableArray<EngineerRecord> records)
         : StaticDataTable<EngineerRecord>(records);
 
-    private sealed partial class DesignerTable(ImmutableArray<DesignerRecord> records)
+    private partial class DesignerTable(ImmutableArray<DesignerRecord> records)
         : StaticDataTable<DesignerRecord>(records);
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

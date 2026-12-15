@@ -26,11 +26,11 @@ public partial class SwitchForeignKeyBoolConditionDisplayTests(ITestOutputHelper
         [NullString("")] bool? IsBonus,
         [SwitchForeignKey(nameof(IsBonus), "true", "Item", "Id")] int BonusId);
 
-    private sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+    private partial class ItemTable : StaticDataTable<ItemRecord>;
 
-    private sealed partial class PassTable : StaticDataTable<PassRecord>;
+    private partial class PassTable : StaticDataTable<PassRecord>;
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(ItemTable Item, PassTable Pass);

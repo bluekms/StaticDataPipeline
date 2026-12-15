@@ -4,7 +4,7 @@ using Sdp.Manager;
 
 namespace ScenarioTest.Managers;
 
-public sealed partial class RpgStaticData(ILogger logger)
+public partial class RpgStaticData(ILogger logger)
     : StaticDataManager<RpgStaticData.TableSet>(logger)
 {
     public sealed partial record TableSet(
