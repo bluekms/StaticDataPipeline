@@ -35,7 +35,7 @@ public partial class SwitchForeignKeyNullableTargetTests(ITestOutputHelper testO
     }
 
     [StaticDataRecord("Node", "Sheet1")]
-    private partial record NodeRecord(
+    private sealed partial record NodeRecord(
         [Key] int Id,
         [NullString("")] int? BackupId,
         [NullString("")] NodeRecord.NodeCode? Mirror,
@@ -46,7 +46,7 @@ public partial class SwitchForeignKeyNullableTargetTests(ITestOutputHelper testO
 
     // TargetId 는 non-nullable 이고, Backup 과 Mirror 갈래의 타겟 컬럼은 nullable 이다.
     [StaticDataRecord("Link", "Sheet1")]
-    private partial record LinkRecord(
+    private sealed partial record LinkRecord(
         int Id,
         LinkKind Kind,
         [SwitchForeignKey(nameof(Kind), "Direct", "Node", "Id")]
@@ -55,7 +55,7 @@ public partial class SwitchForeignKeyNullableTargetTests(ITestOutputHelper testO
         int TargetId);
 
     [StaticDataRecord("AliasLink", "Sheet1")]
-    private partial record AliasLinkRecord(
+    private sealed partial record AliasLinkRecord(
         int Id,
         AliasKind Kind,
         [SwitchForeignKey(nameof(Kind), "Alias", "Node", "Alias")] string TargetAlias);

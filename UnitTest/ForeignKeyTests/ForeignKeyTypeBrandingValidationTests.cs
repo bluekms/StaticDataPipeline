@@ -35,10 +35,10 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
     }
 
     [StaticDataRecord("Hero", "Sheet1")]
-    private partial record HeroRecord([Key] HeroId Id, string Name);
+    private sealed partial record HeroRecord([Key] HeroId Id, string Name);
 
     [StaticDataRecord("HeroQuest", "Sheet1")]
-    private partial record HeroQuestRecord(
+    private sealed partial record HeroQuestRecord(
         int QuestId,
         [ForeignKey("Hero", "Id")] HeroId AssignedTo);
 
@@ -124,10 +124,10 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
     private sealed partial record CharId(int Value);
 
     [StaticDataRecord("Character", "Sheet1")]
-    private partial record CharacterRecord([Key] CharId Id, string Name);
+    private sealed partial record CharacterRecord([Key] CharId Id, string Name);
 
     [StaticDataRecord("CharacterQuest", "Sheet1")]
-    private partial record CharacterQuestRecord(
+    private sealed partial record CharacterQuestRecord(
         int QuestId,
         [ForeignKey("Character", "Id")] CharId AssignedTo);
 
@@ -225,13 +225,13 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
     }
 
     [StaticDataRecord("NpcFace", "Sheet1")]
-    private partial record NpcFaceRecord([Key] FaceId Id, string Description);
+    private sealed partial record NpcFaceRecord([Key] FaceId Id, string Description);
 
     [StaticDataRecord("PcFace", "Sheet1")]
-    private partial record PcFaceRecord([Key] FaceId Id, string Description);
+    private sealed partial record PcFaceRecord([Key] FaceId Id, string Description);
 
     [StaticDataRecord("FaceLookup", "Sheet1")]
-    private partial record FaceLookupRecord(
+    private sealed partial record FaceLookupRecord(
         int LookupId,
         FaceCategory Category,
         [SwitchForeignKey("Category", "Npc", "NpcFace", "Id")]
@@ -339,13 +339,13 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
     }
 
     [StaticDataRecord("MetalPart", "Sheet1")]
-    private partial record MetalPartRecord([Key] PartId Id, string Name);
+    private sealed partial record MetalPartRecord([Key] PartId Id, string Name);
 
     [StaticDataRecord("WoodPart", "Sheet1")]
-    private partial record WoodPartRecord([Key] PartId Id, string Name);
+    private sealed partial record WoodPartRecord([Key] PartId Id, string Name);
 
     [StaticDataRecord("PartLookup", "Sheet1")]
-    private partial record PartLookupRecord(
+    private sealed partial record PartLookupRecord(
         int LookupId,
         PartKind Kind,
         [SwitchForeignKey("Kind", "Metal", "MetalPart", "Id")]

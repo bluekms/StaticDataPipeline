@@ -89,7 +89,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         """;
 
     [StaticDataRecord("Quest", "Sheet1")]
-    private partial record QuestRecord(
+    private sealed partial record QuestRecord(
         int QuestId,
         RewardType RewardType,
         [SwitchForeignKey("RewardType", "Item",      "Item",      "Id")]
@@ -98,13 +98,13 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         int RewardId);
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord(int Id, string Name);
+    private sealed partial record ItemRecord(int Id, string Name);
 
     [StaticDataRecord("Character", "Sheet1")]
-    private partial record CharacterRecord(int Id, string Name);
+    private sealed partial record CharacterRecord(int Id, string Name);
 
     [StaticDataRecord("Currency", "Sheet1")]
-    private partial record CurrencyRecord(int Id, string Name);
+    private sealed partial record CurrencyRecord(int Id, string Name);
 
     private sealed partial class QuestTable(ImmutableArray<QuestRecord> records)
         : StaticDataTable<QuestRecord>(records);
@@ -296,14 +296,14 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
 
 #pragma warning disable SDP0209 // SwitchForeignKey condition column not found — 의도된 invalid 구조. 런타임 거부 검증.
     [StaticDataRecord("BadConditionQuest", "Sheet1")]
-    private partial record BadConditionQuestRecord(
+    private sealed partial record BadConditionQuestRecord(
         int Id,
         [SwitchForeignKey("NonExistentColumn", "Item", "Target", "Id")]
         int RewardId);
 #pragma warning restore SDP0209
 
     [StaticDataRecord("Target", "Sheet1")]
-    private partial record TargetRecord(int Id);
+    private sealed partial record TargetRecord(int Id);
 
     private sealed partial class BadConditionQuestTable(ImmutableArray<BadConditionQuestRecord> records)
         : StaticDataTable<BadConditionQuestRecord>(records);
@@ -333,7 +333,7 @@ public partial class SwitchForeignKeyConfigurationErrorTests(ITestOutputHelper t
 
 #pragma warning disable SDP0205 // FK target TableSet member not found — 의도된 invalid 구조. 런타임 거부 검증.
     [StaticDataRecord("BadTargetQuest", "Sheet1")]
-    private partial record BadTargetQuestRecord(
+    private sealed partial record BadTargetQuestRecord(
         int Id,
         RewardType RewardType,
         [SwitchForeignKey("RewardType", "Item", "NonExistentTable", "Id")]

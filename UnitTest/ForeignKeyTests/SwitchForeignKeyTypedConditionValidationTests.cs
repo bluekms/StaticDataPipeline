@@ -42,7 +42,7 @@ public partial class SwitchForeignKeyTypedConditionValidationTests(ITestOutputHe
         """;
 
     [StaticDataRecord("Reward", "Sheet1")]
-    private partial record RewardRecord(
+    private sealed partial record RewardRecord(
         int Id,
         decimal Tier,
         [SwitchForeignKey("Tier", "1.5", "Item", "Id")]
@@ -50,7 +50,7 @@ public partial class SwitchForeignKeyTypedConditionValidationTests(ITestOutputHe
         int TargetId);
 
     [StaticDataRecord("Season", "Sheet1")]
-    private partial record SeasonRecord(
+    private sealed partial record SeasonRecord(
         int Id,
         [DateTimeFormat("yyyy-MM-dd")] DateTime StartDay,
         [SwitchForeignKey("StartDay", "2024-01-01", "Item", "Id")]
@@ -58,10 +58,10 @@ public partial class SwitchForeignKeyTypedConditionValidationTests(ITestOutputHe
         int TargetId);
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord(int Id, string Name);
+    private sealed partial record ItemRecord(int Id, string Name);
 
     [StaticDataRecord("Character", "Sheet1")]
-    private partial record CharacterRecord(int Id, string Name);
+    private sealed partial record CharacterRecord(int Id, string Name);
 
     private sealed partial class RewardTable : StaticDataTable<RewardRecord>;
 

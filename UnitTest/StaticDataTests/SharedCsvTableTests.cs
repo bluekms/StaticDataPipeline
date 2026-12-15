@@ -18,10 +18,10 @@ public partial class SharedCsvTableTests(ITestOutputHelper testOutputHelper)
         """;
 
     [StaticDataRecord("Unit", "Main")]
-    private partial record UnitStatRecord(int Id, int Hp, int Attack);
+    private sealed partial record UnitStatRecord(int Id, int Hp, int Attack);
 
     [StaticDataRecord("Unit", "Main")]
-    private partial record UnitProfileRecord(int Id, string Name, string Description);
+    private sealed partial record UnitProfileRecord(int Id, string Name, string Description);
 
     private sealed partial class UnitStatTable(ImmutableArray<UnitStatRecord> records)
         : StaticDataTable<UnitStatRecord>(records);

@@ -21,7 +21,7 @@ public partial class IntervalOnLoadTests
 
     [StaticDataRecord("Events", "Sheet1")]
     [Interval(nameof(StartAt), nameof(EndAt), GroupBy = nameof(EventGroup))]
-    private partial record EventRecord(
+    private sealed partial record EventRecord(
         [Key] int Id,
         int EventGroup,
         [DateTimeFormat("yyyy-MM-dd")] DateTime StartAt,
@@ -30,11 +30,11 @@ public partial class IntervalOnLoadTests
 
     [StaticDataRecord("Exp", "Sheet1")]
     [Interval(nameof(StartExp), nameof(MaxExp), EndInclusive = true, AllowGap = false)]
-    private partial record ExpRecord([Key] int Level, long StartExp, long MaxExp);
+    private sealed partial record ExpRecord([Key] int Level, long StartExp, long MaxExp);
 
     [StaticDataRecord("Score", "Sheet1")]
     [Interval(nameof(From), nameof(To), AllowGap = false)]
-    private partial record ScoreRecord(decimal From, decimal To, string Grade);
+    private sealed partial record ScoreRecord(decimal From, decimal To, string Grade);
 
     private sealed partial class EventTable(ImmutableArray<EventRecord> records)
         : StaticDataTable<EventRecord>(records.Where(x => !x.IsHidden).ToImmutableArray());
@@ -73,7 +73,7 @@ public partial class IntervalOnLoadTests
 
     [StaticDataRecord("Bands", "Sheet1")]
     [Interval(nameof(From), nameof(To), EndInclusive = true)]
-    private partial record BandRecord([Key] int Id, Grade From, Grade To);
+    private sealed partial record BandRecord([Key] int Id, Grade From, Grade To);
 
     private sealed partial class BandTable(ImmutableArray<BandRecord> records)
         : StaticDataTable<BandRecord>(records);
@@ -93,7 +93,7 @@ public partial class IntervalOnLoadTests
 
     [StaticDataRecord("Tiers", "Sheet1")]
     [Interval(nameof(From), nameof(To))]
-    private partial record TierRecord([Key] int Id, Tier From, [NullString("")] Tier? To);
+    private sealed partial record TierRecord([Key] int Id, Tier From, [NullString("")] Tier? To);
 
     private sealed partial class TierTable(ImmutableArray<TierRecord> records)
         : StaticDataTable<TierRecord>(records);
@@ -108,7 +108,7 @@ public partial class IntervalOnLoadTests
 
     [StaticDataRecord("Periods", "Sheet1")]
     [Interval(nameof(Start), nameof(End), GroupBy = nameof(Event))]
-    private partial record PeriodRecord([Key] int Id, EventKey Event, int Start, int End);
+    private sealed partial record PeriodRecord([Key] int Id, EventKey Event, int Start, int End);
 
     private sealed partial class PeriodTable(ImmutableArray<PeriodRecord> records)
         : StaticDataTable<PeriodRecord>(records);

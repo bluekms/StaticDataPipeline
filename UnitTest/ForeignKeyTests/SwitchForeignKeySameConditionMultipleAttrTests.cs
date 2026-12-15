@@ -36,7 +36,7 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
 
 #pragma warning disable SDP0208 // SwitchForeignKey duplicate condition value — 의도된 invalid 구조. 런타임 거부 검증.
     [StaticDataRecord("Quest", "Sheet1")]
-    private partial record QuestRecord(
+    private sealed partial record QuestRecord(
         int QuestId,
         Kind Kind,
         [SwitchForeignKey("Kind", "Item", "Item", "Id")]
@@ -45,10 +45,10 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
 #pragma warning restore SDP0208
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord(int Id, string Name);
+    private sealed partial record ItemRecord(int Id, string Name);
 
     [StaticDataRecord("Foo", "Sheet1")]
-    private partial record FooRecord(int Id, string Name);
+    private sealed partial record FooRecord(int Id, string Name);
 
     private sealed partial class QuestTable(ImmutableArray<QuestRecord> records)
         : StaticDataTable<QuestRecord>(records);
@@ -84,7 +84,7 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
 
 #pragma warning disable SDP0208 // SwitchForeignKey duplicate condition value — 의도된 invalid 구조. 런타임 거부 검증.
     [StaticDataRecord("QuestTriple", "Sheet1")]
-    private partial record QuestTripleRecord(
+    private sealed partial record QuestTripleRecord(
         int QuestId,
         Kind Kind,
         [SwitchForeignKey("Kind", "Item", "Item", "Id")]
@@ -94,7 +94,7 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
 #pragma warning restore SDP0208
 
     [StaticDataRecord("Bar", "Sheet1")]
-    private partial record BarRecord(int Id, string Name);
+    private sealed partial record BarRecord(int Id, string Name);
 
     private sealed partial class QuestTripleTable(ImmutableArray<QuestTripleRecord> records)
         : StaticDataTable<QuestTripleRecord>(records);

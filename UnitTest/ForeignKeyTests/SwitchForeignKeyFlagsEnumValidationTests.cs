@@ -53,7 +53,7 @@ public partial class SwitchForeignKeyFlagsEnumValidationTests(ITestOutputHelper 
         """;
 
     [StaticDataRecord("Grant", "Sheet1")]
-    private partial record GrantRecord(
+    private sealed partial record GrantRecord(
         int GrantId,
         Access Access,
         [SwitchForeignKey("Access", "Read",      "Item",      "Id")]
@@ -61,10 +61,10 @@ public partial class SwitchForeignKeyFlagsEnumValidationTests(ITestOutputHelper 
         int RefId);
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord(int Id, string Name);
+    private sealed partial record ItemRecord(int Id, string Name);
 
     [StaticDataRecord("Character", "Sheet1")]
-    private partial record CharacterRecord(int Id, string Name);
+    private sealed partial record CharacterRecord(int Id, string Name);
 
     private sealed partial class GrantTable(ImmutableArray<GrantRecord> records)
         : StaticDataTable<GrantRecord>(records);

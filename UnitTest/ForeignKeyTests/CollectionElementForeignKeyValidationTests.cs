@@ -46,16 +46,16 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
         """;
 
     [StaticDataRecord("Skill", "Sheet1")]
-    private partial record SkillRecord(int Id, string Name);
+    private sealed partial record SkillRecord(int Id, string Name);
 
     [StaticDataRecord("Hero", "Sheet1")]
-    private partial record HeroRecord(
+    private sealed partial record HeroRecord(
         [Key] int Id,
         string Name,
         [Length(3)] [NullString("")] [ForeignKey("Skill", "Id")] ImmutableArray<int?> SkillIds);
 
     [StaticDataRecord("Party", "Sheet1")]
-    private partial record PartyRecord(
+    private sealed partial record PartyRecord(
         [Key] int Id,
         [SingleColumnCollection(",")] [ForeignKey("Hero", "Id")] ImmutableArray<int> HeroIds);
 

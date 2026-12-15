@@ -25,13 +25,13 @@ public partial class ForeignKeyBrandingCollectionElementTests(ITestOutputHelper 
     }
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord([Key] ItemRecord.ItemId Id, string Name)
+    private sealed partial record ItemRecord([Key] ItemRecord.ItemId Id, string Name)
     {
         public readonly record struct ItemId(int Value);
     }
 
     [StaticDataRecord("Gacha", "Sheet1")]
-    private partial record GachaRecord(
+    private sealed partial record GachaRecord(
         int Id,
         [Length(2)] [ForeignKey("Item", "Id")] FrozenSet<ItemRecord.ItemId> PickupItemIds);
 

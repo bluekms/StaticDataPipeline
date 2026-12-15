@@ -45,10 +45,10 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
     }
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord([Key] int Id, string Name);
+    private sealed partial record ItemRecord([Key] int Id, string Name);
 
     [StaticDataRecord("Currency", "Sheet1")]
-    private partial record CurrencyRecord([Key] int Id);
+    private sealed partial record CurrencyRecord([Key] int Id);
 
     private sealed record Reward([ForeignKey("Item", "Id")] int ItemId, int Count);
 
@@ -68,7 +68,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
     private sealed record LootSlot([Key] int Slot, [ForeignKey("Item", "Id")] int ItemId);
 
     [StaticDataRecord("Monster", "Sheet1")]
-    private partial record MonsterRecord(
+    private sealed partial record MonsterRecord(
         [Key] int Id,
         Reward FirstKill,
         RewardPair Bonus,
@@ -80,7 +80,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
     private sealed record Link([NullString("")] [ForeignKey("Node", "Id")] int? TargetId, int Weight);
 
     [StaticDataRecord("Node", "Sheet1")]
-    private partial record NodeRecord([Key] int Id, [Length(2)] ImmutableArray<Link> Links);
+    private sealed partial record NodeRecord([Key] int Id, [Length(2)] ImmutableArray<Link> Links);
 
     private sealed partial class ItemTable : StaticDataTable<ItemRecord>;
 

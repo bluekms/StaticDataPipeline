@@ -21,17 +21,17 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
     }
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord([Key] ItemCode Code);
+    private sealed partial record ItemRecord([Key] ItemCode Code);
 
     [StaticDataRecord("Quest", "Sheet1")]
-    private partial record QuestRecord(
+    private sealed partial record QuestRecord(
         [Key] QuestId Id,
         [NullString("")] [ForeignKey("Quest", "Id")] QuestId? PrevQuestId,
         [NullString("-")] [ForeignKey("Item", "Code")] ItemCode? RewardItem,
         [Length(2)] [NullString("")] [ForeignKey("Quest", "Id")] ImmutableArray<QuestId?> Related);
 
     [StaticDataRecord("Hint", "Sheet1")]
-    private partial record HintRecord(
+    private sealed partial record HintRecord(
         [Key] int Id,
         HintTarget Kind,
         [NullString("")] [SwitchForeignKey(nameof(Kind), "Quest", "Quest", "Id")] QuestId? Target);

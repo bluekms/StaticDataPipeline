@@ -52,7 +52,7 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         """;
 
     [StaticDataRecord("Season", "Sheet1")]
-    private partial record SeasonRewardRecord(
+    private sealed partial record SeasonRewardRecord(
         [Key] int Id,
         [DateTimeFormat("yyyy-MM-dd")] DateTime Season,
         [SwitchForeignKey("Season", "2026-06-01", "Season1Item", "Id")]
@@ -60,7 +60,7 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         int ItemId);
 
     [StaticDataRecord("Shift", "Sheet1")]
-    private partial record ShiftRewardRecord(
+    private sealed partial record ShiftRewardRecord(
         [Key] int Id,
         [TimeSpanFormat(@"hh\:mm")] TimeSpan At,
         [SwitchForeignKey("At", "09:00", "Season1Item", "Id")]
@@ -68,10 +68,10 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         int ItemId);
 
     [StaticDataRecord("Season1Item", "Sheet1")]
-    private partial record Season1ItemRecord(int Id, string Name);
+    private sealed partial record Season1ItemRecord(int Id, string Name);
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord(int Id, string Name);
+    private sealed partial record ItemRecord(int Id, string Name);
 
     private sealed partial class SeasonRewardTable : StaticDataTable<SeasonRewardRecord>;
 

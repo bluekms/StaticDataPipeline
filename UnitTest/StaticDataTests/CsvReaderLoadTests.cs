@@ -23,10 +23,10 @@ public partial class CsvReaderLoadTests
         """;
 
     [StaticDataRecord("School", "Sheet1")]
-    private partial record SchoolRecord(int Id, string Name);
+    private sealed partial record SchoolRecord(int Id, string Name);
 
     [StaticDataRecord("Student", "Sheet1")]
-    private partial record StudentRecord(int Id, string Name);
+    private sealed partial record StudentRecord(int Id, string Name);
 
     private sealed partial class SchoolTable : StaticDataTable<SchoolRecord>;
 

@@ -254,6 +254,14 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor RecordMustBeSealed = new(
+        id: "SDP0035",
+        title: "StaticDataRecord must be sealed",
+        messageFormat: "[StaticDataRecord] 를 붙인 '{0}' 레코드는 sealed 로 선언해야 합니다",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor TableSetRecordMustBePartial = new(
         id: "SDP0202",
         title: "TableSet record must be partial",

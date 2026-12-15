@@ -20,7 +20,7 @@ public partial class FilteredRecordTableTests(ITestOutputHelper testOutputHelper
         """;
 
     [StaticDataRecord("Buff", "Main")]
-    private partial record BuffRecord(int Id, string Name, bool IsNormal);
+    private sealed partial record BuffRecord(int Id, string Name, bool IsNormal);
 
     private sealed partial class NormalBuffTable(ImmutableArray<BuffRecord> records)
         : StaticDataTable<BuffRecord>(records.Where(x => x.IsNormal).ToImmutableArray());
