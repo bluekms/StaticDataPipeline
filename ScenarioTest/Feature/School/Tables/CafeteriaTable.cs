@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class CafeteriaTable(ImmutableArray<CafeteriaRecord> records)
+public partial class CafeteriaTable(ImmutableArray<CafeteriaRecord> records)
     : StaticDataTable<CafeteriaRecord>(records);

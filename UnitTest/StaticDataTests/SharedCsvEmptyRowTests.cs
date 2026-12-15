@@ -24,13 +24,13 @@ public partial class SharedCsvEmptyRowTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("Unit", "Shared")]
     private sealed partial record ProfileRecord(int ProfileId, string Name, string Description);
 
-    private sealed partial class StatTable(ImmutableArray<StatRecord> records)
+    private partial class StatTable(ImmutableArray<StatRecord> records)
         : StaticDataTable<StatRecord>(records);
 
-    private sealed partial class ProfileTable(ImmutableArray<ProfileRecord> records)
+    private partial class ProfileTable(ImmutableArray<ProfileRecord> records)
         : StaticDataTable<ProfileRecord>(records);
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(StatTable Stats, ProfileTable Profiles);

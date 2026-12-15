@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+public partial class ItemTable(ImmutableArray<ItemRecord> records)
     : StaticDataTable<ItemRecord>(records);

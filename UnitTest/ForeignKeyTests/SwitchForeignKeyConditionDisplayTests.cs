@@ -73,15 +73,15 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
     [StaticDataRecord("Item", "Sheet1")]
     private sealed partial record ItemRecord(int Id, string Name);
 
-    private sealed partial class SeasonRewardTable : StaticDataTable<SeasonRewardRecord>;
+    private partial class SeasonRewardTable : StaticDataTable<SeasonRewardRecord>;
 
-    private sealed partial class ShiftRewardTable : StaticDataTable<ShiftRewardRecord>;
+    private partial class ShiftRewardTable : StaticDataTable<ShiftRewardRecord>;
 
-    private sealed partial class Season1ItemTable : StaticDataTable<Season1ItemRecord>;
+    private partial class Season1ItemTable : StaticDataTable<Season1ItemRecord>;
 
-    private sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+    private partial class ItemTable : StaticDataTable<ItemRecord>;
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

@@ -35,13 +35,13 @@ public partial class ForeignKeyBrandingCollectionElementTests(ITestOutputHelper 
         int Id,
         [Length(2)] [ForeignKey("Item", "Id")] FrozenSet<ItemRecord.ItemId> PickupItemIds);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class GachaTable(ImmutableArray<GachaRecord> records)
+    private partial class GachaTable(ImmutableArray<GachaRecord> records)
         : StaticDataTable<GachaRecord>(records);
 
-    private sealed partial class BrandingCollectionElementStaticData(ILogger logger)
+    private partial class BrandingCollectionElementStaticData(ILogger logger)
         : StaticDataManager<BrandingCollectionElementStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(ItemTable Item, GachaTable Gacha);

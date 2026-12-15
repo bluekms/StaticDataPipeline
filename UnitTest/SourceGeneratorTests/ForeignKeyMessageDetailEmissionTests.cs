@@ -24,7 +24,7 @@ public class ForeignKeyMessageDetailEmissionTests(ITestOutputHelper testOutputHe
             public readonly record struct SkillId(int Value);
         }
 
-        public sealed partial class SkillTable : StaticDataTable<SkillRec>;
+        public partial class SkillTable : StaticDataTable<SkillRec>;
 
         [StaticDataRecord("Hero", "S")]
         public sealed partial record HeroRec(
@@ -35,7 +35,7 @@ public class ForeignKeyMessageDetailEmissionTests(ITestOutputHelper testOutputHe
             [ForeignKey("Skill", "Id")] SkillRec.SkillId MainSkill,
             [Length(2)] [ForeignKey("Skill", "Id")] ImmutableArray<SkillRec.SkillId> ChainSkills);
 
-        public sealed partial class HeroTable : StaticDataTable<HeroRec>;
+        public partial class HeroTable : StaticDataTable<HeroRec>;
 
         public partial class GenManager(ILogger logger)
             : StaticDataManager<GenManager.TableSet>(logger)

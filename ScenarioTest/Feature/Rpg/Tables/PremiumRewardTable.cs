@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class PremiumRewardTable(ImmutableArray<PremiumRewardRecord> records)
+public partial class PremiumRewardTable(ImmutableArray<PremiumRewardRecord> records)
     : StaticDataTable<PremiumRewardRecord>(records);

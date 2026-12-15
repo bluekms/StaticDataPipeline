@@ -4,5 +4,5 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class FreeRewardTable(ImmutableArray<FreeRewardRecord> records)
+public partial class FreeRewardTable(ImmutableArray<FreeRewardRecord> records)
     : StaticDataTable<FreeRewardRecord>(records);

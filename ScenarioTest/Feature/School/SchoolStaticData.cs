@@ -8,7 +8,7 @@ using Sdp.Manager;
 
 namespace ScenarioTest.Managers;
 
-public sealed partial class SchoolStaticData(ILogger logger)
+public partial class SchoolStaticData(ILogger logger)
     : StaticDataManager<SchoolStaticData.TableSet, SchoolStaticData.ViewSet>(logger)
 {
     public sealed partial record TableSet(

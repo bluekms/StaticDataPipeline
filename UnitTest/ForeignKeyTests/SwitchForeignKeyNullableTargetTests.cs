@@ -60,16 +60,16 @@ public partial class SwitchForeignKeyNullableTargetTests(ITestOutputHelper testO
         AliasKind Kind,
         [SwitchForeignKey(nameof(Kind), "Alias", "Node", "Alias")] string TargetAlias);
 
-    private sealed partial class NodeTable(ImmutableArray<NodeRecord> records)
+    private partial class NodeTable(ImmutableArray<NodeRecord> records)
         : StaticDataTable<NodeRecord>(records);
 
-    private sealed partial class LinkTable(ImmutableArray<LinkRecord> records)
+    private partial class LinkTable(ImmutableArray<LinkRecord> records)
         : StaticDataTable<LinkRecord>(records);
 
-    private sealed partial class AliasLinkTable(ImmutableArray<AliasLinkRecord> records)
+    private partial class AliasLinkTable(ImmutableArray<AliasLinkRecord> records)
         : StaticDataTable<AliasLinkRecord>(records);
 
-    private sealed partial class NullableTargetStaticData(ILogger logger)
+    private partial class NullableTargetStaticData(ILogger logger)
         : StaticDataManager<NullableTargetStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

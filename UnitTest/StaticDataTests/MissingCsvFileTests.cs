@@ -27,11 +27,11 @@ public partial class MissingCsvFileTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("Student", "Sheet1")]
     private sealed partial record StudentRecord(int Id, string Name);
 
-    private sealed partial class SchoolTable : StaticDataTable<SchoolRecord>;
+    private partial class SchoolTable : StaticDataTable<SchoolRecord>;
 
-    private sealed partial class StudentTable : StaticDataTable<StudentRecord>;
+    private partial class StudentTable : StaticDataTable<StudentRecord>;
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

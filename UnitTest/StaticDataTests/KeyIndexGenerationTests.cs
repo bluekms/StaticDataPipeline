@@ -36,29 +36,29 @@ public partial class KeyIndexGenerationTests
     [StaticDataRecord("Keyless", "Sheet1")]
     private sealed partial record KeylessRecord(int Id, string Name);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class VisibleItemTable(ImmutableArray<ItemRecord> records)
+    private partial class VisibleItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records.Where(x => !x.IsHidden).ToImmutableArray());
 
-    private sealed partial class HiddenItemTable(ImmutableArray<ItemRecord> records)
+    private partial class HiddenItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records.Where(x => x.IsHidden).ToImmutableArray());
 
-    private sealed partial class BrandedTable(ImmutableArray<BrandedRecord> records)
+    private partial class BrandedTable(ImmutableArray<BrandedRecord> records)
         : StaticDataTable<BrandedRecord>(records);
 
-    private sealed partial class TimetableTable(ImmutableArray<TimetableRecord> records)
+    private partial class TimetableTable(ImmutableArray<TimetableRecord> records)
         : StaticDataTable<TimetableRecord>(records);
 
-    private sealed partial class KeylessTable(ImmutableArray<KeylessRecord> records)
+    private partial class KeylessTable(ImmutableArray<KeylessRecord> records)
         : StaticDataTable<KeylessRecord>(records);
 
     [NoKeyIndex]
-    private sealed partial class ItemByNameTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemByNameTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class ItemWithOwnGetTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemWithOwnGetTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records)
     {
         public ItemRecord Get(int id)
@@ -67,7 +67,7 @@ public partial class KeyIndexGenerationTests
         }
     }
 
-    private sealed partial class FailingVisibleItemTable(ImmutableArray<ItemRecord> records)
+    private partial class FailingVisibleItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records.Where(x => !x.IsHidden).ToImmutableArray())
     {
         protected override void Validate()
@@ -76,7 +76,7 @@ public partial class KeyIndexGenerationTests
         }
     }
 
-    private sealed partial class FailingHiddenItemTable(ImmutableArray<ItemRecord> records)
+    private partial class FailingHiddenItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records.Where(x => x.IsHidden).ToImmutableArray())
     {
         protected override void Validate()
@@ -85,13 +85,13 @@ public partial class KeyIndexGenerationTests
         }
     }
 
-    private sealed partial class FailingSplitStaticData(ILogger logger)
+    private partial class FailingSplitStaticData(ILogger logger)
         : StaticDataManager<FailingSplitStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(FailingVisibleItemTable Visible, FailingHiddenItemTable Hidden);
     }
 
-    private sealed partial class SameMessageVisibleItemTable(ImmutableArray<ItemRecord> records)
+    private partial class SameMessageVisibleItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records.Where(x => !x.IsHidden).ToImmutableArray())
     {
         protected override void Validate()
@@ -100,7 +100,7 @@ public partial class KeyIndexGenerationTests
         }
     }
 
-    private sealed partial class SameMessageHiddenItemTable(ImmutableArray<ItemRecord> records)
+    private partial class SameMessageHiddenItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records.Where(x => x.IsHidden).ToImmutableArray())
     {
         protected override void Validate()
@@ -109,25 +109,25 @@ public partial class KeyIndexGenerationTests
         }
     }
 
-    private sealed partial class SameMessageStaticData(ILogger logger)
+    private partial class SameMessageStaticData(ILogger logger)
         : StaticDataManager<SameMessageStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(SameMessageVisibleItemTable Visible, SameMessageHiddenItemTable Hidden);
     }
 
-    private sealed partial class ThreeWayStaticData(ILogger logger)
+    private partial class ThreeWayStaticData(ILogger logger)
         : StaticDataManager<ThreeWayStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(ItemTable All, VisibleItemTable Visible, HiddenItemTable Hidden);
     }
 
-    private sealed partial class ItemWithGetPropertyTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemWithGetPropertyTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records)
     {
         public int Get { get; } = records.Length;
     }
 
-    private sealed partial class SplitStaticData(ILogger logger)
+    private partial class SplitStaticData(ILogger logger)
         : StaticDataManager<SplitStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(VisibleItemTable Visible, HiddenItemTable Hidden);

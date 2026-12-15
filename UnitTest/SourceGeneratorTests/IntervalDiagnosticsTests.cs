@@ -135,7 +135,7 @@ public class IntervalDiagnosticsTests(ITestOutputHelper testOutputHelper)
             [Interval(nameof(Start), "Missing")]
             public sealed partial record Foo([Key] int Id, int Start, int End);
 
-            public sealed partial class FooTable(ImmutableArray<Foo> records)
+            public partial class FooTable(ImmutableArray<Foo> records)
                 : StaticDataTable<Foo>(records);
             """;
 

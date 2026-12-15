@@ -27,10 +27,10 @@ public partial class SelfReferenceForeignKeyTests(ITestOutputHelper testOutputHe
         [Key] int Id,
         [NullString("")] [ForeignKey("Quest", "Id")] int? PrevQuestId);
 
-    private sealed partial class QuestTable(ImmutableArray<QuestRecord> records)
+    private partial class QuestTable(ImmutableArray<QuestRecord> records)
         : StaticDataTable<QuestRecord>(records);
 
-    private sealed partial class SelfReferenceStaticData(ILogger logger)
+    private partial class SelfReferenceStaticData(ILogger logger)
         : StaticDataManager<SelfReferenceStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(QuestTable Quest);

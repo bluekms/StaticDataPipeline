@@ -50,16 +50,16 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
     [StaticDataRecord("Foo", "Sheet1")]
     private sealed partial record FooRecord(int Id, string Name);
 
-    private sealed partial class QuestTable(ImmutableArray<QuestRecord> records)
+    private partial class QuestTable(ImmutableArray<QuestRecord> records)
         : StaticDataTable<QuestRecord>(records);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class FooTable(ImmutableArray<FooRecord> records)
+    private partial class FooTable(ImmutableArray<FooRecord> records)
         : StaticDataTable<FooRecord>(records);
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
@@ -96,13 +96,13 @@ public partial class SwitchForeignKeySameConditionMultipleAttrTests(ITestOutputH
     [StaticDataRecord("Bar", "Sheet1")]
     private sealed partial record BarRecord(int Id, string Name);
 
-    private sealed partial class QuestTripleTable(ImmutableArray<QuestTripleRecord> records)
+    private partial class QuestTripleTable(ImmutableArray<QuestTripleRecord> records)
         : StaticDataTable<QuestTripleRecord>(records);
 
-    private sealed partial class BarTable(ImmutableArray<BarRecord> records)
+    private partial class BarTable(ImmutableArray<BarRecord> records)
         : StaticDataTable<BarRecord>(records);
 
-    private sealed partial class StaticDataTriple(ILogger logger)
+    private partial class StaticDataTriple(ILogger logger)
         : StaticDataManager<StaticDataTriple.TableSet>(logger)
     {
         public sealed partial record TableSet(

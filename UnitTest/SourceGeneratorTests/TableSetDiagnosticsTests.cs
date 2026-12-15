@@ -24,7 +24,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
         [StaticDataRecord("F", "S")]
         public sealed partial record Rec(int Id);
 
-        public sealed partial class RecTable(ImmutableArray<Rec> records)
+        public partial class RecTable(ImmutableArray<Rec> records)
             : StaticDataTable<Rec>(records);
 
         """;
@@ -78,7 +78,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed class GenManager(ILogger logger)
+            public class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
                 public sealed partial record TableSet(RecTable Recs);
@@ -97,7 +97,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class GenManager(ILogger logger)
+            public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
                 public sealed partial record TableSet(RecTable Recs);
@@ -116,7 +116,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class GenManager(ILogger logger)
+            public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
                 public sealed partial record TableSet(RecTable? Recs);
@@ -144,10 +144,10 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView(GenManager.TableSet tables)
+            public partial class SomeView(GenManager.TableSet tables)
                 : StaticDataView<GenManager.TableSet>(tables);
 
-            public sealed partial class GenManager(ILogger logger)
+            public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
             {
                 public sealed partial record TableSet(RecTable? First, RecTable Second, RecTable? Third);
@@ -174,7 +174,7 @@ public class TableSetDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class GenManager(ILogger logger)
+            public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
             {
                 public sealed partial record TableSet(RecTable Recs, string? Note);

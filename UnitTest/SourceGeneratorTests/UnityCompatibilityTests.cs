@@ -62,27 +62,27 @@ public class UnityCompatibilityTests(ITestOutputHelper testOutputHelper)
                 [Interval(nameof(StartExp), nameof(MaxExp), EndInclusive = true, AllowGap = false)]
                 public sealed partial record ExpRecord([Key] int Level, long StartExp, long MaxExp);
 
-                public sealed partial class PeriodTable : StaticDataTable<PeriodRecord>
+                public partial class PeriodTable : StaticDataTable<PeriodRecord>
                 {
                 }
 
-                public sealed partial class BandTable : StaticDataTable<BandRecord>
+                public partial class BandTable : StaticDataTable<BandRecord>
                 {
                 }
 
-                public sealed partial class ExpTable : StaticDataTable<ExpRecord>
+                public partial class ExpTable : StaticDataTable<ExpRecord>
                 {
                 }
 
-                public sealed partial class EventTable : StaticDataTable<EventRecord>
+                public partial class EventTable : StaticDataTable<EventRecord>
                 {
                 }
 
-                public sealed partial class ItemTable : StaticDataTable<ItemRecord>
+                public partial class ItemTable : StaticDataTable<ItemRecord>
                 {
                 }
 
-                public sealed partial class EventView : StaticDataView<GameStaticData.TableSet>
+                public partial class EventView : StaticDataView<GameStaticData.TableSet>
                 {
                     public EventView(GameStaticData.TableSet tables)
                         : base(tables)
@@ -90,7 +90,7 @@ public class UnityCompatibilityTests(ITestOutputHelper testOutputHelper)
                     }
                 }
 
-                public sealed partial class GameStaticData : StaticDataManager<GameStaticData.TableSet, GameStaticData.ViewSet>
+                public partial class GameStaticData : StaticDataManager<GameStaticData.TableSet, GameStaticData.ViewSet>
                 {
                     public GameStaticData(ILogger logger)
                         : base(logger)

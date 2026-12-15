@@ -22,7 +22,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
         [StaticDataRecord("F", "S")]
         public sealed partial record Rec(int Id);
 
-        public sealed partial class RecTable(ImmutableArray<Rec> records)
+        public partial class RecTable(ImmutableArray<Rec> records)
             : StaticDataTable<Rec>(records);
 
         """;
@@ -34,7 +34,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView(GenManager.TableSet tables)
+            public partial class SomeView(GenManager.TableSet tables)
                 : StaticDataView<GenManager.TableSet>(tables);
 
             public partial class GenManager(ILogger logger)
@@ -80,7 +80,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView : StaticDataView<GenManager.TableSet>
+            public partial class SomeView : StaticDataView<GenManager.TableSet>
             {
                 public SomeView() : base(null!) { }
             }
@@ -106,7 +106,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
 
         // language=C#
         const string source = """
-            public sealed partial class SomeView(GenManager.TableSet tables)
+            public partial class SomeView(GenManager.TableSet tables)
                 : StaticDataView<GenManager.TableSet>(tables);
 
             public partial class GenManager(ILogger logger)
@@ -162,7 +162,7 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
                 public sealed partial record TableSet(RecTable Recs);
             }
 
-            public sealed partial class SomeView(OtherManager.TableSet tables)
+            public partial class SomeView(OtherManager.TableSet tables)
                 : StaticDataView<OtherManager.TableSet>(tables);
 
             public partial class GenManager(ILogger logger)

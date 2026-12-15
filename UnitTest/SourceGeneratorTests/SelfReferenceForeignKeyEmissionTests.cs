@@ -30,7 +30,7 @@ public class SelfReferenceForeignKeyEmissionTests(ITestOutputHelper testOutputHe
                 [Key] int Id,
                 [NullString("")] [ForeignKey("Quest", "Id")] int? PrevQuestId);
 
-            public sealed partial class QuestTable : StaticDataTable<QuestRec>;
+            public partial class QuestTable : StaticDataTable<QuestRec>;
 
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
@@ -78,7 +78,7 @@ public class SelfReferenceForeignKeyEmissionTests(ITestOutputHelper testOutputHe
                 public readonly record struct QuestId(int Value);
             }
 
-            public sealed partial class QuestTable : StaticDataTable<QuestRec>;
+            public partial class QuestTable : StaticDataTable<QuestRec>;
 
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
@@ -127,7 +127,7 @@ public class SelfReferenceForeignKeyEmissionTests(ITestOutputHelper testOutputHe
             [StaticDataRecord("Item", "S")]
             public sealed partial record ItemRec([Key] int Id);
 
-            public sealed partial class ItemTable : StaticDataTable<ItemRec>;
+            public partial class ItemTable : StaticDataTable<ItemRec>;
 
             [StaticDataRecord("Quest", "S")]
             public sealed partial record QuestRec(
@@ -137,7 +137,7 @@ public class SelfReferenceForeignKeyEmissionTests(ITestOutputHelper testOutputHe
                 [SwitchForeignKey("Kind", "Item", "Item", "Id")]
                 int LinkId);
 
-            public sealed partial class QuestTable : StaticDataTable<QuestRec>;
+            public partial class QuestTable : StaticDataTable<QuestRec>;
 
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)

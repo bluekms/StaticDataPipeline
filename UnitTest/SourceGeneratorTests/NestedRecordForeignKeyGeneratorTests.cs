@@ -28,12 +28,12 @@ public class NestedRecordForeignKeyGeneratorTests(ITestOutputHelper testOutputHe
         [StaticDataRecord("Item", "S")]
         public sealed partial record ItemRec([Key] int Id, string Name);
 
-        public sealed partial class ItemTable : StaticDataTable<ItemRec>;
+        public partial class ItemTable : StaticDataTable<ItemRec>;
 
         [StaticDataRecord("Currency", "S")]
         public sealed partial record CurrencyRec([Key] int Id, string Name);
 
-        public sealed partial class CurrencyTable : StaticDataTable<CurrencyRec>;
+        public partial class CurrencyTable : StaticDataTable<CurrencyRec>;
 
         """;
 
@@ -41,7 +41,7 @@ public class NestedRecordForeignKeyGeneratorTests(ITestOutputHelper testOutputHe
     private const string MonsterManager =
         """
 
-        public sealed partial class MonsterTable : StaticDataTable<MonsterRec>;
+        public partial class MonsterTable : StaticDataTable<MonsterRec>;
 
         public partial class GenManager(ILogger logger)
             : StaticDataManager<GenManager.TableSet>(logger)
@@ -258,7 +258,7 @@ public class NestedRecordForeignKeyGeneratorTests(ITestOutputHelper testOutputHe
             [StaticDataRecord("Pickup", "S")]
             public sealed partial record PickupRec([ForeignKey("Item", "Id")] int ItemId);
 
-            public sealed partial class PickupTable : StaticDataTable<PickupRec>;
+            public partial class PickupTable : StaticDataTable<PickupRec>;
 
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)

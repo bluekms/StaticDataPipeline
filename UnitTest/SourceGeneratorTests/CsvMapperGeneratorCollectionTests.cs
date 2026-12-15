@@ -154,7 +154,7 @@ public class CsvMapperGeneratorCollectionTests(ITestOutputHelper testOutputHelpe
                 [Key][ColumnName("item_id")] int Id,
                 string Name);
 
-            public sealed partial class FooTable : StaticDataTable<Foo>;
+            public partial class FooTable : StaticDataTable<Foo>;
             """;
 
         var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
@@ -185,7 +185,7 @@ public class CsvMapperGeneratorCollectionTests(ITestOutputHelper testOutputHelpe
                 [Key][DateTimeFormat("yyyy-MM-dd")] DateTime Day,
                 string Name);
 
-            public sealed partial class FooTable : StaticDataTable<Foo>;
+            public partial class FooTable : StaticDataTable<Foo>;
             """;
 
         var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
@@ -246,7 +246,7 @@ public class CsvMapperGeneratorCollectionTests(ITestOutputHelper testOutputHelpe
                 [Key] Node Key,
                 string Name);
 
-            public sealed partial class FooTable : StaticDataTable<Foo>;
+            public partial class FooTable : StaticDataTable<Foo>;
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);

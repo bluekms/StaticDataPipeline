@@ -58,22 +58,22 @@ public partial class ForeignKeyPrimitiveColumnToBrandingKeyTests(ITestOutputHelp
         int Id,
         [ForeignKey("Item", "Id")] ItemRecord.ItemId ItemId);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class CurrencyTable(ImmutableArray<CurrencyRecord> records)
+    private partial class CurrencyTable(ImmutableArray<CurrencyRecord> records)
         : StaticDataTable<CurrencyRecord>(records);
 
-    private sealed partial class AttendanceTable(ImmutableArray<AttendanceRecord> records)
+    private partial class AttendanceTable(ImmutableArray<AttendanceRecord> records)
         : StaticDataTable<AttendanceRecord>(records);
 
-    private sealed partial class RewardTable(ImmutableArray<RewardRecord> records)
+    private partial class RewardTable(ImmutableArray<RewardRecord> records)
         : StaticDataTable<RewardRecord>(records);
 
-    private sealed partial class ShopTable(ImmutableArray<ShopRecord> records)
+    private partial class ShopTable(ImmutableArray<ShopRecord> records)
         : StaticDataTable<ShopRecord>(records);
 
-    private sealed partial class PrimitiveToBrandingStaticData(ILogger logger)
+    private partial class PrimitiveToBrandingStaticData(ILogger logger)
         : StaticDataManager<PrimitiveToBrandingStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

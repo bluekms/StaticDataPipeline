@@ -51,16 +51,16 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
         [SwitchForeignKey("Kind", "Alpha", "TagBundle", "Tags")] string Tag);
 #pragma warning restore SDP0207
 
-    private sealed partial class TagBundleTable(ImmutableArray<TagBundleRecord> records)
+    private partial class TagBundleTable(ImmutableArray<TagBundleRecord> records)
         : StaticDataTable<TagBundleRecord>(records);
 
-    private sealed partial class FkConsumerTable(ImmutableArray<FkConsumerRecord> records)
+    private partial class FkConsumerTable(ImmutableArray<FkConsumerRecord> records)
         : StaticDataTable<FkConsumerRecord>(records);
 
-    private sealed partial class SwitchFkConsumerTable(ImmutableArray<SwitchFkConsumerRecord> records)
+    private partial class SwitchFkConsumerTable(ImmutableArray<SwitchFkConsumerRecord> records)
         : StaticDataTable<SwitchFkConsumerRecord>(records);
 
-    private sealed partial class FkStaticData(ILogger logger)
+    private partial class FkStaticData(ILogger logger)
         : StaticDataManager<FkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(
@@ -70,7 +70,7 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
         public FkConsumerTable FkConsumerTable => Current.FkConsumer;
     }
 
-    private sealed partial class SwitchFkStaticData(ILogger logger)
+    private partial class SwitchFkStaticData(ILogger logger)
         : StaticDataManager<SwitchFkStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

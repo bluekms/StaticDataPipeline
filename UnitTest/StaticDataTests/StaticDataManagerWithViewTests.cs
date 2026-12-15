@@ -43,20 +43,20 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         int AttackPower,
         int DefensePower);
 
-    private sealed partial class EventTable(ImmutableArray<EventRecord> records)
+    private partial class EventTable(ImmutableArray<EventRecord> records)
         : StaticDataTable<EventRecord>(records);
 
-    private sealed partial class WeaponTable(ImmutableArray<WeaponRecord> records)
+    private partial class WeaponTable(ImmutableArray<WeaponRecord> records)
         : StaticDataTable<WeaponRecord>(records);
 
-    private sealed partial class ArmorTable(ImmutableArray<ArmorRecord> records)
+    private partial class ArmorTable(ImmutableArray<ArmorRecord> records)
         : StaticDataTable<ArmorRecord>(records);
 
     private sealed partial record EventBundle(
         EventRecord Event,
         IReadOnlyList<Equipment> Equipment);
 
-    private sealed partial class EventBundleView(GameStaticData.TableSet tables)
+    private partial class EventBundleView(GameStaticData.TableSet tables)
         : StaticDataView<GameStaticData.TableSet>(tables)
     {
         private readonly UniqueIndex<int, EventBundle> byEventId = Build(tables);
@@ -103,7 +103,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
 
     private sealed partial record EventAttackTotal(int EventId, int TotalAttackPower);
 
-    private sealed partial class EventAttackTotalView(GameStaticData.TableSet tables)
+    private partial class EventAttackTotalView(GameStaticData.TableSet tables)
         : StaticDataView<GameStaticData.TableSet>(tables)
     {
         private readonly UniqueIndex<int, EventAttackTotal> byEventId = Build(tables);
@@ -131,7 +131,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         }
     }
 
-    private sealed partial class GameStaticData(ILogger logger)
+    private partial class GameStaticData(ILogger logger)
         : StaticDataManager<GameStaticData.TableSet, GameStaticData.ViewSet>(logger)
     {
         public sealed partial record TableSet(
@@ -144,7 +144,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
             EventAttackTotalView EventAttackTotals);
     }
 
-    private sealed partial class BlockingGameStaticData(
+    private partial class BlockingGameStaticData(
         ILogger logger,
         ManualResetEventSlim started,
         ManualResetEventSlim gate)
@@ -157,7 +157,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         }
     }
 
-    private sealed partial class FailingViewA : StaticDataView<FailingViewManager.TableSet>
+    private partial class FailingViewA : StaticDataView<FailingViewManager.TableSet>
     {
         public FailingViewA(FailingViewManager.TableSet tables)
             : base(tables)
@@ -166,7 +166,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         }
     }
 
-    private sealed partial class FailingViewB : StaticDataView<FailingViewManager.TableSet>
+    private partial class FailingViewB : StaticDataView<FailingViewManager.TableSet>
     {
         public FailingViewB(FailingViewManager.TableSet tables)
             : base(tables)
@@ -175,7 +175,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         }
     }
 
-    private sealed partial class FailingViewManager(ILogger logger)
+    private partial class FailingViewManager(ILogger logger)
         : StaticDataManager<FailingViewManager.TableSet, FailingViewManager.ViewSet>(logger)
     {
         public sealed partial record TableSet(
@@ -188,7 +188,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
             FailingViewB B);
     }
 
-    private sealed partial class ValidateThrowingViewA(ValidateThrowingViewManager.TableSet tables)
+    private partial class ValidateThrowingViewA(ValidateThrowingViewManager.TableSet tables)
         : StaticDataView<ValidateThrowingViewManager.TableSet>(tables)
     {
         protected override void Validate()
@@ -197,7 +197,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         }
     }
 
-    private sealed partial class ValidateThrowingViewB(ValidateThrowingViewManager.TableSet tables)
+    private partial class ValidateThrowingViewB(ValidateThrowingViewManager.TableSet tables)
         : StaticDataView<ValidateThrowingViewManager.TableSet>(tables)
     {
         protected override void Validate()
@@ -206,7 +206,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         }
     }
 
-    private sealed partial class ValidateThrowingViewManager(ILogger logger)
+    private partial class ValidateThrowingViewManager(ILogger logger)
         : StaticDataManager<ValidateThrowingViewManager.TableSet, ValidateThrowingViewManager.ViewSet>(logger)
     {
         public sealed partial record TableSet(

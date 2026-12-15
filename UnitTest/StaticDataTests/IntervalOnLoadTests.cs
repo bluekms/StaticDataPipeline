@@ -36,28 +36,28 @@ public partial class IntervalOnLoadTests
     [Interval(nameof(From), nameof(To), AllowGap = false)]
     private sealed partial record ScoreRecord(decimal From, decimal To, string Grade);
 
-    private sealed partial class EventTable(ImmutableArray<EventRecord> records)
+    private partial class EventTable(ImmutableArray<EventRecord> records)
         : StaticDataTable<EventRecord>(records.Where(x => !x.IsHidden).ToImmutableArray());
 
-    private sealed partial class ExpTable(ImmutableArray<ExpRecord> records)
+    private partial class ExpTable(ImmutableArray<ExpRecord> records)
         : StaticDataTable<ExpRecord>(records);
 
-    private sealed partial class ScoreTable(ImmutableArray<ScoreRecord> records)
+    private partial class ScoreTable(ImmutableArray<ScoreRecord> records)
         : StaticDataTable<ScoreRecord>(records);
 
-    private sealed partial class EventStaticData(ILogger logger)
+    private partial class EventStaticData(ILogger logger)
         : StaticDataManager<EventStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(EventTable Events);
     }
 
-    private sealed partial class ExpStaticData(ILogger logger)
+    private partial class ExpStaticData(ILogger logger)
         : StaticDataManager<ExpStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(ExpTable Exp);
     }
 
-    private sealed partial class ScoreStaticData(ILogger logger)
+    private partial class ScoreStaticData(ILogger logger)
         : StaticDataManager<ScoreStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(ScoreTable Score);
@@ -75,10 +75,10 @@ public partial class IntervalOnLoadTests
     [Interval(nameof(From), nameof(To), EndInclusive = true)]
     private sealed partial record BandRecord([Key] int Id, Grade From, Grade To);
 
-    private sealed partial class BandTable(ImmutableArray<BandRecord> records)
+    private partial class BandTable(ImmutableArray<BandRecord> records)
         : StaticDataTable<BandRecord>(records);
 
-    private sealed partial class BandStaticData(ILogger logger)
+    private partial class BandStaticData(ILogger logger)
         : StaticDataManager<BandStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(BandTable Bands);
@@ -95,10 +95,10 @@ public partial class IntervalOnLoadTests
     [Interval(nameof(From), nameof(To))]
     private sealed partial record TierRecord([Key] int Id, Tier From, [NullString("")] Tier? To);
 
-    private sealed partial class TierTable(ImmutableArray<TierRecord> records)
+    private partial class TierTable(ImmutableArray<TierRecord> records)
         : StaticDataTable<TierRecord>(records);
 
-    private sealed partial class TierStaticData(ILogger logger)
+    private partial class TierStaticData(ILogger logger)
         : StaticDataManager<TierStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(TierTable Tiers);
@@ -110,19 +110,19 @@ public partial class IntervalOnLoadTests
     [Interval(nameof(Start), nameof(End), GroupBy = nameof(Event))]
     private sealed partial record PeriodRecord([Key] int Id, EventKey Event, int Start, int End);
 
-    private sealed partial class PeriodTable(ImmutableArray<PeriodRecord> records)
+    private partial class PeriodTable(ImmutableArray<PeriodRecord> records)
         : StaticDataTable<PeriodRecord>(records);
 
-    private sealed partial class PeriodStaticData(ILogger logger)
+    private partial class PeriodStaticData(ILogger logger)
         : StaticDataManager<PeriodStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(PeriodTable Periods);
     }
 
-    private sealed partial class AllEventTable(ImmutableArray<EventRecord> records)
+    private partial class AllEventTable(ImmutableArray<EventRecord> records)
         : StaticDataTable<EventRecord>(records);
 
-    private sealed partial class TwoEventTablesStaticData(ILogger logger)
+    private partial class TwoEventTablesStaticData(ILogger logger)
         : StaticDataManager<TwoEventTablesStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(EventTable Events, AllEventTable AllEvents);

@@ -7,7 +7,7 @@ namespace ScenarioTest.Tables;
 
 // 키는 원자 번호지만 기호로만 찾는다. 쓰지 않는 키 인덱스를 끈다.
 [NoKeyIndex]
-public sealed partial class ElementTable : StaticDataTable<ElementRecord>
+public partial class ElementTable : StaticDataTable<ElementRecord>
 {
     private readonly UniqueIndex<string, ElementRecord> bySymbol;
 

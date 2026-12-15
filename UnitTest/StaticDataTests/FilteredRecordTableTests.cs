@@ -22,13 +22,13 @@ public partial class FilteredRecordTableTests(ITestOutputHelper testOutputHelper
     [StaticDataRecord("Buff", "Main")]
     private sealed partial record BuffRecord(int Id, string Name, bool IsNormal);
 
-    private sealed partial class NormalBuffTable(ImmutableArray<BuffRecord> records)
+    private partial class NormalBuffTable(ImmutableArray<BuffRecord> records)
         : StaticDataTable<BuffRecord>(records.Where(x => x.IsNormal).ToImmutableArray());
 
-    private sealed partial class AbnormalBuffTable(ImmutableArray<BuffRecord> records)
+    private partial class AbnormalBuffTable(ImmutableArray<BuffRecord> records)
         : StaticDataTable<BuffRecord>(records.Where(x => !x.IsNormal).ToImmutableArray());
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

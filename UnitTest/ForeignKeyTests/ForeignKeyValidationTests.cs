@@ -74,7 +74,7 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
         [ForeignKey("School", "Id")] int SchoolId,
         [ForeignKey("Teacher", "Id")] int TeacherId);
 
-    private sealed partial class SchoolTable : StaticDataTable<SchoolRecord>
+    private partial class SchoolTable : StaticDataTable<SchoolRecord>
     {
         private readonly UniqueIndex<int, SchoolRecord> byId;
 
@@ -87,7 +87,7 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
         public SchoolRecord Get(int id) => byId.Get(id);
     }
 
-    private sealed partial class TeacherTable : StaticDataTable<TeacherRecord>
+    private partial class TeacherTable : StaticDataTable<TeacherRecord>
     {
         private readonly UniqueIndex<int, TeacherRecord> byId;
 
@@ -100,7 +100,7 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
         public TeacherRecord Get(int id) => byId.Get(id);
     }
 
-    private sealed partial class StudentTable : StaticDataTable<StudentRecord>
+    private partial class StudentTable : StaticDataTable<StudentRecord>
     {
         private readonly UniqueIndex<int, StudentRecord> byId;
 
@@ -113,7 +113,7 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
         public StudentRecord Get(int id) => byId.Get(id);
     }
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

@@ -4,7 +4,7 @@ using Sdp.Table;
 
 namespace ScenarioTest.Tables;
 
-public sealed partial class TimetableTable(ImmutableArray<TimetableRecord> records)
+public partial class TimetableTable(ImmutableArray<TimetableRecord> records)
     : StaticDataTable<TimetableRecord>(records)
 {
     protected override void Validate()

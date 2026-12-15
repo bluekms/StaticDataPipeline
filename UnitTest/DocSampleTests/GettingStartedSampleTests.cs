@@ -36,13 +36,13 @@ public partial class GettingStartedSampleTests
         [RegularExpression(@"^.{1,50}$")] string Title,
         int RewardItemId);
 
-    private sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+    private partial class ItemTable : StaticDataTable<ItemRecord>;
 
-    private sealed partial class HeroTable : StaticDataTable<HeroRecord>;
+    private partial class HeroTable : StaticDataTable<HeroRecord>;
 
-    private sealed partial class QuestTable : StaticDataTable<QuestRecord>;
+    private partial class QuestTable : StaticDataTable<QuestRecord>;
 
-    private sealed partial class GameStaticData(ILogger<GameStaticData> logger)
+    private partial class GameStaticData(ILogger<GameStaticData> logger)
         : StaticDataManager<GameStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

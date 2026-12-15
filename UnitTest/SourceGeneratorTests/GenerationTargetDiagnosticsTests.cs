@@ -44,7 +44,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
             """
             public partial class Holder<T>
             {
-                public sealed partial class ItemTable : StaticDataTable<ItemRec>;
+                public partial class ItemTable : StaticDataTable<ItemRec>;
             }
             """;
 
@@ -102,9 +102,9 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
                 public int Kind => Id;
             }
 
-            public sealed partial class ItemTable : StaticDataTable<ItemRec>;
+            public partial class ItemTable : StaticDataTable<ItemRec>;
 
-            public sealed partial class ConsumerTable : StaticDataTable<ConsumerRec>;
+            public partial class ConsumerTable : StaticDataTable<ConsumerRec>;
 
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
@@ -127,7 +127,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
         // language=C#
         const string source =
             """
-            public sealed partial class ItemTable : StaticDataTable<ItemRec>;
+            public partial class ItemTable : StaticDataTable<ItemRec>;
 
             public partial class GenManager(ILogger logger)
                 : StaticDataManager<GenManager.TableSet>(logger)
@@ -168,7 +168,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
                 [SingleColumnCollection(",")] ImmutableArray<int> Flags,
                 [Ignore] int Cache);
 
-            public sealed partial class ShapeTable : StaticDataTable<ShapeRec>;
+            public partial class ShapeTable : StaticDataTable<ShapeRec>;
             """;
 
         var run = SourceGeneratorTestHelper.Run(Header + source);

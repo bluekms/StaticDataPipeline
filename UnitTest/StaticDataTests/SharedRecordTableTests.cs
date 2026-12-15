@@ -21,7 +21,7 @@ public partial class SharedRecordTableTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("Item", "Main")]
     private sealed partial record ItemRecord(int Id, string Name);
 
-    private sealed partial class PrimaryItemTable : StaticDataTable<ItemRecord>
+    private partial class PrimaryItemTable : StaticDataTable<ItemRecord>
     {
         private readonly UniqueIndex<int, ItemRecord> byId;
 
@@ -34,7 +34,7 @@ public partial class SharedRecordTableTests(ITestOutputHelper testOutputHelper)
         public ItemRecord Get(int id) => byId.Get(id);
     }
 
-    private sealed partial class SecondaryItemTable : StaticDataTable<ItemRecord>
+    private partial class SecondaryItemTable : StaticDataTable<ItemRecord>
     {
         private readonly UniqueIndex<string, ItemRecord> byName;
 
@@ -47,7 +47,7 @@ public partial class SharedRecordTableTests(ITestOutputHelper testOutputHelper)
         public ItemRecord Get(string name) => byName.Get(name);
     }
 
-    private sealed partial class StaticData(ILogger logger)
+    private partial class StaticData(ILogger logger)
         : StaticDataManager<StaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

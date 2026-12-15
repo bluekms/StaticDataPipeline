@@ -98,31 +98,31 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         [SwitchForeignKey(nameof(Kind), "Equip", "Equip", "Id")]
         string TargetName);
 
-    private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
+    private partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);
 
-    private sealed partial class CurrencyTable(ImmutableArray<CurrencyRecord> records)
+    private partial class CurrencyTable(ImmutableArray<CurrencyRecord> records)
         : StaticDataTable<CurrencyRecord>(records);
 
-    private sealed partial class EquipTable(ImmutableArray<EquipRecord> records)
+    private partial class EquipTable(ImmutableArray<EquipRecord> records)
         : StaticDataTable<EquipRecord>(records);
 
-    private sealed partial class PriceTable(ImmutableArray<PriceRecord> records)
+    private partial class PriceTable(ImmutableArray<PriceRecord> records)
         : StaticDataTable<PriceRecord>(records);
 
-    private sealed partial class RewardTable(ImmutableArray<RewardRecord> records)
+    private partial class RewardTable(ImmutableArray<RewardRecord> records)
         : StaticDataTable<RewardRecord>(records);
 
-    private sealed partial class BundleTable(ImmutableArray<BundleRecord> records)
+    private partial class BundleTable(ImmutableArray<BundleRecord> records)
         : StaticDataTable<BundleRecord>(records);
 
-    private sealed partial class LabelTable(ImmutableArray<LabelRecord> records)
+    private partial class LabelTable(ImmutableArray<LabelRecord> records)
         : StaticDataTable<LabelRecord>(records);
 
-    private sealed partial class NamedRewardTable(ImmutableArray<NamedRewardRecord> records)
+    private partial class NamedRewardTable(ImmutableArray<NamedRewardRecord> records)
         : StaticDataTable<NamedRewardRecord>(records);
 
-    private sealed partial class PrimitiveToEnumStaticData(ILogger logger)
+    private partial class PrimitiveToEnumStaticData(ILogger logger)
         : StaticDataManager<PrimitiveToEnumStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

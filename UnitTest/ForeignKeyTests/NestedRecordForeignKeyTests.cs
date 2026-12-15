@@ -82,15 +82,15 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
     [StaticDataRecord("Node", "Sheet1")]
     private sealed partial record NodeRecord([Key] int Id, [Length(2)] ImmutableArray<Link> Links);
 
-    private sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+    private partial class ItemTable : StaticDataTable<ItemRecord>;
 
-    private sealed partial class CurrencyTable : StaticDataTable<CurrencyRecord>;
+    private partial class CurrencyTable : StaticDataTable<CurrencyRecord>;
 
-    private sealed partial class MonsterTable : StaticDataTable<MonsterRecord>;
+    private partial class MonsterTable : StaticDataTable<MonsterRecord>;
 
-    private sealed partial class NodeTable : StaticDataTable<NodeRecord>;
+    private partial class NodeTable : StaticDataTable<NodeRecord>;
 
-    private sealed partial class NestedStaticData(ILogger logger)
+    private partial class NestedStaticData(ILogger logger)
         : StaticDataManager<NestedStaticData.TableSet>(logger)
     {
         public sealed partial record TableSet(

@@ -27,7 +27,7 @@ public class SwitchForeignKeyTypedConditionEmissionTests(ITestOutputHelper testO
         [StaticDataRecord("Target", "S")]
         public sealed partial record TargetRec(int Id);
 
-        public sealed partial class TargetTable : StaticDataTable<TargetRec>;
+        public partial class TargetTable : StaticDataTable<TargetRec>;
 
         [StaticDataRecord("Consumer", "S")]
         public sealed partial record ConsumerRec(
@@ -35,7 +35,7 @@ public class SwitchForeignKeyTypedConditionEmissionTests(ITestOutputHelper testO
             {{CONDITION_PARAMETER}},
             [SwitchForeignKey("Kind", "{{CONDITION_VALUE}}", "Target", "Id")] int RefId);
 
-        public sealed partial class ConsumerTable : StaticDataTable<ConsumerRec>;
+        public partial class ConsumerTable : StaticDataTable<ConsumerRec>;
 
         public partial class GenManager(ILogger logger)
             : StaticDataManager<GenManager.TableSet>(logger)
