@@ -59,6 +59,14 @@ internal static class CsvMapperPipeline
                 symbol.ToDisplayString()));
         }
 
+        if (!symbol.IsSealed)
+        {
+            diagnostics.Add(Diagnostic.Create(
+                SdpDiagnostics.RecordMustBeSealed,
+                syntax.Identifier.GetLocation(),
+                symbol.ToDisplayString()));
+        }
+
         var allContainingPartial = SymbolResolver.AreContainingTypesPartial(symbol, diagnostics);
 
         var primaryCtor = SymbolResolver.FindPrimaryConstructor(symbol);
