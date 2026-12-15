@@ -30,7 +30,7 @@ public sealed partial record ItemRecord(
     [Range(0, 1_000_000)] int Price);
 
 // A table holds the loaded rows. UniqueIndex enables lookup by key.
-public sealed partial class ItemTable : StaticDataTable<ItemRecord>
+public partial class ItemTable : StaticDataTable<ItemRecord>
 {
     private readonly UniqueIndex<int, ItemRecord> byId;
 
@@ -44,7 +44,7 @@ public sealed partial class ItemTable : StaticDataTable<ItemRecord>
 }
 
 // A manager owns the tables and loads them together.
-public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
+public partial class GameStaticData(ILogger<GameStaticData> logger)
     : StaticDataManager<GameStaticData.TableSet>(logger)
 {
     public sealed partial record TableSet(ItemTable ItemTable);

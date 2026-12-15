@@ -152,13 +152,13 @@ using Microsoft.Extensions.Logging;
 using Sdp.Manager;
 using Sdp.Table;
 
-public sealed partial class ItemTable : StaticDataTable<ItemRecord>;
+public partial class ItemTable : StaticDataTable<ItemRecord>;
 
-public sealed partial class HeroTable : StaticDataTable<HeroRecord>;
+public partial class HeroTable : StaticDataTable<HeroRecord>;
 
-public sealed partial class QuestTable : StaticDataTable<QuestRecord>;
+public partial class QuestTable : StaticDataTable<QuestRecord>;
 
-public sealed partial class GameStaticData(ILogger<GameStaticData> logger)
+public partial class GameStaticData(ILogger<GameStaticData> logger)
     : StaticDataManager<GameStaticData.TableSet>(logger)
 {
     public sealed partial record TableSet(
