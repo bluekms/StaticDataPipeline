@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 
 namespace Sdp.Table;
 
-public sealed class MultiIndex<TRecord, TKey>
+public sealed class MultiIndex<TKey, TRecord>
     where TRecord : notnull
     where TKey : notnull
 {

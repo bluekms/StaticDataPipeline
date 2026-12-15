@@ -5,7 +5,7 @@ using Sdp.Resources;
 
 namespace Sdp.Table;
 
-public sealed class UniqueIndex<TRecord, TKey>
+public sealed class UniqueIndex<TKey, TRecord>
     where TRecord : notnull
     where TKey : notnull
 {
