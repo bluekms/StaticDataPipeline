@@ -23,7 +23,7 @@ public partial class SelfReferenceForeignKeyTests(ITestOutputHelper testOutputHe
     }
 
     [StaticDataRecord("Quest", "Sheet1")]
-    private partial record QuestRecord(
+    private sealed partial record QuestRecord(
         [Key] int Id,
         [NullString("")] [ForeignKey("Quest", "Id")] int? PrevQuestId);
 

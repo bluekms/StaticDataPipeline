@@ -34,18 +34,18 @@ public partial class FkTargetSingleColumnCollectionValidationTests(ITestOutputHe
         """;
 
     [StaticDataRecord("TagBundle", "Sheet1")]
-    private partial record TagBundleRecord(
+    private sealed partial record TagBundleRecord(
         int Id,
         [SingleColumnCollection(", ")] ImmutableArray<string> Tags);
 
 #pragma warning disable SDP0207 // FK target is SingleColumnCollection — 의도된 invalid 구조. 런타임 거부 검증.
     [StaticDataRecord("FkConsumer", "Sheet1")]
-    private partial record FkConsumerRecord(
+    private sealed partial record FkConsumerRecord(
         int Id,
         [ForeignKey("TagBundle", "Tags")] string Tag);
 
     [StaticDataRecord("SwitchFkConsumer", "Sheet1")]
-    private partial record SwitchFkConsumerRecord(
+    private sealed partial record SwitchFkConsumerRecord(
         int Id,
         TagKind Kind,
         [SwitchForeignKey("Kind", "Alpha", "TagBundle", "Tags")] string Tag);

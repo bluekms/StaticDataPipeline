@@ -43,16 +43,16 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     }
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord([Key] int Id, string Name);
+    private sealed partial record ItemRecord([Key] int Id, string Name);
 
     [StaticDataRecord("Currency", "Sheet1")]
-    private partial record CurrencyRecord(
+    private sealed partial record CurrencyRecord(
         [Key] CurrencyKind Id,
         string Name,
         [NullString("")] CurrencyKind? Substitute);
 
     [StaticDataRecord("Equip", "Sheet1")]
-    private partial record EquipRecord(
+    private sealed partial record EquipRecord(
         [Key] EquipRecord.EquipId Id,
         string Name,
         [NullString("")] EquipRecord.EquipId? Backup)
@@ -61,14 +61,14 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     }
 
     [StaticDataRecord("Price", "Sheet1")]
-    private partial record PriceRecord(
+    private sealed partial record PriceRecord(
         int Id,
         [ForeignKey("Currency", "Id")] int CurrencyId,
         [NullString("")] [ForeignKey("Currency", "Substitute")] int? SubstituteId,
         [NullString("")] [ForeignKey("Equip", "Backup")] int? BackupEquipId);
 
     [StaticDataRecord("Reward", "Sheet1")]
-    private partial record RewardRecord(
+    private sealed partial record RewardRecord(
         int Id,
         RewardKind Kind,
         [SwitchForeignKey(nameof(Kind), "Item", "Item", "Id")]
@@ -77,20 +77,20 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         int TargetId);
 
     [StaticDataRecord("Bundle", "Sheet1")]
-    private partial record BundleRecord(
+    private sealed partial record BundleRecord(
         int Id,
         [Length(2)] [ForeignKey("Currency", "Id")] ImmutableArray<int> CurrencyIds,
         [NullString("")] [ForeignKey("Currency", "Id")] int? BonusCurrencyId);
 
     [StaticDataRecord("Label", "Sheet1")]
-    private partial record LabelRecord(
+    private sealed partial record LabelRecord(
         int Id,
         [ForeignKey("Currency", "Id")] string CurrencyName,
         [NullString("")] [ForeignKey("Currency", "Substitute")] string? SubstituteName,
         [NullString("")] [ForeignKey("Equip", "Id")] string? EquipName);
 
     [StaticDataRecord("NamedReward", "Sheet1")]
-    private partial record NamedRewardRecord(
+    private sealed partial record NamedRewardRecord(
         int Id,
         RewardKind Kind,
         [SwitchForeignKey(nameof(Kind), "Item", "Item", "Name")]

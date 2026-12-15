@@ -37,7 +37,7 @@ public partial class SwitchForeignKeyTimeConditionTests(ITestOutputHelper testOu
         """;
 
     [StaticDataRecord("Event", "Sheet1")]
-    private partial record EventRecord(
+    private sealed partial record EventRecord(
         int Id,
         [DateTimeFormat("yyyy-MM-ddTHH:mm:ssK")] DateTime Start,
         [SwitchForeignKey("Start", "2024-01-02T00:00:00+09:00", "Item", "Id")]
@@ -45,7 +45,7 @@ public partial class SwitchForeignKeyTimeConditionTests(ITestOutputHelper testOu
         int TargetId);
 
     [StaticDataRecord("Sale", "Sheet1")]
-    private partial record SaleRecord(
+    private sealed partial record SaleRecord(
         int Id,
         [DateTimeFormat("yyyy-MM-dd HH:mm")] DateTimeOffset Start,
         [SwitchForeignKey("Start", "2024-01-02 00:00", "Item", "Id")]
@@ -53,10 +53,10 @@ public partial class SwitchForeignKeyTimeConditionTests(ITestOutputHelper testOu
         int TargetId);
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord(int Id, string Name);
+    private sealed partial record ItemRecord(int Id, string Name);
 
     [StaticDataRecord("Character", "Sheet1")]
-    private partial record CharacterRecord(int Id, string Name);
+    private sealed partial record CharacterRecord(int Id, string Name);
 
     private sealed partial class EventTable : StaticDataTable<EventRecord>;
 

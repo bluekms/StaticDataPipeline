@@ -28,19 +28,19 @@ public partial class KeyDuplicateOnLoadTests
         """;
 
     [StaticDataRecord("Keyed", "Sheet1")]
-    private partial record KeyedRecord([Key] int Id, string Name);
+    private sealed partial record KeyedRecord([Key] int Id, string Name);
 
     [StaticDataRecord("Branded", "Sheet1")]
-    private partial record BrandedRecord([Key] BrandedRecord.BrandedId Id, string Name)
+    private sealed partial record BrandedRecord([Key] BrandedRecord.BrandedId Id, string Name)
     {
         public record struct BrandedId(int Value);
     }
 
     [StaticDataRecord("Keyless", "Sheet1")]
-    private partial record KeylessRecord(int Id, string Name);
+    private sealed partial record KeylessRecord(int Id, string Name);
 
     [StaticDataRecord("Filtered", "Sheet1")]
-    private partial record FilteredRecord([Key] int Id, string Name, bool IsHidden);
+    private sealed partial record FilteredRecord([Key] int Id, string Name, bool IsHidden);
 
     private sealed partial class KeyedTable(ImmutableArray<KeyedRecord> records)
         : StaticDataTable<KeyedRecord>(records);

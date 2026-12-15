@@ -29,24 +29,24 @@ public partial class ForeignKeyPrimitiveColumnToBrandingKeyTests(ITestOutputHelp
     }
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord([Key] ItemRecord.ItemId Id, string Name)
+    private sealed partial record ItemRecord([Key] ItemRecord.ItemId Id, string Name)
     {
         public readonly record struct ItemId(int Value);
     }
 
     [StaticDataRecord("Currency", "Sheet1")]
-    private partial record CurrencyRecord([Key] CurrencyRecord.CurrencyId Id, string Name)
+    private sealed partial record CurrencyRecord([Key] CurrencyRecord.CurrencyId Id, string Name)
     {
         public readonly record struct CurrencyId(int Value);
     }
 
     [StaticDataRecord("Attendance", "Sheet1")]
-    private partial record AttendanceRecord(
+    private sealed partial record AttendanceRecord(
         byte Day,
         [ForeignKey("Item", "Id")] int RewardId);
 
     [StaticDataRecord("Reward", "Sheet1")]
-    private partial record RewardRecord(
+    private sealed partial record RewardRecord(
         int Id,
         RewardKind Kind,
         [SwitchForeignKey(nameof(Kind), "Item", "Item", "Id")]
@@ -54,7 +54,7 @@ public partial class ForeignKeyPrimitiveColumnToBrandingKeyTests(ITestOutputHelp
         int TargetId);
 
     [StaticDataRecord("Shop", "Sheet1")]
-    private partial record ShopRecord(
+    private sealed partial record ShopRecord(
         int Id,
         [ForeignKey("Item", "Id")] ItemRecord.ItemId ItemId);
 

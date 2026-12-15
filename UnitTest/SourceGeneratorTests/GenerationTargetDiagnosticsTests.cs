@@ -32,7 +32,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
     }
 
     [StaticDataRecord("Big", "S")]
-    private partial record BigRecord([Key] int Id, BigFlag Flag);
+    private sealed partial record BigRecord([Key] int Id, BigFlag Flag);
 
     [Fact]
     public void TableInsideGenericOuter_ReportsSdp0012()

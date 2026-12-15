@@ -19,7 +19,7 @@ public partial class SharedRecordTableTests(ITestOutputHelper testOutputHelper)
         """;
 
     [StaticDataRecord("Item", "Main")]
-    private partial record ItemRecord(int Id, string Name);
+    private sealed partial record ItemRecord(int Id, string Name);
 
     private sealed partial class PrimaryItemTable : StaticDataTable<ItemRecord>
     {

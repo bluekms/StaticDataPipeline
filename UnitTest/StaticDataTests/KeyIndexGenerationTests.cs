@@ -20,10 +20,10 @@ public partial class KeyIndexGenerationTests
         """;
 
     [StaticDataRecord("Items", "Sheet1")]
-    private partial record ItemRecord([Key] int Id, string Name, bool IsHidden);
+    private sealed partial record ItemRecord([Key] int Id, string Name, bool IsHidden);
 
     [StaticDataRecord("Branded", "Sheet1")]
-    private partial record BrandedRecord([Key] BrandedRecord.BrandedId Id, string Name)
+    private sealed partial record BrandedRecord([Key] BrandedRecord.BrandedId Id, string Name)
     {
         public record struct BrandedId(int Value);
     }
@@ -31,10 +31,10 @@ public partial class KeyIndexGenerationTests
     private sealed partial record Slot(int Day, int Period);
 
     [StaticDataRecord("Timetable", "Sheet1")]
-    private partial record TimetableRecord([Key] Slot Slot, string Subject);
+    private sealed partial record TimetableRecord([Key] Slot Slot, string Subject);
 
     [StaticDataRecord("Keyless", "Sheet1")]
-    private partial record KeylessRecord(int Id, string Name);
+    private sealed partial record KeylessRecord(int Id, string Name);
 
     private sealed partial class ItemTable(ImmutableArray<ItemRecord> records)
         : StaticDataTable<ItemRecord>(records);

@@ -45,7 +45,7 @@ public partial class SwitchForeignKeyNonKeyValidationTests(ITestOutputHelper tes
         """;
 
     [StaticDataRecord("Staff", "Sheet1")]
-    private partial record StaffRecord(
+    private sealed partial record StaffRecord(
         int Id,
         Department Department,
         [SwitchForeignKey("Department", "Engineering", "Engineer", "Name")]
@@ -53,10 +53,10 @@ public partial class SwitchForeignKeyNonKeyValidationTests(ITestOutputHelper tes
         string LeadName);
 
     [StaticDataRecord("Engineer", "Sheet1")]
-    private partial record EngineerRecord(int Id, string Name);
+    private sealed partial record EngineerRecord(int Id, string Name);
 
     [StaticDataRecord("Designer", "Sheet1")]
-    private partial record DesignerRecord(int Id, string Name);
+    private sealed partial record DesignerRecord(int Id, string Name);
 
     private sealed partial class StaffTable(ImmutableArray<StaffRecord> records)
         : StaticDataTable<StaffRecord>(records);

@@ -38,7 +38,7 @@ public partial class SwitchForeignKeyGuidConditionValidationTests(ITestOutputHel
         """;
 
     [StaticDataRecord("Reward", "Sheet1")]
-    private partial record RewardRecord(
+    private sealed partial record RewardRecord(
         int Id,
         Guid Kind,
         [SwitchForeignKey("Kind", ItemKind, "Item", "Id")]
@@ -46,10 +46,10 @@ public partial class SwitchForeignKeyGuidConditionValidationTests(ITestOutputHel
         int TargetId);
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord(int Id, string Name);
+    private sealed partial record ItemRecord(int Id, string Name);
 
     [StaticDataRecord("Character", "Sheet1")]
-    private partial record CharacterRecord(int Id, string Name);
+    private sealed partial record CharacterRecord(int Id, string Name);
 
     private sealed partial class RewardTable : StaticDataTable<RewardRecord>;
 

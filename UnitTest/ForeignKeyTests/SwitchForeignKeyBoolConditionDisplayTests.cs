@@ -16,10 +16,10 @@ public partial class SwitchForeignKeyBoolConditionDisplayTests(ITestOutputHelper
         """;
 
     [StaticDataRecord("Item", "Sheet1")]
-    private partial record ItemRecord([Key] int Id);
+    private sealed partial record ItemRecord([Key] int Id);
 
     [StaticDataRecord("Pass", "Sheet1")]
-    private partial record PassRecord(
+    private sealed partial record PassRecord(
         [Key] int Id,
         bool IsPremium,
         [SwitchForeignKey(nameof(IsPremium), "true", "Item", "Id")] int RewardId,

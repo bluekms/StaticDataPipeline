@@ -19,10 +19,10 @@ public partial class SharedCsvEmptyRowTests(ITestOutputHelper testOutputHelper)
         """;
 
     [StaticDataRecord("Unit", "Shared")]
-    private partial record StatRecord(int Id, int Hp, int Attack);
+    private sealed partial record StatRecord(int Id, int Hp, int Attack);
 
     [StaticDataRecord("Unit", "Shared")]
-    private partial record ProfileRecord(int ProfileId, string Name, string Description);
+    private sealed partial record ProfileRecord(int ProfileId, string Name, string Description);
 
     private sealed partial class StatTable(ImmutableArray<StatRecord> records)
         : StaticDataTable<StatRecord>(records);

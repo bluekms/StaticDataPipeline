@@ -57,18 +57,18 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
         """;
 
     [StaticDataRecord("School", "Sheet1")]
-    private partial record SchoolRecord(
+    private sealed partial record SchoolRecord(
         int Id,
         string Name);
 
     [StaticDataRecord("Teacher", "Sheet1")]
-    private partial record TeacherRecord(
+    private sealed partial record TeacherRecord(
         int Id,
         string Name,
         [ForeignKey("School", "Name")] string SchoolName);
 
     [StaticDataRecord("Student", "Sheet1")]
-    private partial record StudentRecord(
+    private sealed partial record StudentRecord(
         int Id,
         string Name,
         [ForeignKey("School", "Id")] int SchoolId,
