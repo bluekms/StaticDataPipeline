@@ -59,15 +59,15 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
     private sealed partial class EventBundleView(GameStaticData.TableSet tables)
         : StaticDataView<GameStaticData.TableSet>(tables)
     {
-        private readonly UniqueIndex<EventBundle, int> byEventId = Build(tables);
+        private readonly UniqueIndex<int, EventBundle> byEventId = Build(tables);
 
         public EventBundle Get(int eventId)
             => byEventId.Get(eventId);
 
-        private static UniqueIndex<EventBundle, int> Build(GameStaticData.TableSet t)
+        private static UniqueIndex<int, EventBundle> Build(GameStaticData.TableSet t)
         {
-            var weaponsByEvent = new MultiIndex<WeaponRecord, int>(t.Weapons.Records, x => x.EventId);
-            var armorsByEvent = new MultiIndex<ArmorRecord, int>(t.Armors.Records, x => x.EventId);
+            var weaponsByEvent = new MultiIndex<int, WeaponRecord>(t.Weapons.Records, x => x.EventId);
+            var armorsByEvent = new MultiIndex<int, ArmorRecord>(t.Armors.Records, x => x.EventId);
 
             var bundles = new List<EventBundle>();
             foreach (var ev in t.Events.Records)
@@ -97,7 +97,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
                 bundles.Add(new EventBundle(ev, equipment));
             }
 
-            return new UniqueIndex<EventBundle, int>(bundles, b => b.Event.Id);
+            return new UniqueIndex<int, EventBundle>(bundles, b => b.Event.Id);
         }
     }
 
@@ -106,14 +106,14 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
     private sealed partial class EventAttackTotalView(GameStaticData.TableSet tables)
         : StaticDataView<GameStaticData.TableSet>(tables)
     {
-        private readonly UniqueIndex<EventAttackTotal, int> byEventId = Build(tables);
+        private readonly UniqueIndex<int, EventAttackTotal> byEventId = Build(tables);
 
         public EventAttackTotal Get(int eventId)
             => byEventId.Get(eventId);
 
-        private static UniqueIndex<EventAttackTotal, int> Build(GameStaticData.TableSet t)
+        private static UniqueIndex<int, EventAttackTotal> Build(GameStaticData.TableSet t)
         {
-            var weaponsByEvent = new MultiIndex<WeaponRecord, int>(t.Weapons.Records, w => w.EventId);
+            var weaponsByEvent = new MultiIndex<int, WeaponRecord>(t.Weapons.Records, w => w.EventId);
 
             var totals = new List<EventAttackTotal>();
             foreach (var ev in t.Events.Records)
@@ -127,7 +127,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
                 totals.Add(new EventAttackTotal(ev.Id, total));
             }
 
-            return new UniqueIndex<EventAttackTotal, int>(totals, x => x.EventId);
+            return new UniqueIndex<int, EventAttackTotal>(totals, x => x.EventId);
         }
     }
 

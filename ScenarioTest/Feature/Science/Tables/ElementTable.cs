@@ -9,12 +9,12 @@ namespace ScenarioTest.Tables;
 [NoKeyIndex]
 public sealed partial class ElementTable : StaticDataTable<ElementRecord>
 {
-    private readonly UniqueIndex<ElementRecord, string> bySymbol;
+    private readonly UniqueIndex<string, ElementRecord> bySymbol;
 
     public ElementTable(ImmutableArray<ElementRecord> records)
         : base(records)
     {
-        bySymbol = new UniqueIndex<ElementRecord, string>(records, x => x.Symbol);
+        bySymbol = new UniqueIndex<string, ElementRecord>(records, x => x.Symbol);
     }
 
     public ElementRecord GetBySymbol(string symbol)

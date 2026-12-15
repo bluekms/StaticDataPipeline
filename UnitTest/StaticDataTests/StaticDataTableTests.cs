@@ -14,7 +14,7 @@ public partial class StaticDataTableTests
 
     private sealed partial class IndexedItemTable : StaticDataTable<ItemRecord>
     {
-        private readonly UniqueIndex<ItemRecord, int> byId;
+        private readonly UniqueIndex<int, ItemRecord> byId;
 
         public IndexedItemTable(ImmutableArray<ItemRecord> records)
             : base(records)

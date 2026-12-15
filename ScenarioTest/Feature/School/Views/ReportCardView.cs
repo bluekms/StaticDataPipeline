@@ -13,16 +13,16 @@ public sealed record ReportCard(StudentRecord Student, ClassRoomRecord ClassRoom
 public sealed partial class ReportCardView : StaticDataView<SchoolStaticData.TableSet>
 {
     private readonly ClassRoomTable classRooms;
-    private readonly UniqueIndex<ReportCard, StudentRecord.StudentId> byStudent;
-    private readonly MultiIndex<ReportCard, ClassRoomRecord.ClassRoomId> byClassRoom;
+    private readonly UniqueIndex<StudentRecord.StudentId, ReportCard> byStudent;
+    private readonly MultiIndex<ClassRoomRecord.ClassRoomId, ReportCard> byClassRoom;
 
     public ReportCardView(SchoolStaticData.TableSet tables)
         : base(tables)
     {
         classRooms = tables.ClassRoomTable;
         var cards = Build(tables);
-        byStudent = new UniqueIndex<ReportCard, StudentRecord.StudentId>(cards, x => x.Student.Id);
-        byClassRoom = new MultiIndex<ReportCard, ClassRoomRecord.ClassRoomId>(cards, x => x.ClassRoom.Id);
+        byStudent = new UniqueIndex<StudentRecord.StudentId, ReportCard>(cards, x => x.Student.Id);
+        byClassRoom = new MultiIndex<ClassRoomRecord.ClassRoomId, ReportCard>(cards, x => x.ClassRoom.Id);
     }
 
     public ReportCard Get(StudentRecord.StudentId studentId)

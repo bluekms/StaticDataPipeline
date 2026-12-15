@@ -23,7 +23,7 @@ public partial class SharedRecordTableTests(ITestOutputHelper testOutputHelper)
 
     private sealed partial class PrimaryItemTable : StaticDataTable<ItemRecord>
     {
-        private readonly UniqueIndex<ItemRecord, int> byId;
+        private readonly UniqueIndex<int, ItemRecord> byId;
 
         public PrimaryItemTable(ImmutableArray<ItemRecord> records)
             : base(records)
@@ -36,7 +36,7 @@ public partial class SharedRecordTableTests(ITestOutputHelper testOutputHelper)
 
     private sealed partial class SecondaryItemTable : StaticDataTable<ItemRecord>
     {
-        private readonly UniqueIndex<ItemRecord, string> byName;
+        private readonly UniqueIndex<string, ItemRecord> byName;
 
         public SecondaryItemTable(ImmutableArray<ItemRecord> records)
             : base(records)

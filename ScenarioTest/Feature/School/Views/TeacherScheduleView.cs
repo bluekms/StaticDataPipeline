@@ -10,13 +10,13 @@ namespace ScenarioTest.Views;
 public sealed partial class TeacherScheduleView : StaticDataView<SchoolStaticData.TableSet>
 {
     private readonly TeacherTable teachers;
-    private readonly MultiIndex<TimetableRecord, TeacherRecord.TeacherId> byTeacher;
+    private readonly MultiIndex<TeacherRecord.TeacherId, TimetableRecord> byTeacher;
 
     public TeacherScheduleView(SchoolStaticData.TableSet tables)
         : base(tables)
     {
         teachers = tables.TeacherTable;
-        byTeacher = new MultiIndex<TimetableRecord, TeacherRecord.TeacherId>(tables.TimetableTable.Records, x => x.TeacherId);
+        byTeacher = new MultiIndex<TeacherRecord.TeacherId, TimetableRecord>(tables.TimetableTable.Records, x => x.TeacherId);
     }
 
     public IReadOnlyList<TimetableRecord> Get(TeacherRecord.TeacherId teacherId)
