@@ -91,6 +91,15 @@
   <data name="ViewsFailedToBuild" xml:space="preserve">
     <value>1 つ以上のビューのビルドに失敗しました。</value>
   </data>
+  <data name="ViewFailedToBuild" xml:space="preserve">
+    <value>ビュー '{0}' ({1}): {2}</value>
+  </data>
+  <data name="ViewFailedToBuildWithSources" xml:space="preserve">
+    <value>ビュー '{0}' ({1}、読み取るシート: {2}): {3}</value>
+  </data>
+  <data name="ViewReadSource" xml:space="preserve">
+    <value>Excel ファイル '{0}' のシート '{1}'</value>
+  </data>
   <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
     <value>ビュー '{0}' は TableSet '{1}' を対象としていますが、StaticDataManager の TableSet は '{2}' 型です。</value>
   </data>

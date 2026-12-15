@@ -90,6 +90,15 @@
   <data name="ViewsFailedToBuild" xml:space="preserve">
     <value>하나 이상의 뷰 빌드에 실패했습니다.</value>
   </data>
+  <data name="ViewFailedToBuild" xml:space="preserve">
+    <value>'{0}' 뷰({1}): {2}</value>
+  </data>
+  <data name="ViewFailedToBuildWithSources" xml:space="preserve">
+    <value>'{0}' 뷰({1}, 읽는 시트: {2}): {3}</value>
+  </data>
+  <data name="ViewReadSource" xml:space="preserve">
+    <value>'{0}' Excel 파일의 '{1}' 시트</value>
+  </data>
   <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
     <value>'{0}' 뷰는 '{1}' TableSet 을 대상으로 하지만, StaticDataManager 의 TableSet 은 '{2}' 타입입니다.</value>
   </data>

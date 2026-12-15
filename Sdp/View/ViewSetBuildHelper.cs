@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
+using Sdp.Csv;
 using Sdp.Resources;
 
 namespace Sdp.View;
@@ -10,18 +11,70 @@ public static class ViewSetBuildHelper
     public static TView Build<TView, TTableSet>(
         TTableSet tableSet,
         string parameterName,
+        CsvSource[] readSources,
         Func<TTableSet, TView> buildView,
         ILogger logger)
     {
         var stopwatch = Stopwatch.StartNew();
 
-        var view = buildView(tableSet);
+        TView view;
+        try
+        {
+            view = buildView(tableSet);
+        }
+        catch (Exception cause)
+        {
+            throw ViewFailedToBuildError(parameterName, typeof(TView).Name, readSources, cause);
+        }
 
         stopwatch.Stop();
 
         logger.LogTrace(Messages.BuiltView, parameterName, stopwatch.ElapsedMilliseconds);
 
         return view;
+    }
+
+    // 뷰의 생성자와 Validate 가 던진 예외에는 어느 뷰인지가 없다.
+    private static InvalidOperationException ViewFailedToBuildError(
+        string parameterName,
+        string viewTypeName,
+        CsvSource[] readSources,
+        Exception cause)
+    {
+        if (readSources.Length == 0)
+        {
+            return new InvalidOperationException(
+                string.Format(
+                    CultureInfo.CurrentCulture,
+                    Messages.Composite.ViewFailedToBuild,
+                    parameterName,
+                    viewTypeName,
+                    cause.Message),
+                cause);
+        }
+
+        var sheets = readSources
+            .Select(DescribeReadSource)
+            .ToList();
+
+        return new InvalidOperationException(
+            string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.ViewFailedToBuildWithSources,
+                parameterName,
+                viewTypeName,
+                string.Join(", ", sheets),
+                cause.Message),
+            cause);
+    }
+
+    private static string DescribeReadSource(CsvSource source)
+    {
+        return string.Format(
+            CultureInfo.CurrentCulture,
+            Messages.Composite.ViewReadSource,
+            source.ExcelFileName,
+            source.SheetName);
     }
 
     public static Exception ViewConstructorNotFoundError(string viewTypeName, string tableSetTypeName)

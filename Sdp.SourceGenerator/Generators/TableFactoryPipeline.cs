@@ -134,7 +134,7 @@ internal static class TableFactoryPipeline
             KeyIndexAnalyzer.Analyze(symbol, recordType));
     }
 
-    private static INamedTypeSymbol? FindStaticDataTableBase(INamedTypeSymbol directBase)
+    internal static INamedTypeSymbol? FindStaticDataTableBase(INamedTypeSymbol directBase)
     {
         for (var type = directBase; type is not null; type = type.BaseType)
         {
