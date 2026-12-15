@@ -32,12 +32,12 @@ public sealed partial record ItemRecord(
 // A table holds the loaded rows. UniqueIndex enables lookup by key.
 public sealed partial class ItemTable : StaticDataTable<ItemRecord>
 {
-    private readonly UniqueIndex<ItemRecord, int> byId;
+    private readonly UniqueIndex<int, ItemRecord> byId;
 
     public ItemTable(ImmutableArray<ItemRecord> records)
         : base(records)
     {
-        byId = new UniqueIndex<ItemRecord, int>(records, x => x.Id);
+        byId = new UniqueIndex<int, ItemRecord>(records, x => x.Id);
     }
 
     public ItemRecord Get(int id) => byId.Get(id);
