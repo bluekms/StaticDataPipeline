@@ -1,5 +1,6 @@
 using System.Globalization;
 using Microsoft.Extensions.Logging;
+using Sdp.Csv;
 using Sdp.View;
 using UnitTest.Utility;
 using Xunit.Abstractions;
@@ -51,6 +52,41 @@ public class ViewSetBuildHelperTests(ITestOutputHelper testOutputHelper)
 
         Assert.Empty(logger.Logs);
     }
+
+    [Theory]
+    [InlineData("en", "View 'ItemsByCategory' (FailingView): no weapon")]
+    [InlineData("ko", "'ItemsByCategory' 뷰(FailingView): no weapon")]
+    public void Build_WhenViewThrows_NamesTheView(string locale, string expected)
+    {
+        var logger = CreateLogger();
+
+        var ex = BuildFailingView(locale, [], logger);
+
+        Assert.Equal(expected, ex.Message);
+        Assert.Equal("no weapon", ex.InnerException?.Message);
+        Assert.Empty(logger.Logs);
+    }
+
+    private static InvalidOperationException BuildFailingView(string locale, CsvSource[] readSources, ILogger logger)
+    {
+        var savedCulture = CultureInfo.CurrentUICulture;
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(locale);
+        try
+        {
+            return Assert.Throws<InvalidOperationException>(() => ViewSetBuildHelper.Build<FailingView, string>(
+                "tables",
+                "ItemsByCategory",
+                readSources,
+                _ => throw new FormatException("no weapon"),
+                logger));
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = savedCulture;
+        }
+    }
+
+    private sealed class FailingView;
 
     private TestOutputLogger<ViewSetBuildHelperTests> CreateLogger()
     {

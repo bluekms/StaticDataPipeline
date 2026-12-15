@@ -100,6 +100,144 @@ public class ViewSetRuntimeGuardTests(ITestOutputHelper testOutputHelper)
     }
 
     [Fact]
+    public void Build_passes_the_sheets_each_view_reads()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            [StaticDataRecord("Other", "Sheet")]
+            public sealed partial record OtherRec(int Id);
+
+            public partial class OtherTable(ImmutableArray<OtherRec> records)
+                : StaticDataTable<OtherRec>(records);
+
+            public partial class ReadingView(GenManager.TableSet tables)
+                : StaticDataView<GenManager.TableSet>(tables)
+            {
+                public int Count { get; } = tables.Recs.Records.Length;
+            }
+
+            public partial class ValidatingView(GenManager.TableSet tables)
+                : StaticDataView<GenManager.TableSet>(tables)
+            {
+                protected override void Validate()
+                {
+                    _ = Tables.Others.Records.Length + Tables.Recs.Records.Length;
+                }
+            }
+
+            public partial class IdleView(GenManager.TableSet tables)
+                : StaticDataView<GenManager.TableSet>(tables);
+
+            public partial class GenManager(ILogger logger)
+                : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
+            {
+                public sealed partial record TableSet(RecTable Recs, OtherTable Others);
+                public sealed partial record ViewSet(ReadingView Reading, ValidatingView Validating, IdleView Idle);
+            }
+            """;
+
+        var generated = GeneratedViewSet(source);
+        Assert.Contains(
+            """(tableSet, "Reading", new global::Sdp.Csv.CsvSource[] { new global::Sdp.Csv.CsvSource("F", "S") }, """,
+            generated);
+        Assert.Contains(
+            """(tableSet, "Validating", new global::Sdp.Csv.CsvSource[] { new global::Sdp.Csv.CsvSource("F", "S"), new global::Sdp.Csv.CsvSource("Other", "Sheet") }, """,
+            generated);
+        Assert.Contains("""(tableSet, "Idle", global::System.Array.Empty<global::Sdp.Csv.CsvSource>(), """, generated);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Build_finds_reads_only_in_the_view_and_its_base_declarations()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            [StaticDataRecord("Other", "Sheet")]
+            public sealed partial record OtherRec(int Id);
+
+            public partial class OtherTable(ImmutableArray<OtherRec> records)
+                : StaticDataTable<OtherRec>(records);
+
+            public partial class RecAliasTable(ImmutableArray<Rec> records)
+                : StaticDataTable<Rec>(records);
+
+            public sealed record Stats(int Recs);
+
+            public partial class SameNameView(GenManager.TableSet tables)
+                : StaticDataView<GenManager.TableSet>(tables)
+            {
+                public int Count { get; } = new Stats(1).Recs;
+            }
+
+            public static class RecCounter
+            {
+                public static int Count(GenManager.TableSet tables)
+                {
+                    return tables.Recs.Records.Length;
+                }
+            }
+
+            public partial class DelegatingView(GenManager.TableSet tables)
+                : StaticDataView<GenManager.TableSet>(tables)
+            {
+                public int Count { get; } = RecCounter.Count(tables);
+            }
+
+            public partial class SplitView(GenManager.TableSet tables)
+                : StaticDataView<GenManager.TableSet>(tables)
+            {
+                public int Count { get; } = tables.Others.Records.Length + tables.RecAliases.Records.Length;
+            }
+
+            public partial class SplitView
+            {
+                protected override void Validate()
+                {
+                    _ = Tables.Recs.Records.Length;
+                }
+            }
+
+            public abstract partial class OtherCheckingView(GenManager.TableSet tables)
+                : StaticDataView<GenManager.TableSet>(tables)
+            {
+                protected override void Validate()
+                {
+                    _ = Tables.Others.Records.Length;
+                }
+            }
+
+            public partial class DerivedView(GenManager.TableSet tables)
+                : OtherCheckingView(tables);
+
+            public partial class GenManager(ILogger logger)
+                : StaticDataManager<GenManager.TableSet, GenManager.ViewSet>(logger)
+            {
+                public sealed partial record TableSet(RecTable Recs, RecAliasTable RecAliases, OtherTable Others);
+                public sealed partial record ViewSet(
+                    SameNameView SameName,
+                    DelegatingView Delegating,
+                    SplitView Split,
+                    DerivedView Derived);
+            }
+            """;
+
+        var generated = GeneratedViewSet(source);
+        Assert.Contains("""(tableSet, "SameName", global::System.Array.Empty<global::Sdp.Csv.CsvSource>(), """, generated);
+        Assert.Contains("""(tableSet, "Delegating", global::System.Array.Empty<global::Sdp.Csv.CsvSource>(), """, generated);
+        Assert.Contains(
+            """(tableSet, "Derived", new global::Sdp.Csv.CsvSource[] { new global::Sdp.Csv.CsvSource("Other", "Sheet") }, """,
+            generated);
+        Assert.Contains(
+            """(tableSet, "Split", new global::Sdp.Csv.CsvSource[] { new global::Sdp.Csv.CsvSource("F", "S"), new global::Sdp.Csv.CsvSource("Other", "Sheet") }, """,
+            generated);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
     public void Valid_viewset_emits_real_build_not_runtime_throw()
     {
         var logger = CreateLogger();

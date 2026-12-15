@@ -157,6 +157,12 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         }
     }
 
+    private static bool IsViewFailure(Exception error, string viewTypeName, string causeMessage)
+    {
+        return error.Message.Contains(viewTypeName, StringComparison.Ordinal)
+            && error.InnerException?.Message == causeMessage;
+    }
+
     private partial class FailingViewA : StaticDataView<FailingViewManager.TableSet>
     {
         public FailingViewA(FailingViewManager.TableSet tables)
@@ -217,6 +223,29 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         public sealed partial record ViewSet(
             ValidateThrowingViewA A,
             ValidateThrowingViewB B);
+    }
+
+    private partial class WeaponReadingView(WeaponReadingViewManager.TableSet tables)
+        : StaticDataView<WeaponReadingViewManager.TableSet>(tables)
+    {
+        protected override void Validate()
+        {
+            if (Tables.Weapons.Records.All(weapon => weapon.AttackPower < 100) || Tables.Armors.Records.Length == 0)
+            {
+                throw new InvalidOperationException("no strong weapon");
+            }
+        }
+    }
+
+    private partial class WeaponReadingViewManager(ILogger logger)
+        : StaticDataManager<WeaponReadingViewManager.TableSet, WeaponReadingViewManager.ViewSet>(logger)
+    {
+        public sealed partial record TableSet(
+            EventTable Events,
+            WeaponTable Weapons,
+            ArmorTable Armors);
+
+        public sealed partial record ViewSet(WeaponReadingView WeaponReading);
     }
 
     [Fact]
@@ -296,8 +325,8 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         var ex = await Assert.ThrowsAsync<AggregateException>(
             () => manager.LoadAsync(dir.Path));
         Assert.Equal(2, ex.InnerExceptions.Count);
-        Assert.Contains(ex.InnerExceptions, e => e.Message == "failure A");
-        Assert.Contains(ex.InnerExceptions, e => e.Message == "failure B");
+        Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "FailingViewA", "failure A"));
+        Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "FailingViewB", "failure B"));
         Assert.Empty(logger.Logs);
     }
 
@@ -318,8 +347,40 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         var ex = await Assert.ThrowsAsync<AggregateException>(
             () => manager.LoadAsync(dir.Path));
         Assert.Equal(2, ex.InnerExceptions.Count);
-        Assert.Contains(ex.InnerExceptions, e => e.Message == "validate failure A");
-        Assert.Contains(ex.InnerExceptions, e => e.Message == "validate failure B");
+        Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "ValidateThrowingViewA", "validate failure A"));
+        Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "ValidateThrowingViewB", "validate failure B"));
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("en", "One or more views failed to build. (View 'WeaponReading' (WeaponReadingView, reads sheet 'Weapons' of workbook 'Catalog', sheet 'Armors' of workbook 'Catalog'): no strong weapon)")]
+    [InlineData("ko", "하나 이상의 뷰 빌드에 실패했습니다. ('WeaponReading' 뷰(WeaponReadingView, 읽는 시트: 'Catalog' Excel 파일의 'Weapons' 시트, 'Catalog' Excel 파일의 'Armors' 시트): no strong weapon)")]
+    public async Task LoadAsync_ViewFailureNamesTheSheetsTheViewReads(string locale, string expected)
+    {
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
+        if (factory.CreateLogger<StaticDataManagerWithViewTests>() is not TestOutputLogger<StaticDataManagerWithViewTests> logger)
+        {
+            throw new InvalidOperationException("Logger creation failed.");
+        }
+
+        var savedCulture = CultureInfo.CurrentUICulture;
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(locale);
+        try
+        {
+            using var dir = new CsvTestDirectory();
+            WriteSampleCsvs(dir);
+
+            var manager = new WeaponReadingViewManager(logger);
+
+            var ex = await Assert.ThrowsAsync<AggregateException>(
+                () => manager.LoadAsync(dir.Path));
+            Assert.Equal(expected, ex.Message);
+        }
+        finally
+        {
+            CultureInfo.CurrentUICulture = savedCulture;
+        }
+
         Assert.Empty(logger.Logs);
     }
 
