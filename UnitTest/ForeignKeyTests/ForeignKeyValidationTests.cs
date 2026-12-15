@@ -76,7 +76,7 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
 
     private sealed partial class SchoolTable : StaticDataTable<SchoolRecord>
     {
-        private readonly UniqueIndex<SchoolRecord, int> byId;
+        private readonly UniqueIndex<int, SchoolRecord> byId;
 
         public SchoolTable(ImmutableArray<SchoolRecord> records)
             : base(records)
@@ -89,7 +89,7 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
 
     private sealed partial class TeacherTable : StaticDataTable<TeacherRecord>
     {
-        private readonly UniqueIndex<TeacherRecord, int> byId;
+        private readonly UniqueIndex<int, TeacherRecord> byId;
 
         public TeacherTable(ImmutableArray<TeacherRecord> records)
             : base(records)
@@ -102,7 +102,7 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
 
     private sealed partial class StudentTable : StaticDataTable<StudentRecord>
     {
-        private readonly UniqueIndex<StudentRecord, int> byId;
+        private readonly UniqueIndex<int, StudentRecord> byId;
 
         public StudentTable(ImmutableArray<StudentRecord> records)
             : base(records)

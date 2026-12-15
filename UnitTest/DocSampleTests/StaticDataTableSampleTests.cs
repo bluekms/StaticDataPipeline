@@ -24,12 +24,12 @@ public partial class StaticDataTableSampleTests
 
     private sealed partial class ItemTable : StaticDataTable<ItemRecord>
     {
-        private readonly UniqueIndex<ItemRecord, string> byName;
+        private readonly UniqueIndex<string, ItemRecord> byName;
 
         public ItemTable(ImmutableArray<ItemRecord> records)
             : base(records)
         {
-            byName = new UniqueIndex<ItemRecord, string>(records, x => x.Name);
+            byName = new UniqueIndex<string, ItemRecord>(records, x => x.Name);
         }
 
         public ItemRecord GetByName(string name)

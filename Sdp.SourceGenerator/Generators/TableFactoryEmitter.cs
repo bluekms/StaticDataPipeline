@@ -55,7 +55,7 @@ internal static class TableFactoryEmitter
         string indent)
     {
         var recordName = analysis.FullyQualifiedRecordName;
-        var indexType = "global::Sdp.Table.UniqueIndex<" + recordName + ", " + keyIndex.FullyQualifiedKeyTypeName + ">";
+        var indexType = "global::Sdp.Table.UniqueIndex<" + keyIndex.FullyQualifiedKeyTypeName + ", " + recordName + ">";
 
         // 필드 초기화는 base 생성자보다 먼저 돌므로, base 생성자가 부르는 BuildKeyIndex 가 넣은 값이 남는다.
         sb.Append(indent).Append("private ").Append(indexType).AppendLine(" __keyIndex = null!;");
