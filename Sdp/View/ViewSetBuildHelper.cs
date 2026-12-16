@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
+using Sdp.Csv;
 using Sdp.Resources;
 
 namespace Sdp.View;
@@ -10,18 +11,46 @@ public static class ViewSetBuildHelper
     public static TView Build<TView, TTableSet>(
         TTableSet tableSet,
         string parameterName,
+        CsvSource[] readSources,
         Func<TTableSet, TView> buildView,
         ILogger logger)
     {
         var stopwatch = Stopwatch.StartNew();
 
-        var view = buildView(tableSet);
+        TView view;
+        try
+        {
+            view = buildView(tableSet);
+        }
+        catch (Exception cause)
+        {
+            throw ViewFailedToBuildError(typeof(TView).Name, readSources, cause);
+        }
 
         stopwatch.Stop();
 
         logger.LogTrace(Messages.BuiltView, parameterName, stopwatch.ElapsedMilliseconds);
 
         return view;
+    }
+
+    // 뷰의 생성자와 Validate 가 던진 예외에는 어느 뷰인지가 없다.
+    private static InvalidOperationException ViewFailedToBuildError(
+        string viewTypeName,
+        CsvSource[] readSources,
+        Exception cause)
+    {
+        if (readSources.Length == 0)
+        {
+            return new InvalidOperationException($"{viewTypeName} {{ Error = {cause.Message} }}", cause);
+        }
+
+        var sheets = readSources
+            .Select(source => $"{source.ExcelFileName}.{source.SheetName}")
+            .ToList();
+        var sheetList = string.Join(", ", sheets);
+
+        return new InvalidOperationException($"{viewTypeName} {{ Error = {cause.Message}, Sheets = [{sheetList}] }}", cause);
     }
 
     public static Exception ViewConstructorNotFoundError(string viewTypeName, string tableSetTypeName)

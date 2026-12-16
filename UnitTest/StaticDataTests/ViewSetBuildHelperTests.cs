@@ -52,6 +52,25 @@ public class ViewSetBuildHelperTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    [Fact]
+    public void Build_WhenViewThrows_NamesTheView()
+    {
+        var logger = CreateLogger();
+
+        var ex = Assert.Throws<InvalidOperationException>(() => ViewSetBuildHelper.Build<FailingView, string>(
+            "tables",
+            "ItemsByCategory",
+            [],
+            _ => throw new FormatException("no weapon"),
+            logger));
+
+        Assert.Equal("FailingView { Error = no weapon }", ex.Message);
+        Assert.Equal("no weapon", ex.InnerException?.Message);
+        Assert.Empty(logger.Logs);
+    }
+
+    private sealed class FailingView;
+
     private TestOutputLogger<ViewSetBuildHelperTests> CreateLogger()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);

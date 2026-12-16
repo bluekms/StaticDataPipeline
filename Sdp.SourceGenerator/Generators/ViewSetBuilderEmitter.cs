@@ -70,6 +70,7 @@ internal static class ViewSetBuilderEmitter
                 .Append(" = global::Sdp.View.ViewSetBuildHelper.Build<")
                 .Append(viewFullyQualifiedName).Append(", ").Append(tableSetFullyQualifiedName).Append(">(tableSet, ")
                 .Append(Literal(view.ParameterName)).Append(", ")
+                .Append(ReadSourcesExpression(view)).Append(", ")
                 .Append(viewFullyQualifiedName).AppendLine(".BuildView, logger);");
             sb.Append(indent).AppendLine("    }");
             sb.Append(indent).AppendLine("    catch (global::System.Exception ex)");
@@ -174,6 +175,20 @@ internal static class ViewSetBuilderEmitter
         sb.Append(indent).Append("internal static ").Append(viewSetFullyQualifiedName).AppendLine(" Build(");
         sb.Append(indent).Append("    ").Append(tableSetFullyQualifiedName).AppendLine(" tableSet,");
         sb.Append(indent).AppendLine("    global::Microsoft.Extensions.Logging.ILogger logger)");
+    }
+
+    private static string ReadSourcesExpression(ViewInfo view)
+    {
+        if (view.ReadSources.IsEmpty)
+        {
+            return "global::System.Array.Empty<global::Sdp.Csv.CsvSource>()";
+        }
+
+        var sources = view.ReadSources
+            .Select(static source => CsvSourceExpression.Build(source.ExcelFileName, source.SheetName))
+            .ToList();
+
+        return "new global::Sdp.Csv.CsvSource[] { " + string.Join(", ", sources) + " }";
     }
 
     private static string Literal(string value)

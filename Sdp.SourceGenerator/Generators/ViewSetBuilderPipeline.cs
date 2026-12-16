@@ -149,7 +149,7 @@ internal static class ViewSetBuilderPipeline
         var viewInfos = ImmutableArray<ViewInfo>.Empty;
         if (primaryCtor is not null)
         {
-            viewInfos = AnalyzeViewInfos(primaryCtor, tableSetType, diagnostics, cancellationToken);
+            viewInfos = AnalyzeViewInfos(primaryCtor, tableSetType, context.SemanticModel.Compilation, diagnostics, cancellationToken);
         }
 
         var canEmitBuilderShell = viewSetPartial && viewSetOuterPartial;
@@ -208,6 +208,7 @@ internal static class ViewSetBuilderPipeline
     private static ImmutableArray<ViewInfo> AnalyzeViewInfos(
         IMethodSymbol primaryCtor,
         INamedTypeSymbol tableSetType,
+        Compilation compilation,
         List<Diagnostic> diagnostics,
         CancellationToken cancellationToken)
     {
@@ -280,6 +281,8 @@ internal static class ViewSetBuilderPipeline
 
             var hasValidCtor = SymbolResolver.HasSingleTableSetConstructor(viewSymbol, tableSetType);
 
+            var readSources = ViewReadSourceFinder.Find(viewSymbol, tableSetType, compilation, cancellationToken);
+
             builder.Add(new ViewInfo(
                 param.Name,
                 viewSymbol.ToDisplayString(),
@@ -289,7 +292,8 @@ internal static class ViewSetBuilderPipeline
                 containingTypesPartial,
                 hasValidCtor,
                 targetsStaticDataManagerTableSet,
-                viewTableSet?.ToDisplayString()));
+                viewTableSet?.ToDisplayString(),
+                readSources));
         }
 
         return builder.ToImmutable();

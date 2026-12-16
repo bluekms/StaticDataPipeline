@@ -68,7 +68,8 @@ internal sealed record ViewInfo(
     bool ContainingTypesPartial,
     bool HasValidCtor,
     bool TargetsStaticDataManagerTableSet,
-    string? ViewTableSetName)
+    string? ViewTableSetName,
+    ImmutableArray<TableFactoryPipeline.StaticDataRecordSource> ReadSources)
 {
     public bool IsFullyValid => IsPartial
         && ContainingTypesPartial // 바깥 타입이 partial이 아닌 뷰에는 ViewFactoryPipeline이 BuildView를 만들지 않는다. 그 뷰를 유효로 보면 생성된 Build가 없는 BuildView를 호출해 CS0117이 난다.
