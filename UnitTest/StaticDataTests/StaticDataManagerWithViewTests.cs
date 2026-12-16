@@ -353,8 +353,8 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
     }
 
     [Theory]
-    [InlineData("en", "One or more views failed to build. (View 'WeaponReading' (WeaponReadingView, reads sheet 'Weapons' of workbook 'Catalog', sheet 'Armors' of workbook 'Catalog'): no strong weapon)")]
-    [InlineData("ko", "하나 이상의 뷰 빌드에 실패했습니다. ('WeaponReading' 뷰(WeaponReadingView, 읽는 시트: 'Catalog' Excel 파일의 'Weapons' 시트, 'Catalog' Excel 파일의 'Armors' 시트): no strong weapon)")]
+    [InlineData("en", "One or more views failed to build. (WeaponReadingView { Error = no strong weapon, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
+    [InlineData("ko", "하나 이상의 뷰 빌드에 실패했습니다. (WeaponReadingView { Error = no strong weapon, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
     public async Task LoadAsync_ViewFailureNamesTheSheetsTheViewReads(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
