@@ -24,7 +24,7 @@ public static class ViewSetBuildHelper
         }
         catch (Exception cause)
         {
-            throw ViewFailedToBuildError(parameterName, typeof(TView).Name, readSources, cause);
+            throw ViewFailedToBuildError(typeof(TView).Name, readSources, cause);
         }
 
         stopwatch.Stop();
@@ -36,45 +36,21 @@ public static class ViewSetBuildHelper
 
     // 뷰의 생성자와 Validate 가 던진 예외에는 어느 뷰인지가 없다.
     private static InvalidOperationException ViewFailedToBuildError(
-        string parameterName,
         string viewTypeName,
         CsvSource[] readSources,
         Exception cause)
     {
         if (readSources.Length == 0)
         {
-            return new InvalidOperationException(
-                string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.ViewFailedToBuild,
-                    parameterName,
-                    viewTypeName,
-                    cause.Message),
-                cause);
+            return new InvalidOperationException($"{viewTypeName} {{ Error = {cause.Message} }}", cause);
         }
 
         var sheets = readSources
-            .Select(DescribeReadSource)
+            .Select(source => $"{source.ExcelFileName}.{source.SheetName}")
             .ToList();
+        var sheetList = string.Join(", ", sheets);
 
-        return new InvalidOperationException(
-            string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.ViewFailedToBuildWithSources,
-                parameterName,
-                viewTypeName,
-                string.Join(", ", sheets),
-                cause.Message),
-            cause);
-    }
-
-    private static string DescribeReadSource(CsvSource source)
-    {
-        return string.Format(
-            CultureInfo.CurrentCulture,
-            Messages.Composite.ViewReadSource,
-            source.ExcelFileName,
-            source.SheetName);
+        return new InvalidOperationException($"{viewTypeName} {{ Error = {cause.Message}, Sheets = [{sheetList}] }}", cause);
     }
 
     public static Exception ViewConstructorNotFoundError(string viewTypeName, string tableSetTypeName)

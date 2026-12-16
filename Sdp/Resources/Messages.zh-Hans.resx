@@ -91,15 +91,6 @@
   <data name="ViewsFailedToBuild" xml:space="preserve">
     <value>一个或多个视图构建失败。</value>
   </data>
-  <data name="ViewFailedToBuild" xml:space="preserve">
-    <value>视图 '{0}'（{1}）：{2}</value>
-  </data>
-  <data name="ViewFailedToBuildWithSources" xml:space="preserve">
-    <value>视图 '{0}'（{1}，读取的工作表：{2}）：{3}</value>
-  </data>
-  <data name="ViewReadSource" xml:space="preserve">
-    <value>Excel 文件 '{0}' 的工作表 '{1}'</value>
-  </data>
   <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
     <value>视图 '{0}' 以 TableSet '{1}' 为目标，但 StaticDataManager 的 TableSet 是 '{2}' 类型。</value>
   </data>

@@ -108,15 +108,6 @@ internal static class Messages
     internal static string ViewsFailedToBuild
         => ResourceManager.GetString("ViewsFailedToBuild", Culture)!;
 
-    internal static string ViewFailedToBuild
-        => ResourceManager.GetString("ViewFailedToBuild", Culture)!;
-
-    internal static string ViewFailedToBuildWithSources
-        => ResourceManager.GetString("ViewFailedToBuildWithSources", Culture)!;
-
-    internal static string ViewReadSource
-        => ResourceManager.GetString("ViewReadSource", Culture)!;
-
     internal static string ViewTargetsDifferentTableSet
         => ResourceManager.GetString("ViewTargetsDifferentTableSet", Culture)!;
 
@@ -216,9 +207,6 @@ internal static class Messages
         internal static CompositeFormat CsvHeaderErrorWithSource => CompositeFormat.Parse(Messages.CsvHeaderErrorWithSource);
         internal static CompositeFormat CsvFileLabel => CompositeFormat.Parse(Messages.CsvFileLabel);
         internal static CompositeFormat SourceLabel => CompositeFormat.Parse(Messages.SourceLabel);
-        internal static CompositeFormat ViewFailedToBuild => CompositeFormat.Parse(Messages.ViewFailedToBuild);
-        internal static CompositeFormat ViewFailedToBuildWithSources => CompositeFormat.Parse(Messages.ViewFailedToBuildWithSources);
-        internal static CompositeFormat ViewReadSource => CompositeFormat.Parse(Messages.ViewReadSource);
         internal static CompositeFormat ViewConstructorNotFound => CompositeFormat.Parse(Messages.ViewConstructorNotFound);
         internal static CompositeFormat ViewSetParameterMustBeNonNullable => CompositeFormat.Parse(Messages.ViewSetParameterMustBeNonNullable);
         internal static CompositeFormat ViewTargetsDifferentTableSet => CompositeFormat.Parse(Messages.ViewTargetsDifferentTableSet);
@@ -268,9 +256,6 @@ internal static class Messages
         internal static string CsvHeaderErrorWithSource => Messages.CsvHeaderErrorWithSource;
         internal static string CsvFileLabel => Messages.CsvFileLabel;
         internal static string SourceLabel => Messages.SourceLabel;
-        internal static string ViewFailedToBuild => Messages.ViewFailedToBuild;
-        internal static string ViewFailedToBuildWithSources => Messages.ViewFailedToBuildWithSources;
-        internal static string ViewReadSource => Messages.ViewReadSource;
         internal static string ViewConstructorNotFound => Messages.ViewConstructorNotFound;
         internal static string ViewSetParameterMustBeNonNullable => Messages.ViewSetParameterMustBeNonNullable;
         internal static string ViewTargetsDifferentTableSet => Messages.ViewTargetsDifferentTableSet;
