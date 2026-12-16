@@ -232,7 +232,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         {
             if (Tables.Weapons.Records.All(weapon => weapon.AttackPower < 100) || Tables.Armors.Records.Length == 0)
             {
-                throw new InvalidOperationException("no strong weapon");
+                throw new InvalidOperationException("공격력 100 이상인 무기가 없습니다");
             }
         }
     }
@@ -353,8 +353,8 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
     }
 
     [Theory]
-    [InlineData("en", "One or more views failed to build. (WeaponReadingView { Error = no strong weapon, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
-    [InlineData("ko", "하나 이상의 뷰 빌드에 실패했습니다. (WeaponReadingView { Error = no strong weapon, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
+    [InlineData("en", "One or more views failed to build. (WeaponReadingView { Error = 공격력 100 이상인 무기가 없습니다, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
+    [InlineData("ko", "하나 이상의 뷰 빌드에 실패했습니다. (WeaponReadingView { Error = 공격력 100 이상인 무기가 없습니다, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
     public async Task LoadAsync_ViewFailureNamesTheSheetsTheViewReads(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
