@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Abstractions;
 using Sdp.Resources;
 
 namespace Sdp.Manager;
@@ -9,6 +10,11 @@ public abstract class StaticDataManager<TTableSet>(ILogger logger)
 {
     private volatile TTableSet current = null!;
     private int loading;
+
+    protected StaticDataManager()
+        : this(NullLogger.Instance)
+    {
+    }
 
     public TTableSet Current => current;
 

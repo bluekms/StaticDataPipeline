@@ -144,6 +144,9 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
             EventAttackTotalView EventAttackTotals);
     }
 
+    private partial class LoggerlessGameStaticData
+        : StaticDataManager<GameStaticData.TableSet, GameStaticData.ViewSet>;
+
     private partial class BlockingGameStaticData(
         ILogger logger,
         ManualResetEventSlim started,
@@ -276,6 +279,19 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         Assert.Equal(EquipmentType.Weapon, only.Type);
 
         Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public async Task LoadAsync_WithoutLogger_BuildsViewFromTables()
+    {
+        using var dir = new CsvTestDirectory();
+        WriteSampleCsvs(dir);
+
+        var manager = new LoggerlessGameStaticData();
+        await manager.LoadAsync(dir.Path);
+
+        var bundle = manager.Current.Views.EventBundles.Get(1);
+        Assert.Equal("WinterFest", bundle.Event.Name);
     }
 
     [Fact]

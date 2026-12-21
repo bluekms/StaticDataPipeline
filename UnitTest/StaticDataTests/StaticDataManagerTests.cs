@@ -22,6 +22,8 @@ public partial class StaticDataManagerTests(ITestOutputHelper testOutputHelper)
         public sealed partial record TableSet(FakeTable Items);
     }
 
+    private partial class LoggerlessFakeStaticData : StaticDataManager<FakeManager.TableSet>;
+
     private partial class BlockingFakeStaticData(
         ILogger logger,
         ManualResetEventSlim started,
@@ -82,6 +84,18 @@ public partial class StaticDataManagerTests(ITestOutputHelper testOutputHelper)
         loaderThread.Join();
 
         Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public async Task LoadAsync_WithoutLogger_LoadsTables()
+    {
+        using var dir = new CsvTestDirectory();
+        dir.Write("Fake.Sheet1.csv", BuildCsv(3));
+
+        var manager = new LoggerlessFakeStaticData();
+        await manager.LoadAsync(dir.Path);
+
+        Assert.Equal(3, manager.Current.Items.Records.Length);
     }
 
     [Theory]
