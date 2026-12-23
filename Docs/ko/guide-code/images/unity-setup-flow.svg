@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" width="760" height="446" role="img" aria-label="유니티 버전에 따라 따라 하는 순서">
+<title>유니티 버전에 따라 따라 하는 순서</title>
+<style>text { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; font-size: 14px; fill: #212121; } .lb { font-weight: 700; fill: #37474f; }</style>
+<rect width="760" height="446" fill="#ffffff"/>
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0,0 L10,4 L0,8 z" fill="#455a64"/>
+</marker>
+</defs>
+<path d="M380,60 L380,92 L200,92 L200,117" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M380,60 L380,92 L560,92 L560,117" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M200,162 L200,197" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M560,162 L560,197" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M200,242 L200,270 L560,270 L560,242" fill="none" stroke="#455a64" stroke-width="1.5"/>
+<path d="M380,270 L380,297" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M380,342 L380,377" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="260" y="16" width="240" height="44" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+<text x="380" y="43" text-anchor="middle">쓰고 있는 유니티 버전</text>
+<text x="282" y="84" text-anchor="middle" class="lb">Unity 6.0 이상</text>
+<text x="478" y="84" text-anchor="middle" class="lb">Unity 6.0 미만</text>
+<rect x="40" y="118" width="320" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="200" y="145" text-anchor="middle">1. Sdp.dll 과 의존 dll 넣기</text>
+<rect x="400" y="118" width="320" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="560" y="145" text-anchor="middle">1. Sdp.dll 과 의존 dll 넣기</text>
+<rect x="40" y="198" width="320" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="200" y="225" text-anchor="middle">2. 소스 제너레이터를 분석기로 넣기</text>
+<rect x="400" y="198" width="320" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="560" y="225" text-anchor="middle">2. 유니티 밖에서 코드 생성하기</text>
+<rect x="220" y="298" width="320" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="380" y="325" text-anchor="middle">3. C# 9 에 맞춰 선언하기</text>
+<rect x="220" y="378" width="320" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="380" y="405" text-anchor="middle">4. CSV 로드</text>
+</svg>
