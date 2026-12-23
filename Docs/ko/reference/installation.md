@@ -81,7 +81,7 @@ Windows 에서 OS 언어와 상관없이 영문으로 고정하려면 `DOTNET_SY
 ```
 
 - `Sdp.SourceGenerator.dll` 은 프로젝트를 빌드할 때 CSV 매핑, 테이블 로드, 외래 키 검증, 뷰 빌드 코드를 생성합니다. 레코드, 테이블, `StaticDataManager` 를 선언하는 프로젝트는 이 dll 을 **분석기로** 참조해야 합니다.
-- `<Reference HintPath>` 로 참조하면 `Sdp.dll` 이 의존하는 패키지가 함께 참조되지 않습니다. 그래서 `Microsoft.Extensions.Logging.Abstractions` (9.0.7) 를 직접 추가합니다. `netstandard2.1` 폴더의 `Sdp.dll` 을 쓸 때는 `System.Collections.Immutable` (9.0.7) 도 추가합니다.
+- `<Reference HintPath>` 로 참조하면 `Sdp.dll` 이 의존하는 패키지가 함께 참조되지 않습니다. 그래서 `Microsoft.Extensions.Logging.Abstractions` (9.0.7) 를 직접 추가합니다. `netstandard2.1` 폴더의 `Sdp.dll` 은 유니티에 맞춰 `Microsoft.Extensions.Logging.Abstractions` 8.0.0 과 `System.Collections.Immutable` 8.0.0 으로 빌드되어 있습니다. 이 dll 을 쓸 때는 `System.Collections.Immutable` (8.0.0 이상) 도 추가합니다.
 
 ### Sdp 가 내는 오류 문구의 언어
 
@@ -89,7 +89,7 @@ Sdp 가 로드할 때 내는 오류 문구에도 한글, 영문, 일문, 중문 
 
 유니티에서는 문구가 영문으로 나옵니다. 유니티는 언어 폴더의 리소스 dll 을 빌드에 포함하지 않는 경우가 있어 `netstandard2.1` 폴더에는 `ko`, `ja`, `zh-Hans` 폴더를 하나도 넣지 않았습니다.
 
-유니티에 넣는 방법, 그리고 Unity 2021 LTS 처럼 소스 제너레이터를 실행할 수 없는 환경에서 쓰는 방법은 [유니티에서 사용](../guide-code/07-unity.md) 에서 설명합니다. 생성되는 코드의 종류와 확인하는 방법은 [소스 제너레이터](./source-generator.md) 에서 설명합니다.
+유니티에 넣는 방법, 그리고 Unity 2021 LTS 처럼 Sdp 의 소스 제너레이터를 실행할 수 없는 환경에서 쓰는 방법은 [유니티에서 사용](../guide-code/06-unity.md) 에서 설명합니다. 생성되는 코드의 종류와 확인하는 방법은 [소스 제너레이터](./source-generator.md) 에서 설명합니다.
 
 ---
 

@@ -2,12 +2,7 @@
 
 시트를 고친 뒤 올리기 전에 자기 PC 에서 추출기를 실행해 데이터를 확인하는 방법을 설명합니다. 추출기는 CSV 를 만들면서 헤더와 셀 값을 검사하므로, 실행해 보면 잘못 적은 곳을 바로 알 수 있습니다.
 
-```mermaid
-flowchart LR
-    Edit["시트 수정"] --> Run["추출기 실행"]
-    Run -->|성공| Push["데이터 올리기"]
-    Run -->|오류| Edit
-```
+![시트를 고치고 확인하는 순서. 시트를 수정한 뒤 추출기를 실행합니다. 성공하면 데이터를 올리고 오류가 나면 시트를 다시 수정합니다.](./images/extract-check-flow.svg)
 
 ## 준비할 것
 
@@ -120,7 +115,7 @@ Id,Name,Price,Category
 
 - 추출기의 모든 옵션은 [`ExcelColumnExtractor`](../reference/tools/ExcelColumnExtractor.md) 에서 설명합니다.
 - 추출과 로드에서 하는 검사의 전체 목록은 [유효성 검사](../reference/validation.md) 에서 설명합니다.
-- 헤더가 긴 시트는 [표준 헤더 생성과 사용](../guide-code/02-standard-header.md) 을 읽습니다.
+- 헤더가 긴 시트는 [표준 헤더 생성과 사용](../guide-common/standard-header.md) 을 읽습니다.
 
 ---
 

@@ -37,39 +37,13 @@ AI 에게 데이터를 로드하는 코드를 맡기면 같은 요청에도 매�
 - 실행 중에 리플렉션으로 타입을 조사하지 않으므로 로드가 빨라졌습니다.
 - IL2CPP 같은 AOT 환경과 코드 스트리핑에서도 그대로 동작합니다.
 - 선언의 결함을 실행할 때가 아니라 프로젝트를 빌드할 때 알 수 있습니다.
-- Unity 2021 LTS 처럼 소스 제너레이터를 실행할 수 없는 구 버전 유니티에서도 쓸 수 있습니다. 방법은 [유니티에서 사용](./guide-code/07-unity.md) 에서 설명합니다.
+- Unity 2021 LTS 처럼 Sdp 의 소스 제너레이터를 실행할 수 없는 구 버전 유니티에서도 쓸 수 있습니다. 방법은 [유니티에서 사용](./guide-code/06-unity.md) 에서 설명합니다.
 
 ## Sdp 동작 흐름
 
 사람이 직접 하는 일은 Excel 작성과 C# 선언 둘뿐입니다. 나머지는 빌드 파이프라인에서 자동으로 실행할 수 있습니다.
 
-```mermaid
-flowchart TB
-    subgraph data["데이터 작업자"]
-        Excel["Excel 파일"]
-    end
-    subgraph code["코드 작업자"]
-        Record["C# 선언"]
-    end
-    subgraph build["빌드 파이프라인"]
-        Extractor["추출기"]
-        Compile["프로젝트 빌드"]
-    end
-    subgraph runtime["런타임"]
-        Load["LoadAsync"]
-        Current["Current 데이터 조회"]
-    end
-    Excel --> Extractor
-    Record --> Extractor
-    Record --> Compile
-    Extractor -->|CSV| Load
-    Compile -->|어셈블리| Load
-    Load --> Current
-    classDef human fill:#ffe8b3,stroke:#b8860b,color:#000
-    classDef sdp fill:#cfe8ff,stroke:#1f6fb2,color:#000
-    class Excel,Record human
-    class Extractor,Compile,Load,Current sdp
-```
+![Sdp 동작 흐름. 데이터 작업자의 Excel 파일과 코드 작업자의 C# 선언이 빌드 파이프라인의 추출기로 들어가고 C# 선언은 프로젝트 빌드로도 들어갑니다. 추출기가 만든 CSV 와 프로젝트 빌드가 만든 어셈블리를 런타임의 LoadAsync 가 받고 그 뒤 Current 로 데이터를 조회합니다.](./images/sdp-flow.svg)
 
 노란색은 사람이 직접 만드는 것이고 파란색은 Sdp 가 하는 일입니다.
 
