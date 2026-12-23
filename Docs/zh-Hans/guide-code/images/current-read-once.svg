@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 462" width="760" height="462" role="img" aria-label="只读取一次 Current 与每个表各读取一次的比较">
+<title>只读取一次 Current 与每个表各读取一次的比较</title>
+<style>text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; font-size: 14px; fill: #212121; } .lb { font-weight: 700; fill: #37474f; } .nt { font-size: 13px; fill: #455a64; } .bad { font-weight: 700; fill: #c62828; }</style>
+<rect width="760" height="462" fill="#ffffff"/>
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0,0 L10,4 L0,8 z" fill="#455a64"/>
+</marker>
+</defs>
+<text x="16" y="28" class="lb">只读取一次 Current 时</text>
+<text x="440" y="40" text-anchor="middle" class="nt">重新加载</text>
+<text x="16" y="69">Current</text>
+<rect x="150" y="50" width="290" height="28" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+<text x="295" y="69" text-anchor="middle">旧数据</text>
+<rect x="440" y="50" width="300" height="28" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="590" y="69" text-anchor="middle">新数据</text>
+<text x="16" y="139">处理 A</text>
+<rect x="170" y="112" width="460" height="44" rx="6" fill="#ffffff" stroke="#455a64" stroke-width="1.5"/>
+<path d="M200,78 L200,111" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="210" y="100" class="nt">读取一次</text>
+<text x="182" y="139">存入变量</text>
+<rect x="292" y="121" width="140" height="26" rx="13" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+<text x="362" y="139" text-anchor="middle">QuestTable (旧)</text>
+<rect x="470" y="121" width="130" height="26" rx="13" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+<text x="535" y="139" text-anchor="middle">ItemTable (旧)</text>
+<text x="16" y="197">处理 B</text>
+<rect x="452" y="170" width="288" height="44" rx="6" fill="#ffffff" stroke="#455a64" stroke-width="1.5"/>
+<rect x="462" y="179" width="128" height="26" rx="13" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="526" y="197" text-anchor="middle">QuestTable (新)</text>
+<rect x="600" y="179" width="118" height="26" rx="13" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="659" y="197" text-anchor="middle">ItemTable (新)</text>
+<path d="M440,46 L440,222" fill="none" stroke="#455a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M16,244 L744,244" fill="none" stroke="#cfd8dc" stroke-width="1"/>
+<text x="16" y="278" class="lb">每个表各读取一次 Current 时</text>
+<text x="440" y="290" text-anchor="middle" class="nt">重新加载</text>
+<text x="16" y="319">Current</text>
+<rect x="150" y="300" width="290" height="28" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+<text x="295" y="319" text-anchor="middle">旧数据</text>
+<rect x="440" y="300" width="300" height="28" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="590" y="319" text-anchor="middle">新数据</text>
+<text x="16" y="389">处理 A</text>
+<rect x="170" y="362" width="460" height="44" rx="6" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+<path d="M362,328 L362,370" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="372" y="350" class="nt">读取</text>
+<path d="M529,328 L529,370" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="539" y="350" class="nt">读取</text>
+<rect x="292" y="371" width="140" height="26" rx="13" fill="#bbdefb" stroke="#1565c0" stroke-width="1.5"/>
+<text x="362" y="389" text-anchor="middle">QuestTable (旧)</text>
+<rect x="470" y="371" width="118" height="26" rx="13" fill="#c8e6c9" stroke="#2e7d32" stroke-width="1.5"/>
+<text x="529" y="389" text-anchor="middle">ItemTable (新)</text>
+<path d="M440,296 L440,414" fill="none" stroke="#455a64" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="400" y="440" text-anchor="middle" class="bad">一次处理同时拿到了旧数据和新数据</text>
+</svg>
