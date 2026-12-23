@@ -124,6 +124,33 @@ public partial class IgnoreAttributeRuleTests(ITestOutputHelper testOutputHelper
     }
 
     [Fact]
+    public void RecordLevel_KeyOnIgnoredParameterOfIgnoredRecord_DoesNotWarn()
+    {
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
+        if (factory.CreateLogger<IgnoreAttributeRuleTests>() is not TestOutputLogger<IgnoreAttributeRuleTests> logger)
+        {
+            throw new InvalidOperationException("Logger creation failed.");
+        }
+
+        // language=C#
+        var code = """
+                   [StaticDataRecord("Test", "TestSheet")]
+                   [Ignore]
+                   public sealed partial record MyRecord(
+                       [Key] [Ignore] int Id,
+                       string Name,
+                   );
+                   """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Empty(recordSchemaCatalog.StaticDataRecordSchemata);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
     public void ParameterLevel_KeyOnIgnoredParameterOfMapValue_ReportsOnlyTheError()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);

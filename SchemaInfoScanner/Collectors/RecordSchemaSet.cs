@@ -151,6 +151,11 @@ public sealed class RecordSchemaSet
             return;
         }
 
+        if (AttributeAccessors.HasAttribute<IgnoreAttribute>(recordAttributes))
+        {
+            return;
+        }
+
         var message = string.Format(
             CultureInfo.CurrentCulture,
             Messages.Composite.KeyOnIgnoredParameter,
