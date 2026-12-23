@@ -69,7 +69,7 @@ internal sealed class RangeAttributeValidator(
         return rejected;
     }
 
-    // ex) [Range(typeof(long), "0", "99999999999999999999")]
+    // ex) [Range("0", "99999999999999999999")]
     public HashSet<string> ValidateTypedRangeBounds()
     {
         var rejected = new HashSet<string>();
@@ -350,7 +350,7 @@ internal sealed class RangeAttributeValidator(
         }
     }
 
-    // typeof 형태의 경계는 문자열이라 따옴표로 감싼다. null 은 빈 문자열과 구분되도록 null 로 적는다.
+    // 문자열 형태의 경계는 따옴표로 감싼다. null 은 빈 문자열과 구분되도록 null 로 적는다.
     private static string QuotedBound(object? bound)
     {
         if (bound is null)

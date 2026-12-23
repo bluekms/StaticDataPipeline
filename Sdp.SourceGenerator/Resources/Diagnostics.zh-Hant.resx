@@ -32,7 +32,7 @@
     <value>記錄 '{0}' 的參數 '{1}'：無法將 [Range] 的邊界（{2}、{3}）讀取為 '{4}' 型別的值，或邊界超出該型別的範圍</value>
   </data>
   <data name="RedundantTypedRange" xml:space="preserve">
-    <value>記錄 '{0}' 的參數 '{1}' 的 [Range] 請使用不帶 typeof 引數的數值形式：[Range({2}, {3})]</value>
+    <value>記錄 '{0}' 的參數 '{1}' 的 [Range] 請使用數值形式，不要使用字串形式：[Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">
     <value>作為產生目標的型別 '{0}' 不能是泛型型別，也不能巢狀於泛型型別中</value>

@@ -72,7 +72,7 @@ internal static class SdpDiagnostics
 
     public static readonly DiagnosticDescriptor RedundantTypedRange = new(
         id: "SDP0011",
-        title: "Use the numeric [Range] form instead of the typed form",
+        title: "Use the numeric [Range] form instead of the string form",
         messageFormat: new LocalizedDiagnosticMessage(nameof(RedundantTypedRange)),
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,

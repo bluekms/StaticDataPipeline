@@ -34,8 +34,7 @@ internal partial class SchemaRuleValidator
                                 CultureInfo.CurrentCulture,
                                 Messages.Composite.RangeNumericFormOnlyForNumeric,
                                 x.ParameterName.Name,
-                                x.ParameterName.RecordName.FullName,
-                                ElementTypeName(x)));
+                                x.ParameterName.RecordName.FullName));
                 });
         });
     }
@@ -57,20 +56,17 @@ internal partial class SchemaRuleValidator
         };
     }
 
-    // typeof 안에 적을 이름이다. typeof(string?) 는 쓸 수 없으므로 ? 를 뗀다.
-    private static string ElementTypeName(ParameterSchemaBase parameter)
-    {
-        var elementType = ElementSchemaOf(parameter).NamedTypeSymbol;
-        var displayName = elementType.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat);
-
-        return displayName.TrimEnd('?');
-    }
-
-    // 인자가 둘인 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range(typeof(T), "min", "max")] 로 적는다.
+    // 인자가 둘인 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range("min", "max")] 로 적는다.
     private static bool IsNumericFormOnNumericType(ParameterSchemaBase parameter)
     {
-        var argumentCount = parameter.GetAttributeValueList<RangeAttribute>().Count;
-        if (argumentCount != 2)
+        var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
+        var arguments = parameter.AttributeList.Single(x => x.Name == attributeName).Arguments;
+        if (arguments.Count != 2)
+        {
+            return true;
+        }
+
+        if (arguments[0].Value is string)
         {
             return true;
         }

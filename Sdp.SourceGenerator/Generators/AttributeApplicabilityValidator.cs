@@ -59,7 +59,7 @@ internal sealed class AttributeApplicabilityValidator(
                 ReportAttributeNotApplicable(qualified, nameof(SdpAttributeNames.RegularExpression), rejected);
             }
 
-            // Numeric이 아닌 형태([Range(typeof(T), ...)]) 는
+            // Numeric이 아닌 형태([Range("min", "max")]) 는
             // ParameterEmittability 에서 붙일 수 있는지 확인하고,
             // RangeAttributeValidator 에서 경계·순서 검증을 한다
             if (param.Range is { ArgKind: RangeArgKind.Numeric } && !IsNumericRangeApplicable(param))

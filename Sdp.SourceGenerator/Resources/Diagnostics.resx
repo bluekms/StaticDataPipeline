@@ -31,7 +31,7 @@
     <value>Parameter '{1}' of record '{0}': the bounds of [Range] ({2}, {3}) cannot be read as values of type '{4}' or are out of the range of that type</value>
   </data>
   <data name="RedundantTypedRange" xml:space="preserve">
-    <value>Write [Range] on parameter '{1}' of record '{0}' in the numeric form without the typeof argument: [Range({2}, {3})]</value>
+    <value>Write [Range] on parameter '{1}' of record '{0}' in the numeric form instead of the string form: [Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">
     <value>Generation target type '{0}' cannot be a generic type or be nested in a generic type</value>
