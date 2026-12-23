@@ -215,7 +215,7 @@ LoadAsync 실패 (12ms, 오류 2개)
 'GameItems' Excel 파일의 'Heroes' 시트 (레코드 HeroRecord, CSV 3행): 'Level' 컬럼의 'high' 값을 int 타입으로 읽을 수 없습니다.
 ```
 
-- 오류 한 줄은 예외의 `Message` 와 같습니다. `AggregateException` 이면 `InnerExceptions` 마다 한 줄이고, 재정의한 `Validate` 에서 던진 예외도 그 문구가 한 줄로 남습니다.
+- 오류 한 줄은 예외의 `Message` 와 같습니다. `AggregateException` 이면 `InnerExceptions` 마다 한 줄이고 재정의한 `Validate` 에서 던진 예외도 그 문구가 한 줄로 남습니다.
 - 오류가 여럿이어도 로거는 한 번만 호출합니다.
 - 읽기 델리게이트가 취소되어 오류가 모두 `OperationCanceledException` 이면 `Error` 로그를 남기지 않고 `Warning` 으로 `LoadAsync 취소 (12ms)` 한 줄만 남깁니다. 취소와 다른 오류가 함께 있으면 `Error` 로그에 모두 적습니다.
 
