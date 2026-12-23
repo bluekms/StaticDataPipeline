@@ -40,7 +40,7 @@ public sealed partial record BuffRecord(
 - `FrozenDictionary` 파라미터에는 붙이지 않습니다. 형식은 값인 레코드의 `TimeSpan` 파라미터에 붙입니다.
 - 셀의 값은 형식 그대로 적어야 합니다. 형식에 맞지 않는 값이 있으면 추출과 로드가 실패합니다.
 - 시트에는 텍스트로 입력합니다. Excel 의 시간 서식으로 입력한 셀은 추출이 실패합니다.
-- 같은 파라미터의 `[Range(typeof(TimeSpan), "min", "max")]` 경계와 이 컬럼을 조건 컬럼으로 쓰는 `[SwitchForeignKey]` 의 조건 값도 이 형식으로 적습니다.
+- 같은 파라미터의 `[Range("min", "max")]` 경계와 이 컬럼을 조건 컬럼으로 쓰는 `[SwitchForeignKey]` 의 조건 값도 이 형식으로 적습니다.
 
 ## 관련 진단
 

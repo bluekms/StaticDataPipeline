@@ -18,7 +18,7 @@ Sdp 는 [오류가 있다면 가장 이른 시점에 알립니다](../02-introdu
 
 |대상|검사|
 |-|-|
-|레코드|<ul><li>`sealed partial record` 로 선언했는지</li><li>파라미터의 타입을 지원하는지</li><li>Attribute 를 그 타입에 붙일 수 있는지</li><li>Attribute 의 인자가 맞는지. `[Range]` 의 경계, `[Length]` 의 개수</li><li>`[Key]` 를 둘 이상의 파라미터에 붙이지 않았는지, `[Key]` 를 붙인 파라미터가 nullable 이 아닌지</li><li>두 컬럼을 비교하는 Attribute 와 `[Interval]` 이 가리키는 컬럼이 있고 타입이 맞는지</li></ul>|
+|레코드|<ul><li>`sealed partial record` 로 선언했는지</li><li>파라미터의 타입을 지원하는지</li><li>Attribute 를 그 타입에 붙일 수 있는지</li><li>Attribute 의 인자가 맞는지. `[Range]` 의 경계, `[Length]` 의 개수</li><li>`[Key]` 를 둘 이상의 파라미터에 붙이지 않았는지, `[Key]` 를 붙인 파라미터가 nullable 이 아닌지, 키로 쓰는 레코드 안에 컬렉션이 없는지</li><li>두 컬럼을 비교하는 Attribute 와 `[Interval]` 이 가리키는 컬럼이 있고 타입이 맞는지</li></ul>|
 |외래 키|<ul><li>가리키는 테이블과 컬럼이 있는지</li><li>두 컬럼의 타입이 맞는지</li><li>`[SwitchForeignKey]` 의 조건 컬럼과 조건 값이 맞는지</li></ul>|
 |테이블, TableSet, `StaticDataManager` 를 상속한 타입|<ul><li>`partial` 로 선언했는지</li><li>테이블이 `StaticDataTable` 을 직접 상속하는지</li><li>TableSet 의 파라미터가 테이블이고 nullable 이 아닌지</li><li>같은 프로젝트에 선언했는지</li></ul>|
 |뷰, ViewSet|<ul><li>`partial` 로 선언했는지</li><li>뷰에 TableSet 하나를 받는 생성자 하나만 있는지</li><li>뷰의 TableSet 이 `StaticDataManager` 의 TableSet 과 같은지</li></ul>|
@@ -38,7 +38,9 @@ Sdp 는 [오류가 있다면 가장 이른 시점에 알립니다](../02-introdu
 |Attribute 로 선언한 조건|<ul><li>`[Range]`, `[RegularExpression]`</li><li>두 컬럼을 비교하는 Attribute</li><li>`[Interval]`</li><li>한 셀에 이어 적은 컬렉션의 원소 개수(`[Length]`)</li></ul>|
 |중복|<ul><li>`[Key]` 를 붙인 컬럼의 값이 행마다 다른지</li><li>`FrozenSet` 의 원소와 `FrozenDictionary` 의 키가 한 행 안에서 겹치지 않는지</li></ul>|
 
-- 추출기는 헤더, 셀 값, 키 중복의 순서로 검사하고 같은 검사에서 오류가 난 시트는 한 번에 모두 보여 줍니다. 앞 검사에서 오류가 난 시트가 있으면 뒤 검사는 하지 않습니다. 한 시트에서는 처음 만난 오류 하나를 알리고 키 중복은 그 시트의 중복을 모두 보여 줍니다.
+- 추출기는 헤더, 수식, 셀 값, 키 중복을 끊지 않고 검사하고 찾은 오류를 모두 알립니다. 한 시트 안에서는 셀 값의 오류가 행, 컬럼 순으로 먼저 나오고 키 중복이 그 뒤에 나옵니다.
+- 컬렉션이나 중첩 레코드처럼 셀을 여러 개 쓰는 컬럼은 한 행에서 처음 만난 오류 하나만 알립니다.
+- 헤더가 틀린 시트는 헤더 오류만 알리고 그 시트의 셀 값과 키 중복은 검사하지 않습니다.
 - 오류는 아니지만 경고로 알리는 것도 있습니다. 값의 앞뒤 공백과 숫자 셀의 백분율, 통화, 천 단위 구분 서식입니다. 앞뒤 공백은 [문자열 셀](../guide-data/01-sheet.md#문자열-셀) 에서, 숫자 셀의 서식은 [수식과 서식](../guide-data/01-sheet.md#수식과-서식) 에서 설명합니다.
 - 추출기는 시트를 하나씩 읽습니다. 다른 시트의 값과 맞춰 보는 외래 키 검사와 코드로 적은 `Validate` 는 추출할 때 실행되지 않습니다.
 
@@ -50,7 +52,7 @@ Sdp 는 [오류가 있다면 가장 이른 시점에 알립니다](../02-introdu
 
 |검사|추출|
 |-|-|
-|테이블마다 CSV 를 읽으며 헤더, 셀 값의 타입, Attribute 로 선언한 조건, `[Key]` 의 중복을 검사합니다|같은 검사를 합니다. 키 중복만은 추출기가 셀에 적힌 글자로, 로드가 읽은 값으로 견줍니다. `1` 과 `01` 처럼 글자는 다르고 값이 같은 키는 로드에서만 걸립니다|
+|테이블마다 CSV 를 읽으며 헤더, 셀 값의 타입, Attribute 로 선언한 조건, `[Key]` 의 중복을 검사합니다|같은 검사를 합니다|
 |테이블의 `Validate` 를 호출합니다|하지 않습니다|
 |`[ForeignKey]` 와 `[SwitchForeignKey]` 를 붙인 컬럼의 값이 가리키는 테이블에 있는지 검사합니다|하지 않습니다|
 |`StaticDataManager` 를 상속한 타입의 `Validate` 를 호출합니다|하지 않습니다|
@@ -116,14 +118,14 @@ public partial class ItemTable : StaticDataTable<ItemRecord>
 |테이블 로드, 테이블의 `Validate`|`AggregateException`|`하나 이상의 테이블 로드에 실패했습니다.`|실패한 테이블마다 하나|
 |외래 키 검사|`AggregateException`|`외래 키 검증에 실패했습니다.`|가리키는 테이블에 없는 값마다 하나|
 |`StaticDataManager` 를 상속한 타입의 `Validate`|`Validate` 에서 던진 예외 그대로|직접 적은 문구||
-|뷰의 생성자, 뷰의 `Validate`|`AggregateException`|`하나 이상의 뷰 빌드에 실패했습니다.`|실패한 뷰마다 하나. 뷰가 던진 원래 예외는 그 예외의 `InnerException` 입니다|
+|뷰의 생성자, 뷰의 `Validate`|`AggregateException`|`하나 이상의 뷰 생성에 실패했습니다.`|실패한 뷰마다 하나. 뷰가 던진 원래 예외는 그 예외의 `InnerException` 입니다|
 
 - 한 테이블이 실패해도 나머지 테이블을 끝까지 로드합니다. 뷰도 마찬가지입니다. 그래서 실패한 테이블이나 뷰가 여럿이면 한 번에 모두 볼 수 있습니다.
 - 한 테이블에서는 처음 만난 오류 하나만 알립니다.
 - 앞 단계가 실패하면 뒤 단계는 실행하지 않습니다. 테이블 로드가 실패하면 외래 키 검사를 하지 않습니다.
 - CSV 파일이 없는 테이블의 오류는 `FileNotFoundException` 입니다.
 - 오류는 CSV 파일이 아니라 고칠 곳인 Excel 파일과 시트를 가리킵니다.
-- Sdp 는 오류의 내용을 로그에 남기지 않습니다. 호출한 곳에서 예외를 받아 `InnerExceptions` 를 로그에 남깁니다.
+- Sdp 는 실패한 로드의 오류를 생성자에 넘긴 `ILogger` 에 `Error` 로그 한 건으로 남깁니다. 오류의 내용이 이미 로그에 있으므로 `catch` 에서 다시 로그에 남기지 않습니다. 모양은 [로그](../guide-code/03-load.md#로그) 에서 설명합니다.
 - 오류 문구는 실행 환경의 표시 언어를 따릅니다.
 
 ```csharp
@@ -133,14 +135,13 @@ try
 }
 catch (AggregateException error)
 {
-    foreach (var inner in error.InnerExceptions)
-    {
-        logger.LogError(inner, "{Message}", inner.Message);
-    }
+    var messages = error.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
 
-오류 문구의 예는 [실패했을 때](../guide-code/03-load.md#실패했을-때), [검사하는 때와 실패했을 때](../guide-code/02-foreign-keys.md#검사하는-때와-실패했을-때), 뷰의 [실패했을 때](../guide-code/04-views.md#실패했을-때) 에 있습니다.
+`messages` 는 화면이나 에디터 창에 보여 줄 문구입니다. 오류 문구의 예는 [실패했을 때](../guide-code/03-load.md#실패했을-때), [검사하는 때와 실패했을 때](../guide-code/02-foreign-keys.md#검사하는-때와-실패했을-때), 뷰의 [실패했을 때](../guide-code/04-views.md#실패했을-때) 에 있습니다.
 
 ## 함께 읽을 것
 

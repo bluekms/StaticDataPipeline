@@ -111,7 +111,7 @@ var heal = tables.SkillTable.Get(SkillId.Heal);
 |`SDP0021`|강타입 래퍼가 감싸는 값을 nullable 로 선언했을 때|
 |`SDP0022`|`[Key]` 를 붙인 파라미터를 nullable 로 선언했을 때|
 |`SDP0016`|래퍼 타입의 파라미터에 `[Range]` 처럼 붙일 수 없는 Attribute 를 붙였을 때|
-|`SDP0004`|`ItemId?` 로 선언하고 `[NullString]` 을 붙이지 않았을 때. 래퍼 타입의 파라미터에 `[Range(typeof(T), ...)]` 형태를 붙였을 때|
+|`SDP0004`|`ItemId?` 로 선언하고 `[NullString]` 을 붙이지 않았을 때. 래퍼 타입의 파라미터에 `[Range("min", "max")]` 형태를 붙였을 때|
 |`SDP0211`|외래 키 컬럼의 타입이 가리키는 컬럼의 타입과 맞지 않을 때|
 |`SDP0229`|래퍼 안쪽 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였을 때|
 
