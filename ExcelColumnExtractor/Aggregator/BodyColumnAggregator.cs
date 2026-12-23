@@ -23,11 +23,12 @@ public static class BodyColumnAggregator
         IReadOnlyList<RecordSchema> recordSchemaList,
         ExcelSheetNameMap sheetNameMap,
         RequiredHeaderMap requiredHeaderMap,
-        ILogger logger)
+        ILogger logger,
+        List<ExtractionException.Failure>? deferredFailures = null)
     {
         var result = new Dictionary<RecordSchema, ExtractedTable>();
 
-        var failures = new List<ExtractionException.Failure>();
+        var failures = deferredFailures ?? new List<ExtractionException.Failure>();
         var formulaCellsByWorkbook = new Dictionary<string, FormulaCellsBySheet>(StringComparer.Ordinal);
         foreach (var recordSchema in recordSchemaList)
         {
@@ -78,12 +79,15 @@ public static class BodyColumnAggregator
             catch (Exception e)
             {
                 failures.Add(new(recordSchema, e));
-                var exceptionForLog = InputFailure.ExceptionForLog(e);
-                LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
+                if (deferredFailures is null)
+                {
+                    var exceptionForLog = InputFailure.ExceptionForLog(e);
+                    LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
+                }
             }
         }
 
-        return failures.Count > 0
+        return deferredFailures is null && failures.Count > 0
             ? throw new ExtractionException(failures)
             : new(result);
     }

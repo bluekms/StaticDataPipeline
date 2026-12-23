@@ -21,25 +21,30 @@ public static class KeyDuplicateChecker
     public static void Check(
         MetadataCatalogs metadataCatalogs,
         ExtractedTableMap extractedTableMap,
-        ILogger<Program> logger)
+        ILogger<Program> logger,
+        List<ExtractionException.Failure>? deferredFailures = null,
+        IReadOnlySet<BodyColumnAggregator.ExtractedRow>? rowsWithUnreadableKey = null)
     {
-        var failures = new List<ExtractionException.Failure>();
+        var failures = deferredFailures ?? new List<ExtractionException.Failure>();
 
         foreach (var (recordSchema, table) in extractedTableMap.SortedTables)
         {
             try
             {
-                CheckTable(metadataCatalogs, recordSchema, table);
+                CheckTable(metadataCatalogs, recordSchema, table, rowsWithUnreadableKey);
             }
             catch (Exception e)
             {
                 failures.Add(new(recordSchema, e));
-                var exceptionForLog = InputFailure.ExceptionForLog(e);
-                LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
+                if (deferredFailures is null)
+                {
+                    var exceptionForLog = InputFailure.ExceptionForLog(e);
+                    LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
+                }
             }
         }
 
-        if (failures.Count > 0)
+        if (deferredFailures is null && failures.Count > 0)
         {
             throw new ExtractionException(failures);
         }
@@ -48,7 +53,8 @@ public static class KeyDuplicateChecker
     private static void CheckTable(
         MetadataCatalogs metadataCatalogs,
         RecordSchema recordSchema,
-        BodyColumnAggregator.ExtractedTable table)
+        BodyColumnAggregator.ExtractedTable table,
+        IReadOnlySet<BodyColumnAggregator.ExtractedRow>? rowsWithUnreadableKey)
     {
         var keyParameter = recordSchema.ParameterSchemata
             .FirstOrDefault(p => p.HasAttribute<KeyAttribute>());
@@ -78,6 +84,13 @@ public static class KeyDuplicateChecker
         var firstRowByKey = new Dictionary<IReadOnlyList<object?>, KeyRow>(KeyValueComparer.Instance);
         foreach (var row in table.Rows)
         {
+            // 키 셀을 읽지 못한 행은 DataBodyChecker 가 이미 알렸다.
+            var isKeyUnreadable = rowsWithUnreadableKey is not null && rowsWithUnreadableKey.Contains(row);
+            if (isKeyUnreadable)
+            {
+                continue;
+            }
+
             var keyValues = columnIndexes.Select(i => row.Data[i].Value).ToList();
             var keyCellAddress = row.Data[firstKeyColumnIndex].Address.ToUpperInvariant();
             var sheetRow = ExcelSheetProcessor.ParseCellAddress(keyCellAddress).Row;

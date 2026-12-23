@@ -4,7 +4,7 @@ namespace ExcelColumnExtractor.Exceptions;
 
 public sealed class ExtractionException : Exception
 {
-    public sealed record Failure(RecordSchema RecordSchema, Exception Cause);
+    public sealed record Failure(RecordSchema RecordSchema, Exception Cause, bool IsWorkbookFailure = false);
 
     public IReadOnlyList<Failure> Failures { get; }
 
