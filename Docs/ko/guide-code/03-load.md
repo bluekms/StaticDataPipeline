@@ -66,7 +66,7 @@ await staticData.LoadAsync(fileName => File.ReadAllTextAsync(Path.Combine("./csv
 |순서|하는 일|
 |-|-|
 |1|TableSet 의 테이블마다 CSV 를 읽어 레코드로 만듭니다. 타입, `[Range]`, `[RegularExpression]` 같은 컬럼의 조건과 `[Key]` 의 중복을 검사하고 테이블의 `Validate` 를 호출합니다|
-|2|모든 테이블이 로드되면 `[ForeignKey]` 를 붙인 컬럼의 값이 가리키는 테이블에 있는지 검사합니다|
+|2|모든 테이블이 로드되면 `[ForeignKey]` 와 `[SwitchForeignKey]` 를 붙인 컬럼의 값이 가리키는 테이블에 있는지 검사합니다|
 |3|`StaticDataManager` 를 상속한 타입에 `Validate` 를 재정의했다면 호출합니다|
 |4|`Current` 를 새 TableSet 으로 원자적으로 교체하고 걸린 시간을 로그에 남깁니다. 읽는 쪽은 이전 TableSet 과 새 TableSet 중 하나를 온전히 받습니다|
 

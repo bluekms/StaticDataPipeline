@@ -23,8 +23,8 @@ public sealed class MultiIndex<TKey, TRecord>
 
 |멤버|설명|
 |-|-|
-|`MultiIndex(IReadOnlyList<TRecord> records, Func<TRecord, TKey> keySelector)`|`records` 의 원소마다 `keySelector` 로 키를 얻어 키가 같은 원소끼리 묶습니다|
-|`IReadOnlyList<TRecord> Get(TKey key)`|키에 해당하는 원소의 목록을 반환합니다. 없으면 빈 목록을 반환합니다|
+|`public MultiIndex(IReadOnlyList<TRecord> records, Func<TRecord, TKey> keySelector)`|`records` 의 원소마다 `keySelector` 로 키를 얻어 키가 같은 원소끼리 묶습니다|
+|`public IReadOnlyList<TRecord> Get(TKey key)`|키에 해당하는 원소의 목록을 반환합니다. 없으면 빈 목록을 반환합니다|
 
 ## 예제
 

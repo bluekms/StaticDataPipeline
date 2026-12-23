@@ -50,7 +50,7 @@ public sealed partial record TableSet(
 |-|-|
 |`int?`|`int`, `int?`|
 |강타입 래퍼가 감싼 타입. 예: `int`|강타입 래퍼. 예: `ItemId(int Value)`|
-|enum 의 바탕 타입, `string`|enum 키|
+|enum 의 바탕 타입, `string`|enum 컬럼|
 
 `int` 컬럼은 `int?` 컬럼을 가리킬 수 없습니다.
 

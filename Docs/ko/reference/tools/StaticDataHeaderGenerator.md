@@ -8,6 +8,8 @@
 |-|-|
 |`header`|레코드 하나의 헤더를 만듭니다|
 |`all-header`|`[StaticDataRecord]` 를 붙인 모든 레코드의 헤더를 만듭니다|
+|`help`|명령의 목록을 보여 줍니다. `--help` 로 적어도 같습니다|
+|`version`|도구의 버전을 보여 줍니다. `--version` 으로 적어도 같습니다|
 
 실행 파일 이름은 Windows 기준입니다. Linux 에서는 `StaticDataHeaderGenerator` 로 바꿉니다. 실행 파일은 추출기와 같은 도구 zip 에 들어 있고 받는 방법은 [설치](../installation.md#도구-설치) 에서 설명합니다.
 

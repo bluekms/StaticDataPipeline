@@ -142,6 +142,8 @@ public sealed partial record MonsterRecord(
 'GameItems' Excel 파일의 'Monsters' 시트: 'MonsterRecord[Id=1].Drops[2].ItemId'의 '9' 값이 'ItemTable.Id'에 없습니다.
 ```
 
+중첩 레코드의 파라미터에 붙인 `[SwitchForeignKey]` 도 같은 방식으로 검사합니다.
+
 ## 값에 따라 가리키는 테이블이 다를 때
 
 보상의 종류가 아이템이면 아이템 시트를, 재화이면 재화 시트를 가리키는 컬럼은 `[SwitchForeignKey]` 로 선언합니다. 종류마다 한 줄씩 붙입니다.

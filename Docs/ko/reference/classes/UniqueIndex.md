@@ -23,9 +23,9 @@ public sealed class UniqueIndex<TKey, TRecord>
 
 |멤버|설명|
 |-|-|
-|`UniqueIndex(IReadOnlyList<TRecord> records, Func<TRecord, TKey> keySelector)`|`records` 의 원소마다 `keySelector` 로 키를 얻어 인덱스를 만듭니다. 키가 같은 원소가 둘이면 `InvalidOperationException` 을 던집니다|
-|`TRecord Get(TKey key)`|키에 해당하는 원소를 반환합니다. 없으면 `KeyNotFoundException` 을 던집니다|
-|`bool TryGet(TKey key, out TRecord? record)`|키에 해당하는 원소가 있으면 `record` 에 담고 `true` 를 반환합니다. 없으면 `false` 를 반환합니다|
+|`public UniqueIndex(IReadOnlyList<TRecord> records, Func<TRecord, TKey> keySelector)`|`records` 의 원소마다 `keySelector` 로 키를 얻어 인덱스를 만듭니다. 키가 같은 원소가 둘이면 `InvalidOperationException` 을 던집니다|
+|`public TRecord Get(TKey key)`|키에 해당하는 원소를 반환합니다. 없으면 `KeyNotFoundException` 을 던집니다|
+|`public bool TryGet(TKey key, out TRecord? record)`|키에 해당하는 원소가 있으면 `record` 에 담고 `true` 를 반환합니다. 없으면 `false` 를 반환합니다|
 
 ## 예제
 

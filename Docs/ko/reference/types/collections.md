@@ -6,8 +6,8 @@
 
 |C# 타입|원소|한 셀에 이어 적기|
 |-|-|-|
-|`ImmutableArray<T>`|<ul><li>[단일 값](./single-values.md)</li><li>[강타입 래퍼](./strongly-typed-wrappers.md)</li><li>[중첩 레코드](./nested-records.md)</li></ul>|원소가 단일 값일 때 할 수 있습니다|
-|`FrozenSet<T>`|`ImmutableArray<T>` 와 같습니다. 같은 원소를 두 번 적으면 오류입니다|원소가 단일 값일 때 할 수 있습니다|
+|`ImmutableArray<T>`|<ul><li>[단일 값](./single-values.md)</li><li>[강타입 래퍼](./strongly-typed-wrappers.md)</li><li>[중첩 레코드](./nested-records.md)</li></ul>|원소가 강타입 래퍼가 아닌 단일 값일 때 할 수 있습니다|
+|`FrozenSet<T>`|`ImmutableArray<T>` 와 같습니다. 같은 원소를 두 번 적으면 오류입니다|원소가 강타입 래퍼가 아닌 단일 값일 때 할 수 있습니다|
 |`FrozenDictionary<TKey, TValue>`|값은 `[Key]` 를 붙인 파라미터가 하나 있는 중첩 레코드입니다|할 수 없습니다|
 
 - 세 타입 말고는 컬렉션으로 읽지 않습니다. `List<T>` 나 배열로 선언하면 프로젝트 빌드가 오류로 멈춥니다.
@@ -78,7 +78,7 @@ public sealed partial record ItemRecord(
 - 원소 앞뒤의 공백은 원소에 들어가지 않습니다.
 - 셀이 비어 있으면 원소가 0개입니다.
 - `[Length]` 를 함께 붙이면 셀에 적은 원소의 개수를 검사합니다. 붙이지 않으면 개수를 검사하지 않습니다.
-- 원소는 단일 값이어야 합니다. 강타입 래퍼와 중첩 레코드는 한 셀에 이어 적을 수 없습니다.
+- 원소는 강타입 래퍼가 아닌 단일 값이어야 합니다. 강타입 래퍼와 중첩 레코드는 한 셀에 이어 적을 수 없습니다.
 - `FrozenDictionary` 에는 붙일 수 없습니다.
 
 ## 원소에 적용되는 Attribute
