@@ -4,6 +4,7 @@ using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Mappings;
 using ExcelColumnExtractor.Writers;
 using Microsoft.Extensions.Logging;
+using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Schemata;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using UnitTest.Utility;
@@ -47,13 +48,15 @@ public partial class CompositeKeyAndSharedSheetTests(ITestOutputHelper testOutpu
     {
         var logger = CreateLogger();
         var programLogger = CreateProgramLogger();
-        var recordSchema = SimpleCordParser.Parse(CompositeKeySource, logger).RawRecordSchemata[0];
+        var parsed = SimpleCordParser.Parse(CompositeKeySource, logger);
+        var catalogs = new MetadataCatalogs(parsed.RecordSchemaCatalog);
+        var recordSchema = parsed.RawRecordSchemata[0];
 
         var distinct = BuildMap(recordSchema, ["Pos.X", "Pos.Y", "Name"], [["1", "2", "A"], ["1", "3", "B"]]);
-        KeyDuplicateChecker.Check(distinct, programLogger);
+        KeyDuplicateChecker.Check(catalogs, distinct, programLogger);
 
         var duplicate = BuildMap(recordSchema, ["Pos.X", "Pos.Y", "Name"], [["1", "2", "A"], ["1", "2", "B"]]);
-        var ex = Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(duplicate, programLogger));
+        var ex = Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(catalogs, duplicate, programLogger));
 
         Assert.Contains("'1', '2'", ex.Message, StringComparison.Ordinal);
         Assert.Single(ex.Failures);
@@ -65,10 +68,12 @@ public partial class CompositeKeyAndSharedSheetTests(ITestOutputHelper testOutpu
     {
         var logger = CreateLogger();
         var programLogger = CreateProgramLogger();
-        var recordSchema = SimpleCordParser.Parse(CompositeStringKeySource, logger).RawRecordSchemata[0];
+        var parsed = SimpleCordParser.Parse(CompositeStringKeySource, logger);
+        var catalogs = new MetadataCatalogs(parsed.RecordSchemaCatalog);
+        var recordSchema = parsed.RawRecordSchemata[0];
 
         var map = BuildMap(recordSchema, ["Pos.A", "Pos.B", "Name"], [["a, b", "c", "X"], ["a", "b, c", "Y"]]);
-        KeyDuplicateChecker.Check(map, programLogger);
+        KeyDuplicateChecker.Check(catalogs, map, programLogger);
 
         Assert.Empty(logger.Logs);
     }
@@ -80,13 +85,15 @@ public partial class CompositeKeyAndSharedSheetTests(ITestOutputHelper testOutpu
     {
         var logger = CreateLogger();
         var programLogger = CreateProgramLogger();
-        var recordSchema = SimpleCordParser.Parse(BrandingKeySource, logger).RawRecordSchemata[0];
+        var parsed = SimpleCordParser.Parse(BrandingKeySource, logger);
+        var catalogs = new MetadataCatalogs(parsed.RecordSchemaCatalog);
+        var recordSchema = parsed.RawRecordSchemata[0];
 
         var distinct = BuildMap(recordSchema, [header, "Name"], [["1", "A"], ["2", "B"]]);
-        KeyDuplicateChecker.Check(distinct, programLogger);
+        KeyDuplicateChecker.Check(catalogs, distinct, programLogger);
 
         var duplicate = BuildMap(recordSchema, [header, "Name"], [["1", "A"], ["1", "B"]]);
-        var ex = Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(duplicate, programLogger));
+        var ex = Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(catalogs, duplicate, programLogger));
 
         Assert.Single(ex.Failures);
         Assert.Empty(logger.Logs);

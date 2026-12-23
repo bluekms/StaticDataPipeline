@@ -21,7 +21,8 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         var logger = factory.CreateLogger<ExcelColumnExtractor.Program>();
 
-        var recordSchema = BuildRecordSchema();
+        var catalogs = BuildCatalogs();
+        var recordSchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0];
         var table = BuildTable(
             headers: ["Id", "Name"],
             rows:
@@ -36,7 +37,7 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
             [recordSchema] = table,
         });
 
-        KeyDuplicateChecker.Check(map, logger);
+        KeyDuplicateChecker.Check(catalogs, map, logger);
     }
 
     [Fact]
@@ -45,7 +46,8 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         var logger = factory.CreateLogger<ExcelColumnExtractor.Program>();
 
-        var recordSchema = BuildRecordSchema();
+        var catalogs = BuildCatalogs();
+        var recordSchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0];
         var table = BuildTable(
             headers: ["Id", "Name"],
             rows:
@@ -60,7 +62,7 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
             [recordSchema] = table,
         });
 
-        Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(map, logger));
+        Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(catalogs, map, logger));
     }
 
     [Fact]
@@ -69,7 +71,8 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         var logger = factory.CreateLogger<ExcelColumnExtractor.Program>();
 
-        var recordSchema = BuildRecordSchema();
+        var catalogs = BuildCatalogs();
+        var recordSchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0];
         var table = BuildTable(
             headers: ["Name"],
             rows:
@@ -82,7 +85,7 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
             [recordSchema] = table,
         });
 
-        Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(map, logger));
+        Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(catalogs, map, logger));
     }
 
     [Fact]
@@ -92,7 +95,8 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
         var logger = factory.CreateLogger<ExcelColumnExtractor.Program>();
 
         // [Key] 없는 레코드
-        var recordSchema = BuildRecordSchemaWithoutKey();
+        var catalogs = BuildCatalogsWithoutKey();
+        var recordSchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0];
         var table = BuildTable(
             headers: ["Id", "Name"],
             rows:
@@ -106,10 +110,10 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
             [recordSchema] = table,
         });
 
-        KeyDuplicateChecker.Check(map, logger);
+        KeyDuplicateChecker.Check(catalogs, map, logger);
     }
 
-    private static RecordSchema BuildRecordSchema()
+    private static MetadataCatalogs BuildCatalogs()
     {
         // language=C#
         var code = """
@@ -120,10 +124,10 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
                    );
                    """;
 
-        return LoadStaticDataRecord(code);
+        return LoadCatalogs(code);
     }
 
-    private static RecordSchema BuildRecordSchemaWithoutKey()
+    private static MetadataCatalogs BuildCatalogsWithoutKey()
     {
         // language=C#
         var code = """
@@ -134,10 +138,10 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
                    );
                    """;
 
-        return LoadStaticDataRecord(code);
+        return LoadCatalogs(code);
     }
 
-    private static RecordSchema LoadStaticDataRecord(string code)
+    private static MetadataCatalogs LoadCatalogs(string code)
     {
         var factory = LoggerFactory.Create(b => { });
         var logger = factory.CreateLogger<KeyDuplicateCheckerTest>();
@@ -146,7 +150,7 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
         var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
         var catalog = new RecordSchemaCatalog(recordSchemaSet);
 
-        return catalog.StaticDataRecordSchemata[0];
+        return new MetadataCatalogs(catalog);
     }
 
     private static BodyColumnAggregator.ExtractedTable BuildTable(
@@ -155,7 +159,7 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
     {
         var extractedRows = rows
             .Select((row, rowIndex) => new BodyColumnAggregator.ExtractedRow(
-                row.Select((value, colIndex) => new CellData($"{(char)('A' + colIndex)}{rowIndex + 1}", value))
+                row.Select((value, colIndex) => new CellData($"{(char)('A' + colIndex)}{rowIndex + 1}", value, headers[colIndex]))
                     .ToList()))
             .ToList();
 
