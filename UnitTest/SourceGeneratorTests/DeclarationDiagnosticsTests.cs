@@ -254,7 +254,7 @@ public class DeclarationDiagnosticsTests(ITestOutputHelper testOutputHelper)
             .Results
             .SelectMany(r => r.Diagnostics)
             .Where(d => d.Id == diagnosticId)
-            .Select(d => d.GetMessage(CultureInfo.InvariantCulture))
+            .Select(d => d.GetMessage(CultureInfo.GetCultureInfo("ko")))
             .ToList();
 
         Assert.Contains(expectedMessage, messages);

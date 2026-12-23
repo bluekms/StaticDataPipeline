@@ -284,7 +284,7 @@ public partial class ViewsDocTests
         var diagnostic = Assert.Single(diagnostics);
         Assert.Equal(
             "StaticDataView 를 상속한 'QuestRewardView' 뷰는 partial 로 선언해야 합니다",
-            diagnostic.GetMessage(CultureInfo.InvariantCulture));
+            diagnostic.GetMessage(CultureInfo.GetCultureInfo("ko")));
     }
 
     private static void WriteCsvs(CsvTestDirectory dir, string itemsCsv)

@@ -220,7 +220,7 @@ public sealed partial class RecordAndTableDocTests : IDisposable
             .Results
             .SelectMany(r => r.Diagnostics)
             .Where(d => d.Id == diagnosticId)
-            .Select(d => d.GetMessage(CultureInfo.InvariantCulture))
+            .Select(d => d.GetMessage(CultureInfo.GetCultureInfo("ko")))
             .ToList();
 
         Assert.Contains(expectedMessage, messages);

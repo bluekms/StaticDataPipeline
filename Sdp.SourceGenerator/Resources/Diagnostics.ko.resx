@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="RecordMustBePartial" xml:space="preserve">
+    <value>[StaticDataRecord] 를 붙인 '{0}' 레코드는 partial 로 선언해야 합니다</value>
+  </data>
+  <data name="ContainingTypeMustBePartial" xml:space="preserve">
+    <value>Sdp 소스 생성 대상을 감싸는 '{0}' 타입은 partial 로 선언해야 합니다</value>
+  </data>
+  <data name="MultipleKeyAttributes" xml:space="preserve">
+    <value>레코드 '{0}'에는 [Key] 를 파라미터 하나에만 붙일 수 있습니다 (현재 {1}개: {2})</value>
+  </data>
+  <data name="UnsupportedMapperParameter" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 {1}: CSV 매퍼가 이 타입이나 구성을 지원하지 않습니다</value>
+  </data>
+  <data name="RecordMustHaveSinglePrimaryConstructor" xml:space="preserve">
+    <value>'{0}' 타입에는 primary 생성자를 선언해야 합니다</value>
+  </data>
+  <data name="NullableCollectionNotSupported" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': nullable 컬렉션은 지원하지 않습니다. 컬렉션은 nullable 일 수 없고 원소만 nullable 일 수 있습니다. 예: ImmutableArray&lt;int?&gt; 는 되고 ImmutableArray&lt;int&gt;? 는 안 됩니다.</value>
+  </data>
+  <data name="SingleColumnCollectionNotAllowedOnDictionary" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': FrozenDictionary 에는 [SingleColumnCollection] 을 붙일 수 없습니다</value>
+  </data>
+  <data name="RangeBoundOutOfTypeRange" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': [Range] 의 경계({2}, {3})를 '{4}' 타입의 값으로 읽을 수 없거나 그 타입의 범위를 벗어납니다</value>
+  </data>
+  <data name="RedundantTypedRange" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}'의 [Range] 는 typeof 인자 형태 대신 숫자 형태로 작성하세요: [Range({2}, {3})]</value>
+  </data>
+  <data name="RecordCannotBeGeneric" xml:space="preserve">
+    <value>생성 대상인 '{0}' 타입은 제네릭 타입이거나 제네릭 타입 안에 중첩될 수 없습니다</value>
+  </data>
+  <data name="LengthMustBePositive" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}'의 [Length] 에 적은 개수(범위라면 최대 개수)는 1 이상이어야 합니다 (현재 값: {2})</value>
+  </data>
+  <data name="RangeMinimumExceedsMaximum" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}'의 범위 최솟값({2})이 최댓값({3})보다 큽니다</value>
+  </data>
+  <data name="AttributeNotApplicable" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': '{3}' 타입에는 [{2}] Attribute 를 붙일 수 없습니다</value>
+  </data>
+  <data name="FrozenDictionaryValueMustHaveSingleKey" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': FrozenDictionary 의 값인 '{2}' 레코드에는 [Key] 파라미터를 정확히 1개 선언해야 합니다 (현재 개수: {3})</value>
+  </data>
+  <data name="FrozenDictionaryKeyTypeMismatch" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': FrozenDictionary 의 키인 '{2}' 타입은 값 레코드 '{3}'의 [Key] 파라미터 '{4}'의 '{5}' 타입과 일치해야 합니다</value>
+  </data>
+  <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}'의 [Length] 최소 개수는 0 이상이어야 합니다 (현재 값: {2})</value>
+  </data>
+  <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}'의 [{2}] Attribute 에는 null 인자를 줄 수 없습니다</value>
+  </data>
+  <data name="SingleValueRecordInnerMustBeNonNullable" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': '{2}' 타입은 강타입 래퍼인데 안쪽 파라미터 '{3}'의 타입이 nullable 입니다. 안쪽의 ? 를 지우고, 값이 없을 수 있는 자리는 '{2}?' 타입으로 선언하고 [NullString] 을 붙이세요.</value>
+  </data>
+  <data name="KeyMustBeNonNullable" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': [Key] 를 붙인 파라미터는 nullable 일 수 없습니다. 타입의 ? 를 지우세요.</value>
+  </data>
+  <data name="ComparisonColumnNotFound" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': [{2}] Attribute 가 가리키는 '{3}' 컬럼은 같은 레코드의 파라미터가 아닙니다</value>
+  </data>
+  <data name="ComparisonColumnTypeMismatch" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': [{2}] Attribute 가 가리키는 '{3}' 컬럼의 '{4}' 타입이 '{1}' 파라미터의 '{5}' 타입과 다릅니다</value>
+  </data>
+  <data name="ComparisonColumnNotComparable" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': [{2}] Attribute 가 가리키는 '{3}' 컬럼은 컬렉션이거나 [Ignore] 가 붙어 있어 비교할 수 없습니다</value>
+  </data>
+  <data name="ComparisonColumnIsSelf" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': [{2}] Attribute 가 자기 자신을 가리킵니다</value>
+  </data>
+  <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': [{2}] Attribute 는 '{3}'의 [{4}] Attribute 와 같은 비교입니다. 한쪽에만 붙이세요.</value>
+  </data>
+  <data name="IntervalColumnNotFound" xml:space="preserve">
+    <value>레코드 '{0}'의 [Interval] 이 가리키는 '{1}' 컬럼은 그 레코드의 파라미터가 아니거나 [Ignore] 가 붙어 있습니다</value>
+  </data>
+  <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
+    <value>레코드 '{0}'의 [Interval]: '{1}' 컬럼('{2}' 타입)과 '{3}' 컬럼('{4}' 타입)은 타입이 같은 숫자, char, 날짜, 시간, enum 컬럼이어야 하고 '{1}' 컬럼은 nullable 일 수 없습니다</value>
+  </data>
+  <data name="IntervalGroupByNotSupported" xml:space="preserve">
+    <value>레코드 '{0}'의 [Interval]: GroupBy 의 '{1}' 컬럼은 단일 값 컬럼이어야 하고 nullable 일 수 없습니다</value>
+  </data>
+  <data name="IntervalInclusiveGapRequiresInteger" xml:space="preserve">
+    <value>레코드 '{0}'의 [Interval]: EndInclusive = true 와 AllowGap = false 는 정수 타입에서만 함께 쓸 수 있습니다 (현재 타입: '{1}')</value>
+  </data>
+  <data name="IntervalColumnsMustDiffer" xml:space="preserve">
+    <value>레코드 '{0}'의 [Interval] 이 시작과 끝에 같은 '{1}' 컬럼을 씁니다</value>
+  </data>
+  <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': '{2}' 레코드에 [Ignore] 가 아닌 파라미터가 없습니다</value>
+  </data>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': 최소와 최대가 같은 [Length({2}, {2})] 는 [Length({2})] 로 적어야 합니다</value>
+  </data>
+  <data name="RecordMustBeSealed" xml:space="preserve">
+    <value>[StaticDataRecord] 를 붙인 '{0}' 레코드는 sealed 로 선언해야 합니다</value>
+  </data>
+  <data name="TableSetRecordMustBePartial" xml:space="preserve">
+    <value>TableSet '{0}' 타입은 partial record 로 선언해야 합니다</value>
+  </data>
+  <data name="StaticDataTableMustBePartial" xml:space="preserve">
+    <value>StaticDataTable 을 상속한 '{0}' 테이블은 partial 로 선언해야 합니다</value>
+  </data>
+  <data name="ForeignKeySwitchConflict" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}'에 [ForeignKey] 와 [SwitchForeignKey] 를 함께 붙일 수 없습니다</value>
+  </data>
+  <data name="ForeignKeyTargetNotFound" xml:space="preserve">
+    <value>레코드 '{1}'의 파라미터 '{2}': 외래 키 타겟인 '{0}' 파라미터를 TableSet 에서 찾을 수 없습니다</value>
+  </data>
+  <data name="ForeignKeyTargetColumnNotFound" xml:space="preserve">
+    <value>레코드 '{2}'의 파라미터 '{3}': 외래 키 타겟인 '{0}' 컬럼을 '{1}' 레코드에서 찾을 수 없습니다</value>
+  </data>
+  <data name="ForeignKeyTargetIsSingleColumnCollection" xml:space="preserve">
+    <value>레코드 '{2}'의 파라미터 '{3}': '{1}' 레코드의 '{0}' 컬럼은 [SingleColumnCollection] 이라 외래 키 타겟이 될 수 없습니다</value>
+  </data>
+  <data name="SwitchForeignKeyDuplicateConditionValue" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': [SwitchForeignKey] 에 중복된 조건이 있습니다 (Column='{2}', Value='{3}')</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnNotFound" xml:space="preserve">
+    <value>레코드 '{1}'의 파라미터 '{2}': [SwitchForeignKey] 의 조건 컬럼인 '{0}' 컬럼을 이 레코드에서 찾을 수 없습니다</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnMismatch" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}'에 붙인 [SwitchForeignKey] 는 모두 같은 조건 컬럼을 써야 합니다</value>
+  </data>
+  <data name="ForeignKeyColumnTypeMismatch" xml:space="preserve">
+    <value>레코드 '{5}'의 파라미터 '{0}': 외래 키의 '{1}' 타입이 타겟인 '{3}' 레코드의 '{2}' 컬럼의 '{4}' 타입과 일치하지 않습니다</value>
+  </data>
+  <data name="SwitchForeignKeyConditionValueInvalid" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{4}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 조건 컬럼 '{2}' (enum '{3}')의 멤버 이름, 숫자 값과 일치하지 않아 로드할 때 어느 조건과도 맞지 않습니다</value>
+  </data>
+  <data name="TableSetParameterMustBeStaticDataTable" xml:space="preserve">
+    <value>TableSet 파라미터 '{0}'의 '{1}' 타입은 StaticDataTable 을 상속한 타입이어야 합니다</value>
+  </data>
+  <data name="ForeignKeyTargetColumnIsCollection" xml:space="preserve">
+    <value>레코드 '{2}'의 파라미터 '{3}': '{1}' 레코드의 '{0}' 컬럼은 컬렉션 타입이라 외래 키 타겟이 될 수 없습니다</value>
+  </data>
+  <data name="TableRecordMustHaveStaticDataRecordAttribute" xml:space="preserve">
+    <value>테이블 '{0}'의 레코드인 '{1}' 타입에 [StaticDataRecord] 를 붙여야 합니다</value>
+  </data>
+  <data name="TableSetMustBeRecordInCurrentCompilation" xml:space="preserve">
+    <value>TableSet '{0}' 타입은 이 프로젝트에 선언된 record 여야 합니다</value>
+  </data>
+  <data name="TableMustBeDeclaredInCurrentCompilation" xml:space="preserve">
+    <value>TableSet 파라미터 '{0}'의 테이블인 '{1}' 타입은 이 프로젝트에 선언해야 합니다</value>
+  </data>
+  <data name="StaticDataManagerTypeArgumentMustBeClosed" xml:space="preserve">
+    <value>StaticDataManager 를 상속한 '{0}'의 타입 인자가 타입 파라미터('{1}')입니다. 닫힌 타입으로 직접 상속해야 소스가 생성됩니다.</value>
+  </data>
+  <data name="StaticDataManagerMustBePartial" xml:space="preserve">
+    <value>StaticDataManager 를 상속한 '{0}' 타입은 partial 로 선언해야 합니다</value>
+  </data>
+  <data name="SwitchForeignKeyIntegralConditionValueInvalid" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{4}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 조건 컬럼 '{2}' (정수 타입 '{3}')의 값으로 읽을 수 없어 로드할 때 어느 조건과도 맞지 않습니다</value>
+  </data>
+  <data name="SwitchForeignKeyBoolConditionValueInvalid" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 bool 타입으로 읽을 수 없어 로드할 때 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다</value>
+  </data>
+  <data name="SwitchForeignKeyCharConditionValueInvalid" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 한 글자가 아니라서 로드할 때 char 타입인 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다</value>
+  </data>
+  <data name="SwitchForeignKeyGuidConditionValueInvalid" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 Guid 타입으로 읽을 수 없어 로드할 때 '{2}' 조건 컬럼의 어느 값과도 맞지 않습니다</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnIsCollection" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 조건 컬럼인 '{1}' 컬럼의 '{2}' 타입은 컬렉션 타입이라 조건으로 쓸 수 없습니다</value>
+  </data>
+  <data name="SwitchForeignKeyEquivalentConditionValue" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{1}': ConditionValue '{3}' 값은 같은 '{2}' 컬럼의 앞선 '{4}' 값과 같은 값이라 중복됩니다</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnTypeNotSupported" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{3}': [SwitchForeignKey] 의 조건 컬럼인 '{1}' 컬럼의 '{2}' 타입은 단일 값이 아니라서 조건으로 쓸 수 없습니다</value>
+  </data>
+  <data name="SwitchForeignKeyConditionValueNotParsable" xml:space="preserve">
+    <value>레코드 '{0}'의 파라미터 '{4}': [SwitchForeignKey] 의 ConditionValue '{1}' 값은 조건 컬럼 '{2}' (타입 '{3}')의 값으로 읽을 수 없어 로드할 때 어느 조건과도 맞지 않습니다. 날짜, 시간은 조건 컬럼의 형식 Attribute 와 같은 형식으로 적으세요.</value>
+  </data>
+  <data name="ForeignKeyInsideTypeBrandingRecord" xml:space="preserve">
+    <value>'{0}' 타입은 강타입 래퍼라서 안쪽 파라미터 '{1}'에 붙인 [{2}] Attribute 는 검사되지 않습니다. '{0}' 타입으로 선언한 파라미터 중 검사가 필요한 곳 앞에 붙이세요.</value>
+  </data>
+  <data name="ForeignKeyOnIgnoredParameter" xml:space="preserve">
+    <value>레코드 '{0}'의 [Ignore] 파라미터 '{1}'에 붙인 [{2}] Attribute 는 검사되지 않습니다. 둘 중 하나를 지우세요.</value>
+  </data>
+  <data name="TableSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>TableSet 의 '{0}' 파라미터는 nullable 일 수 없습니다. '{1}' 타입의 ? 를 지우세요.</value>
+  </data>
+  <data name="StaticDataTableMustDeriveDirectly" xml:space="preserve">
+    <value>'{0}' 테이블은 StaticDataTable 을 직접 상속해야 합니다. '{1}' 타입을 거쳐 상속할 수 없습니다.</value>
+  </data>
+  <data name="ViewSetRecordMustBePartial" xml:space="preserve">
+    <value>ViewSet '{0}' 타입은 partial record 로 선언해야 합니다</value>
+  </data>
+  <data name="ViewSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>ViewSet 의 '{0}' 파라미터는 nullable 일 수 없습니다. '{1}' 타입의 ? 를 지우세요.</value>
+  </data>
+  <data name="StaticDataViewMustBePartial" xml:space="preserve">
+    <value>StaticDataView 를 상속한 '{0}' 뷰는 partial 로 선언해야 합니다</value>
+  </data>
+  <data name="StaticDataViewMustHaveTableSetConstructor" xml:space="preserve">
+    <value>StaticDataView 를 상속한 '{0}' 뷰는 '{1}' 타입 하나를 받는 단일 생성자를 가져야 합니다</value>
+  </data>
+  <data name="ViewSetParameterMustBeStaticDataView" xml:space="preserve">
+    <value>ViewSet 파라미터 '{0}'의 '{1}' 타입은 StaticDataView 를 상속한 타입이어야 합니다</value>
+  </data>
+  <data name="ViewSetMustBeRecordInCurrentCompilation" xml:space="preserve">
+    <value>ViewSet '{0}' 타입은 이 프로젝트에 선언된 record 여야 합니다</value>
+  </data>
+  <data name="ViewSetSharedByDifferentTableSets" xml:space="preserve">
+    <value>ViewSet '{0}' 타입은 서로 다른 TableSet('{1}', '{2}')을 쓰는 StaticDataManager 들이 공유할 수 없습니다</value>
+  </data>
+  <data name="ViewSetSharedByDifferentTableSetsDescription" xml:space="preserve">
+    <value>생성되는 Build(TableSet, ILogger)의 시그니처가 TableSet 타입에 묶이므로 ViewSet 하나는 TableSet 하나에만 대응합니다. 서로 다른 TableSet을 쓰는 StaticDataManager 가 같은 ViewSet을 공유하면 두 번째 Build를 생성할 수 없어 연쇄 컴파일 오류만 남습니다.</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
+    <value>ViewSet 파라미터 '{0}'의 '{1}' 뷰는 '{2}' TableSet 을 대상으로 하지만, StaticDataManager 의 TableSet 은 '{3}' 타입입니다</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSetDescription" xml:space="preserve">
+    <value>뷰 팩토리는 뷰가 상속한 StaticDataView&lt;TTableSet&gt;의 TableSet으로 생성되고, ViewSet의 Build는 StaticDataManager 의 TableSet으로 호출됩니다. 둘이 다르면 생성 코드에서 타입 불일치(CS0311)가 나거나 런타임에야 실패하므로 컴파일 시점에 차단합니다.</value>
+  </data>
+  <data name="ViewMustBeDeclaredInCurrentCompilation" xml:space="preserve">
+    <value>ViewSet 파라미터 '{0}'의 뷰인 '{1}' 타입은 이 프로젝트에 선언해야 합니다</value>
+  </data>
+</root>

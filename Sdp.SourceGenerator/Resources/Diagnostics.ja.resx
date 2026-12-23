@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- この日本語の文言は AI による機械翻訳です。不自然な表現や誤りがあるかもしれません。ご了承ください。正しい内容は韓国語 (Diagnostics.ko.resx) を基準にしてください。不自然な表現への修正のご依頼は、いつでもありがたくお受けします。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="RecordMustBePartial" xml:space="preserve">
+    <value>[StaticDataRecord] を適用したレコード '{0}' は partial で宣言してください</value>
+  </data>
+  <data name="ContainingTypeMustBePartial" xml:space="preserve">
+    <value>Sdp のソース生成対象を含む型 '{0}' は partial で宣言してください</value>
+  </data>
+  <data name="MultipleKeyAttributes" xml:space="preserve">
+    <value>レコード '{0}' で [Key] を適用できるパラメーターは 1 つだけです (現在 {1} 個: {2})</value>
+  </data>
+  <data name="UnsupportedMapperParameter" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター {1}: この型または構成は CSV マッパーでサポートされていません</value>
+  </data>
+  <data name="RecordMustHaveSinglePrimaryConstructor" xml:space="preserve">
+    <value>型 '{0}' にはプライマリ コンストラクターを宣言しなければなりません</value>
+  </data>
+  <data name="NullableCollectionNotSupported" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': nullable のコレクションはサポートされていません。コレクションは nullable にできず、nullable にできるのは要素だけです。例: ImmutableArray&lt;int?&gt; は使用できますが、ImmutableArray&lt;int&gt;? は使用できません。</value>
+  </data>
+  <data name="SingleColumnCollectionNotAllowedOnDictionary" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': FrozenDictionary には [SingleColumnCollection] を適用できません</value>
+  </data>
+  <data name="RangeBoundOutOfTypeRange" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': [Range] の境界 ({2}、{3}) を型 '{4}' の値として読み取れないか、その型の範囲を超えています</value>
+  </data>
+  <data name="RedundantTypedRange" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}' の [Range] は、typeof 引数の形式ではなく数値の形式で指定してください: [Range({2}, {3})]</value>
+  </data>
+  <data name="RecordCannotBeGeneric" xml:space="preserve">
+    <value>生成対象の型 '{0}' は、ジェネリック型にすることも、ジェネリック型の中にネストすることもできません</value>
+  </data>
+  <data name="LengthMustBePositive" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}' の [Length] に指定する個数 (範囲の場合は最大個数) は 1 以上でなければなりません (現在の値: {2})</value>
+  </data>
+  <data name="RangeMinimumExceedsMaximum" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}' の範囲の最小値 ({2}) が最大値 ({3}) より大きくなっています</value>
+  </data>
+  <data name="AttributeNotApplicable" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': 型 '{3}' には [{2}] を適用できません</value>
+  </data>
+  <data name="FrozenDictionaryValueMustHaveSingleKey" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': FrozenDictionary の値であるレコード '{2}' には、[Key] を適用したパラメーターをちょうど 1 つ宣言しなければなりません (現在の個数: {3})</value>
+  </data>
+  <data name="FrozenDictionaryKeyTypeMismatch" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': FrozenDictionary のキーの型 '{2}' は、値のレコード '{3}' で [Key] を適用したパラメーター '{4}' の型 '{5}' と一致しなければなりません</value>
+  </data>
+  <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}' の [Length] の最小個数は 0 以上でなければなりません (現在の値: {2})</value>
+  </data>
+  <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}' に適用した [{2}] には null の引数を指定できません</value>
+  </data>
+  <data name="SingleValueRecordInnerMustBeNonNullable" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': 型 '{2}' は厳密に型指定されたラッパーですが、内側のパラメーター '{3}' の型が nullable です。内側の ? を削除し、値がない場合がある箇所は型 '{2}?' で宣言して [NullString] を適用してください。</value>
+  </data>
+  <data name="KeyMustBeNonNullable" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': [Key] を適用したパラメーターは nullable にできません。型の ? を削除してください。</value>
+  </data>
+  <data name="ComparisonColumnNotFound" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': [{2}] が参照する列 '{3}' は、同じレコードのパラメーターではありません</value>
+  </data>
+  <data name="ComparisonColumnTypeMismatch" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': [{2}] が参照する列 '{3}' の型 '{4}' が、パラメーター '{1}' の型 '{5}' と異なります</value>
+  </data>
+  <data name="ComparisonColumnNotComparable" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': [{2}] が参照する列 '{3}' は、コレクションであるか [Ignore] が適用されているため比較できません</value>
+  </data>
+  <data name="ComparisonColumnIsSelf" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': [{2}] が自分自身を参照しています</value>
+  </data>
+  <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': [{2}] は '{3}' の [{4}] と同じ比較です。どちらか一方にだけ適用してください。</value>
+  </data>
+  <data name="IntervalColumnNotFound" xml:space="preserve">
+    <value>レコード '{0}' の [Interval] が参照する列 '{1}' は、そのレコードのパラメーターではないか、[Ignore] が適用されています</value>
+  </data>
+  <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
+    <value>レコード '{0}' の [Interval]: 列 '{1}' (型 '{2}') と列 '{3}' (型 '{4}') は、同じ型の数値、char、日付、時刻、enum の列でなければならず、列 '{1}' は nullable にできません</value>
+  </data>
+  <data name="IntervalGroupByNotSupported" xml:space="preserve">
+    <value>レコード '{0}' の [Interval]: GroupBy の列 '{1}' は単一値の列でなければならず、nullable にできません</value>
+  </data>
+  <data name="IntervalInclusiveGapRequiresInteger" xml:space="preserve">
+    <value>レコード '{0}' の [Interval]: EndInclusive = true と AllowGap = false は、整数型でのみ併用できます (現在の型: '{1}')</value>
+  </data>
+  <data name="IntervalColumnsMustDiffer" xml:space="preserve">
+    <value>レコード '{0}' の [Interval] が、開始と終了に同じ列 '{1}' を使っています</value>
+  </data>
+  <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': レコード '{2}' に [Ignore] のないパラメーターがありません</value>
+  </data>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': 最小と最大が同じ [Length({2}, {2})] は [Length({2})] と書いてください</value>
+  </data>
+  <data name="RecordMustBeSealed" xml:space="preserve">
+    <value>[StaticDataRecord] を適用したレコード '{0}' は sealed で宣言してください</value>
+  </data>
+  <data name="TableSetRecordMustBePartial" xml:space="preserve">
+    <value>TableSet の型 '{0}' は partial record で宣言してください</value>
+  </data>
+  <data name="StaticDataTableMustBePartial" xml:space="preserve">
+    <value>StaticDataTable を継承したテーブル '{0}' は partial で宣言してください</value>
+  </data>
+  <data name="ForeignKeySwitchConflict" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}' に [ForeignKey] と [SwitchForeignKey] を同時に適用できません</value>
+  </data>
+  <data name="ForeignKeyTargetNotFound" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{2}': 外部キーの参照先であるパラメーター '{0}' が TableSet に見つかりません</value>
+  </data>
+  <data name="ForeignKeyTargetColumnNotFound" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{3}': 外部キーの参照先である列 '{0}' がレコード '{1}' に見つかりません</value>
+  </data>
+  <data name="ForeignKeyTargetIsSingleColumnCollection" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{3}': レコード '{1}' の列 '{0}' は [SingleColumnCollection] が適用されているため、外部キーの参照先にできません</value>
+  </data>
+  <data name="SwitchForeignKeyDuplicateConditionValue" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': [SwitchForeignKey] に重複した条件があります (Column='{2}', Value='{3}')</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnNotFound" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{2}': [SwitchForeignKey] の条件列 '{0}' がこのレコードに見つかりません</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnMismatch" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}' に適用した [SwitchForeignKey] は、すべて同じ条件列を使わなければなりません</value>
+  </data>
+  <data name="ForeignKeyColumnTypeMismatch" xml:space="preserve">
+    <value>レコード '{5}' のパラメーター '{0}': 外部キーの型 '{1}' が、参照先であるレコード '{3}' の列 '{2}' の型 '{4}' と一致しません</value>
+  </data>
+  <data name="SwitchForeignKeyConditionValueInvalid" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{4}': [SwitchForeignKey] の ConditionValue '{1}' は、条件列 '{2}' (enum '{3}') のメンバー名とも数値とも一致しないため、ロード時にどの条件とも一致しません</value>
+  </data>
+  <data name="TableSetParameterMustBeStaticDataTable" xml:space="preserve">
+    <value>TableSet のパラメーター '{0}' の型 '{1}' は、StaticDataTable を継承した型でなければなりません</value>
+  </data>
+  <data name="ForeignKeyTargetColumnIsCollection" xml:space="preserve">
+    <value>レコード '{2}' のパラメーター '{3}': レコード '{1}' の列 '{0}' はコレクション型のため、外部キーの参照先にできません</value>
+  </data>
+  <data name="TableRecordMustHaveStaticDataRecordAttribute" xml:space="preserve">
+    <value>テーブル '{0}' のレコードである型 '{1}' に [StaticDataRecord] を適用する必要があります</value>
+  </data>
+  <data name="TableSetMustBeRecordInCurrentCompilation" xml:space="preserve">
+    <value>TableSet の型 '{0}' は、このプロジェクトで宣言された record でなければなりません</value>
+  </data>
+  <data name="TableMustBeDeclaredInCurrentCompilation" xml:space="preserve">
+    <value>TableSet のパラメーター '{0}' のテーブルである型 '{1}' は、このプロジェクトで宣言しなければなりません</value>
+  </data>
+  <data name="StaticDataManagerTypeArgumentMustBeClosed" xml:space="preserve">
+    <value>StaticDataManager を継承した '{0}' の型引数が型パラメーター ('{1}') です。ソースは、閉じた型で直接継承した場合にのみ生成されます。</value>
+  </data>
+  <data name="StaticDataManagerMustBePartial" xml:space="preserve">
+    <value>StaticDataManager を継承した型 '{0}' は partial で宣言してください</value>
+  </data>
+  <data name="SwitchForeignKeyIntegralConditionValueInvalid" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{4}': [SwitchForeignKey] の ConditionValue '{1}' は、条件列 '{2}' (整数型 '{3}') の値として読み取れないため、ロード時にどの条件とも一致しません</value>
+  </data>
+  <data name="SwitchForeignKeyBoolConditionValueInvalid" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{3}': [SwitchForeignKey] の ConditionValue '{1}' は bool 型として読み取れないため、ロード時に条件列 '{2}' のどの値とも一致しません</value>
+  </data>
+  <data name="SwitchForeignKeyCharConditionValueInvalid" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{3}': [SwitchForeignKey] の ConditionValue '{1}' は 1 文字ではないため、ロード時に char 型の条件列 '{2}' のどの値とも一致しません</value>
+  </data>
+  <data name="SwitchForeignKeyGuidConditionValueInvalid" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{3}': [SwitchForeignKey] の ConditionValue '{1}' は Guid 型として読み取れないため、ロード時に条件列 '{2}' のどの値とも一致しません</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnIsCollection" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{3}': [SwitchForeignKey] の条件列 '{1}' の型 '{2}' はコレクション型のため、条件として使用できません</value>
+  </data>
+  <data name="SwitchForeignKeyEquivalentConditionValue" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{1}': ConditionValue '{3}' は、同じ列 '{2}' の先に指定した値 '{4}' と同じ値のため重複しています</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnTypeNotSupported" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{3}': [SwitchForeignKey] の条件列 '{1}' の型 '{2}' は単一値ではないため、条件として使用できません</value>
+  </data>
+  <data name="SwitchForeignKeyConditionValueNotParsable" xml:space="preserve">
+    <value>レコード '{0}' のパラメーター '{4}': [SwitchForeignKey] の ConditionValue '{1}' は、条件列 '{2}' (型 '{3}') の値として読み取れないため、ロード時にどの条件とも一致しません。日付と時刻は、条件列の形式 Attribute と同じ形式で指定してください。</value>
+  </data>
+  <data name="ForeignKeyInsideTypeBrandingRecord" xml:space="preserve">
+    <value>型 '{0}' は厳密に型指定されたラッパーのため、内側のパラメーター '{1}' に適用した [{2}] は検査されません。型 '{0}' で宣言したパラメーターのうち、検査が必要なものに適用してください。</value>
+  </data>
+  <data name="ForeignKeyOnIgnoredParameter" xml:space="preserve">
+    <value>レコード '{0}' の [Ignore] を適用したパラメーター '{1}' の [{2}] は検査されません。どちらか一方を削除してください。</value>
+  </data>
+  <data name="TableSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>TableSet のパラメーター '{0}' は nullable にできません。型 '{1}' の ? を削除してください。</value>
+  </data>
+  <data name="StaticDataTableMustDeriveDirectly" xml:space="preserve">
+    <value>テーブル '{0}' は StaticDataTable を直接継承しなければなりません。型 '{1}' を介して継承することはできません。</value>
+  </data>
+  <data name="ViewSetRecordMustBePartial" xml:space="preserve">
+    <value>ViewSet の型 '{0}' は partial record で宣言してください</value>
+  </data>
+  <data name="ViewSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>ViewSet のパラメーター '{0}' は nullable にできません。型 '{1}' の ? を削除してください。</value>
+  </data>
+  <data name="StaticDataViewMustBePartial" xml:space="preserve">
+    <value>StaticDataView を継承したビュー '{0}' は partial で宣言してください</value>
+  </data>
+  <data name="StaticDataViewMustHaveTableSetConstructor" xml:space="preserve">
+    <value>StaticDataView を継承したビュー '{0}' には、型 '{1}' を 1 つだけ受け取るコンストラクターが 1 つだけ必要です</value>
+  </data>
+  <data name="ViewSetParameterMustBeStaticDataView" xml:space="preserve">
+    <value>ViewSet のパラメーター '{0}' の型 '{1}' は、StaticDataView を継承した型でなければなりません</value>
+  </data>
+  <data name="ViewSetMustBeRecordInCurrentCompilation" xml:space="preserve">
+    <value>ViewSet の型 '{0}' は、このプロジェクトで宣言された record でなければなりません</value>
+  </data>
+  <data name="ViewSetSharedByDifferentTableSets" xml:space="preserve">
+    <value>ViewSet の型 '{0}' は、異なる TableSet ('{1}'、'{2}') を使う複数の StaticDataManager で共有できません</value>
+  </data>
+  <data name="ViewSetSharedByDifferentTableSetsDescription" xml:space="preserve">
+    <value>生成される Build(TableSet, ILogger) のシグネチャは TableSet の型に結び付くため、1 つの ViewSet は 1 つの TableSet にだけ対応します。異なる TableSet を使う StaticDataManager が同じ ViewSet を共有すると、2 つ目の Build を生成できず、連鎖したコンパイル エラーだけが残ります。</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
+    <value>ViewSet のパラメーター '{0}' のビュー '{1}' は TableSet '{2}' を対象としていますが、StaticDataManager の TableSet は型 '{3}' です</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSetDescription" xml:space="preserve">
+    <value>ビューのファクトリは、ビューが継承した StaticDataView&lt;TTableSet&gt; の TableSet に対して生成され、ViewSet の Build は StaticDataManager の TableSet で呼び出されます。両者が異なると、生成コードで型の不一致 (CS0311) が発生するか、実行時になって初めて失敗するため、コンパイル時に防ぎます。</value>
+  </data>
+  <data name="ViewMustBeDeclaredInCurrentCompilation" xml:space="preserve">
+    <value>ViewSet のパラメーター '{0}' のビューである型 '{1}' は、このプロジェクトで宣言しなければなりません</value>
+  </data>
+</root>
