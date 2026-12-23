@@ -183,7 +183,7 @@ public partial class QuestRewardView(GameStaticData.TableSet tables)
 `Quests` 시트에서 `First Steps` 의 `RewardItemId` 를 `2` 로 고치고 로드하면 예외의 `Message` 는 이렇습니다.
 
 ```
-하나 이상의 뷰 빌드에 실패했습니다. (QuestRewardView { Error = 'Sword' 아이템이 'First Steps' 퀘스트와 'Forge a Sword' 퀘스트의 보상으로 겹칩니다., Sheets = [GameItems.Items, GameItems.Quests] })
+하나 이상의 뷰 생성에 실패했습니다. (QuestRewardView { Error = 'Sword' 아이템이 'First Steps' 퀘스트와 'Forge a Sword' 퀘스트의 보상으로 겹칩니다., Sheets = [GameItems.Items, GameItems.Quests] })
 ```
 
 - 앞부분은 Sdp 의 문구이고 괄호 하나가 실패한 뷰 하나입니다. 뷰의 클래스 이름 뒤에 `Error` 와 `Sheets` 가 나옵니다.

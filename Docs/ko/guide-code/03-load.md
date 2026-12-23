@@ -205,7 +205,7 @@ catch (AggregateException error)
 |`Error`|`LoadAsync 실패 (12ms, 오류 2개)`|로드가 실패해 예외를 던지기 전에 한 번. 다음 줄부터 오류를 한 줄에 하나씩 적습니다|
 |`Warning`|`LoadAsync 취소 (12ms)`|오류가 모두 취소(`OperationCanceledException`)일 때 `Error` 로그 대신 한 번. 오류는 적지 않습니다|
 |`Trace`|`'ItemTable' 테이블 로드 완료 (3ms)`|테이블 하나를 로드할 때마다|
-|`Trace`|`'QuestRewardView' 뷰 빌드 완료 (1ms)`|뷰 하나를 만들 때마다. 뷰를 선언한 프로젝트에서만 남습니다|
+|`Trace`|`'QuestRewardView' 뷰 생성 완료 (1ms)`|뷰 하나를 만들 때마다. 뷰를 선언한 프로젝트에서만 남습니다|
 
 `Items` 시트의 `Price` 하나가 `2000000` 이고 `Heroes` 시트의 `Level` 하나가 `high` 인 CSV 를 로드하면 `Error` 로그 한 건이 이렇게 남습니다.
 
