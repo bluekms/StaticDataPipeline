@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 120" width="760" height="120" role="img" aria-label="修改並確認工作表的順序">
+<title>修改並確認工作表的順序</title>
+<style>text { font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; font-size: 14px; fill: #212121; } .lb { font-weight: 700; fill: #37474f; }</style>
+<rect width="760" height="120" fill="#ffffff"/>
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0,0 L10,4 L0,8 z" fill="#455a64"/>
+</marker>
+</defs>
+<path d="M200,78 L289,78" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M470,78 L559,78" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M380,56 L380,28 L110,28 L110,55" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="20" y="56" width="180" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="110" y="83" text-anchor="middle">修改工作表</text>
+<rect x="290" y="56" width="180" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="380" y="83" text-anchor="middle">執行擷取工具</text>
+<rect x="560" y="56" width="180" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="650" y="83" text-anchor="middle">提交資料</text>
+<text x="515" y="70" text-anchor="middle" class="lb">成功</text>
+<text x="245" y="20" text-anchor="middle" class="lb">錯誤</text>
+</svg>
