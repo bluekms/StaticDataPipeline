@@ -117,7 +117,7 @@ dotnet test
 外鍵錯誤和擷取工具的錯誤採用相同的形式，會指出是哪個工作表的哪個值。
 
 ```
-Sheet 'Quests' of workbook 'GameItems': Value '9' of 'QuestRecord.RewardItemId' not found in 'ItemTable.Id'.
+Excel 檔案 'GameItems' 的工作表 'Quests'：'ItemTable.Id' 中沒有 'QuestRecord.RewardItemId' 的值 '9'。
 ```
 
 宣告外鍵的方法在[資料表之間的參考驗證](./02-foreign-keys.md)中說明，載入時執行的檢查與例外狀況在[載入與查詢](./03-load.md)中說明。

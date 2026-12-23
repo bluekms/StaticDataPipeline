@@ -175,10 +175,10 @@ Id	Name	Subjects[0].Subject	Subjects[0].Score	Subjects[1].Subject	Subjects[1].Sc
 工作表的表頭與記錄不一致時，擷取工具會告知。除了指出缺少哪個表頭，還會並列顯示工作表的表頭與記錄的表頭。以下範例中的粗體字，是本文件為了標出兩者不同之處而加上的。
 
 <pre>
-[Error] Sheet 'Grades' of workbook 'StudentReport' (record StudentRecord): Header 'Subjects[0].Subject' not found in the sheet.
-Start cell of the header row: A1
-Sheet headers: { Id, Name, <b>數學科目</b>, Subjects[0].Score, Subjects[1].Subject, Subjects[1].Score, Subjects[2].Subject, Subjects[2].Score }
-Record headers: { Id, Name, <b>Subjects[0].Subject</b>, Subjects[0].Score, Subjects[1].Subject, Subjects[1].Score, Subjects[2].Subject, Subjects[2].Score }
+[Error] Excel 檔案 'StudentReport' 的工作表 'Grades'（記錄 StudentRecord）：工作表中沒有表頭 'Subjects[0].Subject'。
+表頭列的起始儲存格：A1
+工作表表頭：{ Id, Name, <b>數學科目</b>, Subjects[0].Score, Subjects[1].Subject, Subjects[1].Score, Subjects[2].Subject, Subjects[2].Score }
+記錄表頭：{ Id, Name, <b>Subjects[0].Subject</b>, Subjects[0].Score, Subjects[1].Subject, Subjects[1].Score, Subjects[2].Subject, Subjects[2].Score }
 </pre>
 
 ## 接下來閱讀

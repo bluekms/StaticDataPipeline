@@ -61,16 +61,16 @@ public sealed partial record TableSet(
 |建置專案時|宣告是否正確。資料表與欄的名稱、型別|建置因 `SDP` 開頭的錯誤而停止|
 |以 `LoadAsync` 載入時|工作表填寫的值是否存在於所指向的資料表|擲回 `AggregateException`，`Current` 不變|
 
-如果在 `Quests` 工作表的某一列填了道具工作表中沒有的 `9`，`LoadAsync` 會擲回 `AggregateException`。例外狀況的訊息以 `FK validation failed.` 開頭，不符的值逐一放在 `InnerExceptions` 中。
+如果在 `Quests` 工作表的某一列填了道具工作表中沒有的 `9`，`LoadAsync` 會擲回 `AggregateException`。例外狀況的訊息以 `外鍵驗證失敗。` 開頭，不符的值逐一放在 `InnerExceptions` 中。
 
 ```
-Sheet 'Quests' of workbook 'GameItems': Value '9' of 'QuestRecord.RewardItemId' not found in 'ItemTable.Id'.
+Excel 檔案 'GameItems' 的工作表 'Quests'：'ItemTable.Id' 中沒有 'QuestRecord.RewardItemId' 的值 '9'。
 ```
 
 - 訊息以需要修正的 Excel 檔案與工作表的名稱開頭。
 - 記錄中有套用 `[Key]` 的參數時，會像 `'QuestRecord[Id=2].RewardItemId'` 這樣一併顯示該列的鍵值。
 - 不符的值有多個時，`InnerExceptions` 中每個值各有一個。
-- 錯誤訊息依執行環境的顯示語言而定。本文件的範例為英文。
+- 錯誤訊息依執行環境的顯示語言而定。本文件的範例為繁體中文。
 
 ```csharp
 try
@@ -116,7 +116,7 @@ public sealed partial record HeroRecord(
 不符的元素會連同編號顯示在訊息中。如果 `StartItemIds` 儲存格填了 `2,7`，而道具工作表中沒有 `7`，就會顯示如下。編號從 0 起算。
 
 ```
-Sheet 'Heroes' of workbook 'GameItems': Value '7' of 'HeroRecord.StartItemIds[1]' not found in 'ItemTable.Id'.
+Excel 檔案 'GameItems' 的工作表 'Heroes'：'ItemTable.Id' 中沒有 'HeroRecord.StartItemIds[1]' 的值 '7'。
 ```
 
 也可以套用在元素可以沒有值的集合（`ImmutableArray<int?>`）上。沒有值的元素會跳過，只檢查有值的元素。
@@ -140,7 +140,7 @@ public sealed partial record MonsterRecord(
 `Monsters` 工作表的表頭依 `Drops[0].ItemId`、`Drops[0].Rate`、`Drops[1].ItemId` 的方式接續下去，並對每個 `ItemId` 儲存格進行檢查。告知不符之值的訊息會顯示與表頭相同的路徑。如果在 `Drops[2].ItemId` 儲存格填了道具工作表中沒有的 `9`，就會顯示如下。
 
 ```
-Sheet 'Monsters' of workbook 'GameItems': Value '9' of 'MonsterRecord[Id=1].Drops[2].ItemId' not found in 'ItemTable.Id'.
+Excel 檔案 'GameItems' 的工作表 'Monsters'：'ItemTable.Id' 中沒有 'MonsterRecord[Id=1].Drops[2].ItemId' 的值 '9'。
 ```
 
 ## 指向的資料表隨值而不同時
@@ -182,13 +182,13 @@ public sealed partial record RewardRecord(
 | **5** | 4     | Currency | 9        | 100    |
 
 ```
-Sheet 'Rewards' of workbook 'GameItems': Value '9' of 'RewardRecord[Id=4].TargetId' not found in 'CurrencyTable.Id' (when column 'Kind' is 'Currency').
+Excel 檔案 'GameItems' 的工作表 'Rewards'：'CurrencyTable.Id' 中沒有 'RewardRecord[Id=4].TargetId' 的值 '9'（欄 'Kind' 的值為 'Currency' 時）。
 ```
 
 條件欄的值與任何一行都不符的列也會失敗。如果在 `RewardKind` 新增 `Exp`，而 `[SwitchForeignKey]` 維持不變，`Kind` 為 `Exp` 的列就會顯示如下。
 
 ```
-Sheet 'Rewards' of workbook 'GameItems': 'RewardRecord[Id=5].TargetId': no [SwitchForeignKey] condition matches value 'Exp' in column 'Kind'.
+Excel 檔案 'GameItems' 的工作表 'Rewards'：'RewardRecord[Id=5].TargetId'：沒有與欄 'Kind' 的值 'Exp' 相符的 [SwitchForeignKey] 條件。
 ```
 
 - 同一個參數上套用的 `[SwitchForeignKey]` 必須全部使用相同的條件欄。
@@ -229,7 +229,7 @@ public sealed partial record SkillBookRecord(
 如果在 `SkillBooks` 工作表的 `SkillName` 儲存格填了技能工作表中沒有的 `Meteor`，就會顯示如下。
 
 ```
-Sheet 'SkillBooks' of workbook 'GameItems': Value 'Meteor' of 'SkillBookRecord.SkillName' not found in 'SkillTable.Id'.
+Excel 檔案 'GameItems' 的工作表 'SkillBooks'：'SkillTable.Id' 中沒有 'SkillBookRecord.SkillName' 的值 'Meteor'。
 ```
 
 - 在 `[SwitchForeignKey]` 中，每一行所指向鍵的型別可以不同。`int TargetId` 一欄可以同時指向鍵為 `int` 的道具資料表與鍵為 enum 的技能資料表。

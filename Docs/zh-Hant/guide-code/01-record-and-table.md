@@ -143,7 +143,7 @@ if (tables.ItemTable.TryGet(99, out var item))
 `Get` 擲回的例外狀況訊息如下。
 
 ```
-Key '99' not found in 'ItemRecord'.
+在 'ItemRecord' 中找不到鍵 '99'。
 ```
 
 - 每個記錄只能在一個參數套用 `[Key]`，而且不能套用在 nullable 參數上。
@@ -212,7 +212,7 @@ var weapons = tables.ItemTable.GetByCategory(ItemCategory.Weapon);
 - `UniqueIndex` 在建立時會檢查值是否重複。如果有兩個同名的道具，就會擲回 `InvalidOperationException`，載入失敗。`LoadAsync` 會把這個例外狀況放進 `AggregateException` 的 `InnerExceptions` 再擲回。
 
 ```
-Duplicate key 'Sword' in 'ItemRecord'.
+'ItemRecord' 中的鍵 'Sword' 重複。
 ```
 
 ## 在資料表進行的額外驗證

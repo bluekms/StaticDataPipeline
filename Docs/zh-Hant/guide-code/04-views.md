@@ -185,7 +185,7 @@ public partial class QuestRewardView(GameStaticData.TableSet tables)
 在 `Quests` 工作表把 `First Steps` 的 `RewardItemId` 改成 `2` 再載入，例外狀況的 `Message` 如下。
 
 ```
-One or more views failed to build. (QuestRewardView { Error = 道具 'Sword' 同時是任務 'First Steps' 與任務 'Forge a Sword' 的獎勵。, Sheets = [GameItems.Items, GameItems.Quests] })
+一個或多個檢視建置失敗。 (QuestRewardView { Error = 道具 'Sword' 同時是任務 'First Steps' 與任務 'Forge a Sword' 的獎勵。, Sheets = [GameItems.Items, GameItems.Quests] })
 ```
 
 - 前半是 Sdp 的訊息，一組括號代表一個失敗的檢視。檢視的類別名稱之後是 `Error` 與 `Sheets`。

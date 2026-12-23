@@ -48,7 +48,7 @@ pause
 最後一行會顯示完成訊息。
 
 ```
-[Information] Extraction completed (1061ms)
+[Information] 擷取完成 (1061ms)
 ```
 
 實際輸出的每一行前面都有時間。本文件的範例省略了時間。
@@ -67,36 +67,36 @@ Id,Name,Price,Category
 錯誤的開頭會指出是哪個 Excel 檔案的哪個工作表。問題出在儲存格的值時，會一併告知儲存格位址與表頭名稱。
 
 ```
-[Error] Sheet 'Items' of workbook 'GameItems' (record ItemRecord): Value '2000000' in cell D3 ('Price') must be between '0' and '1000000'.
-[Error] Extraction failed for 1 record(s). No CSV files were written.
+[Error] Excel 檔案 'GameItems' 的工作表 'Items'（記錄 ItemRecord）：儲存格 D3 ('Price') 的值 '2000000' 必須介於 '0' 與 '1000000' 之間。
+[Error] 擷取失敗。發生錯誤的記錄 1 個。沒有寫入任何 CSV 檔案。
 ```
 
 這個錯誤表示 `GameItems.xlsx` 的 `Items` 工作表中，儲存格 D3 的值超出範圍。請修改儲存格 D3 並儲存，然後再執行一次。
 
 只要有一個錯誤，就不會產生任何 CSV。修正錯誤後再次執行時可能出現其他錯誤，請重複到完成訊息出現為止。
 
-錯誤訊息依 PC 的顯示語言而定。會以中文（繁體、簡體）、英文、日文、韓文顯示，其他語言則以英文顯示。本文件的範例為英文。固定語言的方法在[安裝](../reference/installation.md#工具所顯示訊息的語言)中說明。
+錯誤訊息依 PC 的顯示語言而定。會以中文（繁體、簡體）、英文、日文、韓文顯示，其他語言則以英文顯示。本文件的範例為繁體中文。固定語言的方法在[安裝](../reference/installation.md#工具所顯示訊息的語言)中說明。
 
 ### 常見的錯誤
 
 |錯誤|原因|修正方法|
 |-|-|-|
-|`Header 'Price' not found in the sheet.`|程式使用的欄不在工作表中，或表頭名稱不同|把表頭名稱改成結構描述中定好的名稱。錯誤下方會並列顯示工作表的表頭與記錄的表頭，請加以比較|
-|`Header case does not match. Record header: 'Price', sheet header: 'price'`|表頭的大小寫不同|改成和記錄表頭相同|
-|`Value 'weapon' in cell E3 ('Category') must be a member of enum 'ItemCategory'.`|在 enum 欄填了清單中沒有的名稱。多半是大小寫不同|改成結構描述中定好的名稱|
-|`Value '五千' in cell D3 ('Price') cannot be read as int.`|在數值欄填了不是數值的值|改成數值|
-|`Value '2000000' in cell D3 ('Price') must be between '0' and '1000000'.`|值超出結構描述中定的範圍|改成範圍內的值。如果範圍需要變更，請通知程式人員|
-|`Column 'Tags[3]' exceeds the maximum count (3) declared with [Length] for 'Tags'.`|存放多個值的欄，其帶編號的欄比結構描述中定的個數多|刪除超出的欄。需要更多欄時，請通知程式人員|
-|`Duplicate key 'Id' = '1' (rows 2, 3).`|每一列都必須不同的欄中，相同的值出現了兩次|修改其中一邊的值|
-|`Sheet 'Items' not found in workbook 'GameItems'. Sheets in the workbook: Item`|工作表名稱和結構描述中定的名稱不同|修改工作表名稱|
+|`工作表中沒有表頭 'Price'。`|程式使用的欄不在工作表中，或表頭名稱不同|把表頭名稱改成結構描述中定好的名稱。錯誤下方會並列顯示工作表的表頭與記錄的表頭，請加以比較|
+|`表頭的大小寫不一致。記錄表頭：'Price'，工作表表頭：'price'`|表頭的大小寫不同|改成和記錄表頭相同|
+|`儲存格 E3 ('Category') 的值 'weapon' 必須是 enum 'ItemCategory' 的成員。`|在 enum 欄填了清單中沒有的名稱。多半是大小寫不同|改成結構描述中定好的名稱|
+|`無法將儲存格 D3 ('Price') 的值 '五千' 讀取為 int 型別。`|在數值欄填了不是數值的值|改成數值|
+|`儲存格 D3 ('Price') 的值 '2000000' 必須介於 '0' 與 '1000000' 之間。`|值超出結構描述中定的範圍|改成範圍內的值。如果範圍需要變更，請通知程式人員|
+|`欄 'Tags[3]' 超過了以 [Length] 為 'Tags' 宣告的最大個數（3）。`|存放多個值的欄，其帶編號的欄比結構描述中定的個數多|刪除超出的欄。需要更多欄時，請通知程式人員|
+|`鍵欄 'Id' 的值 '1' 在第 2 列和第 3 列重複。`|每一列都必須不同的欄中，相同的值出現了兩次|修改其中一邊的值|
+|`Excel 檔案 'GameItems' 中沒有工作表 'Items'。該 Excel 檔案中的工作表：Item`|工作表名稱和結構描述中定的名稱不同|修改工作表名稱|
 
 找不到表頭的錯誤會如下顯示。如果工作表表頭是空白的，請確認表頭的起始儲存格是否正確。
 
 ```
-[Error] Sheet 'Items' of workbook 'GameItems' (record ItemRecord): Header 'Price' not found in the sheet.
-Start cell of the header row: A1
-Sheet headers: { Id, Name, Memo, Cost, Category, Tags }
-Record headers: { Id, Name, Price, Category, Tags }
+[Error] Excel 檔案 'GameItems' 的工作表 'Items'（記錄 ItemRecord）：工作表中沒有表頭 'Price'。
+表頭列的起始儲存格：A1
+工作表表頭：{ Id, Name, Memo, Cost, Category, Tags }
+記錄表頭：{ Id, Name, Price, Category, Tags }
 ```
 
 ### 記錄這一側的錯誤
@@ -110,7 +110,7 @@ Record headers: { Id, Name, Price, Category, Tags }
 這項檢查在載入資料時執行。如果擷取成功，提交之後卻出現這種錯誤，請一併確認指向方與被指向方兩個工作表的值。錯誤會以和擷取工具相同的形式，告知是哪個工作表的哪個值。
 
 ```
-Sheet 'Quests' of workbook 'GameItems': Value '9' of 'QuestRecord.RewardItemId' not found in 'ItemTable.Id'.
+Excel 檔案 'GameItems' 的工作表 'Quests'：'ItemTable.Id' 中沒有 'QuestRecord.RewardItemId' 的值 '9'。
 ```
 
 ## 接下來閱讀

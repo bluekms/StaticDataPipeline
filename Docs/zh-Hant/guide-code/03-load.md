@@ -156,7 +156,7 @@ await staticData.LoadAsync("./csv");
 如果在 `LoadAsync` 完成之前又呼叫同一個物件的 `LoadAsync`，後面的呼叫會以 `InvalidOperationException` 失敗。先開始的載入會照常進行。
 
 ```
-LoadAsync is already in progress; concurrent loads are not supported.
+LoadAsync 已在執行中。不支援並行載入。
 ```
 
 ## 失敗時
@@ -165,8 +165,8 @@ LoadAsync is already in progress; concurrent loads are not supported.
 
 |失敗之處|例外狀況|例外狀況訊息的開頭|
 |-|-|-|
-|資料表載入|`AggregateException`|`One or more tables failed to load.`|
-|外鍵檢查|`AggregateException`|`FK validation failed.`|
+|資料表載入|`AggregateException`|`一個或多個資料表載入失敗。`|
+|外鍵檢查|`AggregateException`|`外鍵驗證失敗。`|
 |覆寫的 `Validate`|在 `Validate` 中擲回的例外狀況|自行撰寫的訊息|
 
 `AggregateException` 的 `Message` 是在上述訊息之後以括號附上內部例外狀況的訊息。錯誤逐一放在 `InnerExceptions` 中。資料表載入時每個失敗的資料表各一個，外鍵檢查時每個不存在於所指向資料表的值各一個。沒有 CSV 檔案的資料表，其錯誤是 `FileNotFoundException`。
@@ -188,13 +188,13 @@ catch (AggregateException error)
 載入 `Items` 工作表中有一個 `Price` 為 `2000000` 的 CSV 時，會顯示如下。
 
 ```
-Sheet 'Items' of workbook 'GameItems' (record ItemRecord, CSV row 3): Value '2000000' in column 'Price' must be between '0' and '1000000'.
+Excel 檔案 'GameItems' 的工作表 'Items'（記錄 ItemRecord，CSV 第 3 列）：欄 'Price' 的值 '2000000' 必須介於 '0' 與 '1000000' 之間。
 ```
 
 - 錯誤指向的不是 CSV 檔案，而是需要修正的 Excel 檔案與工作表。列是 CSV 的列號，表頭是第 1 列。
 - `LoadAsync` 對每個資料表只告知最先遇到的一個錯誤。擷取工具則會顯示一個工作表的所有錯誤。
 - **Sdp 不會把錯誤的內容寫入日誌**。只會留下一行表示載入失敗，因此要像上面的範例一樣，在呼叫的地方接住例外狀況並寫入日誌。
-- 錯誤訊息依執行環境的顯示語言而定。本文件的範例為英文。
+- 錯誤訊息依執行環境的顯示語言而定。本文件的範例為繁體中文。
 
 錯誤訊息的完整清單在[驗證](../reference/validation.md)中說明。
 
@@ -204,10 +204,10 @@ Sheet 'Items' of workbook 'GameItems' (record ItemRecord, CSV row 3): Value '200
 
 |層級|訊息|時機|
 |-|-|-|
-|`Information`|`LoadAsync completed in 12 ms`|替換 `Current` 之後一次|
-|`Warning`|`LoadAsync failed after 12 ms`|載入失敗、擲回例外狀況之前一次。不寫錯誤的內容|
-|`Trace`|`Loaded table 'ItemTable' in 3 ms`|每載入一個資料表時|
-|`Trace`|`Built view 'QuestRewardView' in 1 ms`|每建置一個檢視時。只在宣告了檢視的專案中留下|
+|`Information`|`LoadAsync 完成 (12ms)`|替換 `Current` 之後一次|
+|`Warning`|`LoadAsync 失敗 (12ms)`|載入失敗、擲回例外狀況之前一次。不寫錯誤的內容|
+|`Trace`|`資料表 'ItemTable' 載入完成 (3ms)`|每載入一個資料表時|
+|`Trace`|`檢視 'QuestRewardView' 建置完成 (1ms)`|每建置一個檢視時。只在宣告了檢視的專案中留下|
 
 要查看每個資料表所花的時間，請把日誌的最低層級調低為 `Trace`。訊息中的名稱是 TableSet 與 ViewSet 的參數名稱。
 
