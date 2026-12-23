@@ -282,7 +282,7 @@ public static class ColumnComparisonChecker
     }
 
     // EnumParameterSchema 는 셀의 글자(멤버 이름이나 숫자)를 그대로 기억한다. 그대로 견주면 글자 순서가 되어 로드의 enum 비교와 어긋난다.
-    internal static object ComparableValueOf(ParameterSchemaBase parameter, object parsedValue, string attributeName)
+    public static object ComparableValueOf(ParameterSchemaBase parameter, object parsedValue, string attributeName)
     {
         if (!IsEnum(parameter))
         {

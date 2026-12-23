@@ -98,7 +98,7 @@ public class Program
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(DataBodyChecker), null);
 
         sw.Restart();
-        KeyDuplicateChecker.Check(extractedTableMap, logger);
+        KeyDuplicateChecker.Check(catalogs, extractedTableMap, logger);
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(KeyDuplicateChecker), null);
 
         // TODO BodyChecker 결과로 외래 키를 체크해줄 수 있을까?
