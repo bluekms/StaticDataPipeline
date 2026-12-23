@@ -28,7 +28,7 @@ public static class TableSetLoaderHelper
         return table;
     }
 
-    // 오류마다 로거를 부르지 않고 로그 한 건에 오류마다 한 줄씩 담는다. 유니티의 Debug.LogError 는 부를 때마다 스택 트레이스를 뜬다.
+    // 오류마다 로거를 부르지 않는다. 유니티의 Debug.LogError 는 부를 때마다 스택 트레이스를 뜬다.
     internal static void LogLoadFailure(ILogger logger, Exception error, long elapsedMs)
     {
         if (!logger.IsEnabled(LogLevel.Error))
