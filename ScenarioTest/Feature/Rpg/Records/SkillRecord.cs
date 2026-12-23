@@ -12,5 +12,5 @@ public sealed partial record SkillRecord(
 
     [NullString("-")]
     [TimeSpanFormat("c")]
-    [Range(typeof(TimeSpan), "00:00:00", "00:10:00")]
+    [Range("00:00:00", "00:10:00")]
     TimeSpan? Cooldown);

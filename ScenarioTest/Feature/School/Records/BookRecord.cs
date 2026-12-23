@@ -10,12 +10,12 @@ public sealed partial record BookRecord(
     [Key] BookId Id,
 
     [NullString("")]
-    [Range(typeof(ulong), "9780000000000", "9799999999999")]
+    [Range("9780000000000", "9799999999999")]
     ulong? Isbn13,
 
     string Title,
 
-    [Range(typeof(string), "000", "999.99")] string CallNumber,
+    [Range("000", "999.99")] string CallNumber,
 
     short PublishedYear,
 

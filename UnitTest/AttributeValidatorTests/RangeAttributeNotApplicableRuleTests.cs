@@ -96,16 +96,16 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
     }
 
     [Theory]
-    [InlineData("", "char", "typeof(char)")]
-    [InlineData("", "string", "typeof(string)")]
-    [InlineData("[NullString(\"\")]", "string?", "typeof(string)")]
-    [InlineData("", "System.DayOfWeek", "typeof(DayOfWeek)")]
-    [InlineData("[DateTimeFormat(\"yyyy-MM-dd\")]", "DateTime", "typeof(DateTime)")]
-    [InlineData("[TimeSpanFormat(\"c\")]", "TimeSpan", "typeof(TimeSpan)")]
-    [InlineData("[Length(3)]", "ImmutableArray<string>", "typeof(string)")]
-    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<char?>", "typeof(char)")]
-    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<char>", "typeof(char)")]
-    public void NumericFormRejectedOnNonNumericType(string attributes, string type, string expectedHint)
+    [InlineData("", "char")]
+    [InlineData("", "string")]
+    [InlineData("[NullString(\"\")]", "string?")]
+    [InlineData("", "System.DayOfWeek")]
+    [InlineData("[DateTimeFormat(\"yyyy-MM-dd\")]", "DateTime")]
+    [InlineData("[TimeSpanFormat(\"c\")]", "TimeSpan")]
+    [InlineData("[Length(3)]", "ImmutableArray<string>")]
+    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<char?>")]
+    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<char>")]
+    public void NumericFormRejectedOnNonNumericType(string attributes, string type)
     {
         var logger = CreateLogger();
 
@@ -123,7 +123,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
 
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
         var log = Assert.Single(logger.Logs);
-        Assert.Contains(expectedHint, log.Message, StringComparison.Ordinal);
+        Assert.Contains("[Range(\"min\", \"max\")]", log.Message, StringComparison.Ordinal);
     }
 
     [Theory]

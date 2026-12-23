@@ -9,7 +9,7 @@ public sealed partial record CalendarRecord(
     string Title,
 
     [DateTimeFormat("yyyy-MM-dd")]
-    [Range(typeof(DateOnly), "2026-03-01", "2027-02-28")]
+    [Range("2026-03-01", "2027-02-28")]
     DateOnly Start,
 
     [DateTimeFormat("yyyy-MM-dd")]

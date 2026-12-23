@@ -45,6 +45,6 @@ public sealed record Slot(ClassRoomRecord.ClassRoomId ClassRoomId, Weekday Day, 
 public sealed record SubjectScore(
     [Key] SubjectCode Subject,
     [Range(0, 100)] int Score,
-    [Range(typeof(char), "A", "E")] char Rank);
+    [Range("A", "E")] char Rank);
 
 public sealed record MealSlot([DateTimeFormat("yyyy-MM-dd")] DateTime Date, MealType Meal);

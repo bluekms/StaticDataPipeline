@@ -20,7 +20,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("TypedRange", "Enum")]
     public sealed partial record EnumRangeRecord(
         int Id,
-        [Range(typeof(Grade), "Low", "High")] Grade Grade);
+        [Range("Low", "High")] Grade Grade);
 
     [Fact]
     public void EnumValueInRange_Maps()
@@ -53,7 +53,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
 
     [StaticDataRecord("TypedRange", "UlongEnum")]
     public sealed partial record UlongEnumRangeRecord(
-        [Key] [Range(typeof(Mask), "High", "18446744073709551615")] Mask Id);
+        [Key] [Range("High", "18446744073709551615")] Mask Id);
 
     [Theory]
     [InlineData("High", true)]
@@ -83,7 +83,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("TypedRange", "String")]
     public sealed partial record StringRangeRecord(
         int Id,
-        [Range(typeof(string), "apple", "zebra")] string Fruit);
+        [Range("apple", "zebra")] string Fruit);
 
     [Theory]
     [InlineData("apple")]
@@ -116,7 +116,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     public sealed partial record DateTimeRangeRecord(
         int Id,
         [DateTimeFormat("yyyy-MM-dd")]
-        [Range(typeof(DateTime), "2020-01-01", "2020-12-31")] DateTime Date);
+        [Range("2020-01-01", "2020-12-31")] DateTime Date);
 
     [Theory]
     [InlineData("2020-01-01")]
@@ -149,7 +149,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     public sealed partial record TimeSpanRangeRecord(
         int Id,
         [TimeSpanFormat(@"hh\:mm\:ss")]
-        [Range(typeof(TimeSpan), "00:00:00", "01:00:00")] TimeSpan Duration);
+        [Range("00:00:00", "01:00:00")] TimeSpan Duration);
 
     [Theory]
     [InlineData("00:00:00")]
@@ -181,7 +181,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("TypedRange", "Numeric")]
     public sealed partial record NumericTypedRangeRecord(
         int Id,
-        [Range(typeof(long), "1", "10")] long Level);
+        [Range("1", "10")] long Level);
 
     [Theory]
     [InlineData("1")]
@@ -213,7 +213,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("TypedRange", "Char")]
     public sealed partial record CharRangeRecord(
         int Id,
-        [Range(typeof(char), "A", "E")] char Rank);
+        [Range("A", "E")] char Rank);
 
     [Theory]
     [InlineData("A")]
@@ -249,7 +249,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     [StaticDataRecord("TypedRange", "NullableChar")]
     public sealed partial record NullableCharRangeRecord(
         int Id,
-        [NullString("")] [Range(typeof(char), "A", "E")] char? Rank);
+        [NullString("")] [Range("A", "E")] char? Rank);
 
     [Fact]
     public void NullableCharEmptyCell_MapsToNull()
