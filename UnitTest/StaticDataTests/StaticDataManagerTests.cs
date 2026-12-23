@@ -24,6 +24,30 @@ public partial class StaticDataManagerTests(ITestOutputHelper testOutputHelper)
 
     private partial class LoggerlessFakeStaticData : StaticDataManager<FakeManager.TableSet>;
 
+    private sealed class WarningOnlyLogger : ILogger
+    {
+        public List<LogLevel> Levels { get; } = [];
+
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            if (IsEnabled(logLevel))
+            {
+                Levels.Add(logLevel);
+            }
+        }
+
+        public bool IsEnabled(LogLevel logLevel)
+        {
+            return logLevel == LogLevel.Warning;
+        }
+
+        public IDisposable? BeginScope<TState>(TState state)
+            where TState : notnull
+        {
+            return null;
+        }
+    }
+
     private partial class BlockingFakeStaticData(
         ILogger logger,
         ManualResetEventSlim started,
@@ -135,6 +159,21 @@ public partial class StaticDataManagerTests(ITestOutputHelper testOutputHelper)
         {
             CultureInfo.CurrentUICulture = savedCulture;
         }
+    }
+
+    [Fact]
+    public async Task LoadAsync_CanceledWhileOnlyWarningIsEnabled_LogsOneWarning()
+    {
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+        var logger = new WarningOnlyLogger();
+
+        var manager = new FakeManager(logger);
+        await Assert.ThrowsAsync<AggregateException>(
+            () => manager.LoadAsync(fileName => Task.FromCanceled<string>(cancellation.Token)));
+
+        var level = Assert.Single(logger.Levels);
+        Assert.Equal(LogLevel.Warning, level);
     }
 
     private static string BuildCsv(int count)

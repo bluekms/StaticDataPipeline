@@ -96,6 +96,9 @@ internal static class Messages
     internal static string LoadAsyncFailed
         => ResourceManager.GetString("LoadAsyncFailed", Culture)!;
 
+    internal static string LoadAsyncCanceled
+        => ResourceManager.GetString("LoadAsyncCanceled", Culture)!;
+
     internal static string BuiltView
         => ResourceManager.GetString("BuiltView", Culture)!;
 

@@ -176,14 +176,13 @@ try
 }
 catch (AggregateException error)
 {
-    foreach (var inner in error.InnerExceptions)
-    {
-        logger.LogError(inner, "{Message}", inner.Message);
-    }
+    var messages = error.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
 
-`Items` 시트의 `Price` 하나가 `2000000` 인 CSV 를 로드하면 이렇게 나옵니다.
+`messages` 는 화면이나 에디터 창에 보여 줄 문구입니다. `Items` 시트의 `Price` 하나가 `2000000` 인 CSV 를 로드하면 이 문구 하나가 들어 있습니다.
 
 ```
 'GameItems' Excel 파일의 'Items' 시트 (레코드 ItemRecord, CSV 3행): 'Price' 컬럼의 '2000000' 값은 '0'에서 '1000000' 사이여야 합니다.
@@ -191,7 +190,7 @@ catch (AggregateException error)
 
 - 오류는 CSV 파일이 아니라 고칠 곳인 Excel 파일과 시트를 가리킵니다. 행은 CSV 의 행 번호이고 헤더가 1행입니다.
 - `LoadAsync` 는 한 테이블에서 처음 만난 오류 하나만 알립니다. 추출기는 한 시트의 오류를 모두 보여 줍니다.
-- **Sdp 는 실패한 로드의 오류를 생성자에 넘긴 `ILogger` 에 `Error` 로그 한 건으로 남깁니다.** 모양은 아래 [로그](#로그) 에서 설명합니다. 위 예처럼 호출한 곳에서도 예외를 로그에 남기면 같은 오류가 두 번 남습니다.
+- **Sdp 는 실패한 로드의 오류를 생성자에 넘긴 `ILogger` 에 `Error` 로그 한 건으로 남깁니다.** 모양은 아래 [로그](#로그) 에서 설명합니다. 오류의 내용이 이미 로그에 있으므로 `catch` 에서 다시 로그에 남기지 않습니다.
 - 오류 문구는 실행 환경의 표시 언어를 따릅니다. 이 문서의 예는 한글입니다.
 
 오류 문구의 전체 목록은 [유효성 검사](../reference/validation.md) 에서 설명합니다.
@@ -204,6 +203,7 @@ catch (AggregateException error)
 |-|-|-|
 |`Information`|`LoadAsync 완료 (12ms)`|`Current` 를 교체한 뒤 한 번|
 |`Error`|`LoadAsync 실패 (12ms, 오류 2개)`|로드가 실패해 예외를 던지기 전에 한 번. 다음 줄부터 오류를 한 줄에 하나씩 적습니다|
+|`Warning`|`LoadAsync 취소 (12ms)`|오류가 모두 취소(`OperationCanceledException`)일 때 `Error` 로그 대신 한 번. 오류는 적지 않습니다|
 |`Trace`|`'ItemTable' 테이블 로드 완료 (3ms)`|테이블 하나를 로드할 때마다|
 |`Trace`|`'QuestRewardView' 뷰 빌드 완료 (1ms)`|뷰 하나를 만들 때마다. 뷰를 선언한 프로젝트에서만 남습니다|
 
@@ -217,6 +217,7 @@ LoadAsync 실패 (12ms, 오류 2개)
 
 - 오류 한 줄은 예외의 `Message` 와 같습니다. `AggregateException` 이면 `InnerExceptions` 마다 한 줄이고, 재정의한 `Validate` 에서 던진 예외도 그 문구가 한 줄로 남습니다.
 - 오류가 여럿이어도 로거는 한 번만 호출합니다.
+- 읽기 델리게이트가 취소되어 오류가 모두 `OperationCanceledException` 이면 `Error` 로그를 남기지 않고 `Warning` 으로 `LoadAsync 취소 (12ms)` 한 줄만 남깁니다. 취소와 다른 오류가 함께 있으면 `Error` 로그에 모두 적습니다.
 
 테이블마다 걸린 시간을 보려면 로그의 최소 레벨을 `Trace` 로 낮춥니다. 문구 안의 이름은 TableSet 과 ViewSet 의 파라미터 이름입니다.
 

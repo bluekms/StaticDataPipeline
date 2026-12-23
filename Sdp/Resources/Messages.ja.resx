@@ -79,6 +79,9 @@
   <data name="LoadAsyncFailed" xml:space="preserve">
     <value>LoadAsync 失敗 ({ElapsedMs}ms、エラー {ErrorCount}件){Errors}</value>
   </data>
+  <data name="LoadAsyncCanceled" xml:space="preserve">
+    <value>LoadAsync キャンセル ({ElapsedMs}ms)</value>
+  </data>
   <data name="BuiltView" xml:space="preserve">
     <value>ビュー '{Name}' のビルド完了 ({ElapsedMs}ms)</value>
   </data>

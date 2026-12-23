@@ -359,6 +359,60 @@ public partial class LoadDocTests
     }
 
     [Fact]
+    public async Task LoadAsync_EveryReadCanceled_LogsOneWarningWithoutErrorLines()
+    {
+        using var korean = new KoreanUiCulture();
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+        var logger = new ConcurrentTestLogger<GameStaticData>();
+
+        var staticData = new GameStaticData(logger);
+        var error = await Assert.ThrowsAsync<AggregateException>(
+            () => staticData.LoadAsync(fileName => Task.FromCanceled<string>(cancellation.Token)));
+
+        Assert.Equal(3, error.InnerExceptions.Count);
+        Assert.All(error.InnerExceptions, inner => Assert.IsType<TaskCanceledException>(inner));
+        var log = Assert.Single(logger.Logs);
+        Assert.Equal(LogLevel.Warning, log.LogLevel);
+        Assert.Matches(@"^LoadAsync 취소 \(\d+ms\)$", log.Message);
+    }
+
+    [Fact]
+    public async Task LoadAsync_OneReadCanceledAndOneTableFails_LogsOneErrorWithBoth()
+    {
+        using var korean = new KoreanUiCulture();
+        using var cancellation = new CancellationTokenSource();
+        await cancellation.CancelAsync();
+        var files = ValidFiles();
+        files[HeroesFile] = HeroesWithTextLevelCsv;
+        var logger = new ConcurrentTestLogger<GameStaticData>();
+
+        Task<string> ReadCsvAsync(string fileName)
+        {
+            if (fileName == ItemsFile)
+            {
+                return Task.FromCanceled<string>(cancellation.Token);
+            }
+
+            return Task.FromResult(files[fileName]);
+        }
+
+        var staticData = new GameStaticData(logger);
+        var error = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(ReadCsvAsync));
+
+        var log = Assert.Single(logger.Logs, log => log.LogLevel != LogLevel.Trace);
+        Assert.Equal(LogLevel.Error, log.LogLevel);
+        var lines = log.Message.Split(Environment.NewLine);
+        Assert.Equal(3, lines.Length);
+        Assert.Matches(@"^LoadAsync 실패 \(\d+ms, 오류 2개\)$", lines[0]);
+        Assert.IsType<TaskCanceledException>(error.InnerExceptions[0]);
+        Assert.Equal(error.InnerExceptions[0].Message, lines[1]);
+        Assert.Equal(
+            "'GameItems' Excel 파일의 'Heroes' 시트 (레코드 HeroRecord, CSV 3행): 'Level' 컬럼의 'high' 값을 int 타입으로 읽을 수 없습니다.",
+            lines[2]);
+    }
+
+    [Fact]
     public async Task DependencyInjection_ScopeKeepsOneSnapshot()
     {
         using var dir = WriteValidCsv();
