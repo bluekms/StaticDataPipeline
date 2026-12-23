@@ -10,7 +10,6 @@ using Xunit.Abstractions;
 
 namespace UnitTest.SourceGeneratorTests;
 
-// [Range("min", "max")] 와 [Range(typeof(T), "min", "max")] 가 같은 파라미터에서 같은 결과를 내는지 본다.
 public class RangeStringFormTests(ITestOutputHelper testOutputHelper)
 {
     [Fact]

@@ -69,7 +69,7 @@ internal sealed class RangeAttributeValidator(
         return rejected;
     }
 
-    // ex) [Range("0", "99999999999999999999")]
+    // ex) [Range("0", "99999999999999999999")] long Level
     public HashSet<string> ValidateTypedRangeBounds()
     {
         var rejected = new HashSet<string>();

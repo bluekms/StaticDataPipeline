@@ -1,6 +1,5 @@
 using System.Globalization;
 using FluentValidation;
-using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
@@ -56,7 +55,7 @@ internal partial class SchemaRuleValidator
         };
     }
 
-    // 인자가 둘인 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range("min", "max")] 로 적는다.
+    // 숫자를 적는 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range("min", "max")] 로 적는다.
     private static bool IsNumericFormOnNumericType(ParameterSchemaBase parameter)
     {
         var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
