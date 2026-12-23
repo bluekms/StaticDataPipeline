@@ -66,12 +66,17 @@ def main() -> int:
             changed = 0
             titles = 0
             source_links = iter(parse(source_root / rel).links) if (source_root / rel).exists() else iter(())
-            same_count = len(parse(source_root / rel).links) == len(parse(path).links) if (source_root / rel).exists() else False
+            # 번역 문서의 README.md 에는 한글 문서를 가리키는 안내 문단의 링크가 하나 더 있다
+            notice = "../ko/README.md" if rel.as_posix() == "README.md" else None
+            target_count = sum(1 for link in parse(path).links if link.target != notice)
+            same_count = len(parse(source_root / rel).links) == target_count if (source_root / rel).exists() else False
 
             def replace(match):
                 nonlocal changed, titles
-                source_link = next(source_links, None) if same_count else None
                 target = match.group(3)
+                if target == notice:
+                    return match.group(0)
+                source_link = next(source_links, None) if same_count else None
                 link_text = match.group(2)
                 link_path, anchor = split_target(target)
                 if "://" in link_path or match.group(1):
@@ -86,7 +91,7 @@ def main() -> int:
                 if source_link is not None and link_path and source_link.text.strip("`* ") == title_of(source_doc).strip("`* "):
                     expected = title_of(lang_doc)
                     if expected and link_text.strip("`* ") != expected.strip("`* "):
-                        link_text = expected
+                        link_text = f"**{expected}**" if link_text.startswith("**") and link_text.endswith("**") else expected
                         titles += 1
                 new_anchor = anchor
                 if anchor:
