@@ -1,4 +1,4 @@
-<!-- source: Docs/ko/reference/installation.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
+<!-- source: Docs/ko/reference/installation.md @ 75723aeddc9e6c7ac600e9646bef102fda3b1b97 -->
 
 # Installation
 
@@ -27,7 +27,7 @@ The folders of `Sdp-v<version>.zip` are as follows.
 
 |Folder|Purpose|
 |-|-|
-|`net10.0`|Server and tool projects reference this folder. It contains `Sdp.dll` and the `ko`, `ja`, and `zh-Hans` folders, which hold the language resources|
+|`net10.0`|Server and tool projects reference this folder. It contains `Sdp.dll` and the `ko`, `ja`, `zh-Hans`, and `zh-Hant` folders, which hold the language resources|
 |`netstandard2.1`|Unity references this folder. It contains only `Sdp.dll`|
 |`analyzers`|It contains the source generator `Sdp.SourceGenerator.dll`. Servers and Unity use the same file|
 
@@ -87,9 +87,9 @@ If you extracted `Sdp-v<version>.zip` into the `libs` folder of the project, add
 
 ### Language of the error messages from Sdp
 
-The error messages that Sdp produces during a load are also available in English, Simplified Chinese, Japanese, and Korean. Keep the `net10.0` folder as extracted, so that the `ko`, `ja`, and `zh-Hans` folders are next to `Sdp.dll`, and reference it. Then the messages appear in the display language of the OS. If you reference only `Sdp.dll`, the messages are always in English.
+The error messages that Sdp produces during a load are also available in English, Simplified Chinese, Traditional Chinese, Japanese, and Korean. Keep the `net10.0` folder as extracted, so that the `ko`, `ja`, `zh-Hans`, and `zh-Hant` folders are next to `Sdp.dll`, and reference it. Then the messages appear in the display language of the OS. If you reference only `Sdp.dll`, the messages are always in English.
 
-In Unity, the messages are in English. Unity sometimes does not include the resource dlls of the language folders in a build, so the `netstandard2.1` folder contains none of the `ko`, `ja`, and `zh-Hans` folders.
+In Unity, the messages are in English. Unity sometimes does not include the resource dlls of the language folders in a build, so the `netstandard2.1` folder contains none of the `ko`, `ja`, `zh-Hans`, and `zh-Hant` folders.
 
 [Using Sdp in Unity](../guide-code/06-unity.md) explains how to add Sdp to Unity and how to use it in environments that cannot run the Sdp source generator, such as Unity 2021 LTS. [Source generator](./source-generator.md) explains the kinds of generated code and how to examine them.
 

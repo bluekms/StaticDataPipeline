@@ -1,4 +1,4 @@
-<!-- source: Docs/ko/reference/installation.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
+<!-- source: Docs/ko/reference/installation.md @ 75723aeddc9e6c7ac600e9646bef102fda3b1b97 -->
 
 # 安装
 
@@ -27,7 +27,7 @@
 
 |文件夹|用途|
 |-|-|
-|`net10.0`|在服务器和工具项目中引用。里面有 `Sdp.dll` 和存放语言资源的 `ko`、`ja`、`zh-Hans` 文件夹|
+|`net10.0`|在服务器和工具项目中引用。里面有 `Sdp.dll` 和存放语言资源的 `ko`、`ja`、`zh-Hans`、`zh-Hant` 文件夹|
 |`netstandard2.1`|在 Unity 中引用。里面只有 `Sdp.dll`|
 |`analyzers`|里面有源生成器 `Sdp.SourceGenerator.dll`。服务器和 Unity 使用同一个文件|
 
@@ -87,9 +87,9 @@ apt-get install -y libicu74
 
 ### Sdp 输出错误消息的语言
 
-Sdp 在加载时输出的错误消息也有简体中文、英文、日文和韩文。把 `net10.0` 文件夹保持解压后的原样，让 `ko`、`ja`、`zh-Hans` 文件夹位于 `Sdp.dll` 旁边再引用，就会输出与 OS 显示语言相符的消息。只引用 `Sdp.dll` 时始终是英文。
+Sdp 在加载时输出的错误消息也有简体中文、繁体中文、英文、日文和韩文。把 `net10.0` 文件夹保持解压后的原样，让 `ko`、`ja`、`zh-Hans`、`zh-Hant` 文件夹位于 `Sdp.dll` 旁边再引用，就会输出与 OS 显示语言相符的消息。只引用 `Sdp.dll` 时始终是英文。
 
-在 Unity 中消息以英文输出。Unity 有时不会把语言文件夹中的资源 dll 包含到构建中，所以 `netstandard2.1` 文件夹里一个 `ko`、`ja`、`zh-Hans` 文件夹都没有放。
+在 Unity 中消息以英文输出。Unity 有时不会把语言文件夹中的资源 dll 包含到构建中，所以 `netstandard2.1` 文件夹里一个 `ko`、`ja`、`zh-Hans`、`zh-Hant` 文件夹都没有放。
 
 添加到 Unity 的方法，以及在 Unity 2021 LTS 这样无法运行 Sdp 源生成器的环境中使用的方法，在[在 Unity 中使用](../guide-code/06-unity.md)中说明。生成的代码的种类和查看方法在[源生成器](./source-generator.md)中说明。
 
