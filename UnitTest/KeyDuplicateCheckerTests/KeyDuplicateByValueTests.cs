@@ -18,7 +18,6 @@ using Xunit.Abstractions;
 
 namespace UnitTest.KeyDuplicateCheckerTests;
 
-// 추출기와 LoadAsync 가 같은 두 행을 두고 키 중복을 똑같이 판정하는지 본다.
 public partial class KeyDuplicateByValueTests(ITestOutputHelper testOutputHelper)
 {
     // language=C#

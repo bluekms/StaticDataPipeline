@@ -73,7 +73,7 @@ public static class KeyDuplicateChecker
         var firstKeyColumnIndex = columnIndexes[0];
 
         var duplicates = new List<string>();
-        var keyLeaves = FlattenKey(keyParameter).ToList();
+        var keyLeaves = FlattenKey(keyParameter);
         var hasCollectionInKey = keyLeaves.Any(x => CollectionTypeChecker.IsSupportedCollectionType(x.NamedTypeSymbol));
         var firstRowByKey = new Dictionary<IReadOnlyList<object?>, KeyRow>(KeyValueComparer.Instance);
         foreach (var row in table.Rows)
@@ -101,7 +101,6 @@ public static class KeyDuplicateChecker
                 continue;
             }
 
-            // 글자가 다르고 읽은 값이 같으면 두 행의 글자를 행 순서대로 모두 적는다.
             var quotedKeyValues = QuoteAndJoin(keyValues);
             if (!keyValues.SequenceEqual(first.KeyValues, StringComparer.Ordinal))
             {
@@ -126,14 +125,14 @@ public static class KeyDuplicateChecker
         }
     }
 
-    private static IEnumerable<ParameterSchemaBase> FlattenKey(ParameterSchemaBase parameter)
+    private static List<ParameterSchemaBase> FlattenKey(ParameterSchemaBase parameter)
     {
         if (parameter is not RecordParameterSchema record)
         {
             return [parameter];
         }
 
-        return record.ParameterSchemata.SelectMany(FlattenKey);
+        return record.ParameterSchemata.SelectMany(FlattenKey).ToList();
     }
 
     private static object? ReadKeyValue(ParameterSchemaBase keyLeaf, CompatibilityContext.ParsedCell parsed)
