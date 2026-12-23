@@ -120,6 +120,9 @@ internal static class Messages
     internal static string KeyAttributeMustBeNonNullable
         => ResourceManager.GetString("KeyAttributeMustBeNonNullable", Culture)!;
 
+    internal static string KeyOnIgnoredParameter
+        => ResourceManager.GetString("KeyOnIgnoredParameter", Culture)!;
+
     internal static string StaticDataRecordMustHaveAtMostOneKey
         => ResourceManager.GetString("StaticDataRecordMustHaveAtMostOneKey", Culture)!;
 
@@ -420,6 +423,7 @@ internal static class Messages
         internal static CompositeFormat NullableRecordNotSupported => CompositeFormat.Parse(Messages.NullableRecordNotSupported);
         internal static CompositeFormat SingleValueRecordInnerMustBeNonNullable => CompositeFormat.Parse(Messages.SingleValueRecordInnerMustBeNonNullable);
         internal static CompositeFormat KeyAttributeMustBeNonNullable => CompositeFormat.Parse(Messages.KeyAttributeMustBeNonNullable);
+        internal static CompositeFormat KeyOnIgnoredParameter => CompositeFormat.Parse(Messages.KeyOnIgnoredParameter);
         internal static CompositeFormat StaticDataRecordMustHaveAtMostOneKey => CompositeFormat.Parse(Messages.StaticDataRecordMustHaveAtMostOneKey);
         internal static CompositeFormat DateTimeFormatAttributeNotApplicable => CompositeFormat.Parse(Messages.DateTimeFormatAttributeNotApplicable);
         internal static CompositeFormat DateTimeFormatAttributeRequired => CompositeFormat.Parse(Messages.DateTimeFormatAttributeRequired);

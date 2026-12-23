@@ -262,6 +262,14 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor KeyOnIgnoredParameter = new(
+        id: "SDP0036",
+        title: "[Key] and [Ignore] are used on the same parameter",
+        messageFormat: "레코드 '{0}'의 파라미터 '{1}': [Key] 와 [Ignore] 를 함께 붙이면 시트의 값을 읽지 않아 모든 행의 키가 기본값이 되므로 둘 중 하나를 지우세요",
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Warning,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor TableSetRecordMustBePartial = new(
         id: "SDP0202",
         title: "TableSet record must be partial",
