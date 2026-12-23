@@ -65,11 +65,6 @@ public static class RangeAttributeChecker
             return (attributeValues[0], attributeValues[1]);
         }
 
-        if (attributeValues.Count is 3)
-        {
-            return (attributeValues[1], attributeValues[2]);
-        }
-
         throw new InvalidOperationException(Messages.RangeAttributeMustHaveTwoValues);
     }
 

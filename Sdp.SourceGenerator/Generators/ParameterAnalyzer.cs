@@ -354,11 +354,6 @@ internal static class ParameterAnalyzer
             return new RangeInfo(Minimum: arguments[0].Value, Maximum: arguments[1].Value, RangeArgKind.Numeric);
         }
 
-        if (arguments.Length == 3)
-        {
-            return new RangeInfo(Minimum: arguments[1].Value, Maximum: arguments[2].Value, RangeArgKind.Typed);
-        }
-
         return null;
     }
 }

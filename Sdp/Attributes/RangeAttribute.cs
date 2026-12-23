@@ -21,17 +21,7 @@ public class RangeAttribute : Attribute
         Maximum = maximum;
     }
 
-    [Obsolete("Use [Range(\"min\", \"max\")] instead. The type argument is not read; the bounds are read as the parameter type.")]
-    public RangeAttribute(Type type, string minimum, string maximum)
-    {
-        OperandType = type;
-        Minimum = minimum;
-        Maximum = maximum;
-    }
-
     public object Minimum { get; }
 
     public object Maximum { get; }
-
-    public Type? OperandType { get; }
 }

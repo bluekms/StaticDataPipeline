@@ -27,6 +27,15 @@ internal partial class SchemaRuleValidator
                 .DependentRules(() =>
                 {
                     RuleFor(x => x)
+                        .Must(HasTwoArguments)
+                        .WithMessage(x =>
+                            string.Format(
+                                CultureInfo.CurrentCulture,
+                                Messages.Composite.RangeMustHaveTwoArguments,
+                                x.ParameterName.Name,
+                                x.ParameterName.RecordName.FullName));
+
+                    RuleFor(x => x)
                         .Must(IsNumericFormOnNumericType)
                         .WithMessage(x =>
                             string.Format(
@@ -53,6 +62,14 @@ internal partial class SchemaRuleValidator
             SingleColumnNullablePrimitiveSetParameterSchema set => set.GenericArgumentSchema.NestedSchema,
             _ => parameter,
         };
+    }
+
+    private static bool HasTwoArguments(ParameterSchemaBase parameter)
+    {
+        var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
+        var arguments = parameter.AttributeList.Single(x => x.Name == attributeName).Arguments;
+
+        return arguments.Count == 2;
     }
 
     // 숫자를 적는 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range("min", "max")] 로 적는다.

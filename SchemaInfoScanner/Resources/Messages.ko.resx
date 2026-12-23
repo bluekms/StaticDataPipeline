@@ -141,6 +141,9 @@
   <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
     <value>레코드 '{1}'의 파라미터 '{0}': 숫자형이 아닌 타입에는 숫자를 적는 [Range(min, max)] 를 붙일 수 없습니다. [Range("min", "max")] 형태로 적으세요.</value>
   </data>
+  <data name="RangeMustHaveTwoArguments" xml:space="preserve">
+    <value>레코드 '{1}'의 파라미터 '{0}': [Range] 의 인자는 2개여야 합니다. [Range(min, max)] 나 [Range("min", "max")] 형태로 적으세요.</value>
+  </data>
   <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
     <value>레코드 '{1}'의 파라미터 '{0}': [Length] 의 최소 개수는 0 이상이어야 합니다.</value>
   </data>
@@ -384,7 +387,7 @@
     <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
   </data>
   <data name="RangeAttributeMustHaveTwoValues" xml:space="preserve">
-    <value>[Range] 의 인자가 2개나 3개가 아닙니다.</value>
+    <value>[Range] 의 인자가 2개가 아닙니다.</value>
     <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
   </data>
   <data name="UnsupportedExpressionType" xml:space="preserve">

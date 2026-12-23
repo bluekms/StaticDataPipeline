@@ -159,6 +159,9 @@ internal static class Messages
     internal static string RangeNumericFormOnlyForNumeric
         => ResourceManager.GetString("RangeNumericFormOnlyForNumeric", Culture)!;
 
+    internal static string RangeMustHaveTwoArguments
+        => ResourceManager.GetString("RangeMustHaveTwoArguments", Culture)!;
+
     internal static string LengthMinimumMustBeNonNegative
         => ResourceManager.GetString("LengthMinimumMustBeNonNegative", Culture)!;
 
@@ -436,6 +439,7 @@ internal static class Messages
         internal static CompositeFormat RegularExpressionAttributeOnlyForString => CompositeFormat.Parse(Messages.RegularExpressionAttributeOnlyForString);
         internal static CompositeFormat RangeAttributeNotApplicable => CompositeFormat.Parse(Messages.RangeAttributeNotApplicable);
         internal static CompositeFormat RangeNumericFormOnlyForNumeric => CompositeFormat.Parse(Messages.RangeNumericFormOnlyForNumeric);
+        internal static CompositeFormat RangeMustHaveTwoArguments => CompositeFormat.Parse(Messages.RangeMustHaveTwoArguments);
         internal static CompositeFormat CountOutOfRange => CompositeFormat.Parse(Messages.CountOutOfRange);
         internal static CompositeFormat CountNotExact => CompositeFormat.Parse(Messages.CountNotExact);
         internal static CompositeFormat SingleColumnCollectionNotForUnsupportedCollection => CompositeFormat.Parse(Messages.SingleColumnCollectionNotForUnsupportedCollection);

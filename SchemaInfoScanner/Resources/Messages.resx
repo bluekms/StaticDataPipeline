@@ -141,6 +141,9 @@
   <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': the numeric form [Range(min, max)] cannot be used on a non-numeric type. Use [Range("min", "max")].</value>
   </data>
+  <data name="RangeMustHaveTwoArguments" xml:space="preserve">
+    <value>Parameter '{0}' of record '{1}': [Range] must have 2 arguments. Use [Range(min, max)] or [Range("min", "max")].</value>
+  </data>
   <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': the minimum of [Length] must be 0 or greater.</value>
   </data>
@@ -384,7 +387,7 @@
     <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
   </data>
   <data name="RangeAttributeMustHaveTwoValues" xml:space="preserve">
-    <value>[Range] does not have 2 or 3 arguments.</value>
+    <value>[Range] does not have 2 arguments.</value>
     <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
   </data>
   <data name="UnsupportedExpressionType" xml:space="preserve">
