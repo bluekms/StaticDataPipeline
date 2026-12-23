@@ -145,6 +145,9 @@
   <data name="RangeMustHaveTwoArguments" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}'：[Range] 的参数必须是 2 个。请使用 [Range(min, max)] 或 [Range("min", "max")] 的形式。</value>
   </data>
+  <data name="RangeBoundMustNotBeNull" xml:space="preserve">
+    <value>记录 '{1}' 的参数 '{0}'：[Range] 的边界不能为 null。</value>
+  </data>
   <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}'：[Length] 的最小个数必须大于或等于 0。</value>
   </data>

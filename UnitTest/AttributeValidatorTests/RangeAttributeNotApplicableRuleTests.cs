@@ -263,6 +263,82 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
         Assert.Contains("[Range] 의 인자는 2개여야 합니다", log.Message, StringComparison.Ordinal);
     }
 
+    [Theory]
+    [InlineData("[Range(null, \"E\")] char")]
+    [InlineData("[Range(\"A\", null)] char")]
+    [InlineData("[Range(null, null)] char")]
+    [InlineData("[Range(default, \"E\")] char")]
+    [InlineData("[Range(\"A\", null!)] char")]
+    [InlineData("[Range((string?)null, \"E\")] char")]
+    [InlineData("[Range(Bounds.None, \"E\")] char")]
+    [InlineData("[Range(null, \"9\")] int")]
+    [InlineData("[Range(\"a\", null)] string")]
+    [InlineData("[NullString(\"-\")][Range(null, \"E\")] char?")]
+    [InlineData("[Length(3)][Range(null, \"E\")] ImmutableArray<char>")]
+    [InlineData("[SingleColumnCollection(\",\")][Range(\"a\", null)] FrozenSet<string>")]
+    [InlineData("[Length(3)][NullString(\"-\")][Range(null, \"E\")] ImmutableArray<char?>")]
+    public void RejectedWhenBoundIsNull(string parameter)
+    {
+        AssertNullBoundRejected(string.Empty, parameter);
+        AssertNullBoundRejected("using Sdp.Attributes;", parameter);
+    }
+
+    // using 이 없으면 스캐너가 [Range] 의 타입을 찾지 못한 채 인자를 읽고, 있으면 타입을 찾아서 읽는다.
+    private void AssertNullBoundRejected(string usings, string parameter)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     {{usings}}
+
+                     public static class Bounds
+                     {
+                         public const string? None = null;
+                     }
+
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         {{parameter}} Parameter,
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        var log = Assert.Single(logger.Logs);
+        Assert.Contains("[Range] 의 경계에는 null 을 적을 수 없습니다", log.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void RejectedWhenBoundIsNullInNestedRecord()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = """
+                   public sealed record Grade(
+                       [Range(null, "E")] char Rank,
+                   );
+
+                   [StaticDataRecord("Test", "TestSheet")]
+                   public sealed partial record MyRecord(
+                       int Id,
+                       Grade Grade,
+                   );
+                   """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        var log = Assert.Single(logger.Logs);
+        Assert.Contains("[Range] 의 경계에는 null 을 적을 수 없습니다", log.Message, StringComparison.Ordinal);
+    }
+
     private TestOutputLogger<RangeAttributeNotApplicableRuleTests> CreateLogger()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);

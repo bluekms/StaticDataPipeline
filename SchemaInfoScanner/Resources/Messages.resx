@@ -144,6 +144,9 @@
   <data name="RangeMustHaveTwoArguments" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': [Range] must have 2 arguments. Use [Range(min, max)] or [Range("min", "max")].</value>
   </data>
+  <data name="RangeBoundMustNotBeNull" xml:space="preserve">
+    <value>Parameter '{0}' of record '{1}': a bound of [Range] cannot be null.</value>
+  </data>
   <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': the minimum of [Length] must be 0 or greater.</value>
   </data>

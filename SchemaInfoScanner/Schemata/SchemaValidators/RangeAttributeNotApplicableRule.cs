@@ -36,6 +36,15 @@ internal partial class SchemaRuleValidator
                                 x.ParameterName.RecordName.FullName));
 
                     RuleFor(x => x)
+                        .Must(HasNoNullBound)
+                        .WithMessage(x =>
+                            string.Format(
+                                CultureInfo.CurrentCulture,
+                                Messages.Composite.RangeBoundMustNotBeNull,
+                                x.ParameterName.Name,
+                                x.ParameterName.RecordName.FullName));
+
+                    RuleFor(x => x)
                         .Must(IsNumericFormOnNumericType)
                         .WithMessage(x =>
                             string.Format(
@@ -72,6 +81,21 @@ internal partial class SchemaRuleValidator
         return arguments.Count == 2;
     }
 
+    // [Range] 의 타입을 찾지 못한 채 읽은 default 는 타입을 알 수 없다. 다른 경계가 문자열이면 문자열 형태이므로 null 이다.
+    private static bool HasNoNullBound(ParameterSchemaBase parameter)
+    {
+        var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
+        var arguments = parameter.AttributeList.Single(x => x.Name == attributeName).Arguments;
+        if (arguments.Count != 2)
+        {
+            return true;
+        }
+
+        var isStringForm = arguments.Any(x => x.Value is string);
+
+        return !arguments.Any(x => x.Value is null && (x.IsConstant || (isStringForm && x.Text == "default")));
+    }
+
     // 숫자를 적는 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range("min", "max")] 로 적는다.
     private static bool IsNumericFormOnNumericType(ParameterSchemaBase parameter)
     {
@@ -83,6 +107,11 @@ internal partial class SchemaRuleValidator
         }
 
         if (arguments[0].Value is string)
+        {
+            return true;
+        }
+
+        if (!HasNoNullBound(parameter))
         {
             return true;
         }

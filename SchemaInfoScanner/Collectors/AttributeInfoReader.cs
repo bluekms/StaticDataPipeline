@@ -89,7 +89,7 @@ public static class AttributeInfoReader
                 return FoldLiteral(parenthesized.Expression, model);
             case MemberAccessExpressionSyntax or IdentifierNameSyntax:
                 return FoldConstField(expression, model);
-            case LiteralExpressionSyntax literal:
+            case LiteralExpressionSyntax literal when !literal.IsKind(SyntaxKind.DefaultLiteralExpression):
                 return literal.Token.Value;
             case PrefixUnaryExpressionSyntax unary when unary.Operand is LiteralExpressionSyntax operand:
             {
