@@ -76,7 +76,7 @@
     <value>LoadAsync 완료 ({ElapsedMs}ms)</value>
   </data>
   <data name="LoadAsyncFailed" xml:space="preserve">
-    <value>LoadAsync 실패 ({ElapsedMs}ms)</value>
+    <value>LoadAsync 실패 ({ElapsedMs}ms, 오류 {ErrorCount}개){Errors}</value>
   </data>
   <data name="BuiltView" xml:space="preserve">
     <value>'{Name}' 뷰 빌드 완료 ({ElapsedMs}ms)</value>
