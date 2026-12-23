@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" role="img" aria-label="데이터 작업자가 컬럼 이름을 먼저 바꾼 경우">
+<title>데이터 작업자가 컬럼 이름을 먼저 바꾼 경우</title>
+<style>text { font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; font-size: 14px; fill: #212121; } .lb { font-weight: 700; fill: #37474f; }</style>
+<rect width="760" height="410" fill="#ffffff"/>
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0,0 L10,4 L0,8 z" fill="#455a64"/>
+</marker>
+</defs>
+<path d="M100,52 L100,396" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M280,52 L280,396" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M480,52 L480,396" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M680,52 L680,396" fill="none" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M100,94 L479,94" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M480,188 L281,188" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M280,282 L479,282" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M480,376 L679,376" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="30" y="16" width="140" height="36" rx="6" fill="#fff3cd" stroke="#b28704" stroke-width="1.5"/>
+<text x="100" y="39" text-anchor="middle">데이터 작업자</text>
+<rect x="210" y="16" width="140" height="36" rx="6" fill="#fff3cd" stroke="#b28704" stroke-width="1.5"/>
+<text x="280" y="39" text-anchor="middle">코드 작업자</text>
+<rect x="410" y="16" width="140" height="36" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="480" y="39" text-anchor="middle">CI</text>
+<rect x="610" y="16" width="140" height="36" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="680" y="39" text-anchor="middle">저장소</text>
+<text x="290" y="84" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">1. Excel 의 컬럼 이름 변경 후 Excel latest 머지</text>
+<rect x="361" y="122" width="237" height="30" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+<text x="480" y="142" text-anchor="middle">CSV 추출 실패 (레코드는 옛 이름)</text>
+<text x="380" y="178" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">2. 레코드 변경 필요 알림</text>
+<rect x="390" y="216" width="179" height="30" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+<text x="480" y="236" text-anchor="middle">승격 없음, stable 유지</text>
+<text x="380" y="272" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">3. 레코드의 컬럼 이름 변경 후 코드 latest 머지</text>
+<rect x="298" y="310" width="363" height="30" rx="4" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+<text x="480" y="330" text-anchor="middle">빌드, 표준 헤더 생성, 추출, 로드 검사, 배포 모두 성공</text>
+<text x="580" y="366" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="5" stroke-linejoin="round">4. 코드와 Excel 을 stable 로 승격</text>
+</svg>

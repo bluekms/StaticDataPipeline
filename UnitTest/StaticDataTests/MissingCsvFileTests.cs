@@ -58,7 +58,7 @@ public partial class MissingCsvFileTests(ITestOutputHelper testOutputHelper)
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains(missingFile, inner.ToString());
         Assert.Null(staticData.Current);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private TestOutputLogger<MissingCsvFileTests> CreateLogger()

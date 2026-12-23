@@ -316,7 +316,7 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains(expectedColumn, inner.Message, StringComparison.Ordinal);
         Assert.Contains("'" + expectedValue + "'", inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     // 멤버에 없는 이름, 키에 없는 숫자, 대소문자가 다른 이름, 다른 테이블의 이름은 받지 않는다.
@@ -345,6 +345,6 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains(expectedColumn, inner.Message, StringComparison.Ordinal);
         Assert.Contains("'" + expectedValue + "'", inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 }

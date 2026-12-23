@@ -33,10 +33,10 @@ public abstract class StaticDataManager<TTableSet, TViewSet>(ILogger logger)
             throw new InvalidOperationException(Messages.LoadAsyncAlreadyInProgress);
         }
 
+        var stopwatch = Stopwatch.StartNew();
+
         try
         {
-            var stopwatch = Stopwatch.StartNew();
-
             var csvReads = new CsvReadCache(readCsvAsync);
             var loadingTableSet = LoadTableSetAsync(csvReads.ReadAsync, logger);
 
@@ -54,6 +54,11 @@ public abstract class StaticDataManager<TTableSet, TViewSet>(ILogger logger)
             logger.LogInformation(
                 Messages.LoadAsyncCompleted,
                 stopwatch.ElapsedMilliseconds);
+        }
+        catch
+        {
+            logger.LogWarning(Messages.LoadAsyncFailed, stopwatch.ElapsedMilliseconds);
+            throw;
         }
         finally
         {

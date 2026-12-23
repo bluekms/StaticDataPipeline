@@ -92,6 +92,6 @@ public partial class SelfReferenceForeignKeyTests(ITestOutputHelper testOutputHe
         Assert.Contains("PrevQuestId", inner.Message, StringComparison.Ordinal);
         Assert.Contains("99", inner.Message, StringComparison.Ordinal);
         Assert.Contains("Quest.Id", inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 }

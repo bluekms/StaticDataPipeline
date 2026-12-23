@@ -109,7 +109,7 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("'2026-07-01'", inner.Message);
         Assert.DoesNotContain("07/01/2026", inner.Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -130,7 +130,7 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("'2026-06-01'", inner.Message);
         Assert.DoesNotContain("06/01/2026", inner.Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -151,7 +151,7 @@ public partial class SwitchForeignKeyConditionDisplayTests(ITestOutputHelper tes
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("'12:30'", inner.Message);
         Assert.DoesNotContain("'12:30:00'", inner.Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private TestOutputLogger<SwitchForeignKeyConditionDisplayTests> CreateLogger()

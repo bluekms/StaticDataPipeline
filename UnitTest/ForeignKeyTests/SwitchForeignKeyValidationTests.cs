@@ -176,7 +176,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
 
         Assert.Single(ex.InnerExceptions);
         Assert.Contains("999", ex.InnerExceptions[0].Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -200,7 +200,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         Assert.Contains("QuestRecord", inner.Message);
         Assert.Contains("RewardId", inner.Message);
         Assert.Contains("'None'", inner.Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -222,7 +222,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
 
         Assert.Equal(3, ex.InnerExceptions.Count);
         Assert.All(ex.InnerExceptions, inner => Assert.Contains("'None'", inner.Message));
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -246,7 +246,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
         Assert.Contains("'None'", inner.Message);
         Assert.DoesNotContain("'Item'", inner.Message);
         Assert.DoesNotContain("'Character'", inner.Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -270,7 +270,7 @@ public partial class SwitchForeignKeyValidationTests(ITestOutputHelper testOutpu
 
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.EndsWith(Format(SdpMessages.Composite.SwitchFkValueNotFound, "QuestRecord", "RewardId", "5", "Item.Id", "RewardType", "Item", string.Empty), inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private static string Format(CompositeFormat format, params object[] args)
