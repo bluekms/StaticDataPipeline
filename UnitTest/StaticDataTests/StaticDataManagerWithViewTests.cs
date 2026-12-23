@@ -344,7 +344,11 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "FailingViewA", "failure A"));
         Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "FailingViewB", "failure B"));
         var log = Assert.Single(logger.Logs);
-        Assert.Equal(LogLevel.Warning, log.LogLevel);
+        Assert.Equal(LogLevel.Error, log.LogLevel);
+        var lines = log.Message.Split(Environment.NewLine);
+        Assert.Equal(3, lines.Length);
+        Assert.Contains("failure A", lines[1], StringComparison.Ordinal);
+        Assert.Contains("failure B", lines[2], StringComparison.Ordinal);
     }
 
     [Fact]
