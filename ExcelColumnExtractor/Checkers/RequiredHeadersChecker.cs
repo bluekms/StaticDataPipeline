@@ -125,6 +125,7 @@ public static class RequiredHeadersChecker
         var requiredHeaders = new List<RequiredHeader>();
         var standardHeaderByIndex = new Dictionary<int, string>();
         var errors = new List<string>();
+        var hasMissingHeader = false;
         foreach (var flattenedHeader in standardHeaders)
         {
             var standardHeader = flattenedHeader.Name;
@@ -170,27 +171,8 @@ public static class RequiredHeadersChecker
                     CultureInfo.CurrentCulture,
                     Messages.Composite.RequiredHeaderNotFound,
                     standardHeader);
-                var startCellLine = string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.HeaderRowStartCellLine,
-                    ExcelSheetProcessor.ToAddress(startAddress.Column, startAddress.Row));
-                var sheetHeadersLine = string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.SheetHeadersLine,
-                    string.Join(", ", WithoutTrailingEmptyHeaders(sheetHeaders)));
-                var recordHeadersLine = string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.RecordHeadersLine,
-                    string.Join(", ", standardHeaders.Select(x => x.Name)));
-
-                var notFoundMessage = string.Join(
-                    Environment.NewLine,
-                    notFoundLine,
-                    startCellLine,
-                    sheetHeadersLine,
-                    recordHeadersLine);
-
-                errors.Add(notFoundMessage);
+                errors.Add(notFoundLine);
+                hasMissingHeader = true;
                 continue;
             }
 
@@ -219,6 +201,26 @@ public static class RequiredHeadersChecker
             }
 
             requiredHeaders.Add(new(sheetHeader, index, startColumn + index, flattenedHeader.DateTimeFormat));
+        }
+
+        if (hasMissingHeader)
+        {
+            var startCellLine = string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.HeaderRowStartCellLine,
+                ExcelSheetProcessor.ToAddress(startAddress.Column, startAddress.Row));
+            var sheetHeadersLine = string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.SheetHeadersLine,
+                string.Join(", ", WithoutTrailingEmptyHeaders(sheetHeaders)));
+            var recordHeadersLine = string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.RecordHeadersLine,
+                string.Join(", ", standardHeaders.Select(x => x.Name)));
+
+            errors.Add(startCellLine);
+            errors.Add(sheetHeadersLine);
+            errors.Add(recordHeadersLine);
         }
 
         if (errors.Count > 0)

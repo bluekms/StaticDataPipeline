@@ -116,13 +116,40 @@ public class AllErrorsReportedTests(ITestOutputHelper testOutputHelper)
     [Fact]
     public void SeveralMissingHeaders_AreAllReportedInOneError()
     {
+        using var koreanUiCulture = new KoreanUiCulture();
         var result = Run(
             [MonsterSource],
             new Sheet("Monsters", "Monsters", ["Id", "Title", "Health"], [["1", "Slime", "10"]]));
 
         var error = Assert.Single(result.Errors);
-        Assert.Contains("'Name'", error, StringComparison.Ordinal);
-        Assert.Contains("'Hp'", error, StringComparison.Ordinal);
+        var expectedLines = new[]
+        {
+            "'Monsters' Excel 파일의 'Monsters' 시트 (레코드 Game.MonsterRecord): 시트에 'Name' 헤더가 없습니다.",
+            "시트에 'Hp' 헤더가 없습니다.",
+            "헤더 행의 시작 셀: A1",
+            "시트 헤더: { Id, Title, Health }",
+            "레코드 헤더: { Id, Name, Hp }",
+        };
+        Assert.Equal(string.Join(Environment.NewLine, expectedLines), error);
+    }
+
+    [Fact]
+    public void OneMissingHeader_IsReportedWithSheetAndRecordHeaders()
+    {
+        using var koreanUiCulture = new KoreanUiCulture();
+        var result = Run(
+            [MonsterSource],
+            new Sheet("Monsters", "Monsters", ["Id", "Name", "Health"], [["1", "Slime", "10"]]));
+
+        var error = Assert.Single(result.Errors);
+        var expectedLines = new[]
+        {
+            "'Monsters' Excel 파일의 'Monsters' 시트 (레코드 Game.MonsterRecord): 시트에 'Hp' 헤더가 없습니다.",
+            "헤더 행의 시작 셀: A1",
+            "시트 헤더: { Id, Name, Health }",
+            "레코드 헤더: { Id, Name, Hp }",
+        };
+        Assert.Equal(string.Join(Environment.NewLine, expectedLines), error);
     }
 
     [Fact]

@@ -142,7 +142,7 @@ public class Program
         LogInformation(logger, completedMessage, null);
     }
 
-    // 검사기마다 따로 모은 오류를 Excel 파일, 시트 순으로 늘어놓는다. 한 시트 안에서는 검사한 순서(행, 컬럼) 그대로다.
+    // OrderBy 는 순서가 같은 항목의 자리를 바꾸지 않으므로 한 시트 안에서는 검사기가 넣은 순서(셀 오류는 행, 컬럼 순이고 키 중복은 그 뒤)가 남는다.
     private static void LogFailures(List<ExtractionException.Failure> failures, ILogger<Program> logger)
     {
         var sortedFailures = failures
