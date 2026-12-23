@@ -156,7 +156,7 @@ await staticData.LoadAsync("./csv");
 `LoadAsync` が終わる前に同じオブジェクトの `LoadAsync` をもう一度呼び出すと、あとの呼び出しが `InvalidOperationException` で失敗します。先に始めたロードはそのまま進みます。
 
 ```
-LoadAsync はすでに実行中です。同時ロードはサポートしていません。
+LoadAsync はすでに実行中です。同時ロードはサポートされていません。
 ```
 
 ## 失敗したとき
@@ -188,7 +188,7 @@ catch (AggregateException error)
 `Items` シートの `Price` の 1 つが `2000000` である CSV をロードすると、次のように表示されます。
 
 ```
-Excel ファイル 'GameItems' のシート 'Items' (レコード ItemRecord、CSV 3 行目): 列 'Price' の値 '2000000' は '0' から '1000000' の範囲にしてください。
+Excel ファイル 'GameItems' のシート 'Items' (レコード ItemRecord、CSV 3 行目): 列 'Price' の値 '2000000' は '0' から '1000000' までの範囲でなければなりません。
 ```
 
 - エラーは CSV ファイルではなく、修正する場所である Excel ファイルとシートを示します。行は CSV の行番号で、ヘッダーが 1 行目です。

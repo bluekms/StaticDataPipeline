@@ -89,7 +89,7 @@
     <value>视图 '{0}' 需要一个接受类型 '{1}' 的构造函数。</value>
   </data>
   <data name="ViewSetParameterMustBeNonNullable" xml:space="preserve">
-    <value>参数 '{0}' 的类型 '{1}' 不能为 nullable。ViewSet 的参数始终由构建器填充。</value>
+    <value>参数 '{0}' 的类型 '{1}' 不能是 nullable。ViewSet 的参数始终由构建器填充。</value>
   </data>
   <data name="ViewsFailedToBuild" xml:space="preserve">
     <value>一个或多个视图构建失败。</value>

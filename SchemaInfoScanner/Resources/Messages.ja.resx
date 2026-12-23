@@ -152,7 +152,7 @@
     <value>レコード '{1}' のパラメーター '{0}': [Length] はコレクションにのみ適用できます。</value>
   </data>
   <data name="LengthMustBePositive" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [Length] に指定する個数（範囲の場合は最大個数）は 1 以上でなければなりません。</value>
+    <value>レコード '{1}' のパラメーター '{0}': [Length] に指定する個数 (範囲の場合は最大個数) は 1 以上でなければなりません。</value>
   </data>
   <data name="KeyAttributeNotForCollection" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': [Key] はコレクションに適用できません。</value>

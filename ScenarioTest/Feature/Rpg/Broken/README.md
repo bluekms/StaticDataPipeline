@@ -23,7 +23,7 @@
 | `Rpg/Shop/ShopSaleStartWithoutOffset.xlsx` | 판매 시작 시각에 시간대 오프셋(+09:00)이 없다. 이 컬럼의 형식은 yyyy-MM-dd HH:mm:ss zzz 다. | `'2026-03-01 00:00:00'` |
 | `Rpg/Shop/ShopSaleDurationWithoutUnit.xlsx` | 판매 기간에 단위 '일' 을 빼고 숫자 7 만 적었다. 이 컬럼의 형식은 d'일' 이라 7일 처럼 적어야 한다. | `'7'` |
 | `Rpg/Items/TagsFirstColumnDeleted.xlsx` | 배열 컬럼 Tags[0] 을 지워 Tags[1], Tags[2] 만 남았다. 인덱스 헤더는 [0] 부터 이어져야 한다. | `Header 'Tags[0]' not found in the sheet.` |
-| `Rpg/Items/TagsMiddleColumnDeleted.xlsx` | 배열 컬럼 Tags[1] 을 지워 Tags[0], Tags[2] 만 남았다. 인덱스 헤더는 [0] 부터 빠짐없이 이어져야 한다. | `Indexed headers for 'Tags' must run contiguously from [0]` |
+| `Rpg/Items/TagsMiddleColumnDeleted.xlsx` | 배열 컬럼 Tags[1] 을 지워 Tags[0], Tags[2] 만 남았다. 인덱스 헤더는 [0] 부터 빠짐없이 이어져야 한다. | `Numbered headers for 'Tags' must run contiguously from [0]` |
 | `Rpg/Monsters/SpawnMapHeaderShortened.xlsx` | 중첩 헤더 Spawn.Map 을 Spawn 으로 줄여 적었다. 중첩 레코드의 컬럼은 바깥.안쪽 이름 전체가 헤더다. | `Header 'Spawn.Map' not found in the sheet.` |
 | `Rpg/Monsters/WeaknessThirdColumnAdded.xlsx` | 약점 컬럼 Weakness[2] 를 하나 더 만들었다. Weakness 는 [Length(1, 2)] 라 두 칸까지만 둘 수 있다. | `Column 'Weakness[2]' exceeds the maximum count (2) declared with [Length] for 'Weakness'.` |
 | `Rpg/Monsters/WeaknessColumnsDeleted.xlsx` | 약점 컬럼 Weakness[0], Weakness[1] 을 모두 지웠다. Weakness 는 [Length(1, 2)] 라 한 칸은 있어야 한다. | `Header 'Weakness[0]' not found in the sheet.` |
