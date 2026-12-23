@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import re
 import subprocess
 import sys
@@ -324,6 +325,58 @@ def check_file_format(doc: Doc, where: str, report: Report) -> None:
             report.error(f"{where}:{number}", "줄 끝에 공백이 있습니다")
 
 
+RESX_SUFFIX = {"ko": ".ko.resx", "en": ".resx", "ja": ".ja.resx", "zh-Hans": ".zh-Hans.resx", "zh-Hant": ".zh-Hant.resx"}
+RESX_DATA = re.compile(r'<data name="([^"]+)"[^>]*>\s*<value>(.*?)</value>', re.S)
+
+
+def load_resources(root: Path) -> dict[str, dict[str, list[re.Pattern]]]:
+    """리소스 문구를 언어별로 읽어 '리소스 이름 -> 문구 줄의 정규식 목록' 으로 돌려준다."""
+    result: dict[str, dict[str, list[re.Pattern]]] = {lang: {} for lang in RESX_SUFFIX}
+    for folder in sorted(root.glob("*/Resources")):
+        for lang, suffix in RESX_SUFFIX.items():
+            path = folder / f"Messages{suffix}"
+            if not path.exists():
+                continue
+            for name, value in RESX_DATA.findall(path.read_text(encoding="utf-8")):
+                patterns: list[re.Pattern] = []
+                for line in html.unescape(value).splitlines():
+                    line = line.strip()
+                    literal = re.sub(r"\{\d+[^}]*\}", "", line)
+                    if len(literal.strip()) < 6:
+                        continue
+                    parts = re.split(r"\{\d+[^}]*\}", line)
+                    patterns.append(re.compile(".+?".join(re.escape(part) for part in parts)))
+                if patterns:
+                    result[lang][f"{folder.parent.name}.{name}"] = patterns
+    return result
+
+
+def plain_text(doc: Doc) -> str:
+    text = html.unescape("\n".join(doc.lines))
+    return re.sub(r"</?b>", "", text).replace("\\|", "|")
+
+
+def check_resources(
+    lang: str,
+    where: str,
+    source: Doc,
+    target: Doc,
+    resources: dict[str, dict[str, list[re.Pattern]]],
+    report: Report,
+) -> None:
+    """한글 문서가 인용한 리소스 문구는 번역 문서에도 그 언어의 리소스 문구 그대로 있어야 한다."""
+    source_text = plain_text(source)
+    target_text = plain_text(target)
+    for name, patterns in resources[SOURCE_LANG].items():
+        if not all(pattern.search(source_text) for pattern in patterns):
+            continue
+        translated = resources[lang].get(name)
+        if not translated:
+            continue
+        if not all(pattern.search(target_text) for pattern in translated):
+            report.error(where, f"한글 문서가 인용한 리소스 문구 {name} 이 이 언어의 리소스 문구 그대로 실려 있지 않습니다")
+
+
 def check_pair(
     root: Path,
     lang: str,
@@ -519,6 +572,7 @@ def main() -> int:
     forbidden = load_forbidden(root, report)
     check_glossary_terms(root, report)
     allowlist = load_allowlist(script_dir)
+    resources = load_resources(root)
 
     source_root = docs_root / SOURCE_LANG
     source_files = sorted(str(path.relative_to(source_root)).replace("\\", "/") for path in source_root.rglob("*.md"))
@@ -555,6 +609,7 @@ def main() -> int:
             source = parse(source_root / rel)
             target = target_docs[str((lang_root / rel).resolve())]
             check_pair(root, lang, rel, source, target, target_docs, forbidden[lang], allowlist, not args.no_git, report)
+            check_resources(lang, f"Docs/{lang}/{rel}", source, target, resources, report)
             checked += 1
 
     for message in report.warnings:
