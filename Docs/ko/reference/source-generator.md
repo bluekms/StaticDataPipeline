@@ -24,9 +24,9 @@
 |`[StaticDataRecord]` 를 붙인 레코드|CSV 의 한 행을 레코드로 만드는 CSV 매퍼입니다. 값을 파라미터의 타입으로 읽고 Attribute 로 적은 조건을 검사합니다|`ItemRecord.CsvMapper.g.cs`|
 |`StaticDataTable` 을 상속한 테이블|<ul><li>`ImmutableArray<레코드>` 하나를 받는 생성자. 생성자를 직접 선언했다면 만들지 않습니다</li><li>CSV 를 읽어 레코드로 만들고 키의 중복을 검사한 뒤 테이블을 만들어 `Validate` 를 호출하는 코드</li><li>레코드에 `[Key]` 가 있으면 `Get` 과 `TryGet`. 만들지 않는 경우는 [`StaticDataTable`](./classes/StaticDataTable.md) 에서 설명합니다</li></ul>|`ItemTable.TableFactory.g.cs`|
 |`StaticDataManager` 의 타입 인자로 적은 TableSet|<ul><li>TableSet 의 테이블을 모두 로드하고 실패한 테이블의 오류를 모으는 코드</li><li>`[ForeignKey]`, `[SwitchForeignKey]` 를 붙인 컬럼의 값이 타겟에 있는지 검사하는 코드</li></ul>|`GameStaticData.TableSet.TableSetLoader.g.cs`|
-|`StaticDataManager` 를 상속한 타입|위에서 생성한 로드, 외래 키 검사, 뷰 빌드 코드를 `LoadAsync` 가 호출하도록 잇는 코드|`GameStaticData.StaticDataManager.g.cs`|
+|`StaticDataManager` 를 상속한 타입|위에서 생성한 로드, 외래 키 검사, 뷰 생성 코드를 `LoadAsync` 가 호출하도록 잇는 코드|`GameStaticData.StaticDataManager.g.cs`|
 |`StaticDataView` 를 상속한 뷰|TableSet 으로 뷰의 생성자를 호출하고 뷰의 `Validate` 를 호출하는 코드|`QuestRewardView.ViewFactory.g.cs`|
-|`StaticDataManager` 의 타입 인자로 적은 ViewSet|ViewSet 의 뷰를 차례로 빌드하고 실패한 뷰의 오류를 모으는 코드. 오류에 적는 뷰가 읽는 시트의 목록도 여기서 정해집니다|`GameStaticData.ViewSet.ViewSetBuilder.g.cs`|
+|`StaticDataManager` 의 타입 인자로 적은 ViewSet|ViewSet 의 뷰를 차례로 생성하고 실패한 뷰의 오류를 모으는 코드. 오류에 적는 뷰가 읽는 시트의 목록도 여기서 정해집니다|`GameStaticData.ViewSet.ViewSetBuilder.g.cs`|
 
 - 파일 이름은 타입 이름 뒤에 종류를 붙인 것입니다. 타입이 네임스페이스 안에 있으면 네임스페이스가 앞에 붙습니다.
 - 생성된 코드 가운데 프로그램에서 직접 부르는 것은 테이블의 `Get` 과 `TryGet` 입니다. 나머지는 `LoadAsync` 가 호출합니다.

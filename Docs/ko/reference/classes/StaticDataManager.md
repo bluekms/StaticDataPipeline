@@ -18,7 +18,7 @@ public abstract class StaticDataManager<TTableSet, TViewSet>
 |타입 인자|뜻|
 |-|-|
 |`TTableSet`|로드할 테이블을 파라미터로 적은 TableSet 레코드입니다|
-|`TViewSet`|빌드할 뷰를 파라미터로 적은 ViewSet 레코드입니다. 뷰를 쓰는 프로젝트만 적습니다|
+|`TViewSet`|생성할 뷰를 파라미터로 적은 ViewSet 레코드입니다. 뷰를 쓰는 프로젝트만 적습니다|
 
 뷰가 없으면 타입 인자가 하나인 쪽을, 뷰가 있으면 둘인 쪽을 상속합니다.
 
@@ -108,8 +108,8 @@ var staticData = new GameStaticData();
 
 **로드**
 
-- `LoadAsync` 는 테이블 로드, 외래 키 검사, `Validate`, 뷰 빌드를 차례로 통과한 뒤에 `Current` 를 교체합니다. 뷰 빌드는 `StaticDataManager<TTableSet, TViewSet>` 에만 있습니다.
-- 어느 단계에서든 실패하면 `LoadAsync` 가 예외를 던지고 `Current` 는 이전 데이터 그대로입니다. 테이블 로드, 외래 키 검사, `Validate` 의 예외는 [실패했을 때](../../guide-code/03-load.md#실패했을-때) 에서, 뷰 빌드의 예외는 뷰 정의의 [실패했을 때](../../guide-code/04-views.md#실패했을-때) 에서 설명합니다.
+- `LoadAsync` 는 테이블 로드, 외래 키 검사, `Validate`, 뷰 생성을 차례로 통과한 뒤에 `Current` 를 교체합니다. 뷰 생성은 `StaticDataManager<TTableSet, TViewSet>` 에만 있습니다.
+- 어느 단계에서든 실패하면 `LoadAsync` 가 예외를 던지고 `Current` 는 이전 데이터 그대로입니다. 테이블 로드, 외래 키 검사, `Validate` 의 예외는 [실패했을 때](../../guide-code/03-load.md#실패했을-때) 에서, 뷰 생성의 예외는 뷰 정의의 [실패했을 때](../../guide-code/04-views.md#실패했을-때) 에서 설명합니다.
 - `Validate` 는 외래 키 검사까지 통과한 TableSet 을 받습니다. `Validate` 가 던진 예외는 `LoadAsync` 를 호출한 곳으로 그대로 전달됩니다.
 - 다시 로드하려면 `LoadAsync` 를 한 번 더 호출합니다. `LoadAsync` 가 끝나기 전에 같은 객체의 `LoadAsync` 를 또 호출하면 나중 호출이 `InvalidOperationException` 으로 실패합니다.
 - 읽기 델리게이트는 CSV 파일마다 한 번씩, 모두 `LoadAsync` 를 부른 스레드에서 호출됩니다.
