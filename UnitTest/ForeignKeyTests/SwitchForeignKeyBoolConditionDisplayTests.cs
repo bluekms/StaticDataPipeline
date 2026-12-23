@@ -67,7 +67,7 @@ public partial class SwitchForeignKeyBoolConditionDisplayTests(ITestOutputHelper
             ForeignKeyMessageAssert.MissingValue(inner.Message, expectedSource, expectedMissingValue, "Item.Id", expectedCondition);
         }
 
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public partial class SwitchForeignKeyBoolConditionDisplayTests(ITestOutputHelper
         Assert.Contains("''", inner.Message, StringComparison.Ordinal);
         Assert.DoesNotContain("'true'", inner.Message, StringComparison.Ordinal);
         Assert.DoesNotContain("'false'", inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private TestOutputLogger<SwitchForeignKeyBoolConditionDisplayTests> CreateLogger()

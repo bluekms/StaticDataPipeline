@@ -343,7 +343,8 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         Assert.Equal(2, ex.InnerExceptions.Count);
         Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "FailingViewA", "failure A"));
         Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "FailingViewB", "failure B"));
-        Assert.Empty(logger.Logs);
+        var log = Assert.Single(logger.Logs);
+        Assert.Equal(LogLevel.Warning, log.LogLevel);
     }
 
     [Fact]
@@ -365,7 +366,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
         Assert.Equal(2, ex.InnerExceptions.Count);
         Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "ValidateThrowingViewA", "validate failure A"));
         Assert.Contains(ex.InnerExceptions, e => IsViewFailure(e, "ValidateThrowingViewB", "validate failure B"));
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Theory]
@@ -397,7 +398,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
             CultureInfo.CurrentUICulture = savedCulture;
         }
 
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Theory]

@@ -219,7 +219,7 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
 
         Assert.Single(ex.InnerExceptions);
         Assert.Contains("Error대학교", ex.InnerExceptions[0].Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -242,6 +242,6 @@ public partial class ForeignKeyValidationTests(ITestOutputHelper testOutputHelpe
 
         Assert.Single(ex.InnerExceptions);
         Assert.Contains("999", ex.InnerExceptions[0].Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 }

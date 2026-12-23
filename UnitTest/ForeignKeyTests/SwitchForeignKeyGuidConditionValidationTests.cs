@@ -110,6 +110,6 @@ public partial class SwitchForeignKeyGuidConditionValidationTests(ITestOutputHel
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("999", inner.Message);
         Assert.Contains("Item", inner.Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 }

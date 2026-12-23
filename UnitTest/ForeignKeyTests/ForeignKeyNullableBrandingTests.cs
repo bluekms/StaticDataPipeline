@@ -119,7 +119,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
 
         var inner = Assert.Single(ex.InnerExceptions);
         ForeignKeyMessageAssert.MissingValue(inner.Message, "QuestRecord[Id=2].PrevQuestId", "99", "Quest.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -139,7 +139,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
 
         var inner = Assert.Single(ex.InnerExceptions);
         ForeignKeyMessageAssert.MissingValue(inner.Message, "QuestRecord[Id=1].RewardItem", "shield", "Item.Code");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -159,7 +159,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
 
         var inner = Assert.Single(ex.InnerExceptions);
         ForeignKeyMessageAssert.MissingValue(inner.Message, "QuestRecord[Id=1].Related[1]", "77", "Quest.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -191,7 +191,7 @@ public partial class ForeignKeyNullableBrandingTests(ITestOutputHelper testOutpu
 
         var inner = Assert.Single(ex.InnerExceptions);
         ForeignKeyMessageAssert.MissingValue(inner.Message, "HintRecord[Id=1].Target", "42", "Quest.Id", "Kind=Quest");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private static CsvTestDirectory CreateDirectory(string questCsv, string hintCsv = ValidHintCsv)

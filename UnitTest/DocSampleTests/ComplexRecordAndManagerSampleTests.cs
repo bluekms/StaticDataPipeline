@@ -190,6 +190,6 @@ public partial class ComplexRecordAndManagerSampleTests(ITestOutputHelper testOu
         Assert.Contains("'ItemRecord.CategoryId'", message, StringComparison.Ordinal);
         Assert.Contains("'99'", message, StringComparison.Ordinal);
         Assert.Contains("'CategoryTable.Id'", message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 }

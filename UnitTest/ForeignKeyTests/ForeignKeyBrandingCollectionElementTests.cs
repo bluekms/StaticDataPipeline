@@ -123,7 +123,7 @@ public partial class ForeignKeyBrandingCollectionElementTests(ITestOutputHelper 
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("PickupItemIds", inner.Message, StringComparison.Ordinal);
         Assert.Contains("19999", inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]

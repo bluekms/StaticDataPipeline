@@ -147,6 +147,6 @@ public partial class SwitchForeignKeyNullableTargetTests(ITestOutputHelper testO
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains(expectedColumn, inner.Message, StringComparison.Ordinal);
         Assert.Contains("'" + expectedValue + "'", inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 }

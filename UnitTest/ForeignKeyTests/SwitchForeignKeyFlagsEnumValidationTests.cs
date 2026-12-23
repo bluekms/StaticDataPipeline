@@ -121,7 +121,7 @@ public partial class SwitchForeignKeyFlagsEnumValidationTests(ITestOutputHelper 
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("'Write'", inner.Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -137,7 +137,7 @@ public partial class SwitchForeignKeyFlagsEnumValidationTests(ITestOutputHelper 
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Contains("999", inner.Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private TestOutputLogger<SwitchForeignKeyFlagsEnumValidationTests> CreateLogger()

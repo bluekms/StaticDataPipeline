@@ -117,7 +117,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
 
         Assert.Single(ex.InnerExceptions);
         Assert.Contains("Paladin", ex.InnerExceptions[0].Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     // 2) 강타입 래퍼 — 외래 키가 같은 레코드 타입을 양쪽에서 인식하는가
@@ -206,7 +206,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
 
         Assert.Single(ex.InnerExceptions);
         Assert.Contains("999", ex.InnerExceptions[0].Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     // 3) [SwitchForeignKey] + enum 키 — 분기마다 다른 테이블, 같은 enum 키 타입
@@ -326,7 +326,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
 
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.EndsWith(Format(SdpMessages.Composite.SwitchFkValueNotFound, "FaceLookupRecord", "FaceId", "Omega", "NpcFace.Id", "Category", "Npc", string.Empty), inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     // 4) [SwitchForeignKey] + 강타입 래퍼 — 분기마다 다른 테이블, 같은 레코드 키 타입
@@ -440,7 +440,7 @@ public partial class ForeignKeyTypeBrandingValidationTests(ITestOutputHelper tes
 
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.EndsWith(Format(SdpMessages.Composite.SwitchFkValueNotFound, "PartLookupRecord", "PartId", "999", "WoodPart.Id", "Kind", "Wood", string.Empty), inner.Message, StringComparison.Ordinal);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private static string Format(CompositeFormat format, params object[] args)

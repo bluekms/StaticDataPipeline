@@ -144,7 +144,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         var inner = await LoadAndGetSingleError(dir, logger);
 
         ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].FirstKill.ItemId", "999", "Item.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -157,7 +157,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         var inner = await LoadAndGetSingleError(dir, logger);
 
         ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].Bonus.Second.ItemId", "999", "Item.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -170,7 +170,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         var inner = await LoadAndGetSingleError(dir, logger);
 
         ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].Drops[1].ItemId", "999", "Item.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -183,7 +183,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         var inner = await LoadAndGetSingleError(dir, logger);
 
         ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].Objectives.TargetId", "999", "Currency.Id", "Kind=Currency");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -196,7 +196,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         var inner = await LoadAndGetSingleError(dir, logger);
 
         ForeignKeyMessageAssert.MissingValue(inner.Message, "MonsterRecord[Id=1].Lootbox[Slot=7].ItemId", "999", "Item.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -215,7 +215,7 @@ public partial class NestedRecordForeignKeyTests(ITestOutputHelper testOutputHel
         var inner = await LoadAndGetSingleError(dir, logger);
 
         ForeignKeyMessageAssert.MissingValue(inner.Message, "NodeRecord[Id=2].Links[0].TargetId", "9", "Node.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private static CsvTestDirectory CreateDirectory(List<MonsterRow> monsters, string nodeCsv)

@@ -119,6 +119,6 @@ public partial class SwitchForeignKeyNonKeyValidationTests(ITestOutputHelper tes
 
         Assert.Single(ex.InnerExceptions);
         Assert.Contains("UnknownDesigner", ex.InnerExceptions[0].Message);
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 }

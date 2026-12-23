@@ -105,7 +105,7 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
 
         var inner = Assert.Single(ex.InnerExceptions);
         ForeignKeyMessageAssert.MissingValue(inner.Message, "HeroRecord[Id=1].SkillIds[1]", "9999", "Skill.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     [Fact]
@@ -124,7 +124,7 @@ public partial class CollectionElementForeignKeyValidationTests(ITestOutputHelpe
 
         var inner = Assert.Single(ex.InnerExceptions);
         ForeignKeyMessageAssert.MissingValue(inner.Message, "PartyRecord[Id=1].HeroIds[1]", "7", "Hero.Id");
-        Assert.Empty(logger.Logs);
+        Assert.Single(logger.Logs);
     }
 
     private TestOutputLogger<CollectionElementForeignKeyValidationTests> CreateLogger()
