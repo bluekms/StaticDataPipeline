@@ -25,7 +25,7 @@ public partial class RangeAttributeEnumTests(ITestOutputHelper testOutputHelper)
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Tier), "Low", "High")]
+                       [Range("Low", "High")]
                        Tier Parameter,
                    );
                    """;
@@ -62,7 +62,7 @@ public partial class RangeAttributeEnumTests(ITestOutputHelper testOutputHelper)
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Tier), "Low", "High")]
+                       [Range("Low", "High")]
                        Tier Parameter,
                    );
                    """;
@@ -98,7 +98,7 @@ public partial class RangeAttributeEnumTests(ITestOutputHelper testOutputHelper)
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       [Range(typeof(Tier), "Low", "High")]
+                       [Range("Low", "High")]
                        Tier? Parameter,
                    );
                    """;
@@ -134,7 +134,7 @@ public partial class RangeAttributeEnumTests(ITestOutputHelper testOutputHelper)
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       [Range(typeof(Tier), "Low", "High")]
+                       [Range("Low", "High")]
                        Tier? Parameter,
                    );
                    """;

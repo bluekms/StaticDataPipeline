@@ -25,7 +25,7 @@ public partial class RangeAttributeDateTimeTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
-                       [Range(typeof(DateTime), "2020-01-01", "2020-12-31")]
+                       [Range("2020-01-01", "2020-12-31")]
                        DateTime Parameter,
                    );
                    """;
@@ -61,7 +61,7 @@ public partial class RangeAttributeDateTimeTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
-                       [Range(typeof(DateTime), "2020-01-01", "2020-12-31")]
+                       [Range("2020-01-01", "2020-12-31")]
                        DateTime Parameter,
                    );
                    """;
@@ -100,7 +100,7 @@ public partial class RangeAttributeDateTimeTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
-                       [Range(typeof(DateTime), "2020-01-01", "2020-12-31")]
+                       [Range("2020-01-01", "2020-12-31")]
                        DateTime Parameter,
                    );
                    """;
@@ -158,7 +158,7 @@ public partial class RangeAttributeDateTimeTests(ITestOutputHelper testOutputHel
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
                        [NullString("-")]
-                       [Range(typeof(DateTime), "2020-01-01", "2020-12-31")]
+                       [Range("2020-01-01", "2020-12-31")]
                        DateTime? Parameter,
                    );
                    """;
@@ -193,7 +193,7 @@ public partial class RangeAttributeDateTimeTests(ITestOutputHelper testOutputHel
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
                        [NullString("-")]
-                       [Range(typeof(DateTime), "2020-01-01", "2020-12-31")]
+                       [Range("2020-01-01", "2020-12-31")]
                        DateTime? Parameter,
                    );
                    """;

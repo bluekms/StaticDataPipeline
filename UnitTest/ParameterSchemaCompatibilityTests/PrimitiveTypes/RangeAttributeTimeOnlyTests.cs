@@ -24,7 +24,7 @@ public partial class RangeAttributeTimeOnlyTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("HH:mm")]
-                       [Range(typeof(TimeOnly), "09:00", "18:00")]
+                       [Range("09:00", "18:00")]
                        TimeOnly Parameter,
                    );
                    """;
@@ -60,7 +60,7 @@ public partial class RangeAttributeTimeOnlyTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("HH:mm")]
-                       [Range(typeof(TimeOnly), "09:00", "18:00")]
+                       [Range("09:00", "18:00")]
                        TimeOnly Parameter,
                    );
                    """;

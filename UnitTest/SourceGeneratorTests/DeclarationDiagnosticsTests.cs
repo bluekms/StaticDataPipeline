@@ -60,7 +60,7 @@ public class DeclarationDiagnosticsTests(ITestOutputHelper testOutputHelper)
 
     [Theory]
     [InlineData("SDP0009", "public sealed partial record Item([Key] int Id); [StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [SingleColumnCollection(\",\")] FrozenDictionary<int, Item> Items);")]
-    [InlineData("SDP0011", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(typeof(int), \"1\", \"9\")] int Level);")]
+    [InlineData("SDP0011", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(\"1\", \"9\")] int Level);")]
     public void Record_declaration_mistakes_are_reported(string diagnosticId, string source)
     {
         var logger = CreateLogger();
@@ -136,8 +136,8 @@ public class DeclarationDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [InlineData("SDP0004", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, Uri A, Uri B);", "레코드 'Test.Foo'의 파라미터 'A' (System.Uri), 'B' (System.Uri): CSV 매퍼가 이 타입이나 구성을 지원하지 않습니다")]
     [InlineData("SDP0006", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo { public int Id { get; init; } }", "'Test.Foo' 타입에는 기본 생성자를 선언해야 합니다")]
     [InlineData("SDP0010", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(0, 300)] byte Level);", "레코드 'Test.Foo'의 파라미터 'Level': [Range] 의 경계(0, 300)를 'byte' 타입의 값으로 읽을 수 없거나 그 타입의 범위를 벗어납니다")]
-    [InlineData("SDP0010", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(typeof(char), \"AB\", \"E\")] char Rank);", "레코드 'Test.Foo'의 파라미터 'Rank': [Range] 의 경계('AB', 'E')를 'char' 타입의 값으로 읽을 수 없거나 그 타입의 범위를 벗어납니다")]
-    [InlineData("SDP0010", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(typeof(long), null, \"5\")] long Level);", "레코드 'Test.Foo'의 파라미터 'Level': [Range] 의 경계(null, '5')를 'long' 타입의 값으로 읽을 수 없거나 그 타입의 범위를 벗어납니다")]
+    [InlineData("SDP0010", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(\"AB\", \"E\")] char Rank);", "레코드 'Test.Foo'의 파라미터 'Rank': [Range] 의 경계('AB', 'E')를 'char' 타입의 값으로 읽을 수 없거나 그 타입의 범위를 벗어납니다")]
+    [InlineData("SDP0010", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(null, \"5\")] long Level);", "레코드 'Test.Foo'의 파라미터 'Level': [Range] 의 경계(null, '5')를 'long' 타입의 값으로 읽을 수 없거나 그 타입의 범위를 벗어납니다")]
     [InlineData("SDP0011", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(\"1\", \"9\")] int Level);", "레코드 'Test.Foo'의 파라미터 'Level'의 [Range] 는 문자열 형태 대신 숫자 형태로 작성하세요: [Range(1, 9)]")]
     [InlineData("SDP0021", "public sealed partial record ItemId(int? Value); [StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [NullString(\"\")] ItemId? Giver);", "레코드 'Test.Foo'의 파라미터 'Giver': 'Test.ItemId' 타입은 강타입 래퍼인데 안쪽 파라미터 'Value'의 타입이 nullable 입니다. 안쪽의 ? 를 지우고, 값이 없을 수 있는 자리는 'Test.ItemId?' 타입으로 선언하고 [NullString] 을 붙이세요.")]
     [InlineData("SDP0016", "[StaticDataRecord(\"F\", \"S\")] public sealed partial record Foo(int Id, [Range(1, 9)] string Name);", "레코드 'Test.Foo'의 파라미터 'Name': 'string' 타입에는 [Range] Attribute 를 붙일 수 없습니다")]

@@ -32,7 +32,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
         var code = $$"""
                      [StaticDataRecord("Test", "TestSheet")]
                      public sealed partial record MyRecord(
-                         [Range(typeof({{type}}), {{min}}, {{max}})]
+                         [Range({{min}}, {{max}})]
                          {{type}} Parameter,
                      );
                      """;
@@ -225,7 +225,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Guid), "00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff")]
+                       [Range("00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff")]
                        Guid Parameter,
                    );
                    """;
@@ -236,6 +236,31 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
 
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
         Assert.Single(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("[Range(typeof(char), \"A\", \"E\")] char")]
+    [InlineData("[Range(typeof(int), \"1\", \"9\")] int")]
+    [InlineData("[Range(1)] int")]
+    public void RejectedWhenArgumentCountIsNotTwo(string parameter)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         {{parameter}} Parameter,
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        var log = Assert.Single(logger.Logs);
+        Assert.Contains("[Range] 의 인자는 2개여야 합니다", log.Message, StringComparison.Ordinal);
     }
 
     private TestOutputLogger<RangeAttributeNotApplicableRuleTests> CreateLogger()

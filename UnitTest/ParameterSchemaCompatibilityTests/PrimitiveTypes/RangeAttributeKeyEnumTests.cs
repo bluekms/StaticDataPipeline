@@ -28,7 +28,7 @@ public partial class RangeAttributeKeyEnumTests(ITestOutputHelper testOutputHelp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [Key]
-                       [Range(typeof(ItemId), "100", "1000")]
+                       [Range("100", "1000")]
                        ItemId Parameter,
                    );
                    """;
@@ -66,7 +66,7 @@ public partial class RangeAttributeKeyEnumTests(ITestOutputHelper testOutputHelp
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [Key]
-                       [Range(typeof(ItemId), "100", "1000")]
+                       [Range("100", "1000")]
                        ItemId Parameter,
                    );
                    """;

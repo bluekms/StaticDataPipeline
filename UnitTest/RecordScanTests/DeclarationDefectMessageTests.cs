@@ -119,7 +119,7 @@ public class DeclarationDefectMessageTests(ITestOutputHelper testOutputHelper)
             [StaticDataRecord("Invalid", "Receipts")]
             public sealed partial record ReceiptRecord(
                 [Key] int Id,
-                [Range(typeof(Guid), "00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff")] Guid Token);
+                [Range("00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff")] Guid Token);
             """;
 
         // language=C#
