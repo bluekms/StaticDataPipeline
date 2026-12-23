@@ -122,7 +122,7 @@ var lesson = tables.TimetableTable.Get(new Slot(1, 2));
 
 - 묶음이 되풀이되는 시트의 헤더를 만드는 방법은 [표준 헤더 생성과 사용](../../guide-common/standard-header.md) 에서 설명합니다.
 - 중첩 레코드를 원소로 쓰는 컬렉션은 [컬렉션](./collections.md) 에서 설명합니다.
-- 값 하나를 감싼 레코드는 [강타입 래퍼와 enum 키](./strongly-typed-wrappers.md) 에서 설명합니다.
+- 강타입 래퍼는 [강타입 래퍼와 enum 키](./strongly-typed-wrappers.md) 에서 설명합니다.
 - 각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
 
 ---

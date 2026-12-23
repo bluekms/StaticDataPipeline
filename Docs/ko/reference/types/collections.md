@@ -17,7 +17,7 @@
 
 ## 여러 셀에 나누어 적기
 
-Attribute 를 붙이지 않은 컬렉션은 원소마다 컬럼 하나를 씁니다. 헤더는 파라미터 이름 뒤에 `[0]`, `[1]` 을 차례로 붙입니다.
+`[SingleColumnCollection]` 을 붙이지 않은 컬렉션은 원소마다 컬럼 하나를 씁니다. 헤더는 파라미터 이름 뒤에 `[0]`, `[1]` 을 차례로 붙입니다.
 
 ```csharp
 [StaticDataRecord("GameItems", "Items")]
@@ -126,7 +126,7 @@ public sealed partial record InventoryRecord(
 
 ## 유니티에서
 
-`ImmutableArray`, `FrozenSet`, `FrozenDictionary` 는 유니티에 넣는 `System.Collections.Immutable.dll` 에 들어 있습니다. 넣는 방법은 [유니티에서 사용](../../guide-code/06-unity.md) 에서 설명합니다.
+`ImmutableArray`, `FrozenSet`, `FrozenDictionary` 는 유니티에 넣는 `System.Collections.Immutable.dll` 에 들어 있습니다. 넣는 방법은 유니티 버전에 따라 [Unity 6.0 이상에 Sdp 넣기](../../guide-code/06a-unity-setup-6.md#의존-dll-넣기) 나 [Unity 6.0 미만에 Sdp 넣기](../../guide-code/06b-unity-setup-before-6.md#의존-dll-넣기) 에서 설명합니다.
 
 ## 관련 진단
 

@@ -106,7 +106,7 @@ var shield = tables.ItemTable.GetByName("Shield");
 |`SDP0012`|테이블이 제네릭 타입이거나 제네릭 타입 안에 선언되었을 때|
 |`SDP0002`|테이블을 감싸는 타입이 `partial` 이 아닐 때|
 
-각 진단의 문구와 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
+각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
 
 ## 함께 읽을 것
 

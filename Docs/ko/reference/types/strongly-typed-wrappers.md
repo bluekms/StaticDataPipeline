@@ -118,7 +118,7 @@ var heal = tables.SkillTable.Get(SkillId.Heal);
 ## 함께 읽을 것
 
 - 키로 찾는 방법은 [레코드와 테이블 추가](../../guide-code/01-record-and-table.md#키로-찾기) 에서 설명합니다.
-- 외래 키가 가리킬 수 있는 대상의 조건은 [테이블 사이의 참조 검증](../../guide-code/02-foreign-keys.md#foreignkey-선언) 에서 설명합니다.
+- 외래 키가 가리킬 수 있는 타겟의 조건은 [테이블 사이의 참조 검증](../../guide-code/02-foreign-keys.md#foreignkey-선언) 에서 설명합니다.
 - 래퍼가 감쌀 수 있는 타입은 [단일 값](./single-values.md) 에서 설명합니다.
 - 파라미터가 둘 이상인 레코드는 [중첩 레코드](./nested-records.md) 에서 설명합니다.
 - 각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.

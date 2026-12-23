@@ -32,7 +32,7 @@ public sealed partial record ScheduleRecord(
 
 ## 규칙
 
-- 붙일 수 있는 타입은 `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly` 와 이 타입들의 nullable, 그리고 원소가 이 타입인 `ImmutableArray`, `FrozenSet` 입니다. 다른 타입에 붙이면 프로젝트 빌드가 오류로 멈춥니다.
+- 붙일 수 있는 타입은 `DateTime`, `DateTimeOffset`, `DateOnly`, `TimeOnly` 와 이 타입들의 nullable, 그리고 원소가 이 타입인 `ImmutableArray`, `FrozenSet` 입니다. 날짜와 시각 타입이 아닌 단일 값이나 원소가 다른 타입인 `ImmutableArray`, `FrozenSet` 에 붙이면 프로젝트 빌드가 오류로 멈춥니다.
 - 위 타입의 파라미터에 `[DateTimeFormat]` 이 없으면 프로젝트 빌드가 오류로 멈춥니다.
 - 값은 적은 형식과 정확히 맞아야 합니다. 형식이 `yyyy-MM-dd` 이면 `2026-3-1`, `2026/03/01` 은 틀린 값입니다. 실행 환경의 지역 설정과 상관없이 같은 규칙으로 읽습니다.
 - CSV 를 추출할 때와 데이터를 로드할 때 둘 다 검사합니다.

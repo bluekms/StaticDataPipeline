@@ -95,7 +95,7 @@ public sealed partial record ItemRecord(
 
 - 컬럼에 조건을 붙이는 방법은 [레코드와 테이블 추가](../../guide-code/01-record-and-table.md#컬럼에-조건-붙이기) 에서 설명합니다.
 - 데이터 작업자가 값이 없는 셀, enum, 날짜와 시각을 적는 방법은 [시트 작성](../../guide-data/01-sheet.md) 에서 설명합니다.
-- 값 하나를 감싼 타입과 enum 키는 [강타입 래퍼와 enum 키](./strongly-typed-wrappers.md) 에서 설명합니다.
+- 강타입 래퍼와 enum 키는 [강타입 래퍼와 enum 키](./strongly-typed-wrappers.md) 에서 설명합니다.
 - 각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
 
 ---

@@ -36,7 +36,7 @@ public sealed partial record BuffRecord(
 ## 규칙
 
 - `TimeSpan` 과 `TimeSpan?` 파라미터, 원소가 `TimeSpan` 인 컬렉션에는 꼭 붙입니다. 빠뜨리면 프로젝트 빌드가 오류로 멈춥니다.
-- `TimeSpan` 이 아닌 타입에는 붙일 수 없습니다. 하루 가운데 한 때를 가리키는 `TimeOnly` 에는 `[DateTimeFormat]` 을 붙입니다.
+- `TimeSpan` 이 아닌 단일 값이나 원소가 `TimeSpan` 이 아닌 `ImmutableArray`, `FrozenSet` 에는 붙일 수 없습니다. 하루 가운데 한 때를 가리키는 `TimeOnly` 에는 `[DateTimeFormat]` 을 붙입니다.
 - `FrozenDictionary` 파라미터에는 붙이지 않습니다. 형식은 값인 레코드의 `TimeSpan` 파라미터에 붙입니다.
 - 셀의 값은 형식 그대로 적어야 합니다. 형식에 맞지 않는 값이 있으면 추출과 로드가 실패합니다.
 - 시트에는 텍스트로 입력합니다. Excel 의 시간 서식으로 입력한 셀은 추출이 실패합니다.
