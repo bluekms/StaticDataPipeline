@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 這些繁體中文文字由 AI 機器翻譯而成，可能有不自然或不準確之處，敬請見諒。請以韓文 (Messages.ko.resx) 為準。若有不自然的表達，隨時歡迎並感謝您提出修改要求。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="TablesFailedToLoad" xml:space="preserve">
+    <value>一個或多個資料表載入失敗。</value>
+  </data>
+  <data name="FkValueNotFound" xml:space="preserve">
+    <value>{4}'{3}' 中沒有 '{0}.{1}' 的值 '{2}'。</value>
+  </data>
+  <data name="FkValidationFailed" xml:space="preserve">
+    <value>外鍵驗證失敗。</value>
+  </data>
+  <data name="SwitchFkConditionValueNotMatched" xml:space="preserve">
+    <value>{4}'{0}.{1}'：沒有與欄 '{2}' 的值 '{3}' 相符的 [SwitchForeignKey] 條件。</value>
+  </data>
+  <data name="DuplicateKey" xml:space="preserve">
+    <value>'{1}' 中的鍵 '{0}' 重複。</value>
+  </data>
+  <data name="CsvDuplicateKey" xml:space="preserve">
+    <value>{0}鍵欄 {2} 的值 {1} 重複。</value>
+  </data>
+  <data name="KeyNotFound" xml:space="preserve">
+    <value>在 '{1}' 中找不到鍵 '{0}'。</value>
+  </data>
+  <data name="CsvRowWithFile" xml:space="preserve">
+    <value>[{0}] CSV 第 {1} 列（記錄 '{2}'）</value>
+  </data>
+  <data name="CsvRowWithoutFile" xml:space="preserve">
+    <value>CSV 第 {0} 列（記錄 '{1}'）</value>
+  </data>
+  <data name="CsvRowWithSource" xml:space="preserve">
+    <value>Excel 檔案 '{0}' 的工作表 '{1}'（記錄 {2}，CSV 第 {3} 列）</value>
+  </data>
+  <data name="CsvRowParseError" xml:space="preserve">
+    <value>{0}：{1}</value>
+  </data>
+  <data name="CsvDuplicateHeader" xml:space="preserve">
+    <value>CSV 表頭中欄 '{0}' 出現了多次（第 {2} 欄和第 {1} 欄）。</value>
+  </data>
+  <data name="CsvUnterminatedQuote" xml:space="preserve">
+    <value>CSV 在引號未關閉的情況下結束。</value>
+  </data>
+  <data name="CsvQuoteInUnquotedValue" xml:space="preserve">
+    <value>CSV 第 {0} 列：未用引號括住的值中出現了引號。</value>
+  </data>
+  <data name="CsvTextAfterClosingQuote" xml:space="preserve">
+    <value>CSV 第 {0} 列：右引號之後有非預期的文字。</value>
+  </data>
+  <data name="CsvRowValueCountShortage" xml:space="preserve">
+    <value>列中值的數量（{0}）少於表頭的欄數（{1}）。</value>
+  </data>
+  <data name="CsvHeaderNotFound" xml:space="preserve">
+    <value>CSV 表頭中沒有欄 '{0}'。</value>
+  </data>
+  <data name="CsvHeaderError" xml:space="preserve">
+    <value>{0}記錄 '{1}'：{2}</value>
+  </data>
+  <data name="CsvHeaderErrorWithSource" xml:space="preserve">
+    <value>Excel 檔案 '{0}' 的工作表 '{1}'（記錄 {2}）：{3}</value>
+  </data>
+  <data name="CsvFileLabel" xml:space="preserve">
+    <value>[{0}] </value>
+  </data>
+  <data name="SourceLabel" xml:space="preserve">
+    <value>Excel 檔案 '{0}' 的工作表 '{1}'：</value>
+  </data>
+  <data name="LoadedTable" xml:space="preserve">
+    <value>資料表 '{Name}' 載入完成 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="LoadAsyncCompleted" xml:space="preserve">
+    <value>LoadAsync 完成 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="LoadAsyncFailed" xml:space="preserve">
+    <value>LoadAsync 失敗 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="BuiltView" xml:space="preserve">
+    <value>檢視 '{Name}' 建置完成 ({ElapsedMs}ms)</value>
+  </data>
+  <data name="LoadAsyncAlreadyInProgress" xml:space="preserve">
+    <value>LoadAsync 已在執行中。不支援並行載入。</value>
+  </data>
+  <data name="ViewConstructorNotFound" xml:space="preserve">
+    <value>檢視 '{0}' 需要一個接受型別 '{1}' 的建構函式。</value>
+  </data>
+  <data name="ViewSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>參數 '{0}' 的型別 '{1}' 不能是 nullable。ViewSet 的參數一律由建置器填入。</value>
+  </data>
+  <data name="ViewsFailedToBuild" xml:space="preserve">
+    <value>一個或多個檢視建置失敗。</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
+    <value>檢視 '{0}' 以 TableSet '{1}' 為目標，但 StaticDataManager 的 TableSet 是 '{2}' 型別。</value>
+  </data>
+  <data name="ViewMustBePartial" xml:space="preserve">
+    <value>檢視型別 '{0}' 必須宣告為 partial。</value>
+  </data>
+  <data name="ViewContainingTypeMustBePartial" xml:space="preserve">
+    <value>包含檢視型別 '{0}' 的所有型別都必須宣告為 partial。</value>
+  </data>
+  <data name="CannotEmitDueToDiagnostics" xml:space="preserve">
+    <value>原始碼產生器無法為型別 '{0}' 產生程式碼。請檢查專案建置輸出中的 SDP 診斷。</value>
+  </data>
+  <data name="CellValueInvalid" xml:space="preserve">
+    <value>無法將欄 '{2}' 的值 '{0}' 讀取為 {1} 型別。</value>
+  </data>
+  <data name="CellValueInvalidFormat" xml:space="preserve">
+    <value>無法將欄 '{3}' 的值 '{0}' 讀取為 {1} 型別。格式：{2}</value>
+  </data>
+  <data name="CellValueInvalidFormatExample" xml:space="preserve">
+    <value>無法將欄 '{3}' 的值 '{0}' 讀取為 {1} 型別。格式：{2}（例如：{4}）</value>
+  </data>
+  <data name="CellEnumMemberUndefined" xml:space="preserve">
+    <value>欄 '{2}' 的值 '{0}' 必須是 enum '{1}' 的成員。</value>
+  </data>
+  <data name="MappedValueOutOfRange" xml:space="preserve">
+    <value>欄 '{0}' 的值 '{3}' 必須介於 '{1}' 與 '{2}' 之間。</value>
+  </data>
+  <data name="MappedValuePatternMismatch" xml:space="preserve">
+    <value>欄 '{1}' 的值 '{0}' 必須符合模式 '{2}'。</value>
+  </data>
+  <data name="MappedCountOutOfRange" xml:space="preserve">
+    <value>欄 '{0}' 中有 {3} 個元素，但只能填寫 {1} 到 {2} 個。</value>
+  </data>
+  <data name="MappedCountNotExact" xml:space="preserve">
+    <value>欄 '{0}' 中有 {3} 個元素，但必須填寫 {1} 個。</value>
+  </data>
+  <data name="MappedDuplicateSetValue" xml:space="preserve">
+    <value>欄 '{1}' 中的值 {0} 重複。</value>
+  </data>
+  <data name="MappedDuplicateDictionaryKey" xml:space="preserve">
+    <value>欄 '{1}' 中的鍵 {0} 重複。</value>
+  </data>
+  <data name="MappedNonContiguousIndex" xml:space="preserve">
+    <value>CSV 表頭中沒有欄 '{2}[{0}]'。從 '{2}[0]' 到 '{2}[{1}]' 的欄必須全部存在。</value>
+  </data>
+  <data name="MappedColumnExceedsLength" xml:space="preserve">
+    <value>欄 '{0}' 超過了集合 '{2}' 宣告的長度（{1}）。</value>
+  </data>
+  <data name="MapperNotSupported" xml:space="preserve">
+    <value>原始碼產生器無法為記錄 '{0}' 產生 CSV 對應器。有不支援的參數型別。請檢查專案建置輸出中的 SDP 診斷。</value>
+  </data>
+  <data name="SwitchFkValueNotFound" xml:space="preserve">
+    <value>{6}'{3}' 中沒有 '{0}.{1}' 的值 '{2}'（欄 '{4}' 的值為 '{5}' 時）。</value>
+  </data>
+  <data name="MappedNotGreaterThan" xml:space="preserve">
+    <value>欄 '{0}' 的值 '{1}' 必須大於欄 '{2}' 的值 '{3}'。</value>
+  </data>
+  <data name="MappedNotGreaterThanOrEqual" xml:space="preserve">
+    <value>欄 '{0}' 的值 '{1}' 必須大於或等於欄 '{2}' 的值 '{3}'。</value>
+  </data>
+  <data name="MappedNotLessThan" xml:space="preserve">
+    <value>欄 '{0}' 的值 '{1}' 必須小於欄 '{2}' 的值 '{3}'。</value>
+  </data>
+  <data name="MappedNotLessThanOrEqual" xml:space="preserve">
+    <value>欄 '{0}' 的值 '{1}' 必須小於或等於欄 '{2}' 的值 '{3}'。</value>
+  </data>
+  <data name="IntervalStartAfterEnd" xml:space="preserve">
+    <value>{0}'{1}'：欄 '{2}' 的值 '{3}' 在欄 '{4}' 的值 '{5}' 之後。</value>
+  </data>
+  <data name="IntervalOverlap" xml:space="preserve">
+    <value>{0}區間重疊：'{1}'（欄 '{2}' 的值 '{3}'）、'{4}'（欄 '{5}' 的值 '{6}'）</value>
+  </data>
+  <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
+    <value>{0}區間重疊：'{1}' 的欄 '{2}' 沒有值，因此其後不能再有開始的區間，但 '{3}' 的欄 '{4}' 的值為 '{5}'。</value>
+  </data>
+  <data name="IntervalGap" xml:space="preserve">
+    <value>{0}區間之間有空缺：'{1}'（欄 '{2}' 的值 '{3}'）、'{4}'（欄 '{5}' 的值 '{6}'）</value>
+  </data>
+</root>

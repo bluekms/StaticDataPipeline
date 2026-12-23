@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 這些繁體中文文字由 AI 機器翻譯而成，可能有不自然或不準確之處，敬請見諒。請以韓文 (Messages.ko.resx) 為準。若有不自然的表達，隨時歡迎並感謝您提出修改要求。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="GeneratingHeaderFile" xml:space="preserve">
+    <value>正在產生表頭...</value>
+  </data>
+  <data name="HeadersGenerated" xml:space="preserve">
+    <value>表頭產生完成：{0}</value>
+  </data>
+  <data name="HeaderFileSaved" xml:space="preserve">
+    <value>已儲存表頭檔案：{0}</value>
+  </data>
+  <data name="RecordNameNotFound" xml:space="preserve">
+    <value>套用了 [StaticDataRecord] 的記錄中沒有名為 '{0}' 的記錄。</value>
+  </data>
+  <data name="RecordNameAmbiguous" xml:space="preserve">
+    <value>名稱 '{0}' 對應到多個記錄：{1}。請在 --record-name 指定包含命名空間的完整名稱。</value>
+  </data>
+  <data name="HeaderContainsSeparator" xml:space="preserve">
+    <value>記錄 '{0}' 的表頭中含有分隔符號 '{1}'，無法連成一行：{2}。請為 --separator 指定其他字元，或修改 [ColumnName] 的值。</value>
+  </data>
+  <data name="VerbHeader" xml:space="preserve">
+    <value>產生一個記錄的表頭</value>
+  </data>
+  <data name="VerbAllHeader" xml:space="preserve">
+    <value>產生所有套用了 [StaticDataRecord] 的記錄的表頭</value>
+  </data>
+  <data name="OptionRecordName" xml:space="preserve">
+    <value>要產生表頭的記錄的名稱。名稱重複時使用包含命名空間的完整名稱</value>
+  </data>
+  <data name="OptionSeparator" xml:space="preserve">
+    <value>表頭分隔符號。Tab 字元寫成 \t</value>
+  </data>
+  <data name="OptionOutputFile" xml:space="preserve">
+    <value>寫入表頭的檔案的路徑。省略副檔名時為 .md。省略時僅輸出到主控台</value>
+  </data>
+</root>

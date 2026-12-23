@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 這些繁體中文文字由 AI 機器翻譯而成，可能有不自然或不準確之處，敬請見諒。請以韓文 (Messages.ko.resx) 為準。若有不自然的表達，隨時歡迎並感謝您提出修改要求。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="ExceptionCount" xml:space="preserve">
+    <value>在記錄宣告中發現 {0} 個錯誤。</value>
+  </data>
+  <data name="LogPathRequired" xml:space="preserve">
+    <value>需要 logPath。</value>
+  </data>
+  <data name="NoStaticDataRecordInPath" xml:space="preserve">
+    <value>'{0}' 中沒有套用了 [StaticDataRecord] 的記錄，或者全部都套用了 [Ignore]。</value>
+  </data>
+  <data name="HelpRequiredWord" xml:space="preserve">
+    <value>必填。</value>
+  </data>
+  <data name="HelpErrorsHeading" xml:space="preserve">
+    <value>錯誤：</value>
+  </data>
+  <data name="HelpOptionText" xml:space="preserve">
+    <value>顯示此說明。</value>
+  </data>
+  <data name="HelpCommandText" xml:space="preserve">
+    <value>顯示特定命令的詳細說明。</value>
+  </data>
+  <data name="HelpVersionText" xml:space="preserve">
+    <value>顯示版本資訊。</value>
+  </data>
+  <data name="RequiredOptionMissing" xml:space="preserve">
+    <value>未指定必填選項 '{0}'。</value>
+  </data>
+  <data name="UnknownOption" xml:space="preserve">
+    <value>找不到選項 '{0}'。</value>
+  </data>
+  <data name="OptionValueCannotBeRead" xml:space="preserve">
+    <value>無法讀取選項 '{0}' 的值。</value>
+  </data>
+  <data name="OptionRepeated" xml:space="preserve">
+    <value>選項 '{0}' 指定了多次。</value>
+  </data>
+  <data name="CommandNotFound" xml:space="preserve">
+    <value>找不到命令 '{0}'。</value>
+  </data>
+  <data name="NoCommandSelected" xml:space="preserve">
+    <value>未指定命令。</value>
+  </data>
+  <data name="OptionRecordPath" xml:space="preserve">
+    <value>宣告記錄的 C# 檔案或包含這些檔案的資料夾的路徑</value>
+  </data>
+  <data name="OptionLogPath" xml:space="preserve">
+    <value>寫入日誌檔案的資料夾的路徑。省略時僅輸出到主控台</value>
+  </data>
+  <data name="OptionMinLogLevel" xml:space="preserve">
+    <value>最低日誌層級 (Verbose, Debug, Information, Warning, Error, Fatal)</value>
+  </data>
+</root>
