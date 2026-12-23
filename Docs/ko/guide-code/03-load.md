@@ -191,7 +191,7 @@ catch (AggregateException error)
 
 - 오류는 CSV 파일이 아니라 고칠 곳인 Excel 파일과 시트를 가리킵니다. 행은 CSV 의 행 번호이고 헤더가 1행입니다.
 - `LoadAsync` 는 한 테이블에서 처음 만난 오류 하나만 알립니다. 추출기는 한 시트의 오류를 모두 보여 줍니다.
-- **Sdp 는 오류의 내용을 로그에 남기지 않습니다.** 로드가 실패했다는 한 줄만 남기므로, 위 예처럼 호출한 곳에서 예외를 받아 로그에 남깁니다.
+- **Sdp 는 실패한 로드의 오류를 생성자에 넘긴 `ILogger` 에 `Error` 로그 한 건으로 남깁니다.** 모양은 아래 [로그](#로그) 에서 설명합니다. 위 예처럼 호출한 곳에서도 예외를 로그에 남기면 같은 오류가 두 번 남습니다.
 - 오류 문구는 실행 환경의 표시 언어를 따릅니다. 이 문서의 예는 한글입니다.
 
 오류 문구의 전체 목록은 [유효성 검사](../reference/validation.md) 에서 설명합니다.
@@ -203,9 +203,20 @@ catch (AggregateException error)
 |레벨|문구|시점|
 |-|-|-|
 |`Information`|`LoadAsync 완료 (12ms)`|`Current` 를 교체한 뒤 한 번|
-|`Warning`|`LoadAsync 실패 (12ms)`|로드가 실패해 예외를 던지기 전에 한 번. 오류의 내용은 적지 않습니다|
+|`Error`|`LoadAsync 실패 (12ms, 오류 2개)`|로드가 실패해 예외를 던지기 전에 한 번. 다음 줄부터 오류를 한 줄에 하나씩 적습니다|
 |`Trace`|`'ItemTable' 테이블 로드 완료 (3ms)`|테이블 하나를 로드할 때마다|
 |`Trace`|`'QuestRewardView' 뷰 빌드 완료 (1ms)`|뷰 하나를 만들 때마다. 뷰를 선언한 프로젝트에서만 남습니다|
+
+`Items` 시트의 `Price` 하나가 `2000000` 이고 `Heroes` 시트의 `Level` 하나가 `high` 인 CSV 를 로드하면 `Error` 로그 한 건이 이렇게 남습니다.
+
+```
+LoadAsync 실패 (12ms, 오류 2개)
+'GameItems' Excel 파일의 'Items' 시트 (레코드 ItemRecord, CSV 3행): 'Price' 컬럼의 '2000000' 값은 '0'에서 '1000000' 사이여야 합니다.
+'GameItems' Excel 파일의 'Heroes' 시트 (레코드 HeroRecord, CSV 3행): 'Level' 컬럼의 'high' 값을 int 타입으로 읽을 수 없습니다.
+```
+
+- 오류 한 줄은 예외의 `Message` 와 같습니다. `AggregateException` 이면 `InnerExceptions` 마다 한 줄이고, 재정의한 `Validate` 에서 던진 예외도 그 문구가 한 줄로 남습니다.
+- 오류가 여럿이어도 로거는 한 번만 호출합니다.
 
 테이블마다 걸린 시간을 보려면 로그의 최소 레벨을 `Trace` 로 낮춥니다. 문구 안의 이름은 TableSet 과 ViewSet 의 파라미터 이름입니다.
 
