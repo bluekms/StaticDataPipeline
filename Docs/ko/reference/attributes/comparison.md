@@ -54,7 +54,7 @@ public sealed partial record EventRecord(
 - 두 값 가운데 하나라도 없는 행은 검사하지 않습니다.
 - 서로 다른 Attribute 를 한 파라미터에 함께 붙일 수 있습니다. 같은 Attribute 는 한 파라미터에 하나만 붙입니다.
 - 같은 비교를 두 파라미터에 모두 붙이지 않습니다. `MinLevel` 에 `[LessThanOrEqual(nameof(MaxLevel))]` 을 붙였다면 `MaxLevel` 에 `[GreaterThanOrEqual(nameof(MinLevel))]` 을 붙일 필요가 없습니다. 둘 다 붙이면 프로젝트를 빌드할 때 경고가 나옵니다.
-- 선언이 맞는지는 프로젝트를 빌드할 때 검사합니다. 값은 CSV 를 추출할 때와 데이터를 로드할 때 검사하고, 어기는 행이 있으면 추출과 로드가 실패합니다.
+- 선언이 맞는지는 프로젝트를 빌드할 때 검사합니다. 값은 CSV 를 추출할 때와 데이터를 로드할 때 검사합니다. 어기는 행이 있으면 추출과 로드가 실패합니다.
 
 ## 관련 진단
 

@@ -56,7 +56,7 @@ public sealed partial record LevelExpRecord(
 - `GroupBy` 에는 nullable 이 아닌 단일 값 파라미터를 적습니다. 강타입 래퍼도 됩니다.
 - `EndInclusive = true` 와 `AllowGap = false` 는 시작과 끝이 정수 타입일 때만 함께 쓸 수 있습니다.
 - 인자에는 파라미터 이름을 적습니다. `nameof` 로 적으면 이름을 바꿀 때 함께 바뀝니다.
-- 선언이 맞는지는 프로젝트를 빌드할 때 검사하고, 값은 CSV 를 추출할 때와 데이터를 로드할 때 둘 다 검사합니다.
+- 선언이 맞는지는 프로젝트를 빌드할 때 검사하고 값은 CSV 를 추출할 때와 데이터를 로드할 때 둘 다 검사합니다.
 
 ## 관련 진단
 

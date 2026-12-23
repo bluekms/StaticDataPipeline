@@ -24,7 +24,7 @@
 |`SDP0001`|`[StaticDataRecord]` 를 붙인 레코드에 `partial` 이 없습니다|`sealed partial record` 로 선언합니다|
 |`SDP0002`|레코드, 테이블, 뷰, TableSet, ViewSet, `StaticDataManager` 를 상속한 타입을 감싼 바깥 타입에 `partial` 이 없습니다|바깥 타입에도 `partial` 을 붙입니다|
 |`SDP0006`|레코드, TableSet, ViewSet 에 primary 생성자가 없습니다. `record X;` 처럼 괄호 없이 선언한 경우입니다|파라미터를 `record X(...)` 의 괄호 안에 선언합니다|
-|`SDP0012`|레코드, 테이블, 뷰, TableSet, ViewSet, `StaticDataManager` 를 상속한 타입이 제네릭이거나 제네릭 타입 안에 선언되어 있습니다|타입 파라미터를 빼고, 제네릭 타입 밖에 선언합니다|
+|`SDP0012`|레코드, 테이블, 뷰, TableSet, ViewSet, `StaticDataManager` 를 상속한 타입이 제네릭이거나 제네릭 타입 안에 선언되어 있습니다|타입 파라미터를 빼고 제네릭 타입 밖에 선언합니다|
 |`SDP0035`|`[StaticDataRecord]` 를 붙인 레코드에 `sealed` 가 없습니다|`sealed partial record` 로 선언합니다|
 
 ### 파라미터의 타입
@@ -105,7 +105,7 @@
 |`SDP0207`|외래 키가 가리키는 컬럼에 `[SingleColumnCollection]` 이 붙어 있습니다|단일 값 컬럼을 가리킵니다|
 |`SDP0211`|외래 키 컬럼의 타입이 타겟 컬럼의 타입과 맞지 않습니다. `[ForeignKey]` 를 붙인 nullable 이 아닌 컬럼이 nullable 컬럼을 가리키는 경우도 해당합니다|두 컬럼의 타입을 맞춥니다|
 |`SDP0214`|외래 키가 가리키는 컬럼이 컬렉션입니다|단일 값 컬럼을 가리킵니다|
-|`SDP0229`|강타입 래퍼의 안쪽 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였습니다. 이 자리의 Attribute 는 검사되지 않습니다|안쪽에서 지우고, 그 래퍼 타입으로 선언한 파라미터 가운데 검사가 필요한 곳에 붙입니다|
+|`SDP0229`|강타입 래퍼의 안쪽 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였습니다. 이 자리의 Attribute 는 검사되지 않습니다|안쪽에서 지우고 그 래퍼 타입으로 선언한 파라미터 가운데 검사가 필요한 곳에 붙입니다|
 |`SDP0230`|`[Ignore]` 를 붙인 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였습니다|둘 중 하나를 지웁니다|
 
 ### `[SwitchForeignKey]`
@@ -125,7 +125,7 @@
 |`SDP0227`|조건 컬럼이 중첩 레코드나 강타입 래퍼입니다|기본 타입이나 enum 으로 선언한 컬럼을 조건 컬럼으로 적습니다|
 |`SDP0228`|조건 값을 조건 컬럼의 타입으로 읽을 수 없습니다. 날짜, 시간 같은 타입이 해당합니다|조건 컬럼의 타입에 맞는 값을 적습니다. 날짜와 시간은 조건 컬럼의 형식 Attribute 와 같은 형식으로 적습니다|
 
-`SDP0212`, `SDP0220` 부터 `SDP0223`, `SDP0228` 은 조건 값이 로드할 때 어느 행의 조건 컬럼 값과도 맞지 않는 선언을 미리 막습니다.
+`SDP0212`, `SDP0220` 부터 `SDP0223`, `SDP0228` 은 로드할 때 조건 값이 어느 행의 조건 컬럼 값과도 맞지 않는 선언을 미리 막습니다.
 
 ## 뷰와 ViewSet (SDP0301 부터 SDP0309)
 
@@ -134,10 +134,10 @@
 |`SDP0301`|ViewSet 에 `partial` 이 없습니다|`partial record` 로 선언합니다|
 |`SDP0302`|ViewSet 의 파라미터를 nullable 로 선언했습니다|타입의 `?` 를 지웁니다|
 |`SDP0303`|`StaticDataView` 를 상속한 뷰에 `partial` 이 없습니다|`partial class` 로 선언합니다|
-|`SDP0304`|뷰의 생성자가 TableSet 하나를 받는 것 하나가 아닙니다|생성자를 TableSet 하나를 받는 것 하나만 둡니다|
+|`SDP0304`|뷰의 생성자가 TableSet 하나를 받는 것 하나가 아닙니다|TableSet 하나를 받는 생성자 하나만 둡니다|
 |`SDP0305`|ViewSet 의 파라미터 타입이 `StaticDataView` 를 상속한 타입이 아닙니다|ViewSet 에는 뷰만 적습니다|
 |`SDP0306`|ViewSet 이 이 프로젝트에 선언된 record 가 아닙니다|ViewSet 을 `StaticDataManager` 를 상속한 타입과 같은 프로젝트에 record 로 선언합니다|
-|`SDP0307`|TableSet 이 서로 다른 `StaticDataManager` 들이 같은 ViewSet 을 씁니다|TableSet 마다 ViewSet 을 따로 선언합니다|
+|`SDP0307`|서로 다른 TableSet 을 쓰는 `StaticDataManager` 들이 같은 ViewSet 을 씁니다|TableSet 마다 ViewSet 을 따로 선언합니다|
 |`SDP0308`|ViewSet 에 적은 뷰의 타입 인자가 `StaticDataManager` 의 TableSet 과 다릅니다|뷰가 상속하는 `StaticDataView` 의 타입 인자를 그 TableSet 으로 맞춥니다|
 |`SDP0309`|ViewSet 에 적은 뷰가 이 프로젝트에 선언되어 있지 않습니다|뷰를 ViewSet 과 같은 프로젝트에 선언합니다|
 
