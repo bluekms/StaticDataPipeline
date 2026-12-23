@@ -42,7 +42,7 @@ public sealed partial record ItemRecord(
 - 구분자는 빈 문자열일 수 없습니다.
 - `[Length]` 를 함께 붙이면 구분자로 나눈 값의 개수를 검사합니다.
 - `[Range]`, `[RegularExpression]`, `[NullString]`, `[ForeignKey]` 를 함께 붙이면 원소마다 적용합니다.
-- `[SingleColumnCollection]` 을 붙인 컬럼은 외래 키의 타겟이 될 수 없습니다.
+- `[SingleColumnCollection]` 을 붙인 컬럼은 외래 키의 대상이 될 수 없습니다.
 - `FrozenSet<T>` 에서 같은 값을 두 번 적으면 추출과 로드가 실패합니다.
 
 ## 관련 진단

@@ -34,9 +34,9 @@ public sealed partial record TableSet(
 
 `Quests` 시트의 `RewardItemId` 에 적은 값은 모두 `ItemTable` 의 `Id` 컬럼에 있어야 합니다.
 
-## 가리킬 수 있는 타겟
+## 가리킬 수 있는 대상
 
-|타겟|가리킬 수 있는가|
+|대상|가리킬 수 있는가|
 |-|-|
 |같은 TableSet 에 있는 테이블의 단일 값 컬럼|가리킬 수 있습니다|
 |`[Key]` 가 없는 컬럼|가리킬 수 있습니다|
@@ -46,7 +46,7 @@ public sealed partial record TableSet(
 
 두 컬럼의 타입은 같아야 합니다. 다음 경우만 타입이 달라도 됩니다.
 
-|외래 키 컬럼|타겟 컬럼|
+|외래 키 컬럼|대상 컬럼|
 |-|-|
 |`int?`|`int`, `int?`|
 |강타입 래퍼가 감싼 타입. 예: `int`|강타입 래퍼. 예: `ItemId(int Value)`|
@@ -62,8 +62,8 @@ public sealed partial record TableSet(
 - 컬렉션 컬럼에 붙이면 원소마다 검사합니다. 값이 없는 원소는 건너뜁니다.
 - 강타입 래퍼의 안쪽 파라미터에는 붙일 수 없습니다. 그 래퍼 타입으로 선언한 파라미터에 붙입니다.
 - `[Ignore]` 를 붙인 파라미터에는 붙일 수 없습니다.
-- 선언이 맞는지는 프로젝트를 빌드할 때 검사하고, 값이 타겟에 있는지는 `LoadAsync` 로 로드할 때 검사합니다. 추출기는 이 검사를 하지 않습니다.
-- 값이 타겟에 없으면 `LoadAsync` 가 `AggregateException` 을 던지고 `Current` 는 바뀌지 않습니다. 오류 문구의 예는 [검사하는 때와 실패했을 때](../../guide-code/02-foreign-keys.md#검사하는-때와-실패했을-때) 에 있습니다.
+- 선언이 맞는지는 프로젝트를 빌드할 때 검사하고, 값이 대상에 있는지는 `LoadAsync` 로 로드할 때 검사합니다. 추출기는 이 검사를 하지 않습니다.
+- 값이 대상에 없으면 `LoadAsync` 가 `AggregateException` 을 던지고 `Current` 는 바뀌지 않습니다. 오류 문구의 예는 [검사하는 때와 실패했을 때](../../guide-code/02-foreign-keys.md#검사하는-때와-실패했을-때) 에 있습니다.
 - 검사는 TableSet 에 넣은 테이블의 레코드에만 합니다.
 
 ## 관련 진단
@@ -72,10 +72,10 @@ public sealed partial record TableSet(
 |-|-|
 |`SDP0204`|한 파라미터에 `[ForeignKey]` 와 `[SwitchForeignKey]` 를 함께 붙였을 때|
 |`SDP0205`|첫째 인자에 적은 이름이 TableSet 의 파라미터에 없을 때|
-|`SDP0206`|둘째 인자에 적은 이름이 타겟 레코드의 파라미터에 없을 때|
-|`SDP0207`|타겟 컬럼에 `[SingleColumnCollection]` 이 붙어 있을 때|
-|`SDP0211`|외래 키 컬럼과 타겟 컬럼의 타입이 맞지 않을 때. `int` 컬럼이 `int?` 컬럼을 가리킬 때도 나옵니다|
-|`SDP0214`|타겟 컬럼이 컬렉션 타입일 때|
+|`SDP0206`|둘째 인자에 적은 이름이 대상 레코드의 파라미터에 없을 때|
+|`SDP0207`|대상 컬럼에 `[SingleColumnCollection]` 이 붙어 있을 때|
+|`SDP0211`|외래 키 컬럼과 대상 컬럼의 타입이 맞지 않을 때. `int` 컬럼이 `int?` 컬럼을 가리킬 때도 나옵니다|
+|`SDP0214`|대상 컬럼이 컬렉션 타입일 때|
 |`SDP0229`|강타입 래퍼의 안쪽 파라미터에 붙였을 때|
 |`SDP0230`|`[Ignore]` 를 붙인 파라미터에 붙였을 때|
 
