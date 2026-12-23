@@ -2,6 +2,14 @@
 
 영어 문서(Docs/en)를 바꾼 내역을 작업마다 적습니다. 나머지 언어는 한글 문서를 기준으로 옮기되 한글이 여러 뜻으로 읽히는 곳은 영어 문서가 고른 뜻을 따르므로, 영어에서 달라진 곳을 여기서 확인합니다. 새 작업은 위에 추가합니다.
 
+## 2026-12-24 리소스 작업에 따른 변경
+
+|문서|구간|내용|
+|-|-|-|
+|reference/installation.md|Releases 에서 받는 파일의 `net10.0` 행, "Sdp 가 내는 오류 문구의 언어" 두 문단|언어 폴더에 `zh-Hant` 를 더하고 문구의 언어에 Traditional Chinese 를 더했다. 한글 문서의 같은 구간이 바뀌었다|
+
+영문 리소스에서 바뀐 문구 3개(numbered headers, 옥스퍼드 쉼표 2곳)는 영어 문서가 인용하지 않아 문서는 그대로다.
+
 ## 2026-12-24 첫 번역 (기준: main 890fa4621c66b74f6ee969571be5eb8d746b7241)
 
 옛 구성의 Docs/en(01-introduction, 02-installation, 03-usage, 04-cli-tools, 05-advanced, 06-license, quickstart)을 지우고 Docs/ko 와 같은 구성으로 전부 새로 옮겼습니다.

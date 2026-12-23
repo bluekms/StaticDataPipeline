@@ -245,7 +245,7 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 | 쓸 수 없습니다 | cannot be used | 使用できません | 不能使用 | 不能使用 | 일문, 간체는 resx. 번체 제안 |
 | 추가합니다 | add | 追加します | 添加 | 新增 | 일문, 간체는 resx(追加されました, 添加了). 번체 제안 |
 | nullable 일 수 없습니다 | cannot be nullable | nullable にできません | 不能是 nullable | 不能是 nullable | 일문, 간체는 resx. 간체 resx 에는 不能为 nullable 도 있다. 번체 제안 |
-| 로드할 때 어느 조건과도 맞지 않습니다 | never matches any condition at load | (옮기지 않음) | (옮기지 않음) | (옮기지 않음) | 소스 제너레이터 진단 문구에만 쓰고 진단은 일문, 중문으로 옮기지 않는다. 문서에서 풀어 쓸 때는 一致する条件がありません / 没有匹配的条件 (resx 의 SwitchFkConditionValueNotMatched) |
+| 로드할 때 어느 조건과도 맞지 않습니다 | never matches any condition at load | ロード時にどの条件とも一致しません | 加载时不会与任何条件匹配 | 載入時不會與任何條件相符 | resx. 소스 제너레이터 진단 문구(Diagnostics 의 SwitchForeignKeyConditionValueInvalid, SwitchForeignKeyIntegralConditionValueInvalid, SwitchForeignKeyConditionValueNotParsable)에만 쓴다. 문서에서 풀어 쓸 때는 一致する条件がありません / 没有匹配的条件 / 沒有相符的條件 (Messages 의 SwitchFkConditionValueNotMatched) |
 | 중복 | duplicate | 重複 | 重复 | 重複 | 일문, 간체는 resx. 번체 제안 |
 | 오류로 멈춥니다 (프로젝트 빌드가) | the build fails with an error | エラーで停止します | 因错误而停止 | 因錯誤而停止 | 제안. 안내서에서 규칙 뒤에 되풀이되는 말 |
 | 추출이 실패합니다 / 로드가 실패합니다 | extraction fails / the load fails | 抽出が失敗します / ロードが失敗します | 提取失败 / 加载失败 | 擷取失敗 / 載入失敗 | 일문, 간체는 resx 의 낱말. 번체 제안 |
@@ -287,7 +287,7 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 | 넣기 (유니티에 Sdp, dll 을 넣기) | add | 追加 | 添加 | 加入 | 자체 결정 (2026-12-24) |
 | Unity 6.0 이상 / 6.0 미만 | Unity 6.0 or later / before 6.0 | Unity 6.0 以降 / 6.0 未満 | Unity 6.0 及以上 / 低于 Unity 6.0 | Unity 6.0 以上 / Unity 6.0 之前 | 자체 결정 (2026-12-24) |
 | 유니티의 빌드 (IL2CPP 빌드, Mono 빌드, 빌드한 게임) | build | ビルド | 构建 | 建置 | 자체 결정 (2026-12-24). 간체는 `dotnet build` 의 프로젝트 빌드만 生成 이고 유니티 플레이어 빌드는 构建 이다 |
-| 받다 (Releases 에서 파일을 받다) | download | ダウンロードする | 下载 | 下載 | 자체 결정 (2026-12-24). 저장소, 커밋, 패키지를 받는 것은 get / 取得する / 取得 / 取得 |
+| 받다 (Releases 에서 파일을 받다) | download | ダウンロードする | 下载 | 下載 | 자체 결정 (2026-12-24). 저장소, 커밋, 패키지를 받는 것은 get / 取得する / 获取 / 取得. 간체에서 取得 를 쓰지 않는다 |
 | 보관소에 올리다 | upload | アップロードする | 上传 | 上傳 | 자체 결정 (2026-12-24). 저장소에 올리는 것(submit, 提出する, 提交)과 가른다 |
 | 선택: (제목 앞), (선택) | Optional: , (optional) | 任意: , (任意) | 可选：, （可选） | 選用：, （選用） | 자체 결정 (2026-12-24) |
 | 따라 하는 순서 | Steps to follow | 作業の順序 | 操作顺序 | 操作順序 | 자체 결정 (2026-12-24) |
@@ -300,12 +300,49 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 | 문구의 언어: 한글 / 영문 / 일문 / 중문 간체 / 중문 번체 | Korean / English / Japanese / Simplified Chinese / Traditional Chinese | 韓国語 / 英語 / 日本語 / 中国語 (簡体字) / 中国語 (繁体字) | 韩文 / 英文 / 日文 / 简体中文 / 繁体中文 | 韓文 / 英文 / 日文 / 簡體中文 / 繁體中文 | 자체 결정 (2026-12-24) |
 | 절 (생성된 Markdown 의 절) / 이모지 / 리뷰 | section / emoji / review | 節 / 絵文字 / レビュー | 节 / 表情符号 / 评审 | 節 / 表情符號 / 審查 | 자체 결정 (2026-12-24) |
 
+| 실행하다 (도구, 프로그램, 명령) | run | 実行する | 运行 | 執行 | 자체 결정 (2026-12-24). 간체는 Microsoft Learn zh-cn 의 쓰임(运行以下命令, 运行应用)을 따른다 |
 | 작업자 (데이터, 코드를 가리지 않고 말할 때) | author | 担当者 | 数据人员和代码人员 | 作業人員 | 자체 결정 (2026-12-24) |
 | 하는 일 (표의 머리) | What it does | 処理内容 | 操作 | 執行的工作 | 자체 결정 (2026-12-24) |
 | 키가 아닌 컬럼 | column that is not the key | キー以外の列 | 非键列 | 非鍵的欄 | 자체 결정 (2026-12-24) |
 | [문서] 에서 설명합니다 | is described in [문서] | [문서]で説明します | 在[문서]中说明 | 在[문서]中說明 | 자체 결정 (2026-12-24). 문서 전체에서 같은 꼴로 적는다 |
 | 첫째 인자 / 둘째 인자 | first argument / second argument | 1 番目の引数 / 2 番目の引数 | 第一个实参 / 第二个实参 | 第一個引數 / 第二個引數 | 자체 결정 (2026-12-24) |
 | 단계 (로드 순서, 파이프라인의 단계) | step | 手順 | 步骤 | 步驟 | 자체 결정 (2026-12-24). 네 역할의 단계(stage, 段階, 阶段, 階段)와 가른다 |
+| CSV 매퍼 | CSV mapper | CSV マッパー | CSV 映射器 | CSV 對應器 | resx (2026-12-24). Diagnostics 의 UnsupportedMapperParameter, Sdp Messages 의 MapperNotSupported |
+| 생성 대상 | generation target | 生成対象 | 生成目标 | 產生目標 | resx (2026-12-24). Diagnostics 의 RecordCannotBeGeneric, ContainingTypeMustBePartial |
+| 제네릭 타입 | generic type | ジェネリック型 | 泛型类型 | 泛型型別 | resx (2026-12-24). Diagnostics 의 RecordCannotBeGeneric |
+| 타입 파라미터 | type parameter | 型パラメーター | 类型参数 | 型別參數 | resx (2026-12-24). Diagnostics 의 StaticDataManagerTypeArgumentMustBeClosed. 타입 인자(型引数, 类型实参, 型別引數)와 가른다 |
+| 닫힌 타입 | closed type | 閉じた型 | 封闭类型 | 封閉型別 | resx (2026-12-24). Diagnostics 의 StaticDataManagerTypeArgumentMustBeClosed |
+| 경계 ([Range] 의 경계) | bound | 境界 | 边界 | 邊界 | resx (2026-12-24). Diagnostics 의 RangeBoundOutOfTypeRange |
+| 안쪽 파라미터 (강타입 래퍼의) | inner parameter | 内側のパラメーター | 内部参数 | 內部參數 | resx (2026-12-24). Diagnostics 의 SingleValueRecordInnerMustBeNonNullable, ForeignKeyInsideTypeBrandingRecord |
+| 지우다 (? 를 지우다) | remove | 削除する | 删除 | 刪除 | resx (2026-12-24). Diagnostics 와 SchemaInfoScanner Messages 의 SingleValueRecordInnerMustBeNonNullable |
+| 한 글자 | single character | 1 文字 | 单个字符 | 單一字元 | resx (2026-12-24). Diagnostics 의 SwitchForeignKeyCharConditionValueInvalid |
+| 공유하다 | share | 共有する | 共享 | 共用 | resx (2026-12-24). Diagnostics 의 ViewSetSharedByDifferentTableSets, ViewSetSharedByDifferentTableSetsDescription |
+| 현재 값, 현재 개수 | current value, current count | 現在の値, 現在の個数 | 当前值, 当前个数 | 目前值, 目前個數 | resx (2026-12-24). Diagnostics 의 LengthMustBePositive, LengthMinimumMustBeNonNegative, FrozenDictionaryValueMustHaveSingleKey. "현재 {1}개" 는 currently {1} / 現在 {1} 個 / 当前 {1} 个 / 目前 {1} 個 (MultipleKeyAttributes) |
+| 시그니처 | signature | シグネチャ | 签名 | 簽章 | resx (2026-12-24). Diagnostics 의 ViewSetSharedByDifferentTableSetsDescription |
+| 뷰 팩토리 | view factory | ビューのファクトリ | 视图工厂 | 檢視工廠 | resx (2026-12-24). Diagnostics 의 ViewTargetsDifferentTableSetDescription |
+| 타입 불일치 | type mismatch | 型の不一致 | 类型不匹配 | 型別不符 | resx (2026-12-24). Diagnostics 의 ViewTargetsDifferentTableSetDescription |
+| 빌더 (ViewSet 의 파라미터를 채우는 것) | builder | ビルダー | 构建器 | 建置器 | resx (2026-12-24). Sdp Messages 의 ViewSetParameterMustBeNonNullable. 영문 문구는 이 낱말 없이 are always populated 로 적으므로 영문 칸만 제안 |
+| 도움말 | help | ヘルプ | 帮助 | 說明 | resx (2026-12-24). CLICommonLibrary Messages 의 HelpOptionText, HelpCommandText |
+| 필수 (옵션) | required | 必須 | 必填 | 必填 | resx (2026-12-24). CLICommonLibrary Messages 의 HelpRequiredWord, RequiredOptionMissing |
+| 버전 정보 | version information | バージョン情報 | 版本信息 | 版本資訊 | resx (2026-12-24). CLICommonLibrary Messages 의 HelpVersionText |
+| 로그 파일 | log file | ログ ファイル | 日志文件 | 日誌檔案 | resx (2026-12-24). CLICommonLibrary Messages 의 OptionLogPath |
+| 덮어쓰다 | overwrite | 上書きする | 覆盖 | 覆蓋 | resx (2026-12-24). ExcelColumnExtractor Messages 의 DirectoryAlreadyHasFiles, OptionForce |
+| 사본 | copy | コピー | 副本 | 複本 | resx (2026-12-24). ExcelColumnExtractor Messages 의 FileAlreadyOpen |
+| 저장하다 | save | 保存する | 保存 | 儲存 | resx (2026-12-24). ExcelColumnExtractor Messages 의 FileAlreadyOpen, StaticDataHeaderGenerator Messages 의 HeaderFileSaved. "다시 저장하세요" 는 save it again / 保存し直してください / 另存为 / 另存為 (ExcelFileContentNotXlsx) |
+| 수정 시각 | modified time | 更新時刻 | 修改时间 | 修改時間 | resx (2026-12-24). ExcelColumnExtractor Messages 의 FileUpdatedBeforeCapture |
+| 하위 폴더 | subfolder | サブフォルダー | 子文件夹 | 子資料夾 | resx (2026-12-24). ExcelColumnExtractor Messages 의 OptionVersion |
+| 패턴과 일치하다 | match pattern | パターンに一致する | 与模式匹配 | 符合模式 | resx (2026-12-24). SchemaInfoScanner Messages 의 InvalidCellValueWithPattern, Sdp Messages 의 MappedValuePatternMismatch |
+| ~에서 ~ 사이여야 합니다 | must be between ~ and ~ | ~ から ~ までの範囲でなければなりません | 必须在 ~ 到 ~ 之间 | 必須介於 ~ 與 ~ 之間 | resx (2026-12-24). SchemaInfoScanner Messages 의 ValueOutOfRange, Sdp Messages 의 MappedValueOutOfRange |
+| 구간이 겹칩니다 | intervals overlap | 区間が重なっています | 区间重叠 | 區間重疊 | resx (2026-12-24). SchemaInfoScanner, Sdp Messages 의 IntervalOverlap, IntervalOverlapAfterOpenEnd |
+| 구간 사이가 비어 있습니다 | intervals have a gap | 区間の間に空きがあります | 区间之间有空缺 | 區間之間有空缺 | resx (2026-12-24). SchemaInfoScanner, Sdp Messages 의 IntervalGap |
+| 복합키 | composite key | 複合キー | 复合键 | 複合鍵 | resx (2026-12-24). SchemaInfoScanner Messages 의 StaticDataRecordMustHaveAtMostOneKey |
+| 순환 참조 | circular reference | 循環参照 | 循环引用 | 循環參考 | resx (2026-12-24). SchemaInfoScanner Messages 의 CircularReference |
+| 정수 상수 | integer constant | 整数定数 | 整数常量 | 整數常數 | resx (2026-12-24). SchemaInfoScanner Messages 의 EnumMemberValueNotConstant |
+| 문자 (쓸 수 없는 문자) | character | 文字 | 字符 | 字元 | resx (2026-12-24). SchemaInfoScanner Messages 의 ColumnNameContainsForbiddenCharacter |
+| 최소 개수 / 최대 개수 | minimum / maximum | 最小個数 / 最大個数 | 最小个数 / 最大个数 | 最小個數 / 最大個數 | resx (2026-12-24). SchemaInfoScanner Messages 의 LengthMinimumMustBeNonNegative, LengthMinimumMustNotExceedMaximum, LengthMustBePositive. 영문 문구는 개수를 빼고 the minimum of [Length], the maximum 으로 적고 IndexedHeaderExceedsLength 만 maximum count 다 |
+| 전체 이름 (네임스페이스를 포함한) | full name | 完全な名前 | 完整名称 | 完整名稱 | resx (2026-12-24). SchemaInfoScanner Messages 의 TypeNotDeclaredInRecordSources, StaticDataHeaderGenerator Messages 의 RecordNameAmbiguous, OptionRecordName |
+| using 지시문 | using directive | using ディレクティブ | using 指令 | using 指示詞 | resx (2026-12-24). SchemaInfoScanner Messages 의 TypeNotDeclaredInRecordSources. 한글 문구는 낱말 없이 using 으로만 적는다 |
+| 무시되다 | ignored | 無視されます | 忽略 | 忽略 | resx (2026-12-24). SchemaInfoScanner Messages 의 Ignored, ExcelColumnExtractor Messages 의 StartCellOverriddenByAttribute |
 
 ## 옮기지 않는 낱말
 
@@ -328,7 +365,7 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 - Microsoft Learn 링크의 `ko-kr` 은 `en-us`, `ja-jp`, `zh-cn`, `zh-tw` 로 바꾼다. 유니티 매뉴얼 링크는 영문 그대로 둔다.
 - 그림의 대체 글(alt)은 옮긴다. svg 는 언어 폴더마다 따로 두고 안의 글자를 옮긴다. 글꼴 이름도 그 언어의 글꼴로 바꾼다.
 - 일문과 중문에서 굵은 글씨가 문장 부호로 끝나면 문장 부호를 굵은 글씨 밖에 둔다(`**…**。`). `。**` 바로 뒤에 글자가 오면 굵은 글씨가 닫히지 않는다. 굵은 링크는 `[**글자**](주소)` 로 적는다. `**[글자](주소)**` 는 앞뒤에 글자가 붙으면 굵게 보이지 않는다.
-- 표시 언어를 늘어놓는 문장은 그 문서의 모국어를 맨 앞에 둔다. 한글 원문은 한국어, 영어, 일본어, 중국어(간체, 번체) 순서다.
+- 언어나 나라를 늘어놓는 곳은 그 문서의 모국어를 맨 앞에 두고, 나머지는 그 나라의 주류 언론이 나라를 늘어놓는 순서를 따른다. 한글: 한국어, 영어, 일본어, 중국어(간체, 번체). English: English, Chinese (Simplified, Traditional), Japanese, Korean. 日本語: 日本語, 英語, 中国語 (簡体字, 繁体字), 韓国語. 简体中文: 中文 (简体, 繁体), 英语, 日语, 韩语. 繁體中文: 中文 (繁體, 簡體), 英文, 日文, 韓文. 폴더 이름이나 코드 값처럼 고정된 나열은 바꾸지 않는다.
 - 예제 코드 안의 한글 문자열(예외 문구, 주석)과 예제 시트의 한글 값(회복 아이템, 수학 과목)은 그 언어로 옮긴다. 식별자와 시트, 컬럼 이름은 그대로 둔다.
 
 ### English
@@ -360,7 +397,8 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 - 한자와 영문, 숫자 사이는 반각 한 칸을 띄운다(resx: `Excel 文件 '{4}' 的工作表`, `第 {0} 行`, `{1} 个`). 인라인 코드 앞뒤도 같다. 전각 문장 부호 옆은 띄우지 않는다.
 - Excel 파일은 Excel 文件. 工作簿 를 쓰지 않는다. 행은 行, 컬럼은 列.
 - Attribute 를 붙이는 서술어는 使用, 用于.
-- 제목은 명사구로 짧게(添加记录和表).
+- 하는 일을 가리키는 제목은 동사와 목적어 순서로 짧게 적는다(声明记录, 提取 CSV, 定义视图). 记录声明 같은 명사 꼴 제목을 쓰지 않는다. Microsoft Learn 간체 문서의 절차 제목이 이 꼴이다(创建应用, 运行应用). 대상이나 개념을 가리키는 제목은 명사구로 둔다(加载顺序, 日志).
+- 도구, 프로그램, 명령을 실행하는 것은 运行(运行提取工具, 运行下面的命令). 검사나 단계가 수행되는 것은 执行(检查在加载时执行).
 
 ### 繁體中文
 
@@ -369,7 +407,7 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 - 문장 부호는 전각 ：，。（）、； 를 쓰고 본문의 인용은 「 」 를 쓴다. 값의 작은따옴표와 값을 감싼 괄호는 간체와 같이 반각.
 - 한자와 영문, 숫자 사이는 간체와 같이 반각 한 칸을 띄운다.
 - Excel 파일은 Excel 檔案. 活頁簿 를 쓰지 않는다.
-- 번체 문구 리소스가 아직 없어 도구와 Sdp 는 번체 환경에서 영문 문구를 낸다. 번체 문서의 출력 예에는 실제로 나오는 영문 문구를 싣는다.
+- 번체 문구 리소스(Messages.zh-Hant.resx, Diagnostics.zh-Hant.resx)가 있다. zh-TW 환경도 이 리소스의 문구를 낸다. 번체 문서의 출력 예에는 실제로 나오는 번체 문구를 싣는다.
 
 ## 쓰지 않는 낱말
 
