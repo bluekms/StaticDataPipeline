@@ -58,12 +58,12 @@ Console.WriteLine($"{sword.Name}: {sword.Price}");
 约定好数据结构之后，数据人员和代码人员可以同时推进，不必互相等待。
 
 - [添加记录和表](./guide-code/01-record-and-table.md)
-- [表之间的引用验证](./guide-code/02-foreign-keys.md)
+- [验证表之间的引用](./guide-code/02-foreign-keys.md)
 - [加载和查询](./guide-code/03-load.md)
-- [视图定义](./guide-code/04-views.md)
+- [定义视图](./guide-code/04-views.md)
 - [生成管道的配置方法](./guide-code/05-build-pipeline.md)
 - [在 Unity 中使用](./guide-code/06-unity.md)
-- [DI 容器注册](./guide-code/07-dependency-injection.md)
+- [注册到 DI 容器](./guide-code/07-dependency-injection.md)
 
 一并阅读的文档：[标准表头的生成与使用](./guide-common/standard-header.md)
 
@@ -92,7 +92,7 @@ Console.WriteLine($"{sword.Name}: {sword.Price}");
 - **代码人员**
   1. [简介](./02-introduction.md)
   2. [入门](./01-getting-started.md)
-  3. 从[添加记录和表](./guide-code/01-record-and-table.md)到[视图定义](./guide-code/04-views.md)
+  3. 从[添加记录和表](./guide-code/01-record-and-table.md)到[定义视图](./guide-code/04-views.md)
   4. 记录的架构比较复杂时，阅读[标准表头的生成与使用](./guide-common/standard-header.md)
   5. 项目生成因 `SDPxxxx` 错误而停止时，阅读[诊断代码](./reference/diagnostics.md)
 - **生成管道负责人**
@@ -102,8 +102,8 @@ Console.WriteLine($"{sword.Name}: {sword.Price}");
   4. 如果是 Unity 项目，阅读[在 Unity 中使用](./guide-code/06-unity.md)
 - **运行时集成负责人**
   1. [加载和查询](./guide-code/03-load.md)
-  2. [视图定义](./guide-code/04-views.md)
-  3. 如果使用 DI 容器，阅读 [DI 容器注册](./guide-code/07-dependency-injection.md)
+  2. [定义视图](./guide-code/04-views.md)
+  3. 如果使用 DI 容器，阅读[注册到 DI 容器](./guide-code/07-dependency-injection.md)
   4. [`StaticDataManager`](./reference/classes/StaticDataManager.md)
 
 ### 7. [许可证](./reference/license.md)

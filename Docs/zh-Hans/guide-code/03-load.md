@@ -76,7 +76,7 @@ await staticData.LoadAsync(fileName => File.ReadAllTextAsync(Path.Combine("./csv
 - 一个表失败了，其余的表也会加载到底。所以有多个表失败时，可以一次看到全部错误。
 - 列的条件在提取 CSV 时和加载时都会检查。即使 CSV 在提取之后被改动，错误的值也会在加载时被查出。
 
-声明外键的方法在[表之间的引用验证](./02-foreign-keys.md)中说明，表的 `Validate` 在[添加记录和表](./01-record-and-table.md)中说明。
+声明外键的方法在[验证表之间的引用](./02-foreign-keys.md)中说明，表的 `Validate` 在[添加记录和表](./01-record-and-table.md)中说明。
 
 ### 同时查看多个表的验证
 
@@ -140,7 +140,7 @@ var itemTable = staticData.Current.ItemTable;
 - 拿到的 TableSet 以及其中的表和记录不会改变。可以在多个线程中同时读取。
 - 首次加载完成之前，`Current` 为 `null`。没有专门表示加载是否完成的属性，所以要在第一次 `LoadAsync` 完成之后再开始查询。
 
-同时声明了视图的项目中，`Current` 分为 `Current.Tables` 和 `Current.Views`。在[视图定义](./04-views.md)中说明。
+同时声明了视图的项目中，`Current` 分为 `Current.Tables` 和 `Current.Views`。在[定义视图](./04-views.md)中说明。
 
 ## 重新加载
 
@@ -213,10 +213,10 @@ Excel 文件 'GameItems' 的工作表 'Items'（记录 ItemRecord，CSV 第 3 �
 
 ## 接下来阅读
 
-- 指向其他表的值的列的检查，在[表之间的引用验证](./02-foreign-keys.md)中说明。
-- 用加载的表预先构建查询用数据结构的方法，在[视图定义](./04-views.md)中说明。
+- 指向其他表的值的列的检查，在[验证表之间的引用](./02-foreign-keys.md)中说明。
+- 用加载的表预先构建查询用数据结构的方法，在[定义视图](./04-views.md)中说明。
 - 在不能按文件路径读取的环境中加载的示例，在[在 Unity 中使用](./06-unity.md)中说明。
-- 把表注册到 DI 容器中使用的方法，在 [DI 容器注册](./07-dependency-injection.md)中说明。
+- 把表注册到 DI 容器中使用的方法，在[注册到 DI 容器](./07-dependency-injection.md)中说明。
 - `StaticDataManager` 的成员在 [`StaticDataManager`](../reference/classes/StaticDataManager.md) 中说明。
 - 生成时出现的 `SDPxxxx` 错误在[诊断代码](../reference/diagnostics.md)中说明。
 

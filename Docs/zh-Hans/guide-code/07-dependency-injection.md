@@ -1,6 +1,6 @@
 <!-- source: Docs/ko/guide-code/07-dependency-injection.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
 
-# DI 容器注册
+# 注册到 DI 容器
 
 本文档说明如何把 `GameStaticData`、表和视图注册到 DI 容器中使用。示例是 ASP.NET Core 服务器。声明和加载的方法与其他程序相同，建议先阅读[加载和查询](./03-load.md)。
 
@@ -64,7 +64,7 @@ builder.Services.AddScoped<QuestRewardService>();
 
 ## 同时使用视图时
 
-按[视图定义](./04-views.md)添加 ViewSet 后，`Current` 不再是 TableSet，而是表和视图的组合。因此注册时要让每个请求先拿到一个这样的组合，TableSet 和 ViewSet 再从这个组合中取出。
+按[定义视图](./04-views.md)添加 ViewSet 后，`Current` 不再是 TableSet，而是表和视图的组合。因此注册时要让每个请求先拿到一个这样的组合，TableSet 和 ViewSet 再从这个组合中取出。
 
 ```csharp
 builder.Services.AddSingleton<GameStaticData>();
@@ -101,7 +101,7 @@ public sealed class QuestRewardService(QuestRewardView questRewardView)
 ## 接下来阅读
 
 - `LoadAsync` 和 `Current` 以及重新加载的方法在[加载和查询](./03-load.md)中说明。
-- 视图的声明方法和在 ViewSet 中注册的方法在[视图定义](./04-views.md)中说明。
+- 视图的声明方法和在 ViewSet 中注册的方法在[定义视图](./04-views.md)中说明。
 - `StaticDataManager` 的成员在 [`StaticDataManager`](../reference/classes/StaticDataManager.md) 中说明。
 
 ---

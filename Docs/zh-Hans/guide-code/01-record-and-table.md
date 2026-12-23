@@ -10,7 +10,7 @@
 |表|保存加载的全部记录，并提供查找行的方法。可以自行添加索引和验证|
 |TableSet|`StaticDataManager` 要加载的表的列表|
 
-## 记录声明
+## 声明记录
 
 记录声明为使用了 `[StaticDataRecord]` 的 `sealed partial record`。一个参数对应工作表的一列。
 
@@ -89,7 +89,7 @@ public sealed partial record ItemRecord(
 
 其他 Attribute 在[目录的“参考”](../README.md#5-参考)中逐一说明。在一列中存放多个值、在记录中放置记录的方法，在[集合](../reference/types/collections.md)和[嵌套记录](../reference/types/nested-records.md)中说明。架构复杂的记录，其表头按[标准表头的生成与使用](../guide-common/standard-header.md)来制作。
 
-## 表声明
+## 声明表
 
 表声明为继承 `StaticDataTable<记录>` 的 `partial class`。不添加功能的话，一行就够了。
 
@@ -239,13 +239,13 @@ public partial class ItemTable : StaticDataTable<ItemRecord>
 
 - `Validate` 在表创建之后立即被调用。引发异常时加载失败。引发的异常在 `LoadAsync` 引发的 `AggregateException` 的 `InnerExceptions` 中。
 - `Validate` 只在加载时执行。提取工具不做这项检查。能用单个列检查的规则要用 Attribute 声明，数据人员才能在提取时提前确认。
-- 指向其他表的值的列不用 `Validate`，而是用 `[ForeignKey]` 检查。方法在[表之间的引用验证](./02-foreign-keys.md)中说明。
+- 指向其他表的值的列不用 `Validate`，而是用 `[ForeignKey]` 检查。方法在[验证表之间的引用](./02-foreign-keys.md)中说明。
 
 ## 接下来阅读
 
-- 指向其他工作表的值的列，在[表之间的引用验证](./02-foreign-keys.md)中说明。
+- 指向其他工作表的值的列，在[验证表之间的引用](./02-foreign-keys.md)中说明。
 - 加载和重新加载已声明的表的方法，在[加载和查询](./03-load.md)中说明。
-- 把多个表组合起来查询的方法，在[视图定义](./04-views.md)中说明。
+- 把多个表组合起来查询的方法，在[定义视图](./04-views.md)中说明。
 - 表和索引的全部成员，在 [`StaticDataTable`](../reference/classes/StaticDataTable.md)、[`UniqueIndex`](../reference/classes/UniqueIndex.md)、[`MultiIndex`](../reference/classes/MultiIndex.md) 中说明。
 - 提取和加载时所做检查的完整列表，在[验证](../reference/validation.md)中说明。
 - 生成项目时出现的 `SDP` 错误的含义和修复方法，在[诊断代码](../reference/diagnostics.md)中说明。

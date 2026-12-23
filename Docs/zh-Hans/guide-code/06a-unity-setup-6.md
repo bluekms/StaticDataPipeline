@@ -14,7 +14,7 @@
 
 `Sdp.dll` 使用 `Microsoft.Extensions.Logging.Abstractions` 和 `System.Collections.Immutable` 两个包。请添加下面四个 DLL。
 
-依赖 DLL 以 NuGet 包的形式分发。创建一个引用这两个包的项目并生成，就能连同这两个包所依赖的 DLL 一起取得。需要 .NET SDK。
+依赖 DLL 以 NuGet 包的形式分发。创建一个引用这两个包的项目并生成，就能连同这两个包所依赖的 DLL 一起获取。需要 .NET SDK。
 
 1. 在 Unity 项目的 `Assets` 之外创建一个文件夹，放入内容如下的 `SdpDependencies.csproj`。
 
@@ -35,7 +35,7 @@
    </Project>
    ```
 
-2. 在该文件夹中执行下面的命令。
+2. 在该文件夹中运行下面的命令。
 
    ```bash
    dotnet build SdpDependencies.csproj -c Release -o out

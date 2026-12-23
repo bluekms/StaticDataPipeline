@@ -14,7 +14,7 @@
 
 `Sdp.dll` 使用 `Microsoft.Extensions.Logging.Abstractions` 和 `System.Collections.Immutable` 两个包。在低于 Unity 6.0 的版本中，请添加下面四个 DLL。
 
-依赖 DLL 以 NuGet 包的形式分发。创建一个引用这两个包的项目并生成，就能连同这两个包所依赖的 DLL 一起取得。需要 .NET SDK，第 2 步生成代码时也使用同一个 SDK。
+依赖 DLL 以 NuGet 包的形式分发。创建一个引用这两个包的项目并生成，就能连同这两个包所依赖的 DLL 一起获取。需要 .NET SDK，第 2 步生成代码时也使用同一个 SDK。
 
 1. 在 Unity 项目的 `Assets` 之外创建一个文件夹，放入内容如下的 `SdpDependencies.csproj`。
 
@@ -35,7 +35,7 @@
    </Project>
    ```
 
-2. 在该文件夹中执行下面的命令。
+2. 在该文件夹中运行下面的命令。
 
    ```bash
    dotnet build SdpDependencies.csproj -c Release -o out
@@ -99,7 +99,7 @@ Assets/Sdp/Plugins/
 - `<EmitCompilerGeneratedFiles>` 让生成的代码输出为文件。
 - 这个项目不引用 `UnityEngine`。如果 `Assets/Sdp/StaticData` 的文件中用到了 `UnityEngine` 的类型，在这里就无法生成。
 
-### 代码生成与复制
+### 生成并复制代码
 
 ```bash
 dotnet build Generator.csproj -c Release --no-incremental

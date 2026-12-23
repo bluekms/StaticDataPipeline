@@ -2,7 +2,7 @@
 
 # 生成管道的配置方法
 
-本文档说明如何配置生成管道，让 Sdp 的检查在每次提交数据或代码时自动执行。Sdp 并不要求使用生成管道。本文档中的步骤都与手动执行的命令相同，无论使用哪种 CI 产品，都可以改成执行 shell 命令的步骤。
+本文档说明如何配置生成管道，让 Sdp 的检查在每次提交数据或代码时自动执行。Sdp 并不要求使用生成管道。本文档中的步骤都与手动运行的命令相同，无论使用哪种 CI 产品，都可以改成运行 shell 命令的步骤。
 
 ## 可以自动执行的内容
 
@@ -10,8 +10,8 @@ Sdp 的检查分为三个时间点。依次执行这三个步骤，就能在部�
 
 |步骤|执行|错误|
 |-|-|-|
-|1. 项目生成|`dotnet build`|<ul><li>记录、表、TableSet 声明的缺陷</li><li>视图、ViewSet 声明的缺陷</li></ul>|
-|2. CSV 提取|`ExcelColumnExtractor`|<ul><li>工作表中没有的表头</li><li>与类型不符的单元格值</li><li>超出 `[Range]` 等条件的值</li><li>重复的键</li></ul>|
+|1. 生成项目|`dotnet build`|<ul><li>记录、表、TableSet 声明的缺陷</li><li>视图、ViewSet 声明的缺陷</li></ul>|
+|2. 提取 CSV|`ExcelColumnExtractor`|<ul><li>工作表中没有的表头</li><li>与类型不符的单元格值</li><li>超出 `[Range]` 等条件的值</li><li>重复的键</li></ul>|
 |3. 加载检查|调用一次 `LoadAsync` 的测试|<ul><li>所指向的值在其他工作表中不存在的外键</li><li>不符合 `Validate` 中所写规则的数据</li><li>构建视图时发生的错误</li></ul>|
 
 三个步骤在失败时都会返回非 0 的退出代码，因此管道会停在失败的那一步。
@@ -22,11 +22,11 @@ Sdp 的检查分为三个时间点。依次执行这三个步骤，就能在部�
 |-|-|
 |.NET SDK|用来生成项目并运行测试|
 |提取工具 `ExcelColumnExtractor`|只有一个可执行文件，不安装 .NET 也能运行。Windows 版和 Linux 版是分开的，下载方法在[安装](../reference/installation.md)中说明|
-|记录文件夹和 Excel 文件夹|如果两个文件夹位于不同的存储库，请把两个都取得|
+|记录文件夹和 Excel 文件夹|如果两个文件夹位于不同的存储库，请把两个都获取下来|
 
 本文档中的命令以[入门](../01-getting-started.md)的 `MyGame` 文件夹为基准。可执行文件名按 Windows 书写，在 Linux 上请去掉 `.exe`。
 
-## 1. 项目生成
+## 1. 生成项目
 
 ```bash
 dotnet build
@@ -34,7 +34,7 @@ dotnet build
 
 声明有缺陷时，生成会因以 `SDP` 开头的错误而停止。这一步没有 Excel 和 CSV 也能执行，所以放在最前面。各个错误的含义在[诊断代码](../reference/diagnostics.md)中说明。
 
-## 2. CSV 提取
+## 2. 提取 CSV
 
 ```bash
 ./ExcelColumnExtractor.exe --record-path ./Records --excel-path ./Excels --output-path ./csv
@@ -46,7 +46,7 @@ dotnet build
 |`--excel-path`|Excel 文件所在的文件夹|
 |`--output-path`|写入 CSV 的文件夹。不存在时会创建|
 
-这条命令与数据人员在自己的 PC 上执行的命令相同。错误的读法在[提取并检查数据](../guide-data/02-extract.md)中说明。
+这条命令与数据人员在自己的 PC 上运行的命令相同。错误的读法在[提取并检查数据](../guide-data/02-extract.md)中说明。
 
 ### 退出代码
 
@@ -120,7 +120,7 @@ dotnet test
 Excel 文件 'GameItems' 的工作表 'Quests'：'ItemTable.Id' 中没有 'QuestRecord.RewardItemId' 的值 '9'。
 ```
 
-外键的声明方法在[表之间的引用验证](./02-foreign-keys.md)中说明，加载时做的检查和异常在[加载和查询](./03-load.md)中说明。
+外键的声明方法在[验证表之间的引用](./02-foreign-keys.md)中说明，加载时做的检查和异常在[加载和查询](./03-load.md)中说明。
 
 ## 提取出的 CSV 的存放位置
 
@@ -134,7 +134,7 @@ Unity 项目中 CSV 的存放位置在[在 Unity 中使用](./06-unity.md)中说
 
 ## 可选：更新标准表头文件
 
-如果团队中有架构复杂的记录，也可以在管道中重新生成标准表头文件。每次记录发生变化时执行下面的命令，并把结果始终放在同一个位置，这样修改工作表的人不必亲自运行表头生成工具，也能找到最新的表头。
+如果团队中有架构复杂的记录，也可以在管道中重新生成标准表头文件。每次记录发生变化时运行下面的命令，并把结果始终放在同一个位置，这样修改工作表的人不必亲自运行表头生成工具，也能找到最新的表头。
 
 ```bash
 ./StaticDataHeaderGenerator.exe all-header --record-path ./Records --output-file ./Headers/AllHeaders.md
@@ -178,7 +178,7 @@ Unity 项目中 CSV 的存放位置在[在 Unity 中使用](./06-unity.md)中说
 
 提升不会新生成或上传任何东西，只是让 `stable` 指向已有的提交。CSV 是由代码和 Excel 得出的产物，因此不提升。
 
-提升的提交是管道启动时取得的提交。即使运行期间有新的变更合并到 `latest`，那些变更也留到下一次运行再检查。
+提升的提交是管道启动时获取的提交。即使运行期间有新的变更合并到 `latest`，那些变更也留到下一次运行再检查。
 
 变更最好拆小、频繁合并。变更小，失败时容易找到原因，可以马上修复。`latest` 一通过就会部署，其他人的变更也不用等太久。
 

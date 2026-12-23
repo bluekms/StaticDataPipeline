@@ -139,7 +139,7 @@ Unity 中没有实现 `Microsoft.Extensions.Logging.ILogger` 的类。请传入�
 ## 接下来阅读
 
 - `LoadAsync` 和 `Current` 以及重新加载的方法在[加载和查询](./03-load.md)中说明。
-- 自动执行提取和加载检查的方法在[生成管道的配置方法](./05-build-pipeline.md)中说明。
+- 自动运行提取和加载检查的方法在[生成管道的配置方法](./05-build-pipeline.md)中说明。
 - 生成的代码的种类和确认方法在[源生成器](../reference/source-generator.md)中说明。
 - 从 Releases 下载的文件在[安装](../reference/installation.md)中说明。
 

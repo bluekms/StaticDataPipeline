@@ -281,7 +281,7 @@ Sword: 5000
 |提交数据之前检查的方法|[提取并检查数据](./guide-data/02-extract.md)|
 |为架构复杂的记录编写表头的方法|[标准表头的生成与使用](./guide-common/standard-header.md)|
 |按非键列查询的方法|[添加记录和表](./guide-code/01-record-and-table.md)|
-|验证引用其他工作表的值的列|[表之间的引用验证](./guide-code/02-foreign-keys.md)|
+|验证引用其他工作表的值的列|[验证表之间的引用](./guide-code/02-foreign-keys.md)|
 |在服务器上重新加载数据的方法|[加载和查询](./guide-code/03-load.md)|
 |在 CI 中运行提取的方法|[生成管道的配置方法](./guide-code/05-build-pipeline.md)|
 |在 Unity 中使用的方法|[在 Unity 中使用](./guide-code/06-unity.md)|

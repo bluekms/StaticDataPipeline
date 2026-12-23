@@ -1,6 +1,6 @@
 <!-- source: Docs/ko/guide-code/02-foreign-keys.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
 
-# 表之间的引用验证
+# 验证表之间的引用
 
 一个工作表的列指向另一个工作表的值时，可以通过声明来检查该值是否确实存在。本文档说明这种声明的方法。检查任务的奖励道具 ID 是否在道具工作表中，就是这样的例子。
 
@@ -15,7 +15,7 @@
 |`[ForeignKey]`|列始终指向同一个表时|
 |`[SwitchForeignKey]`|指向的表随同一记录中另一列的值而变时|
 
-## `[ForeignKey]` 声明
+## 声明 `[ForeignKey]`
 
 下面声明让[入门](../01-getting-started.md)的 `QuestRecord.RewardItemId` 指向道具的 `Id`。
 

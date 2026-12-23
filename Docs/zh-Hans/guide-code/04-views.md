@@ -1,6 +1,6 @@
 <!-- source: Docs/ko/guide-code/04-views.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
 
-# 视图定义
+# 定义视图
 
 **视图**是一个类，用来保存把多个表关联或加工后得到的查询用数据。Sdp 每次加载数据时构建一次视图，程序只在构建好的视图中查询。本文档说明声明和使用视图的方法。
 
@@ -17,7 +17,7 @@
 
 ## 示例的记录
 
-沿用[入门](../01-getting-started.md)的 `GameItems`。`QuestRecord` 的 `RewardItemId` 上已使用了 `[ForeignKey]`。Sdp 在加载时检查奖励道具是否确实在 `Items` 工作表中。`[ForeignKey]` 在[表之间的引用验证](./02-foreign-keys.md)中说明。
+沿用[入门](../01-getting-started.md)的 `GameItems`。`QuestRecord` 的 `RewardItemId` 上已使用了 `[ForeignKey]`。Sdp 在加载时检查奖励道具是否确实在 `Items` 工作表中。`[ForeignKey]` 在[验证表之间的引用](./02-foreign-keys.md)中说明。
 
 ```csharp
 [StaticDataRecord("GameItems", "Items")]
@@ -34,7 +34,7 @@ public sealed partial record QuestRecord(
     [ForeignKey("ItemTable", "Id")] int RewardItemId);
 ```
 
-## 视图声明
+## 声明视图
 
 视图继承 `StaticDataView<TableSet>`，并设置一个接收一个 TableSet 的构造函数。构造函数结束时，视图必须处于可以立即查询的状态。所以查询要用的索引和集合全部在构造函数中创建。
 
@@ -198,7 +198,7 @@ public partial class QuestRewardView(GameStaticData.TableSet tables)
 
 - `LoadAsync` 的步骤和使用 `Current` 的方法，在[加载和查询](./03-load.md)中说明。
 - 视图和 `StaticDataManager` 的全部成员，在 [`StaticDataView`](../reference/classes/StaticDataView.md) 和 [`StaticDataManager`](../reference/classes/StaticDataManager.md) 中说明。
-- 把视图注册到 DI 容器中使用的方法，在 [DI 容器注册](./07-dependency-injection.md)中说明。
+- 把视图注册到 DI 容器中使用的方法，在[注册到 DI 容器](./07-dependency-injection.md)中说明。
 - 索引在 [`UniqueIndex`](../reference/classes/UniqueIndex.md) 中说明。
 
 ---
