@@ -3,7 +3,7 @@
 StaticDataPipeline 은 **MIT 라이선스** 로 배포합니다. 전문은 저장소 루트의 [`LICENSE`](../../../LICENSE) 파일에 있습니다.
 
 ```
-Copyright (c) 2024 강민석
+Copyright (c) 2024 bluekms
 ```
 
 ## 요약
