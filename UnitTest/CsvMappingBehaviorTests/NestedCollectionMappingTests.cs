@@ -1,10 +1,12 @@
 using System.Collections.Frozen;
 using System.Collections.Immutable;
+using System.Globalization;
 using Microsoft.Extensions.Logging;
 using Sdp.Attributes;
 using Sdp.Csv;
 using UnitTest.Utility;
 using Xunit.Abstractions;
+using SdpMessages = Sdp.Resources.Messages;
 
 namespace UnitTest.CsvMappingBehaviorTests;
 
@@ -96,6 +98,140 @@ public partial class NestedCollectionMappingTests(ITestOutputHelper testOutputHe
         Assert.True(record.Book.Scores.ContainsKey(200));
         Assert.Equal(90, record.Book.Scores[100].Point);
         Assert.Equal(80, record.Book.Scores[200].Point);
+        Assert.Empty(logger.Logs);
+    }
+
+    [StaticDataRecord("NestedCollection", "CollectionElementSet")]
+    public sealed partial record StatsSetHolderRecord([Length(2)] FrozenSet<Stats> Entries);
+
+    [Fact]
+    public void FrozenSet_OfRecordsWithCollection_SameValues_ReportsDuplicate()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Entries[0].Id,Entries[0].Values[0],Entries[0].Values[1],"
+                + "Entries[1].Id,Entries[1].Values[0],Entries[1].Values[1]\n"
+                + "1,10,20,1,10,20";
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, StatsSetHolderRecord.MapFromCsvRow));
+        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1'", "Entries"), inner.Message);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void FrozenSet_OfRecordsWithCollection_DifferentCollectionValues_Maps()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Entries[0].Id,Entries[0].Values[0],Entries[0].Values[1],"
+                + "Entries[1].Id,Entries[1].Values[0],Entries[1].Values[1]\n"
+                + "1,10,20,1,10,30";
+        var record = Assert.Single(CsvLoader.Parse(csv, StatsSetHolderRecord.MapFromCsvRow));
+        Assert.Equal(2, record.Entries.Count);
+        Assert.Empty(logger.Logs);
+    }
+
+    public sealed record StatsBox(Stats Inner);
+
+    [StaticDataRecord("NestedCollection", "DeepCollectionElementSet")]
+    public sealed partial record StatsBoxSetHolderRecord(FrozenSet<StatsBox> Boxes);
+
+    [Fact]
+    public void DynamicFrozenSet_OfRecordsWithDeeperCollection_SameValues_ReportsDuplicate()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Boxes[0].Inner.Id,Boxes[0].Inner.Values[0],Boxes[0].Inner.Values[1],"
+                + "Boxes[1].Inner.Id,Boxes[1].Inner.Values[0],Boxes[1].Inner.Values[1]\n"
+                + "1,10,20,1,10,20";
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, StatsBoxSetHolderRecord.MapFromCsvRow));
+        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1'", "Boxes"), inner.Message);
+        Assert.Empty(logger.Logs);
+    }
+
+    public sealed record Loadout(
+        int Id,
+        [Length(2)] FrozenSet<int> Slots,
+        [Length(1)] FrozenDictionary<int, ScoreValue> Scores);
+
+    [StaticDataRecord("NestedCollection", "SetAndDictionaryElementSet")]
+    public sealed partial record LoadoutSetHolderRecord([Length(2)] FrozenSet<Loadout> Loadouts);
+
+    [Theory]
+    [InlineData("1,3,4,100,90,1,4,3,100,90", true)]
+    [InlineData("1,3,4,100,90,1,3,5,100,90", false)]
+    [InlineData("1,3,4,100,90,1,3,4,100,80", false)]
+    public void FrozenSet_OfRecordsWithSetAndDictionary_ComparesCollectionValues(string row, bool isDuplicate)
+    {
+        var logger = CreateLogger();
+
+        var csv = "Loadouts[0].Id,Loadouts[0].Slots[0],Loadouts[0].Slots[1],Loadouts[0].Scores[0].Subject,Loadouts[0].Scores[0].Point,"
+                + "Loadouts[1].Id,Loadouts[1].Slots[0],Loadouts[1].Slots[1],Loadouts[1].Scores[0].Subject,Loadouts[1].Scores[0].Point\n"
+                + row;
+        if (isDuplicate)
+        {
+            var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, LoadoutSetHolderRecord.MapFromCsvRow));
+            var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+            Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1'", "Loadouts"), inner.Message);
+        }
+        else
+        {
+            var record = Assert.Single(CsvLoader.Parse(csv, LoadoutSetHolderRecord.MapFromCsvRow));
+            Assert.Equal(2, record.Loadouts.Count);
+        }
+
+        Assert.Empty(logger.Logs);
+    }
+
+    public sealed record Route(int Id, [Length(2)] ImmutableArray<int> Stops);
+
+    public sealed record Fare([Key] Route Route, int Price);
+
+    [StaticDataRecord("NestedCollection", "CollectionKeyDictionary")]
+    public sealed partial record FareHolderRecord([Length(2)] FrozenDictionary<Route, Fare> Fares);
+
+    [Fact]
+    public void FrozenDictionary_KeyRecordWithCollection_SameValues_ReportsDuplicate()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Fares[0].Route.Id,Fares[0].Route.Stops[0],Fares[0].Route.Stops[1],Fares[0].Price,"
+                + "Fares[1].Route.Id,Fares[1].Route.Stops[0],Fares[1].Route.Stops[1],Fares[1].Price\n"
+                + "1,10,20,500,1,10,20,700";
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, FareHolderRecord.MapFromCsvRow));
+        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateDictionaryKey, "'1'", "Fares"), inner.Message);
+        Assert.Empty(logger.Logs);
+    }
+
+    public sealed record IdOnlyEquality(int Id, [Length(1)] FrozenSet<Stats> Entries)
+    {
+        public bool Equals(IdOnlyEquality? other)
+        {
+            return other is not null && other.Id == Id;
+        }
+
+        public override int GetHashCode()
+        {
+            return Id;
+        }
+    }
+
+    [StaticDataRecord("NestedCollection", "DeclaredEqualsElementSet")]
+    public sealed partial record IdOnlyEqualitySetHolderRecord([Length(2)] FrozenSet<IdOnlyEquality> Items);
+
+    [Fact]
+    public void FrozenSet_OfRecordsDeclaringEquals_UsesDeclaredEquals()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Items[0].Id,Items[0].Entries[0].Id,Items[0].Entries[0].Values[0],Items[0].Entries[0].Values[1],"
+                + "Items[1].Id,Items[1].Entries[0].Id,Items[1].Entries[0].Values[0],Items[1].Entries[0].Values[1]\n"
+                + "1,7,10,20,1,8,10,30";
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, IdOnlyEqualitySetHolderRecord.MapFromCsvRow));
+        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1'", "Items"), inner.Message);
         Assert.Empty(logger.Logs);
     }
 
