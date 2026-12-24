@@ -5,15 +5,23 @@ using ExcelColumnExtractor.Mappings;
 using ExcelColumnExtractor.Resources;
 using ExcelColumnExtractor.Scanners;
 using Microsoft.Extensions.Logging;
+using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Schemata;
+using SchemaInfoScanner.Schemata.AttributeCheckers;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.RecordTypes;
+using SchemaInfoScanner.TypeCheckers;
 using Sdp.Attributes;
 
 namespace ExcelColumnExtractor.Checkers;
 
 public static class KeyDuplicateChecker
 {
-    public static void Check(ExtractedTableMap extractedTableMap, ILogger<Program> logger)
+    public static void Check(
+        MetadataCatalogs metadataCatalogs,
+        ExtractedTableMap extractedTableMap,
+        ILogger<Program> logger)
     {
         var failures = new List<ExtractionException.Failure>();
 
@@ -21,7 +29,7 @@ public static class KeyDuplicateChecker
         {
             try
             {
-                CheckTable(recordSchema, table);
+                CheckTable(metadataCatalogs, recordSchema, table);
             }
             catch (Exception e)
             {
@@ -37,7 +45,10 @@ public static class KeyDuplicateChecker
         }
     }
 
-    private static void CheckTable(RecordSchema recordSchema, BodyColumnAggregator.ExtractedTable table)
+    private static void CheckTable(
+        MetadataCatalogs metadataCatalogs,
+        RecordSchema recordSchema,
+        BodyColumnAggregator.ExtractedTable table)
     {
         var keyParameter = recordSchema.ParameterSchemata
             .FirstOrDefault(p => p.HasAttribute<KeyAttribute>());
@@ -62,25 +73,49 @@ public static class KeyDuplicateChecker
         var firstKeyColumnIndex = columnIndexes[0];
 
         var duplicates = new List<string>();
-        var firstRowByKey = new Dictionary<IReadOnlyList<string>, int>(KeyValueComparer.Instance);
+        var keyLeaves = FlattenKey(keyParameter);
+        var hasCollectionInKey = keyLeaves.Any(x => CollectionTypeChecker.IsSupportedCollectionType(x.NamedTypeSymbol));
+        var firstRowByKey = new Dictionary<IReadOnlyList<object?>, KeyRow>(KeyValueComparer.Instance);
         foreach (var row in table.Rows)
         {
             var keyValues = columnIndexes.Select(i => row.Data[i].Value).ToList();
             var keyCellAddress = row.Data[firstKeyColumnIndex].Address.ToUpperInvariant();
             var sheetRow = ExcelSheetProcessor.ParseCellAddress(keyCellAddress).Row;
-            var isDuplicate = firstRowByKey.TryGetValue(keyValues, out var firstRow);
-            if (!isDuplicate)
+
+            // LoadAsync 가 읽은 값으로 키 중복을 판정하므로 셀의 글자가 아니라 읽은 값으로 견준다.
+            // 컬렉션이 든 키는 셀마다 읽은 값을 얻을 수 없어 글자로 견준다.
+            IReadOnlyList<object?> key = keyValues;
+            if (!hasCollectionInKey)
             {
-                firstRowByKey.Add(keyValues, sheetRow);
+                var context = CompatibilityContext.CreateNoCollect(metadataCatalogs, row.Data, firstKeyColumnIndex);
+                keyParameter.CheckCompatibility(context);
+                key = keyHeaders
+                    .Select((header, i) => ReadKeyValue(keyLeaves[i], context.FindParsedCell(header)!))
+                    .ToList();
+            }
+
+            firstRowByKey.TryGetValue(key, out var first);
+            if (first is null)
+            {
+                firstRowByKey.Add(key, new KeyRow(sheetRow, keyValues));
                 continue;
+            }
+
+            var quotedKeyValues = QuoteAndJoin(keyValues);
+            if (!keyValues.SequenceEqual(first.KeyValues, StringComparer.Ordinal))
+            {
+                var quotedFirstKeyValues = QuoteAndJoin(first.KeyValues);
+                quotedKeyValues = keyValues.Count == 1
+                    ? quotedFirstKeyValues + ", " + quotedKeyValues
+                    : "(" + quotedFirstKeyValues + "), (" + quotedKeyValues + ")";
             }
 
             duplicates.Add(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.KeyDuplicateFound,
                 quotedKeyHeaders,
-                QuoteAndJoin(keyValues),
-                firstRow,
+                quotedKeyValues,
+                first.SheetRow,
                 sheetRow));
         }
 
@@ -88,6 +123,26 @@ public static class KeyDuplicateChecker
         {
             throw new InvalidOperationException(string.Join(Environment.NewLine, duplicates));
         }
+    }
+
+    private static List<ParameterSchemaBase> FlattenKey(ParameterSchemaBase parameter)
+    {
+        if (parameter is not RecordParameterSchema record)
+        {
+            return [parameter];
+        }
+
+        return record.ParameterSchemata.SelectMany(FlattenKey).ToList();
+    }
+
+    private static object? ReadKeyValue(ParameterSchemaBase keyLeaf, CompatibilityContext.ParsedCell parsed)
+    {
+        if (parsed.Value is null)
+        {
+            return null;
+        }
+
+        return ColumnComparisonChecker.ComparableValueOf(keyLeaf, parsed.Value, nameof(KeyAttribute));
     }
 
     private static string ResolveColumnName(ParameterSchemaBase keyParameter)
@@ -121,26 +176,28 @@ public static class KeyDuplicateChecker
         return string.Join(", ", names.Select(x => "'" + x + "'"));
     }
 
-    private sealed class KeyValueComparer : IEqualityComparer<IReadOnlyList<string>>
+    private sealed record KeyRow(int SheetRow, List<string> KeyValues);
+
+    private sealed class KeyValueComparer : IEqualityComparer<IReadOnlyList<object?>>
     {
         public static readonly KeyValueComparer Instance = new();
 
-        public bool Equals(IReadOnlyList<string>? x, IReadOnlyList<string>? y)
+        public bool Equals(IReadOnlyList<object?>? x, IReadOnlyList<object?>? y)
         {
             if (x is null || y is null)
             {
                 return x is null && y is null;
             }
 
-            return x.SequenceEqual(y, StringComparer.Ordinal);
+            return x.SequenceEqual(y);
         }
 
-        public int GetHashCode(IReadOnlyList<string> obj)
+        public int GetHashCode(IReadOnlyList<object?> obj)
         {
             var hash = default(HashCode);
             foreach (var value in obj)
             {
-                hash.Add(value, StringComparer.Ordinal);
+                hash.Add(value);
             }
 
             return hash.ToHashCode();
