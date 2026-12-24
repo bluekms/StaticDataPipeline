@@ -1,4 +1,5 @@
 using System.Globalization;
+using Microsoft.CodeAnalysis;
 using Microsoft.Extensions.Logging;
 using Sdp.SourceGenerator;
 using UnitTest.Utility;
@@ -122,6 +123,85 @@ public class CsvMapperGeneratorKeyTests(ITestOutputHelper testOutputHelper)
         var result = SourceGeneratorTestHelper.Run(source);
         var diagnostics = result.Results.SelectMany(r => r.Diagnostics).ToList();
         Assert.DoesNotContain(diagnostics, d => d.Id == "SDP0022");
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Warns_SDP0036_when_Key_parameter_is_ignored()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using Sdp.Attributes;
+            namespace Test;
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(
+                [Key] [Ignore] int Id,
+                string Name);
+            """;
+
+        var result = SourceGeneratorTestHelper.Run(source);
+        var diagnostics = result.Results.SelectMany(r => r.Diagnostics).ToList();
+        var diagnostic = Assert.Single(diagnostics);
+        Assert.Equal(DiagnosticSeverity.Warning, diagnostic.Severity);
+        Assert.Equal(SdpDiagnostics.KeyOnIgnoredParameter.Id, diagnostic.Id);
+        var format = SdpDiagnostics.KeyOnIgnoredParameter.MessageFormat.ToString(CultureInfo.InvariantCulture);
+        var expected = string.Format(CultureInfo.InvariantCulture, format, "Test.Foo", "Id");
+        Assert.Equal(expected, diagnostic.GetMessage(CultureInfo.InvariantCulture));
+        var location = diagnostic.Location.SourceTree!.GetText().ToString(diagnostic.Location.SourceSpan);
+        Assert.Equal("Id", location);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("[Key] int Id, string Name")]
+    [InlineData("[Ignore] int Id, string Name")]
+    [InlineData("[Key] int Id, [Ignore] string Name")]
+    public void Does_not_warn_SDP0036_when_Key_and_Ignore_are_on_different_parameters(string parameters)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string template = """
+            using Sdp.Attributes;
+            namespace Test;
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(__PARAMETERS__);
+            """;
+        var source = template.Replace("__PARAMETERS__", parameters, StringComparison.Ordinal);
+
+        var result = SourceGeneratorTestHelper.Run(source);
+        var diagnostics = result.Results.SelectMany(r => r.Diagnostics).ToList();
+        Assert.Empty(diagnostics);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void Ignored_Key_of_map_value_reports_only_SDP0017()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using System.Collections.Frozen;
+            using Sdp.Attributes;
+            namespace Test;
+
+            public sealed record Reward([Key] [Ignore] int Id, string Name);
+
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(
+                int Id,
+                [Length(2)] FrozenDictionary<int, Reward> Rewards);
+            """;
+
+        var result = SourceGeneratorTestHelper.Run(source);
+        var diagnostics = result.Results.SelectMany(r => r.Diagnostics).ToList();
+        var diagnostic = Assert.Single(diagnostics);
+        Assert.Equal(SdpDiagnostics.FrozenDictionaryValueMustHaveSingleKey.Id, diagnostic.Id);
         Assert.Empty(logger.Logs);
     }
 

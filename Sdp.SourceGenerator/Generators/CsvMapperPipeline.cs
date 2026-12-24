@@ -86,6 +86,7 @@ internal static class CsvMapperPipeline
         var allParameters = FlattenParameters(parameters);
 
         ValidateKeyUniqueness(symbol, syntax, parameters, diagnostics);
+        WarnKeyOnIgnoredParameters(symbol, primaryCtor, diagnostics);
 
         var rangeValidator = new RangeAttributeValidator(symbol, syntax, allParameters, diagnostics);
 
@@ -211,6 +212,33 @@ internal static class CsvMapperPipeline
                 symbol.ToDisplayString(),
                 keyNames.Count,
                 string.Join(", ", keyNames)));
+        }
+    }
+
+    private static void WarnKeyOnIgnoredParameters(
+        INamedTypeSymbol symbol,
+        IMethodSymbol primaryCtor,
+        List<Diagnostic> diagnostics)
+    {
+        foreach (var param in primaryCtor.Parameters)
+        {
+            var attributeNames = param.GetAttributes()
+                .Where(static attr => SdpAttributeNames.IsSdpAttribute(attr))
+                .Select(static attr => attr.AttributeClass!.Name)
+                .ToList();
+            var isKey = attributeNames.Contains(SdpAttributeNames.Key);
+            var isIgnored = attributeNames.Contains(SdpAttributeNames.Ignore);
+            if (!isKey || !isIgnored)
+            {
+                continue;
+            }
+
+            var location = param.Locations.FirstOrDefault() ?? Location.None;
+            diagnostics.Add(Diagnostic.Create(
+                SdpDiagnostics.KeyOnIgnoredParameter,
+                location,
+                symbol.ToDisplayString(),
+                param.Name));
         }
     }
 

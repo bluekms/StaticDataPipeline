@@ -24,7 +24,7 @@ public sealed class RecordSchemaSet
     {
         try
         {
-            Collect(loadResult);
+            Collect(loadResult, logger);
         }
         catch (NotSupportedException e)
         {
@@ -45,7 +45,7 @@ public sealed class RecordSchemaSet
         {
             try
             {
-                Collect(loadResult);
+                Collect(loadResult, logger);
             }
             catch (NotSupportedException e)
             {
@@ -68,7 +68,7 @@ public sealed class RecordSchemaSet
         }
     }
 
-    private void Collect(RecordSchemaLoader.Result loadResult)
+    private void Collect(RecordSchemaLoader.Result loadResult, ILogger logger)
     {
         var result = Parse(loadResult);
 
@@ -89,6 +89,7 @@ public sealed class RecordSchemaSet
             var attributes = result.ParameterAttributeCollector[parameterName];
             if (AttributeAccessors.HasAttribute<IgnoreAttribute>(attributes))
             {
+                WarnKeyOnIgnoredParameter(parameterName, attributes, logger);
                 continue;
             }
 
@@ -131,6 +132,36 @@ public sealed class RecordSchemaSet
     public INamedTypeSymbol GetNamedTypeSymbol(RecordName recordName)
     {
         return recordNamedTypeSymbolDictionary[recordName];
+    }
+
+    // [StaticDataRecord] 가 없는 레코드의 [Key] 는 Dictionary 의 값일 때만 쓰이고, 그때는 MapTypeChecker 가 오류로 알린다.
+    private void WarnKeyOnIgnoredParameter(
+        ParameterName parameterName,
+        IReadOnlyList<AttributeInfo> attributes,
+        ILogger logger)
+    {
+        if (!AttributeAccessors.HasAttribute<KeyAttribute>(attributes))
+        {
+            return;
+        }
+
+        var recordAttributes = recordAttributeDictionary[parameterName.RecordName];
+        if (!AttributeAccessors.HasAttribute<StaticDataRecordAttribute>(recordAttributes))
+        {
+            return;
+        }
+
+        if (AttributeAccessors.HasAttribute<IgnoreAttribute>(recordAttributes))
+        {
+            return;
+        }
+
+        var message = string.Format(
+            CultureInfo.CurrentCulture,
+            Messages.Composite.KeyOnIgnoredParameter,
+            parameterName.Name,
+            parameterName.RecordName.FullName);
+        logger.LogWarning(message);
     }
 
     private static ParseResult Parse(RecordSchemaLoader.Result loadResult)

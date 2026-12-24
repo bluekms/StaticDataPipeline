@@ -103,6 +103,9 @@
   <data name="RecordMustBeSealed" xml:space="preserve">
     <value>套用了 [StaticDataRecord] 的記錄 '{0}' 必須宣告為 sealed</value>
   </data>
+  <data name="KeyOnIgnoredParameter" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：同時套用 [Key] 和 [Ignore] 時不會讀取工作表中的值，所有列的鍵都會是預設值。請刪除其中一個。</value>
+  </data>
   <data name="TableSetRecordMustBePartial" xml:space="preserve">
     <value>TableSet 型別 '{0}' 必須宣告為 partial record</value>
   </data>

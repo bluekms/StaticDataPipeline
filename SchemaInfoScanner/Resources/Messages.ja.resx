@@ -100,6 +100,9 @@
   <data name="KeyAttributeMustBeNonNullable" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': [Key] を適用したパラメーターは nullable にできません。</value>
   </data>
+  <data name="KeyOnIgnoredParameter" xml:space="preserve">
+    <value>レコード '{1}' のパラメーター '{0}': [Key] と [Ignore] を一緒に適用すると、シートの値が読み取られず、すべての行のキーが既定値になります。どちらか一方を削除してください。</value>
+  </data>
   <data name="StaticDataRecordMustHaveAtMostOneKey" xml:space="preserve">
     <value>レコード '{0}': [Key] を適用できるパラメーターは 1 つまでです。複合キーはサポートされていないため、代わりにレコード型のキーを使ってください。</value>
   </data>

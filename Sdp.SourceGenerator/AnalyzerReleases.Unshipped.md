@@ -37,6 +37,7 @@ SDP0032 | Sdp.SourceGenerator | Error | Interval start and end must be different
 SDP0033 | Sdp.SourceGenerator | Error | Record used as a parameter type must have a parameter without [Ignore]
 SDP0034 | Sdp.SourceGenerator | Error | Length range bounds must differ
 SDP0035 | Sdp.SourceGenerator | Error | StaticDataRecord must be sealed
+SDP0036 | Sdp.SourceGenerator | Warning | [Key] and [Ignore] are used on the same parameter
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial
 SDP0203 | Sdp.SourceGenerator | Error | Type derived from StaticDataTable must be partial
 SDP0204 | Sdp.SourceGenerator | Error | [ForeignKey] and [SwitchForeignKey] cannot coexist
