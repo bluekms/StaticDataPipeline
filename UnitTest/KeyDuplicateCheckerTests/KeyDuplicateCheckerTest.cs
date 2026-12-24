@@ -1,5 +1,4 @@
 using ExcelColumnExtractor.Aggregator;
-using ExcelColumnExtractor.Checkers;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Mappings;
 using Microsoft.Extensions.Logging;
@@ -9,18 +8,14 @@ using SchemaInfoScanner.Collectors;
 using SchemaInfoScanner.Schemata;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata;
 using UnitTest.Utility;
-using Xunit.Abstractions;
 
 namespace UnitTest.KeyDuplicateCheckerTests;
 
-public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
+public partial class KeyDuplicateCheckerTest
 {
     [Fact]
     public void UniqueKeys_Passes()
     {
-        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        var logger = factory.CreateLogger<ExcelColumnExtractor.Program>();
-
         var catalogs = BuildCatalogs();
         var recordSchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0];
         var table = BuildTable(
@@ -37,15 +32,12 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
             [recordSchema] = table,
         });
 
-        KeyDuplicateChecker.Check(catalogs, map, logger);
+        ExtractionSteps.CheckKeyDuplicates(catalogs, map);
     }
 
     [Fact]
     public void DuplicateKey_ThrowsExtractionException()
     {
-        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        var logger = factory.CreateLogger<ExcelColumnExtractor.Program>();
-
         var catalogs = BuildCatalogs();
         var recordSchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0];
         var table = BuildTable(
@@ -62,15 +54,12 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
             [recordSchema] = table,
         });
 
-        Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(catalogs, map, logger));
+        Assert.Throws<ExtractionException>(() => ExtractionSteps.CheckKeyDuplicates(catalogs, map));
     }
 
     [Fact]
     public void KeyHeaderMissing_ThrowsExtractionException()
     {
-        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        var logger = factory.CreateLogger<ExcelColumnExtractor.Program>();
-
         var catalogs = BuildCatalogs();
         var recordSchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0];
         var table = BuildTable(
@@ -85,15 +74,12 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
             [recordSchema] = table,
         });
 
-        Assert.Throws<ExtractionException>(() => KeyDuplicateChecker.Check(catalogs, map, logger));
+        Assert.Throws<ExtractionException>(() => ExtractionSteps.CheckKeyDuplicates(catalogs, map));
     }
 
     [Fact]
     public void NoKeyAttribute_Skipped()
     {
-        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        var logger = factory.CreateLogger<ExcelColumnExtractor.Program>();
-
         // [Key] 없는 레코드
         var catalogs = BuildCatalogsWithoutKey();
         var recordSchema = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata[0];
@@ -110,7 +96,7 @@ public partial class KeyDuplicateCheckerTest(ITestOutputHelper testOutputHelper)
             [recordSchema] = table,
         });
 
-        KeyDuplicateChecker.Check(catalogs, map, logger);
+        ExtractionSteps.CheckKeyDuplicates(catalogs, map);
     }
 
     private static MetadataCatalogs BuildCatalogs()

@@ -1,6 +1,5 @@
 using CLICommonLibrary;
 using ExcelColumnExtractor.Aggregator;
-using ExcelColumnExtractor.Checkers;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Scanners;
 using Microsoft.Extensions.Logging;
@@ -129,12 +128,6 @@ public class NullableBrandingExtractionTests(ITestOutputHelper testOutputHelper)
             throw new InvalidOperationException("로거를 만들지 못했다.");
         }
 
-        var createdProgramLogger = factory.CreateLogger<ExcelColumnExtractor.Program>();
-        if (createdProgramLogger is not TestOutputLogger<ExcelColumnExtractor.Program> programLogger)
-        {
-            throw new InvalidOperationException("로거를 만들지 못했다.");
-        }
-
         using var recordDirectory = new CsvTestDirectory();
         using var excelDirectory = new CsvTestDirectory();
         recordDirectory.Write("QuestRecord.cs", recordSource);
@@ -144,15 +137,14 @@ public class NullableBrandingExtractionTests(ITestOutputHelper testOutputHelper)
 
         var catalogs = RecordScanner.Scan(recordDirectory.Path, logger);
         var sheetNameMap = SheetNameScanner.Scan(excelDirectory.Path, logger);
-        var requiredHeaderMap = RequiredHeadersChecker.Check(catalogs.RecordSchemaCatalog, sheetNameMap, "A1", logger);
-        var extractedTableMap = BodyColumnAggregator.Aggregate(
+        var requiredHeaderMap = ExtractionSteps.CheckRequiredHeaders(catalogs.RecordSchemaCatalog, sheetNameMap, "A1", logger);
+        var extractedTableMap = ExtractionSteps.Aggregate(
             catalogs.RecordSchemaCatalog.StaticDataRecordSchemata,
             sheetNameMap,
             requiredHeaderMap,
             logger);
-        DataBodyChecker.Check(catalogs, extractedTableMap, programLogger);
+        ExtractionSteps.CheckDataBody(catalogs, extractedTableMap);
         Assert.Empty(logger.Logs);
-        Assert.Empty(programLogger.Logs);
 
         return Assert.Single(extractedTableMap.SortedTables).Value;
     }

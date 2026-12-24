@@ -1,7 +1,6 @@
 using System.Globalization;
 using CLICommonLibrary;
 using ExcelColumnExtractor.Aggregator;
-using ExcelColumnExtractor.Checkers;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Scanners;
 using Microsoft.Extensions.Logging;
@@ -141,11 +140,6 @@ public class BrandedElementCollectionExtractionTests(ITestOutputHelper testOutpu
             throw new InvalidOperationException("Logger creation failed.");
         }
 
-        if (factory.CreateLogger<ExcelColumnExtractor.Program>() is not TestOutputLogger<ExcelColumnExtractor.Program> programLogger)
-        {
-            throw new InvalidOperationException("Logger creation failed.");
-        }
-
         using var recordDirectory = new CsvTestDirectory();
         using var excelDirectory = new CsvTestDirectory();
         recordDirectory.Write("GachaRecord.cs", recordSource);
@@ -155,15 +149,14 @@ public class BrandedElementCollectionExtractionTests(ITestOutputHelper testOutpu
 
         var catalogs = RecordScanner.Scan(recordDirectory.Path, logger);
         var sheetNameMap = SheetNameScanner.Scan(excelDirectory.Path, logger);
-        var requiredHeaderMap = RequiredHeadersChecker.Check(catalogs.RecordSchemaCatalog, sheetNameMap, "A1", logger);
-        var extractedTableMap = BodyColumnAggregator.Aggregate(
+        var requiredHeaderMap = ExtractionSteps.CheckRequiredHeaders(catalogs.RecordSchemaCatalog, sheetNameMap, "A1", logger);
+        var extractedTableMap = ExtractionSteps.Aggregate(
             catalogs.RecordSchemaCatalog.StaticDataRecordSchemata,
             sheetNameMap,
             requiredHeaderMap,
             logger);
-        DataBodyChecker.Check(catalogs, extractedTableMap, programLogger);
+        ExtractionSteps.CheckDataBody(catalogs, extractedTableMap);
         Assert.Empty(logger.Logs);
-        Assert.Empty(programLogger.Logs);
 
         return Assert.Single(extractedTableMap.SortedTables).Value;
     }

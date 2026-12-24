@@ -1,6 +1,5 @@
 using CLICommonLibrary;
 using ExcelColumnExtractor.Aggregator;
-using ExcelColumnExtractor.Checkers;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Scanners;
 using Microsoft.Extensions.Logging;
@@ -143,7 +142,6 @@ public class DynamicLengthExtractionTests(ITestOutputHelper testOutputHelper)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
         var logger = factory.CreateLogger<DynamicLengthExtractionTests>();
-        var programLogger = factory.CreateLogger<ExcelColumnExtractor.Program>();
 
         using var recordDirectory = new CsvTestDirectory();
         using var excelDirectory = new CsvTestDirectory();
@@ -154,13 +152,13 @@ public class DynamicLengthExtractionTests(ITestOutputHelper testOutputHelper)
 
         var catalogs = RecordScanner.Scan(recordDirectory.Path, logger);
         var sheetNameMap = SheetNameScanner.Scan(excelDirectory.Path, logger);
-        var requiredHeaderMap = RequiredHeadersChecker.Check(catalogs.RecordSchemaCatalog, sheetNameMap, "A1", logger);
-        var extractedTableMap = BodyColumnAggregator.Aggregate(
+        var requiredHeaderMap = ExtractionSteps.CheckRequiredHeaders(catalogs.RecordSchemaCatalog, sheetNameMap, "A1", logger);
+        var extractedTableMap = ExtractionSteps.Aggregate(
             catalogs.RecordSchemaCatalog.StaticDataRecordSchemata,
             sheetNameMap,
             requiredHeaderMap,
             logger);
-        DataBodyChecker.Check(catalogs, extractedTableMap, programLogger);
+        ExtractionSteps.CheckDataBody(catalogs, extractedTableMap);
 
         return Assert.Single(extractedTableMap.SortedTables).Value;
     }
