@@ -17,33 +17,40 @@ public sealed class CompatibilityContext
         IReadOnlyList<CellData> cells,
         CollectMode collectMode,
         int startPosition = 0,
-        string pathPrefix = "")
+        string pathPrefix = "",
+        List<Exception>? errors = null)
     {
         MetadataCatalogs = metadataCatalogs;
         Cells = cells;
         this.collectMode = collectMode;
         Position = startPosition;
         PathPrefix = pathPrefix;
+        Errors = errors;
     }
 
     public static CompatibilityContext CreateNoCollect(
         MetadataCatalogs metadataCatalogs,
         IReadOnlyList<CellData> cells,
         int startPosition = 0,
-        string pathPrefix = "")
-        => new(metadataCatalogs, cells, CollectMode.None, startPosition, pathPrefix);
+        string pathPrefix = "",
+        List<Exception>? errors = null)
+        => new(metadataCatalogs, cells, CollectMode.None, startPosition, pathPrefix, errors);
 
     public static CompatibilityContext CreateCollectKey(
         MetadataCatalogs metadataCatalogs,
         IReadOnlyList<CellData> cells,
         int startPosition = 0,
-        string pathPrefix = "")
-        => new(metadataCatalogs, cells, CollectMode.KeyOnly, startPosition, pathPrefix);
+        string pathPrefix = "",
+        List<Exception>? errors = null)
+        => new(metadataCatalogs, cells, CollectMode.KeyOnly, startPosition, pathPrefix, errors);
 
     public MetadataCatalogs MetadataCatalogs { get; }
     public RecordSchemaCatalog RecordSchemaCatalog => MetadataCatalogs.RecordSchemaCatalog;
 
     public IReadOnlyList<CellData> Cells { get; }
+
+    // null 이 아니면 셀 오류를 던지지 않고 여기에 모은 뒤 다음 셀을 이어서 검사한다.
+    public List<Exception>? Errors { get; }
 
     public int Position { get; private set; }
 
@@ -68,6 +75,7 @@ public sealed class CompatibilityContext
     private readonly List<CellData> keyScopeCells = new();
     private readonly Dictionary<string, ParsedCell> parsedCellsByHeader = new(StringComparer.Ordinal);
     private bool isKeyScope;
+    private int keyScopeErrorCount;
     private CellData? lastConsumedCell;
 
     public sealed record ParsedCell(CellData Cell, object? Value);
@@ -186,6 +194,31 @@ public sealed class CompatibilityContext
         Position += count;
     }
 
+    // 한 파라미터의 셀은 헤더가 header 와 같거나 header 뒤에 '.' 이나 '[' 가 이어진다.
+    // 단일 값 레코드의 값처럼 그런 헤더가 없으면 위치를 옮기지 않는다.
+    public void MoveToEndOfColumn(int startPosition, string header)
+    {
+        var count = 0;
+        while (startPosition + count < Cells.Count)
+        {
+            var cellHeader = Cells[startPosition + count].Header ?? string.Empty;
+            var isCellOfColumn = cellHeader == header
+                || cellHeader.StartsWith(header + ".", StringComparison.Ordinal)
+                || cellHeader.StartsWith(header + "[", StringComparison.Ordinal);
+            if (!isCellOfColumn)
+            {
+                break;
+            }
+
+            count++;
+        }
+
+        if (count > 0)
+        {
+            Position = startPosition + count;
+        }
+    }
+
     public void BeginKeyScope()
     {
         if (collectMode is not CollectMode.KeyOnly)
@@ -205,6 +238,7 @@ public sealed class CompatibilityContext
         }
 
         isKeyScope = true;
+        keyScopeErrorCount = Errors?.Count ?? 0;
         keyScopeComponents.Clear();
         keyScopeCells.Clear();
     }
@@ -225,6 +259,16 @@ public sealed class CompatibilityContext
                 CultureInfo.CurrentCulture,
                 Messages.Composite.EndKeyScopeWithoutBeginKeyScope,
                 this));
+        }
+
+        // 오류가 난 원소는 중복 검사에 넣지 않는다.
+        if (Errors is not null && Errors.Count > keyScopeErrorCount)
+        {
+            keyScopeComponents.Clear();
+            keyScopeCells.Clear();
+            isKeyScope = false;
+
+            return;
         }
 
         if (keyScopeComponents.Count == 0)

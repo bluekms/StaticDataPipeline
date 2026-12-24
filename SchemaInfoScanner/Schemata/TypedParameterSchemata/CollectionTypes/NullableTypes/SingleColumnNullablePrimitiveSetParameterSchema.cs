@@ -23,7 +23,7 @@ public sealed record SingleColumnNullablePrimitiveSetParameterSchema(
             .Select(x => new CellData(cell.Address, x.Trim(), cell.Header))
             .ToArray();
 
-        var nestedContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, nestedCells);
+        var nestedContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, nestedCells, errors: context.Errors);
         foreach (var nestedCell in nestedCells)
         {
             var result = NullStringAttributeChecker.Check(this, nestedCell.Value);

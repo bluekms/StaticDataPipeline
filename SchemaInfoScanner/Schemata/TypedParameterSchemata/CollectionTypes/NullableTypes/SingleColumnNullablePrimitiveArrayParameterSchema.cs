@@ -29,7 +29,7 @@ public sealed record SingleColumnNullablePrimitiveArrayParameterSchema(
             }
 
             var nestedCells = new[] { new CellData(cell.Address, part, cell.Header) };
-            var nestedContext = CompatibilityContext.CreateNoCollect(context.MetadataCatalogs, nestedCells);
+            var nestedContext = CompatibilityContext.CreateNoCollect(context.MetadataCatalogs, nestedCells, errors: context.Errors);
             GenericArgumentSchema.CheckCompatibility(nestedContext);
         }
     }

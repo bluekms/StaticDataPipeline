@@ -19,7 +19,7 @@ public sealed record SingleColumnPrimitiveArrayParameterSchema(
         foreach (var part in parts)
         {
             var nestedCells = new[] { new CellData(cell.Address, part.Trim(), cell.Header) };
-            var nestedContext = CompatibilityContext.CreateNoCollect(context.MetadataCatalogs, nestedCells);
+            var nestedContext = CompatibilityContext.CreateNoCollect(context.MetadataCatalogs, nestedCells, errors: context.Errors);
 
             GenericArgumentSchema.CheckCompatibility(nestedContext);
         }

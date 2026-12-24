@@ -14,7 +14,7 @@ public sealed record NullablePrimitiveSetParameterSchema(
         var length = ResolveLength(context);
 
         var startPosition = context.Position;
-        var keyContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, context.Cells, startPosition);
+        var keyContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, context.Cells, startPosition, errors: context.Errors);
 
         for (var i = 0; i < length; i++)
         {
