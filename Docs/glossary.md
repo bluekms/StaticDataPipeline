@@ -343,6 +343,10 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 | 전체 이름 (네임스페이스를 포함한) | full name | 完全な名前 | 完整名称 | 完整名稱 | resx (2026-12-24). SchemaInfoScanner Messages 의 TypeNotDeclaredInRecordSources, StaticDataHeaderGenerator Messages 의 RecordNameAmbiguous, OptionRecordName |
 | using 지시문 | using directive | using ディレクティブ | using 指令 | using 指示詞 | resx (2026-12-24). SchemaInfoScanner Messages 의 TypeNotDeclaredInRecordSources. 한글 문구는 낱말 없이 using 으로만 적는다 |
 | 무시되다 | ignored | 無視されます | 忽略 | 忽略 | resx (2026-12-24). SchemaInfoScanner Messages 의 Ignored, ExcelColumnExtractor Messages 의 StartCellOverriddenByAttribute |
+| 취소 (로드의 취소) | cancellation, canceled | キャンセル | 取消 | 取消 | resx (2026-12-24). Sdp Messages 의 LoadAsyncCanceled. 영문은 미국식 canceled |
+| 로그 한 건 | one log entry | ログ 1 件 | 一条日志 | 一筆日誌 | 자체 결정 (2026-12-24). 로거를 한 번 불러 남긴 것. 그 안의 줄은 line, 行, 行, 行 |
+| 에디터 창 | editor window | エディター ウィンドウ | 编辑器窗口 | 編輯器視窗 | 자체 결정 (2026-12-24). 유니티 매뉴얼의 각 언어 용어 |
+| 화면 | screen | 画面 | 屏幕 | 畫面 | 자체 결정 (2026-12-24). guide-data/01-sheet 가 이미 쓰는 낱말 |
 
 ## 옮기지 않는 낱말
 

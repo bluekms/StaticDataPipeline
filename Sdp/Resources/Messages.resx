@@ -76,7 +76,10 @@
     <value>LoadAsync completed in {ElapsedMs} ms</value>
   </data>
   <data name="LoadAsyncFailed" xml:space="preserve">
-    <value>LoadAsync failed after {ElapsedMs} ms</value>
+    <value>LoadAsync failed after {ElapsedMs} ms, errors: {ErrorCount}{Errors}</value>
+  </data>
+  <data name="LoadAsyncCanceled" xml:space="preserve">
+    <value>LoadAsync canceled after {ElapsedMs} ms</value>
   </data>
   <data name="BuiltView" xml:space="preserve">
     <value>Built view '{Name}' in {ElapsedMs} ms</value>

@@ -176,14 +176,13 @@ try
 }
 catch (AggregateException error)
 {
-    foreach (var inner in error.InnerExceptions)
-    {
-        logger.LogError(inner, "{Message}", inner.Message);
-    }
+    var messages = error.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
 
-If you load a CSV in which one `Price` of the `Items` sheet is `2000000`, the message is as follows.
+`messages` holds the messages to show on the screen or in an editor window. If you load a CSV in which one `Price` of the `Items` sheet is `2000000`, the list contains this one message.
 
 ```
 Sheet 'Items' of workbook 'GameItems' (record ItemRecord, CSV row 3): Value '2000000' in column 'Price' must be between '0' and '1000000'.
@@ -191,7 +190,7 @@ Sheet 'Items' of workbook 'GameItems' (record ItemRecord, CSV row 3): Value '200
 
 - The error points to the workbook and the sheet, which are the place to fix, not to the CSV file. The row is the row number in the CSV, and the header is row 1.
 - `LoadAsync` reports only the first error that it encounters in a table. The extractor shows all the errors of a sheet.
-- **Sdp does not write the contents of the error to the log.** It writes only one line that says the load failed. So catch the exception at the caller and write it to the log, as in the example above.
+- **Sdp writes the errors of a failed load as one `Error` log entry to the `ILogger` that you passed to the constructor.** [Logs](#logs) below explains its form. The contents of the errors are already in the log, so do not write them to the log again in `catch`.
 - Error messages follow the display language of the environment where the program runs. The examples in this document are in English.
 
 [Validation](../reference/validation.md) gives the full list of error messages.
@@ -203,9 +202,22 @@ When you load, the following is written to the `ILogger` that you passed to the 
 |Level|Message|When|
 |-|-|-|
 |`Information`|`LoadAsync completed in 12 ms`|Once, after `Current` is replaced|
-|`Warning`|`LoadAsync failed after 12 ms`|Once, when the load fails, before the exception is thrown. The contents of the error are not written|
+|`Error`|`LoadAsync failed after 12 ms, errors: 2`|Once, when the load fails, before the exception is thrown. The errors start on the next line, one on each line|
+|`Warning`|`LoadAsync canceled after 12 ms`|Once, instead of the `Error` log entry, when all the errors are cancellations (`OperationCanceledException`). The errors are not written|
 |`Trace`|`Loaded table 'ItemTable' in 3 ms`|Each time one table is loaded|
 |`Trace`|`Built view 'QuestRewardView' in 1 ms`|Each time one view is built. Written only in a project that declares views|
+
+If you load a CSV in which one `Price` of the `Items` sheet is `2000000` and one `Level` of the `Heroes` sheet is `high`, one `Error` log entry is written as follows.
+
+```
+LoadAsync failed after 12 ms, errors: 2
+Sheet 'Items' of workbook 'GameItems' (record ItemRecord, CSV row 3): Value '2000000' in column 'Price' must be between '0' and '1000000'.
+Sheet 'Heroes' of workbook 'GameItems' (record HeroRecord, CSV row 3): Value 'high' in column 'Level' cannot be read as int.
+```
+
+- Each error line is the same as the `Message` of the exception. For an `AggregateException` there is one line for each entry in `InnerExceptions`, and an exception thrown in an overridden `Validate` also leaves its message as one line.
+- Even if there are several errors, the logger is called only once.
+- If the read delegate is canceled and all the errors are `OperationCanceledException`, Sdp does not write the `Error` log entry. It writes only the one line `LoadAsync canceled after 12 ms` as a `Warning`. If a cancellation and other errors occur together, all of them are written in the `Error` log entry.
 
 To see the time that each table takes, lower the minimum log level to `Trace`. The names in the messages are the parameter names of the TableSet and the ViewSet.
 

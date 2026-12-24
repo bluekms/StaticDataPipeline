@@ -1,5 +1,7 @@
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Globalization;
+using System.Text;
 using Microsoft.Extensions.Logging;
 using Sdp.Csv;
 using Sdp.Resources;
@@ -24,6 +26,36 @@ public static class TableSetLoaderHelper
         logger.LogTrace(Messages.LoadedTable, tableName, stopwatch.ElapsedMilliseconds);
 
         return table;
+    }
+
+    // 오류마다 로거를 부르지 않는다. 유니티의 Debug.LogError 는 부를 때마다 스택 트레이스를 뜬다.
+    internal static void LogLoadFailure(ILogger logger, Exception error, long elapsedMs)
+    {
+        var errors = new ReadOnlyCollection<Exception>([error]);
+        if (error is AggregateException aggregate && aggregate.InnerExceptions.Count > 0)
+        {
+            errors = aggregate.Flatten().InnerExceptions;
+        }
+
+        var canceled = errors.All(inner => inner is OperationCanceledException);
+        if (canceled)
+        {
+            logger.LogWarning(Messages.LoadAsyncCanceled, elapsedMs);
+            return;
+        }
+
+        if (!logger.IsEnabled(LogLevel.Error))
+        {
+            return;
+        }
+
+        var sb = new StringBuilder();
+        foreach (var inner in errors)
+        {
+            sb.AppendLine().Append(inner.Message);
+        }
+
+        logger.LogError(Messages.LoadAsyncFailed, elapsedMs, errors.Count, sb.ToString());
     }
 
     public static string TablesFailedToLoadMessage

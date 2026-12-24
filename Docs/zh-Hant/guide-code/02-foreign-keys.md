@@ -77,12 +77,13 @@ try
 }
 catch (AggregateException exception)
 {
-    foreach (var inner in exception.InnerExceptions)
-    {
-        Console.WriteLine(inner.Message);
-    }
+    var messages = exception.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
+
+`messages` 是要顯示在畫面或編輯器視窗中的訊息。錯誤的內容 Sdp 已經寫入日誌，因此不在 `catch` 中再次寫入日誌。日誌的形式在[日誌](./03-load.md#日誌)中說明。
 
 擷取工具不做這項檢查。要在提交資料之前找出不符的值，必須把擷取出的 CSV 實際載入一次。自動進行這件事的方法在[建置管線的設定方法](./05-build-pipeline.md)中說明。
 

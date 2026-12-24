@@ -176,14 +176,13 @@ try
 }
 catch (AggregateException error)
 {
-    foreach (var inner in error.InnerExceptions)
-    {
-        logger.LogError(inner, "{Message}", inner.Message);
-    }
+    var messages = error.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
 
-加载 `Items` 工作表中有一个 `Price` 为 `2000000` 的 CSV，会显示如下。
+`messages` 是要显示在屏幕或编辑器窗口中的消息。加载 `Items` 工作表中有一个 `Price` 为 `2000000` 的 CSV，列表中会有这一条消息。
 
 ```
 Excel 文件 'GameItems' 的工作表 'Items'（记录 ItemRecord，CSV 第 3 行）：列 'Price' 的值 '2000000' 必须在 '0' 到 '1000000' 之间。
@@ -191,7 +190,7 @@ Excel 文件 'GameItems' 的工作表 'Items'（记录 ItemRecord，CSV 第 3 �
 
 - 错误指向的不是 CSV 文件，而是需要修改的 Excel 文件和工作表。行是 CSV 的行号，表头为第 1 行。
 - `LoadAsync` 对一个表只报告最先遇到的一个错误。提取工具会显示一个工作表的全部错误。
-- **Sdp 不把错误的内容记入日志**。它只记下加载失败这一行，所以要像上面的示例那样，在调用处捕获异常并记入日志。
+- **Sdp 把加载失败的错误作为一条 `Error` 日志，记入传给构造函数的 `ILogger`**。其形式在下面的[日志](#日志)中说明。错误的内容已经在日志中，所以不在 `catch` 中再次记入日志。
 - 错误消息跟随运行环境的显示语言。本文档的示例为简体中文。
 
 错误消息的完整列表在[验证](../reference/validation.md)中说明。
@@ -203,9 +202,22 @@ Excel 文件 'GameItems' 的工作表 'Items'（记录 ItemRecord，CSV 第 3 �
 |级别|消息|时机|
 |-|-|-|
 |`Information`|`LoadAsync 完成 (12ms)`|替换 `Current` 之后一次|
-|`Warning`|`LoadAsync 失败 (12ms)`|加载失败、引发异常之前一次。不写错误的内容|
+|`Error`|`LoadAsync 失败 (12ms，错误 2 个)`|加载失败、引发异常之前一次。从下一行起每行写一个错误|
+|`Warning`|`LoadAsync 取消 (12ms)`|错误全部是取消（`OperationCanceledException`）时，代替 `Error` 日志一次。不写错误|
 |`Trace`|`表 'ItemTable' 加载完成 (3ms)`|每加载一个表|
 |`Trace`|`视图 'QuestRewardView' 构建完成 (1ms)`|每构建一个视图。只在声明了视图的项目中记录|
+
+加载 `Items` 工作表中有一个 `Price` 为 `2000000`、`Heroes` 工作表中有一个 `Level` 为 `high` 的 CSV，会留下如下一条 `Error` 日志。
+
+```
+LoadAsync 失败 (12ms，错误 2 个)
+Excel 文件 'GameItems' 的工作表 'Items'（记录 ItemRecord，CSV 第 3 行）：列 'Price' 的值 '2000000' 必须在 '0' 到 '1000000' 之间。
+Excel 文件 'GameItems' 的工作表 'Heroes'（记录 HeroRecord，CSV 第 3 行）：无法将列 'Level' 的值 'high' 读取为 int 类型。
+```
+
+- 每一行错误与异常的 `Message` 相同。是 `AggregateException` 时 `InnerExceptions` 中每项一行，在重写的 `Validate` 中引发的异常也以其消息留下一行。
+- 即使有多个错误，日志记录器也只调用一次。
+- 读取委托被取消、错误全部是 `OperationCanceledException` 时，不留 `Error` 日志，只以 `Warning` 留下 `LoadAsync 取消 (12ms)` 一行。取消与其他错误并存时，全部写入 `Error` 日志。
 
 要查看每个表所用的时间，把日志的最低级别降到 `Trace`。消息中的名称是 TableSet 和 ViewSet 的参数名。
 

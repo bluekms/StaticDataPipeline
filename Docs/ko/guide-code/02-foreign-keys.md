@@ -77,12 +77,13 @@ try
 }
 catch (AggregateException exception)
 {
-    foreach (var inner in exception.InnerExceptions)
-    {
-        Console.WriteLine(inner.Message);
-    }
+    var messages = exception.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
+
+`messages` 는 화면이나 에디터 창에 보여 줄 문구입니다. 오류의 내용은 Sdp 가 이미 로그에 남기므로 `catch` 에서 다시 로그에 남기지 않습니다. 로그의 모양은 [로그](./03-load.md#로그) 에서 설명합니다.
 
 추출기는 이 검사를 하지 않습니다. 데이터를 올리기 전에 어긋난 값을 잡으려면 추출한 CSV 를 한 번 로드해 보아야 합니다. 이 일을 자동으로 하는 방법은 [빌드 파이프라인 구성 방법](./05-build-pipeline.md) 에서 설명합니다.
 

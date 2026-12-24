@@ -52,9 +52,9 @@ public abstract class StaticDataManager<TTableSet>(ILogger logger)
                 Messages.LoadAsyncCompleted,
                 stopwatch.ElapsedMilliseconds);
         }
-        catch
+        catch (Exception error)
         {
-            logger.LogWarning(Messages.LoadAsyncFailed, stopwatch.ElapsedMilliseconds);
+            TableSetLoaderHelper.LogLoadFailure(logger, error, stopwatch.ElapsedMilliseconds);
             throw;
         }
         finally

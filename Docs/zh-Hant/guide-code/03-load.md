@@ -176,14 +176,13 @@ try
 }
 catch (AggregateException error)
 {
-    foreach (var inner in error.InnerExceptions)
-    {
-        logger.LogError(inner, "{Message}", inner.Message);
-    }
+    var messages = error.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
 
-載入 `Items` 工作表中有一個 `Price` 為 `2000000` 的 CSV 時，會顯示如下。
+`messages` 是要顯示在畫面或編輯器視窗中的訊息。載入 `Items` 工作表中有一個 `Price` 為 `2000000` 的 CSV 時，清單中會有這一則訊息。
 
 ```
 Excel 檔案 'GameItems' 的工作表 'Items'（記錄 ItemRecord，CSV 第 3 列）：欄 'Price' 的值 '2000000' 必須介於 '0' 與 '1000000' 之間。
@@ -191,7 +190,7 @@ Excel 檔案 'GameItems' 的工作表 'Items'（記錄 ItemRecord，CSV 第 3 �
 
 - 錯誤指向的不是 CSV 檔案，而是需要修正的 Excel 檔案與工作表。列是 CSV 的列號，表頭是第 1 列。
 - `LoadAsync` 對每個資料表只告知最先遇到的一個錯誤。擷取工具則會顯示一個工作表的所有錯誤。
-- **Sdp 不會把錯誤的內容寫入日誌**。只會留下一行表示載入失敗，因此要像上面的範例一樣，在呼叫的地方接住例外狀況並寫入日誌。
+- **Sdp 會把載入失敗的錯誤以一筆 `Error` 日誌寫入傳給建構函式的 `ILogger`**。其形式在下方的[日誌](#日誌)中說明。錯誤的內容已經在日誌中，因此不在 `catch` 中再次寫入日誌。
 - 錯誤訊息依執行環境的顯示語言而定。本文件的範例為繁體中文。
 
 錯誤訊息的完整清單在[驗證](../reference/validation.md)中說明。
@@ -203,9 +202,22 @@ Excel 檔案 'GameItems' 的工作表 'Items'（記錄 ItemRecord，CSV 第 3 �
 |層級|訊息|時機|
 |-|-|-|
 |`Information`|`LoadAsync 完成 (12ms)`|替換 `Current` 之後一次|
-|`Warning`|`LoadAsync 失敗 (12ms)`|載入失敗、擲回例外狀況之前一次。不寫錯誤的內容|
+|`Error`|`LoadAsync 失敗 (12ms，錯誤 2 個)`|載入失敗、擲回例外狀況之前一次。從下一行起每行寫一個錯誤|
+|`Warning`|`LoadAsync 取消 (12ms)`|錯誤全部是取消（`OperationCanceledException`）時一次，取代 `Error` 日誌。不寫錯誤|
 |`Trace`|`資料表 'ItemTable' 載入完成 (3ms)`|每載入一個資料表時|
 |`Trace`|`檢視 'QuestRewardView' 建置完成 (1ms)`|每建置一個檢視時。只在宣告了檢視的專案中留下|
+
+載入 `Items` 工作表中有一個 `Price` 為 `2000000`、`Heroes` 工作表中有一個 `Level` 為 `high` 的 CSV 時，會留下如下的一筆 `Error` 日誌。
+
+```
+LoadAsync 失敗 (12ms，錯誤 2 個)
+Excel 檔案 'GameItems' 的工作表 'Items'（記錄 ItemRecord，CSV 第 3 列）：欄 'Price' 的值 '2000000' 必須介於 '0' 與 '1000000' 之間。
+Excel 檔案 'GameItems' 的工作表 'Heroes'（記錄 HeroRecord，CSV 第 3 列）：無法將欄 'Level' 的值 'high' 讀取為 int 型別。
+```
+
+- 每一行錯誤與例外狀況的 `Message` 相同。若是 `AggregateException`，`InnerExceptions` 中每個例外狀況各一行，在覆寫的 `Validate` 中擲回的例外狀況也會以其訊息留下一行。
+- 即使有多個錯誤，也只呼叫日誌記錄器一次。
+- 讀取委派被取消、錯誤全部是 `OperationCanceledException` 時，不會留下 `Error` 日誌，只會以 `Warning` 留下一行 `LoadAsync 取消 (12ms)`。取消與其他錯誤同時存在時，會全部寫入 `Error` 日誌。
 
 要查看每個資料表所花的時間，請把日誌的最低層級調低為 `Trace`。訊息中的名稱是 TableSet 與 ViewSet 的參數名稱。
 

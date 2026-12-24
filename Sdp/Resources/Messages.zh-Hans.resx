@@ -77,7 +77,10 @@
     <value>LoadAsync 完成 ({ElapsedMs}ms)</value>
   </data>
   <data name="LoadAsyncFailed" xml:space="preserve">
-    <value>LoadAsync 失败 ({ElapsedMs}ms)</value>
+    <value>LoadAsync 失败 ({ElapsedMs}ms，错误 {ErrorCount} 个){Errors}</value>
+  </data>
+  <data name="LoadAsyncCanceled" xml:space="preserve">
+    <value>LoadAsync 取消 ({ElapsedMs}ms)</value>
   </data>
   <data name="BuiltView" xml:space="preserve">
     <value>视图 '{Name}' 构建完成 ({ElapsedMs}ms)</value>
