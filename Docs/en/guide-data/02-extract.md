@@ -86,6 +86,7 @@ Error messages follow the display language of the PC. They appear in English, Ch
 |`Value '2000000' in cell D3 ('Price') must be between '0' and '1000000'.`|The value is outside the range decided in the schema|Correct it to a value within the range. If the range has to change, tell the code author|
 |`Column 'Tags[3]' exceeds the maximum count (3) declared with [Length] for 'Tags'.`|A column that holds several values has more numbered columns than the count decided in the schema|Delete the extra numbered columns. If you need more numbered columns, tell the code author|
 |`Duplicate key 'Id' = '1' (rows 2, 3).`|A column that must be different in every row has the same value twice|Correct one of the two values|
+|`Duplicate key 'Id' = '1', '01' (rows 2, 4).`|The text written is different, but the program reads it as the same value. `1` and `01` in a numeric column are one such case|Correct one of the two values|
 |`Sheet 'Items' not found in workbook 'GameItems'. Sheets in the workbook: Item`|The sheet name differs from the name decided in the schema|Correct the sheet name|
 
 The error about a missing header appears as follows. If the sheet headers are empty, make sure that the start cell of the header is correct.
