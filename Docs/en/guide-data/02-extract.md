@@ -75,7 +75,7 @@ These errors mean that the values of cells D3, E3, and D4 in the `Items` sheet o
 
 - Errors appear in order of workbook name, then sheet name. Within one sheet, cell value errors come first in order of row, then column, and duplicate keys come after them.
 - If there is even one error, no CSV is made at all.
-- For a sheet with a wrong header, only the header errors are reported, and the cell values are checked after the header is corrected. So another error can appear when you correct the errors and run again; repeat until the completion message appears.
+- For a sheet with a wrong header, only the header errors are reported, and the cell values are checked after the header is corrected. So another error can appear when you correct the errors and run again. Repeat until the completion message appears.
 
 Error messages follow the display language of the PC. They appear in English, Chinese (Simplified, Traditional), Japanese, and Korean, and in English for any other language. The examples in this document are in English. [Installation](../reference/installation.md#language-of-the-messages-from-the-tools) explains how to lock the language.
 
