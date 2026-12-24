@@ -77,12 +77,13 @@ try
 }
 catch (AggregateException exception)
 {
-    foreach (var inner in exception.InnerExceptions)
-    {
-        Console.WriteLine(inner.Message);
-    }
+    var messages = exception.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
+
+`messages` holds the messages to show on the screen or in an editor window. Sdp already writes the contents of the errors to the log, so do not write them to the log again in `catch`. [Logs](./03-load.md#logs) explains the form of the log.
 
 The extractor does not do this check. To catch wrong values before you submit the data, you must load the extracted CSV once. [Setting up a build pipeline](./05-build-pipeline.md) explains how to do this automatically.
 

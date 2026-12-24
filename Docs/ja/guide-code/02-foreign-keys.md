@@ -77,12 +77,13 @@ try
 }
 catch (AggregateException exception)
 {
-    foreach (var inner in exception.InnerExceptions)
-    {
-        Console.WriteLine(inner.Message);
-    }
+    var messages = exception.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
+
+`messages` は、画面やエディター ウィンドウに表示するメッセージです。エラーの内容は Sdp がすでにログに記録しているので、`catch` でもう一度ログに記録することはしません。ログの形は[ログ](./03-load.md#ログ)で説明します。
 
 抽出ツールはこの検査を行いません。データを提出する前に一致しない値を見つけるには、抽出した CSV を一度ロードしてみる必要があります。これを自動で行う方法は[ビルド パイプラインの構成方法](./05-build-pipeline.md)で説明します。
 

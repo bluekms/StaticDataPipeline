@@ -2,6 +2,16 @@
 
 영어 문서(Docs/en)를 바꾼 내역을 작업마다 적습니다. 나머지 언어는 한글 문서를 기준으로 옮기되 한글이 여러 뜻으로 읽히는 곳은 영어 문서가 고른 뜻을 따르므로, 영어에서 달라진 곳을 여기서 확인합니다. 새 작업은 위에 추가합니다.
 
+## 2026-12-24 로드 실패 로그에 따른 변경
+
+|문서|구간|내용|
+|-|-|-|
+|guide-code/03-load.md|"When a load fails" 의 catch 예제와 바로 아래 문장, 목록의 셋째 항목|예제를 `messages` 모양으로 바꿨다. Sdp 가 오류를 `Error` 로그 한 건으로 남기므로 `catch` 에서 다시 남기지 않는다고 적었다|
+|guide-code/03-load.md|"Logs" 의 표와 표 아래|`Warning` 행을 `Error`, `Warning`(취소) 두 행으로 바꿨다. 로그 예와 목록 세 항목을 넣었다|
+|guide-code/02-foreign-keys.md|catch 예제와 바로 아래|예제를 `messages` 모양으로 바꾸고 아래에 문단 하나를 넣었다|
+
+로그 문구는 영문 리소스 그대로다: `LoadAsync failed after 12 ms, errors: 2`, `LoadAsync canceled after 12 ms`. "로그 한 건" 은 one log entry, 그 안의 줄은 line 으로 적었다.
+
 ## 2026-12-24 리소스 작업에 따른 변경
 
 |문서|구간|내용|

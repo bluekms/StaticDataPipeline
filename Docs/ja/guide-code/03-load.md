@@ -176,14 +176,13 @@ try
 }
 catch (AggregateException error)
 {
-    foreach (var inner in error.InnerExceptions)
-    {
-        logger.LogError(inner, "{Message}", inner.Message);
-    }
+    var messages = error.InnerExceptions
+        .Select(inner => inner.Message)
+        .ToList();
 }
 ```
 
-`Items` シートの `Price` の 1 つが `2000000` である CSV をロードすると、次のように表示されます。
+`messages` は、画面やエディター ウィンドウに表示するメッセージです。`Items` シートの `Price` の 1 つが `2000000` である CSV をロードすると、次のメッセージが 1 つ入っています。
 
 ```
 Excel ファイル 'GameItems' のシート 'Items' (レコード ItemRecord、CSV 3 行目): 列 'Price' の値 '2000000' は '0' から '1000000' までの範囲でなければなりません。
@@ -191,7 +190,7 @@ Excel ファイル 'GameItems' のシート 'Items' (レコード ItemRecord、C
 
 - エラーは CSV ファイルではなく、修正する場所である Excel ファイルとシートを示します。行は CSV の行番号で、ヘッダーが 1 行目です。
 - `LoadAsync` は、1 つのテーブルで最初に見つけたエラー 1 つだけを知らせます。抽出ツールは 1 つのシートのエラーをすべて表示します。
-- **Sdp はエラーの内容をログに記録しません**。ロードが失敗したという 1 行だけを記録するので、上の例のように、呼び出した場所で例外を受け取ってログに記録します。
+- **Sdp は、失敗したロードのエラーを、コンストラクターに渡した `ILogger` に `Error` ログ 1 件として記録します**。形は下の[ログ](#ログ)で説明します。エラーの内容はすでにログにあるので、`catch` でもう一度ログに記録することはしません。
 - エラー メッセージは実行環境の表示言語に従います。このドキュメントの例は日本語です。
 
 エラー メッセージの全一覧は[検証](../reference/validation.md)で説明します。
@@ -203,9 +202,22 @@ Excel ファイル 'GameItems' のシート 'Items' (レコード ItemRecord、C
 |レベル|メッセージ|タイミング|
 |-|-|-|
 |`Information`|`LoadAsync 完了 (12ms)`|`Current` を置き換えたあとに 1 回|
-|`Warning`|`LoadAsync 失敗 (12ms)`|ロードが失敗して例外をスローする前に 1 回。エラーの内容は書きません|
+|`Error`|`LoadAsync 失敗 (12ms、エラー 2 件)`|ロードが失敗して例外をスローする前に 1 回。次の行からエラーを 1 行に 1 つずつ書きます|
+|`Warning`|`LoadAsync キャンセル (12ms)`|エラーがすべてキャンセル (`OperationCanceledException`) のとき、`Error` ログの代わりに 1 回。エラーは書きません|
 |`Trace`|`テーブル 'ItemTable' のロード完了 (3ms)`|テーブルを 1 つロードするたび|
 |`Trace`|`ビュー 'QuestRewardView' のビルド完了 (1ms)`|ビューを 1 つビルドするたび。ビューを宣言したプロジェクトでだけ記録されます|
+
+`Items` シートの `Price` の 1 つが `2000000` で、`Heroes` シートの `Level` の 1 つが `high` である CSV をロードすると、`Error` ログが 1 件、次のように記録されます。
+
+```
+LoadAsync 失敗 (12ms、エラー 2 件)
+Excel ファイル 'GameItems' のシート 'Items' (レコード ItemRecord、CSV 3 行目): 列 'Price' の値 '2000000' は '0' から '1000000' までの範囲でなければなりません。
+Excel ファイル 'GameItems' のシート 'Heroes' (レコード HeroRecord、CSV 3 行目): 列 'Level' の値 'high' を int 型として読み取れません。
+```
+
+- エラーの 1 行は例外の `Message` と同じです。`AggregateException` であれば `InnerExceptions` ごとに 1 行で、オーバーライドした `Validate` でスローした例外も、そのメッセージが 1 行で記録されます。
+- エラーが複数あっても、ロガーの呼び出しは 1 回だけです。
+- 読み取りデリゲートがキャンセルされて、エラーがすべて `OperationCanceledException` であれば、`Error` ログは記録せず、`Warning` で `LoadAsync キャンセル (12ms)` の 1 行だけを記録します。キャンセルとほかのエラーが一緒にあれば、`Error` ログにすべて書きます。
 
 テーブルごとにかかった時間を見るには、ログの最小レベルを `Trace` に下げます。メッセージの中の名前は、TableSet と ViewSet のパラメーター名です。
 
