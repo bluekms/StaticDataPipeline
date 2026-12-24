@@ -14,7 +14,7 @@
     "guide-code/07-dependency-injection.md": "7f385b748ed9b6aaeff2f310081e60d8c8a4f116",
     "guide-common/standard-header.md": "a7134ae38c285767dc6012ebc2d5685c85942438",
     "guide-data/01-sheet.md": "63a46f2aff05d1012666968a7a42ed12a809551a",
-    "guide-data/02-extract.md": "01377b69ef87c13ac1a89ec17e1e842b7911cb12",
+    "guide-data/02-extract.md": "80f2f96cade0be086d4f99e24f7563a79538c637",
     "reference/installation.md": "9a4bbd018dd32d39b5b78b27152ff05dd22cd4ea"
   },
   "ja": {
@@ -32,7 +32,7 @@
     "guide-code/07-dependency-injection.md": "7f385b748ed9b6aaeff2f310081e60d8c8a4f116",
     "guide-common/standard-header.md": "a7134ae38c285767dc6012ebc2d5685c85942438",
     "guide-data/01-sheet.md": "63a46f2aff05d1012666968a7a42ed12a809551a",
-    "guide-data/02-extract.md": "01377b69ef87c13ac1a89ec17e1e842b7911cb12",
+    "guide-data/02-extract.md": "80f2f96cade0be086d4f99e24f7563a79538c637",
     "reference/installation.md": "9a4bbd018dd32d39b5b78b27152ff05dd22cd4ea"
   },
   "zh-Hans": {
@@ -50,7 +50,7 @@
     "guide-code/07-dependency-injection.md": "7f385b748ed9b6aaeff2f310081e60d8c8a4f116",
     "guide-common/standard-header.md": "a7134ae38c285767dc6012ebc2d5685c85942438",
     "guide-data/01-sheet.md": "63a46f2aff05d1012666968a7a42ed12a809551a",
-    "guide-data/02-extract.md": "01377b69ef87c13ac1a89ec17e1e842b7911cb12",
+    "guide-data/02-extract.md": "80f2f96cade0be086d4f99e24f7563a79538c637",
     "reference/installation.md": "9a4bbd018dd32d39b5b78b27152ff05dd22cd4ea"
   },
   "zh-Hant": {
@@ -68,7 +68,7 @@
     "guide-code/07-dependency-injection.md": "7f385b748ed9b6aaeff2f310081e60d8c8a4f116",
     "guide-common/standard-header.md": "a7134ae38c285767dc6012ebc2d5685c85942438",
     "guide-data/01-sheet.md": "63a46f2aff05d1012666968a7a42ed12a809551a",
-    "guide-data/02-extract.md": "01377b69ef87c13ac1a89ec17e1e842b7911cb12",
+    "guide-data/02-extract.md": "80f2f96cade0be086d4f99e24f7563a79538c637",
     "reference/installation.md": "9a4bbd018dd32d39b5b78b27152ff05dd22cd4ea"
   }
 }
