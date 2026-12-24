@@ -13,7 +13,7 @@ public sealed record RecordSetParameterSchema(
         var length = ResolveLength(context);
 
         var startPosition = context.Position;
-        var keyContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, context.Cells, startPosition, context.PathPrefix);
+        var keyContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, context.Cells, startPosition, context.PathPrefix, context.Errors);
 
         for (var i = 0; i < length; i++)
         {

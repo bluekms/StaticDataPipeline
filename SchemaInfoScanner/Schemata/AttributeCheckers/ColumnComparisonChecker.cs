@@ -42,7 +42,14 @@ public static class ColumnComparisonChecker
                 continue;
             }
 
-            CheckRow(comparison.Parameter, comparison.Other, comparison.Kind, context);
+            try
+            {
+                CheckRow(comparison.Parameter, comparison.Other, comparison.Kind, context);
+            }
+            catch (Exception e) when (context.Errors is not null)
+            {
+                context.Errors.Add(e);
+            }
         }
     }
 

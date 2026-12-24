@@ -62,16 +62,20 @@ Id,Name,Price,Category
 
 ## How to read errors
 
-An error starts with which sheet of which workbook it is about. If a cell value is the problem, the error also gives the cell address and the header name.
+An error starts with which sheet of which workbook it is about. If a cell value is the problem, the error also gives the cell address and the header name. The extractor reports every error it finds, so one run shows everything that needs correcting.
 
 ```
 [Error] Sheet 'Items' of workbook 'GameItems' (record ItemRecord): Value '2000000' in cell D3 ('Price') must be between '0' and '1000000'.
+[Error] Sheet 'Items' of workbook 'GameItems' (record ItemRecord): Value 'weapon' in cell E3 ('Category') must be a member of enum 'ItemCategory'.
+[Error] Sheet 'Items' of workbook 'GameItems' (record ItemRecord): Value 'four thousand' in cell D4 ('Price') cannot be read as int.
 [Error] Extraction failed for 1 record(s). No CSV files were written.
 ```
 
-This error means that the value of cell D3 in the `Items` sheet of `GameItems.xlsx` is out of range. Correct cell D3, save, and run again.
+These errors mean that the values of cells D3, E3, and D4 in the `Items` sheet of `GameItems.xlsx` are wrong. Correct the three cells, save, and run again.
 
-If there is even one error, no CSV is made at all. Another error can appear when you correct an error and run again, so repeat until the completion message appears.
+- Errors appear in order of workbook name, then sheet name. Within one sheet, cell value errors come first in order of row, then column, and duplicate keys come after them.
+- If there is even one error, no CSV is made at all.
+- For a sheet with a wrong header, only the header errors are reported, and the cell values are checked after the header is corrected. So another error can appear when you correct the errors and run again; repeat until the completion message appears.
 
 Error messages follow the display language of the PC. They appear in English, Chinese (Simplified, Traditional), Japanese, and Korean, and in English for any other language. The examples in this document are in English. [Installation](../reference/installation.md#language-of-the-messages-from-the-tools) explains how to lock the language.
 

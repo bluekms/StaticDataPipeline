@@ -22,6 +22,16 @@ public sealed record PrimitiveTypeGenericArgumentSchema(
 
     public void CheckCompatibility(CompatibilityContext context)
     {
-        NestedSchema.CheckCompatibility(context);
+        var startPosition = context.Position;
+        try
+        {
+            NestedSchema.CheckCompatibility(context);
+        }
+        catch (Exception e) when (context.Errors is not null)
+        {
+            // 원소 하나는 셀 하나다. 다음 원소를 이어서 검사하도록 위치를 이 셀 다음으로 옮긴다.
+            context.Errors.Add(e);
+            context.Skip(startPosition + 1 - context.Position);
+        }
     }
 }

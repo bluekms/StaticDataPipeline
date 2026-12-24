@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using ExcelColumnExtractor.Aggregator;
-using ExcelColumnExtractor.Checkers;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Mappings;
 using ExcelColumnExtractor.Writers;
@@ -412,13 +411,10 @@ public partial class KeyDuplicateByValueTests(ITestOutputHelper testOutputHelper
         };
     }
 
-    private void Extract(ExtractedTableMap map)
+    private static void Extract(ExtractedTableMap map)
     {
-        var programLogger = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning)
-            .CreateLogger<ExcelColumnExtractor.Program>();
-
-        DataBodyChecker.Check(Catalogs, map, programLogger);
-        KeyDuplicateChecker.Check(Catalogs, map, programLogger);
+        ExtractionSteps.CheckDataBody(Catalogs, map);
+        ExtractionSteps.CheckKeyDuplicates(Catalogs, map);
     }
 
     private static readonly MetadataCatalogs Catalogs =

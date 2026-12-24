@@ -274,29 +274,48 @@ public static class IntervalChecker
             rows!.Add(row);
         }
 
-        public void Check()
+        // errors 를 주면 던지지 않고 모은 뒤 다음 구간을 이어서 검사한다.
+        public void Check(List<Exception>? errors = null)
         {
             foreach (var rows in groupsInOrder)
             {
-                CheckGroup(rows);
+                CheckGroup(rows, errors);
             }
         }
 
-        private void CheckGroup(List<Row> rows)
+        private static void Report(List<Exception>? errors, Exception error)
         {
+            if (errors is null)
+            {
+                throw error;
+            }
+
+            errors.Add(error);
+        }
+
+        private void CheckGroup(List<Row> rows, List<Exception>? errors)
+        {
+            var hasStartAfterEnd = false;
             foreach (var row in rows)
             {
                 if (IsOrdered(row.Start, row.End) && Compare(row.Start.Value, row.End.Value) > 0)
                 {
-                    throw Error(
+                    hasStartAfterEnd = true;
+                    Report(errors, Error(
                         Messages.Composite.IntervalStartAfterEnd,
                         startHeader,
                         StartText(row.Start),
                         row.Start.Cell.Address,
                         endHeader,
                         EndText(row.End),
-                        row.End.Cell.Address);
+                        row.End.Cell.Address));
                 }
+            }
+
+            // 시작이 끝보다 뒤인 행을 둔 채 이웃한 구간을 견주면 그 행 때문에 생긴 겹침과 틈까지 알리게 된다.
+            if (hasStartAfterEnd)
+            {
+                return;
             }
 
             rows.Sort(CompareRows);
@@ -308,13 +327,15 @@ public static class IntervalChecker
 
                 if (previous.End.Value is null)
                 {
-                    throw new InvalidOperationException(Format(
+                    Report(errors, new InvalidOperationException(Format(
                         Messages.Composite.IntervalOverlapAfterOpenEnd,
                         endHeader,
                         previous.End.Cell.Address,
                         startHeader,
                         next.Start.Cell.Value,
-                        next.Start.Cell.Address));
+                        next.Start.Cell.Address)));
+
+                    continue;
                 }
 
                 if (!IsOrdered(previous.End, next.Start))
@@ -326,12 +347,14 @@ public static class IntervalChecker
                 var isOverlapping = endInclusive ? order <= 0 : order < 0;
                 if (isOverlapping)
                 {
-                    throw AdjacentError(Messages.Composite.IntervalOverlap, previous, next);
+                    Report(errors, AdjacentError(Messages.Composite.IntervalOverlap, previous, next));
+
+                    continue;
                 }
 
                 if (!allowGap && HasGap(previous.End.Value!, next.Start.Value!, order))
                 {
-                    throw AdjacentError(Messages.Composite.IntervalGap, previous, next);
+                    Report(errors, AdjacentError(Messages.Composite.IntervalGap, previous, next));
                 }
             }
         }

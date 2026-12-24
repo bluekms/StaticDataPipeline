@@ -38,4 +38,22 @@ public class HeaderMistakeTests
         ExtractionAssert.HasNoStackTrace(result);
         Assert.False(File.Exists(Path.Combine(workspace.CsvSchool, "School.Students.csv")));
     }
+
+    [Fact]
+    public void HeaderMistakeInSchoolAndCellMistakeInLibrary_ReportsBothInWorkbookOrder()
+    {
+        using var workspace = new ScenarioWorkspace();
+        workspace.UseBroken("School/Students/PhoneColumnDeleted");
+        workspace.UseBroken("Library/BookTalks/BookTalkRoomIdNotGuid");
+
+        var result = workspace.RunSchool();
+
+        ExtractionAssert.FailsWith(result, "Extraction failed for 2 record(s). No CSV files were written.");
+        Assert.Equal(2, result.ErrorsWithoutSummary.Count);
+        Assert.Contains("Sheet 'BookTalks' of workbook 'Library'", result.ErrorsWithoutSummary[0], StringComparison.Ordinal);
+        Assert.Contains("'not-a-guid'", result.ErrorsWithoutSummary[0], StringComparison.Ordinal);
+        Assert.Contains("Sheet 'Students' of workbook 'School'", result.ErrorsWithoutSummary[1], StringComparison.Ordinal);
+        Assert.Contains("Header 'Phone' not found in the sheet.", result.ErrorsWithoutSummary[1], StringComparison.Ordinal);
+        ExtractionAssert.HasNoStackTrace(result);
+    }
 }

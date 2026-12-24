@@ -44,9 +44,16 @@ public sealed record RecordParameterSchema(
             }
         }
 
+        var errorCount = context.Errors?.Count ?? 0;
         foreach (var schema in ParameterSchemata)
         {
-            schema.CheckCompatibility(context);
+            schema.CheckCompatibilityOrCollect(context);
+        }
+
+        // 읽지 못한 셀이 있으면 두 컬럼을 견주지 않는다.
+        if (context.Errors is not null && context.Errors.Count > errorCount)
+        {
+            return;
         }
 
         ColumnComparisonChecker.Check(ParameterSchemata, context);

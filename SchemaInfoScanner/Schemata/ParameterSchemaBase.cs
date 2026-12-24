@@ -21,6 +21,23 @@ public abstract record ParameterSchemaBase(
         OnCheckCompatibility(context);
     }
 
+    // context 가 오류를 모으면 던지지 않고 모은다. 다음 파라미터를 이어서 검사하도록 위치를 이 파라미터의 마지막 셀 다음으로 옮긴다.
+    public void CheckCompatibilityOrCollect(CompatibilityContext context)
+    {
+        var startPosition = context.Position;
+        var path = context.PathPrefix;
+        try
+        {
+            OnCheckCompatibility(context);
+        }
+        catch (Exception e) when (context.Errors is not null)
+        {
+            context.Errors.Add(e);
+            context.MoveToEndOfColumn(startPosition, path + ColumnName);
+            context.RestorePath(path);
+        }
+    }
+
     public override string ToString()
     {
         return ParameterName.FullName;

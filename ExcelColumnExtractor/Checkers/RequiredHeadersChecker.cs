@@ -24,11 +24,11 @@ public static class RequiredHeadersChecker
         RecordSchemaCatalog recordSchemaCatalog,
         ExcelSheetNameMap sheetNameMap,
         string? startCell,
-        ILogger logger)
+        ILogger logger,
+        List<ExtractionException.Failure> failures)
     {
         var result = new Dictionary<RecordSchema, RequiredHeaderMapping>(recordSchemaCatalog.StaticDataRecordSchemata.Count);
 
-        var failures = new List<ExtractionException.Failure>();
         var missingWorkbookFailures = new Dictionary<string, ArgumentException>(StringComparer.Ordinal);
         foreach (var recordSchema in recordSchemaCatalog.StaticDataRecordSchemata)
         {
@@ -36,7 +36,7 @@ public static class RequiredHeadersChecker
             var isReportedWorkbook = missingWorkbookFailures.TryGetValue(workbookName, out var reportedFailure);
             if (isReportedWorkbook)
             {
-                failures.Add(new(recordSchema, reportedFailure!));
+                failures.Add(new(recordSchema, reportedFailure!, IsWorkbookFailure: true));
                 continue;
             }
 
@@ -45,8 +45,8 @@ public static class RequiredHeadersChecker
             {
                 var missingWorkbookFailure = new ArgumentException(missingWorkbookMessage);
                 missingWorkbookFailures.Add(workbookName, missingWorkbookFailure);
-                failures.Add(new(recordSchema, missingWorkbookFailure));
-                LogWorkbookError(logger, missingWorkbookMessage, null);
+                failures.Add(new(recordSchema, missingWorkbookFailure, IsWorkbookFailure: true));
+
                 continue;
             }
 
@@ -69,14 +69,10 @@ public static class RequiredHeadersChecker
             catch (Exception e)
             {
                 failures.Add(new(recordSchema, e));
-                var exceptionForLog = InputFailure.ExceptionForLog(e);
-                LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
             }
         }
 
-        return failures.Count > 0
-            ? throw new ExtractionException(failures)
-            : new(result);
+        return new(result);
     }
 
     private static void EnsureSheetVisible(ExcelSheetName excelSheetName)
@@ -116,6 +112,8 @@ public static class RequiredHeadersChecker
         var startColumn = startAddress.Column;
         var requiredHeaders = new List<RequiredHeader>();
         var standardHeaderByIndex = new Dictionary<int, string>();
+        var errors = new List<string>();
+        var hasMissingHeader = false;
         foreach (var flattenedHeader in standardHeaders)
         {
             var standardHeader = flattenedHeader.Name;
@@ -134,7 +132,8 @@ public static class RequiredHeadersChecker
                         standardHeader,
                         fallbackHeader);
 
-                    throw new ArgumentException(bothFormsMsg);
+                    errors.Add(bothFormsMsg);
+                    continue;
                 }
 
                 if (index is -1)
@@ -148,38 +147,21 @@ public static class RequiredHeadersChecker
                 var caseMismatchHeader = FindIgnoringCase(sheetHeaders, flattenedHeader, fallbackHeader);
                 if (caseMismatchHeader is not null)
                 {
-                    throw new ArgumentException(string.Format(
+                    errors.Add(string.Format(
                         CultureInfo.CurrentCulture,
                         Messages.Composite.HeaderCaseSensitivity,
                         standardHeader,
                         caseMismatchHeader));
+                    continue;
                 }
 
                 var notFoundLine = string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.RequiredHeaderNotFound,
                     standardHeader);
-                var startCellLine = string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.HeaderRowStartCellLine,
-                    ExcelSheetProcessor.ToAddress(startAddress.Column, startAddress.Row));
-                var sheetHeadersLine = string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.SheetHeadersLine,
-                    string.Join(", ", WithoutTrailingEmptyHeaders(sheetHeaders)));
-                var recordHeadersLine = string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.RecordHeadersLine,
-                    string.Join(", ", standardHeaders.Select(x => x.Name)));
-
-                var notFoundMessage = string.Join(
-                    Environment.NewLine,
-                    notFoundLine,
-                    startCellLine,
-                    sheetHeadersLine,
-                    recordHeadersLine);
-
-                throw new ArgumentException(notFoundMessage);
+                errors.Add(notFoundLine);
+                hasMissingHeader = true;
+                continue;
             }
 
             var sheetHeader = sheetHeaders[index];
@@ -187,24 +169,51 @@ public static class RequiredHeadersChecker
             if (sheetColumns.Count > 1)
             {
                 var headerCells = sheetColumns.Select(column => ExcelSheetProcessor.ToAddress(column, startAddress.Row));
-                throw new ArgumentException(string.Format(
+                errors.Add(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.DuplicateSheetHeader,
                     sheetHeader,
                     string.Join(", ", headerCells)));
+                continue;
             }
 
             if (!standardHeaderByIndex.TryAdd(index, standardHeader))
             {
-                throw new ArgumentException(string.Format(
+                errors.Add(string.Format(
                     CultureInfo.CurrentCulture,
                     Messages.Composite.DuplicateRequiredHeader,
                     standardHeaderByIndex[index],
                     standardHeader,
                     sheetHeader));
+                continue;
             }
 
             requiredHeaders.Add(new(sheetHeader, index, startColumn + index, flattenedHeader.DateTimeFormat));
+        }
+
+        if (hasMissingHeader)
+        {
+            var startCellLine = string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.HeaderRowStartCellLine,
+                ExcelSheetProcessor.ToAddress(startAddress.Column, startAddress.Row));
+            var sheetHeadersLine = string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.SheetHeadersLine,
+                string.Join(", ", WithoutTrailingEmptyHeaders(sheetHeaders)));
+            var recordHeadersLine = string.Format(
+                CultureInfo.CurrentCulture,
+                Messages.Composite.RecordHeadersLine,
+                string.Join(", ", standardHeaders.Select(x => x.Name)));
+
+            errors.Add(startCellLine);
+            errors.Add(sheetHeadersLine);
+            errors.Add(recordHeadersLine);
+        }
+
+        if (errors.Count > 0)
+        {
+            throw new ArgumentException(string.Join(Environment.NewLine, errors));
         }
 
         return requiredHeaders;
@@ -270,10 +279,4 @@ public static class RequiredHeadersChecker
 
         return -1;
     }
-
-    private static readonly Action<ILogger, string, Exception?> LogError =
-        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
-
-    private static readonly Action<ILogger, string, Exception?> LogWorkbookError =
-        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogWorkbookError)), "{ErrorMessage}");
 }

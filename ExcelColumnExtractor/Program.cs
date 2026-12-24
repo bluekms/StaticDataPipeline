@@ -9,6 +9,8 @@ using ExcelColumnExtractor.Resources;
 using ExcelColumnExtractor.Scanners;
 using ExcelColumnExtractor.Writers;
 using Microsoft.Extensions.Logging;
+using SchemaInfoScanner.Extensions;
+using Sdp.Attributes;
 
 namespace ExcelColumnExtractor;
 
@@ -43,8 +45,12 @@ public class Program
         }
         catch (ExtractionException e)
         {
-            // 레코드별 원인은 검사기가 이미 Error 로 남겼다.
-            var failedMessage = string.Format(CultureInfo.CurrentCulture, Messages.Composite.ExtractionFailed, e.Failures.Count);
+            // 레코드별 원인은 Run 이 이미 Error 로 남겼다.
+            var failedRecordCount = e.Failures
+                .Select(x => x.RecordSchema)
+                .Distinct()
+                .Count();
+            var failedMessage = string.Format(CultureInfo.CurrentCulture, Messages.Composite.ExtractionFailed, failedRecordCount);
             LogError(logger, failedMessage, null);
 
             return 1;
@@ -81,25 +87,41 @@ public class Program
         var sheetNameMap = SheetNameScanner.Scan(options.ExcelPath, logger);
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(SheetNameScanner), null);
 
-        var requiredHeaderMap = RequiredHeadersChecker.Check(catalogs.RecordSchemaCatalog, sheetNameMap, options.StartCell, logger);
+        var failures = new List<ExtractionException.Failure>();
+        var requiredHeaderMap = RequiredHeadersChecker.Check(catalogs.RecordSchemaCatalog, sheetNameMap, options.StartCell, logger, failures);
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(RequiredHeadersChecker), null);
 
         sw.Restart();
+        var recordsWithoutHeaders = failures
+            .Select(x => x.RecordSchema)
+            .ToHashSet();
+        var recordsWithHeaders = catalogs.RecordSchemaCatalog.StaticDataRecordSchemata
+            .Where(x => !recordsWithoutHeaders.Contains(x))
+            .ToList();
         var extractedTableMap = BodyColumnAggregator.Aggregate(
-            catalogs.RecordSchemaCatalog.StaticDataRecordSchemata,
+            recordsWithHeaders,
             sheetNameMap,
             requiredHeaderMap,
-            logger);
+            logger,
+            failures);
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(BodyColumnAggregator), null);
 
         sw.Restart();
 
-        DataBodyChecker.Check(catalogs, extractedTableMap, logger);
+        var rowsWithUnreadableKey = new HashSet<BodyColumnAggregator.ExtractedRow>();
+        DataBodyChecker.Check(catalogs, extractedTableMap, failures, rowsWithUnreadableKey);
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(DataBodyChecker), null);
 
         sw.Restart();
-        KeyDuplicateChecker.Check(catalogs, extractedTableMap, logger);
+        KeyDuplicateChecker.Check(catalogs, extractedTableMap, failures, rowsWithUnreadableKey);
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(KeyDuplicateChecker), null);
+
+        if (failures.Count > 0)
+        {
+            LogFailures(failures, logger);
+
+            throw new ExtractionException(failures);
+        }
 
         // TODO BodyChecker 결과로 외래 키를 체크해줄 수 있을까?
         sw.Restart();
@@ -118,6 +140,34 @@ public class Program
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(FolderStateScanner), null);
         var completedMessage = string.Format(CultureInfo.CurrentCulture, Messages.Composite.ExtractionCompleted, totalSw.ElapsedMilliseconds);
         LogInformation(logger, completedMessage, null);
+    }
+
+    // OrderBy 는 순서가 같은 항목의 자리를 바꾸지 않으므로 한 시트 안에서는 검사기가 넣은 순서(셀 오류는 행, 컬럼 순이고 키 중복은 그 뒤)가 남는다.
+    private static void LogFailures(List<ExtractionException.Failure> failures, ILogger<Program> logger)
+    {
+        var sortedFailures = failures
+            .OrderBy(x => x.RecordSchema.GetAttributeValue<StaticDataRecordAttribute, string>(0), StringComparer.Ordinal)
+            .ThenBy(x => x.RecordSchema.GetAttributeValue<StaticDataRecordAttribute, string>(1), StringComparer.Ordinal)
+            .ThenBy(x => x.RecordSchema.RecordName.FullName, StringComparer.Ordinal)
+            .ToList();
+
+        var loggedWorkbookFailures = new HashSet<Exception>();
+        foreach (var failure in sortedFailures)
+        {
+            if (!failure.IsWorkbookFailure)
+            {
+                var exceptionForLog = InputFailure.ExceptionForLog(failure.Cause);
+                LogError(logger, RecordErrorLine.Format(failure.RecordSchema, failure.Cause.Message), exceptionForLog);
+                continue;
+            }
+
+            // Excel 파일이 없다는 오류는 그 파일을 읽는 레코드가 모두 같은 예외를 가진다. 한 번만 알린다.
+            var isFirstRecordOfWorkbook = loggedWorkbookFailures.Add(failure.Cause);
+            if (isFirstRecordOfWorkbook)
+            {
+                LogError(logger, failure.Cause.Message, null);
+            }
+        }
     }
 
     private static void EnsureInputPathExists(string path, string optionName)

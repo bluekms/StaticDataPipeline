@@ -1,7 +1,6 @@
 using CLICommonLibrary;
 using ClosedXML.Excel;
 using ExcelColumnExtractor.Aggregator;
-using ExcelColumnExtractor.Checkers;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Mappings;
 using ExcelColumnExtractor.Scanners;
@@ -246,7 +245,7 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         TestOutputLogger<SheetStateWarningTests> Logger,
         BodyColumnAggregator.ExtractedTable Table);
 
-    private sealed record FailureResult(TestOutputLogger<SheetStateWarningTests> Logger, ExtractionException Exception);
+    private sealed record FailureResult(TestOutputLogger<ExcelColumnExtractor.Program> Logger, ExtractionException Exception);
 
     private ExtractResult Extract(
         string recordSource,
@@ -263,9 +262,25 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
         string recordSource,
         Action<IXLWorksheet> buildSheet)
     {
-        var logger = CreateLogger();
-        var exception = Assert.Throws<ExtractionException>(() => Run(recordSource, buildSheet, "A1", logger));
-        testOutputHelper.WriteLine(exception.Message);
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Information);
+        if (factory.CreateLogger<ExcelColumnExtractor.Program>() is not TestOutputLogger<ExcelColumnExtractor.Program> logger)
+        {
+            throw new InvalidOperationException("Logger creation failed.");
+        }
+
+        using var recordDirectory = new CsvTestDirectory();
+        using var excelDirectory = new CsvTestDirectory();
+        using var outputDirectory = new CsvTestDirectory();
+        WriteInputs(recordDirectory, excelDirectory, recordSource, buildSheet);
+
+        // 오류 로그는 추출기 전체를 실행해야 남는다.
+        var options = new ExcelColumnExtractor.ProgramOptions
+        {
+            RecordCsPath = recordDirectory.Path,
+            ExcelPath = excelDirectory.Path,
+            OutputPath = outputDirectory.Path,
+        };
+        var exception = Assert.Throws<ExtractionException>(() => ExcelColumnExtractor.Program.Run(options, logger));
 
         return new(logger, exception);
     }
@@ -278,24 +293,31 @@ public class SheetStateWarningTests(ITestOutputHelper testOutputHelper)
     {
         using var recordDirectory = new CsvTestDirectory();
         using var excelDirectory = new CsvTestDirectory();
-        recordDirectory.Write("ItemRecord.cs", recordSource);
-
-        using (var workbook = new XLWorkbook())
-        {
-            var sheet = workbook.AddWorksheet("Items");
-            buildSheet(sheet);
-            workbook.SaveAs(Path.Combine(excelDirectory.Path, "State.xlsx"));
-        }
+        WriteInputs(recordDirectory, excelDirectory, recordSource, buildSheet);
 
         var catalogs = RecordScanner.Scan(recordDirectory.Path, logger);
         var sheetNameMap = SheetNameScanner.Scan(excelDirectory.Path, logger);
-        var requiredHeaderMap = RequiredHeadersChecker.Check(catalogs.RecordSchemaCatalog, sheetNameMap, startCell, logger);
+        var requiredHeaderMap = ExtractionSteps.CheckRequiredHeaders(catalogs.RecordSchemaCatalog, sheetNameMap, startCell, logger);
 
-        return BodyColumnAggregator.Aggregate(
+        return ExtractionSteps.Aggregate(
             catalogs.RecordSchemaCatalog.StaticDataRecordSchemata,
             sheetNameMap,
             requiredHeaderMap,
             logger);
+    }
+
+    private static void WriteInputs(
+        CsvTestDirectory recordDirectory,
+        CsvTestDirectory excelDirectory,
+        string recordSource,
+        Action<IXLWorksheet> buildSheet)
+    {
+        recordDirectory.Write("ItemRecord.cs", recordSource);
+
+        using var workbook = new XLWorkbook();
+        var sheet = workbook.AddWorksheet("Items");
+        buildSheet(sheet);
+        workbook.SaveAs(Path.Combine(excelDirectory.Path, "State.xlsx"));
     }
 
     private TestOutputLogger<SheetStateWarningTests> CreateLogger()
