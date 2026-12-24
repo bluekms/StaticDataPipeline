@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-data/02-extract.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Checking data by extracting it
 
 This document explains how to run the extractor on your own PC to check the data after you edit a sheet and before you submit it. The extractor checks the headers and the cell values while it makes the CSV, so a run shows you right away where something was written wrong.

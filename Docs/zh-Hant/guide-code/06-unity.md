@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/06-unity.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # 在 Unity 中使用
 
 本文件說明如何把 Sdp 加入 Unity 專案並載入 CSV。記錄、資料表與 `GameStaticData` 的宣告方法和伺服器相同，建議先完成[開始使用](../01-getting-started.md)再閱讀。

@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/01-record-and-table.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # 添加记录和表
 
 要在程序中使用一个工作表，需要声明一个记录和一个表。本文档沿用[入门](../01-getting-started.md)的 `GameItems` 示例，说明声明的方法以及在表中查找行的方法。

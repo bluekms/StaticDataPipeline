@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/07-dependency-injection.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Registering with a DI container
 
 This document explains how to register `GameStaticData`, tables, and views in a DI container and use them. The example is an ASP.NET Core server. You declare and load the data the same way as in other programs, so we recommend that you read [Load and lookup](./03-load.md) first.

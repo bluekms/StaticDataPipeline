@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/01-getting-started.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Getting started
 
 Follow this document to load the data of three Excel sheets and look it up at run time in C#. Step 1 explains installation, so you do not need to read another document first.

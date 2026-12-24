@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/README.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Sdp 繁體中文文件
 
 這是程式庫 **StaticDataPipeline (Sdp)** 的繁體中文文件。Sdp 以 C# 記錄宣告驗證 Excel 資料，將資料載入不可變資料結構，並在記憶體中高速查詢。

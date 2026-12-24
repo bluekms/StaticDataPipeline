@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/README.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Sdp documentation in English
 
 This is the English documentation of **StaticDataPipeline (Sdp)**, a library that validates Excel data against C# record declarations, loads it into immutable data structures, and looks it up in memory at high speed.

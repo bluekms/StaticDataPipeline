@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-common/standard-header.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # 标准表头的生成与使用
 
 本文档说明如何用标准表头生成工具为架构复杂的记录生成表头，并放入工作表。数据人员和代码人员都需要阅读。

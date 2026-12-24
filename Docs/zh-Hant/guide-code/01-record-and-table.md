@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/01-record-and-table.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # 新增記錄與資料表
 
 要在程式中使用一個工作表，需要宣告一個記錄與一個資料表。本文件沿用[開始使用](../01-getting-started.md)的 `GameItems` 範例，說明宣告的方法，以及在資料表中尋找列的方法。

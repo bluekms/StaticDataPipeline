@@ -4,7 +4,7 @@
 사용법:
     python tools/i18n-check/check.py                 # 모든 언어
     python tools/i18n-check/check.py --lang en ja    # 일부 언어
-    python tools/i18n-check/check.py --no-git        # 커밋 해시 검사를 건너뜀
+    python tools/i18n-check/check.py --record        # 지금의 한글 문서를 번역의 기준으로 적어 둠
 
 오류가 하나라도 있으면 종료 코드 1 을 반환한다. 경고만 있으면 0 이다.
 검사 항목은 같은 폴더의 README.md 에 적혀 있다.
@@ -12,9 +12,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
+import json
 import re
-import subprocess
 import sys
 import unicodedata
 from collections import Counter
@@ -35,7 +36,7 @@ MS_LEARN_LOCALE = {
 HANGUL = re.compile(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
 KANA = re.compile(r"[\u3040-\u30ff]")
 ARROWS = re.compile(r"[\u2190-\u21ff\u27f0-\u27ff\u2900-\u297f]")
-SOURCE_MARKER = re.compile(r"^<!-- source: (Docs/ko/\S+) @ ([0-9a-f]{7,40}) -->$")
+SOURCES_FILE = "sources.json"
 FENCE = re.compile(r"^(\s*)(`{3,}|~{3,})(.*)$")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
 LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
@@ -152,9 +153,6 @@ def parse(path: Path) -> Doc:
                 block.lines.append(line)
             continue
 
-        if number == 1 and line.startswith("<!-- source:"):
-            continue
-
         stripped = line.strip()
         if stripped.startswith("|"):
             if table is None:
@@ -209,8 +207,23 @@ def anchors_of(doc: Doc) -> set[str]:
     return result
 
 
-def git(root: Path, *args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(root), *args], capture_output=True, text=True, encoding="utf-8")
+def blob_hash(path: Path) -> str:
+    """git 이 이 파일에 붙이는 blob 해시. `git diff <해시> HEAD:<경로>` 로 그때와 지금을 견줄 수 있다."""
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def load_sources(script_dir: Path) -> dict[str, dict[str, str]]:
+    path = script_dir / SOURCES_FILE
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def record_sources(script_dir: Path, source_root: Path, source_files: list[str], langs: list[str]) -> None:
+    sources = load_sources(script_dir)
+    for lang in langs:
+        sources[lang] = {rel: blob_hash(source_root / rel) for rel in source_files}
+    text = json.dumps(sources, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    (script_dir / SOURCES_FILE).write_bytes(text.encode("utf-8"))
 
 
 def load_forbidden(root: Path, report: Report) -> dict[str, list[tuple[str, str, list[str]]]]:
@@ -378,7 +391,6 @@ def check_resources(
 
 
 def check_pair(
-    root: Path,
     lang: str,
     rel: str,
     source: Doc,
@@ -386,28 +398,20 @@ def check_pair(
     docs: dict[str, Doc],
     forbidden: list[tuple[str, str, list[str]]],
     allowlist: list[tuple[str, str, str]],
-    use_git: bool,
+    recorded: str | None,
     report: Report,
 ) -> None:
     where = f"Docs/{lang}/{rel}"
     check_file_format(target, where, report)
 
-    # 원본 표시
-    first = target.lines[0] if target.lines else ""
-    marker = SOURCE_MARKER.match(first)
-    if not marker:
-        report.error(f"{where}:1", "첫 줄에 '<!-- source: Docs/ko/<경로> @ <커밋 해시> -->' 가 없습니다")
-    else:
-        if marker.group(1) != f"Docs/ko/{rel}":
-            report.error(f"{where}:1", f"원본 경로가 Docs/ko/{rel} 이 아닙니다")
-        if use_git:
-            commit = marker.group(2)
-            if git(root, "cat-file", "-e", f"{commit}^{{commit}}").returncode != 0:
-                report.error(f"{where}:1", f"커밋 {commit} 을 찾을 수 없습니다")
-            else:
-                changed = git(root, "diff", "--quiet", commit, "--", f"Docs/ko/{rel}").returncode != 0
-                if changed:
-                    report.warn(f"{where}:1", f"한글 문서가 {commit[:8]} 뒤에 바뀌었습니다. 바뀐 구간을 다시 옮겨야 합니다")
+    # 번역의 기준이 된 한글 문서
+    if recorded is None:
+        report.error(where, f"{SOURCES_FILE} 에 기준이 된 한글 문서가 적혀 있지 않습니다")
+    elif recorded != blob_hash(source.path):
+        report.warn(
+            where,
+            f"한글 문서가 번역한 뒤에 바뀌었습니다. 바뀐 구간을 다시 옮겨야 합니다 "
+            f"(git diff {recorded[:10]} HEAD:Docs/ko/{rel})")
 
     # 제목
     source_levels = [level for level, _, _ in source.headings]
@@ -520,8 +524,6 @@ def check_pair(
     # 글자
     for number, line in enumerate(target.lines, start=1):
         at = f"{where}:{number}"
-        if number == 1 and marker:
-            continue
         remaining = strip_allowed(line, lang, rel, allowlist)
         hangul = HANGUL.findall(remaining)
         if hangul:
@@ -562,7 +564,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--root", default=None, help="저장소 루트 (기본값: 이 스크립트의 두 단계 위)")
     parser.add_argument("--lang", nargs="*", default=TARGET_LANGS, help="검사할 언어")
-    parser.add_argument("--no-git", action="store_true", help="커밋 해시 검사를 건너뜀")
+    parser.add_argument("--record", action="store_true", help="지금의 한글 문서를 검사할 언어의 번역 기준으로 적어 둔다")
     args = parser.parse_args()
 
     script_dir = Path(__file__).resolve().parent
@@ -580,6 +582,10 @@ def main() -> int:
         str(path.relative_to(source_root)).replace("\\", "/")
         for path in source_root.rglob("*")
         if path.is_file() and path.suffix.lower() in (".svg", ".png", ".jpg", ".gif"))
+
+    if args.record:
+        record_sources(script_dir, source_root, source_files, args.lang)
+    sources = load_sources(script_dir)
 
     checked = 0
     for lang in args.lang:
@@ -608,7 +614,7 @@ def main() -> int:
         for rel in pairs:
             source = parse(source_root / rel)
             target = target_docs[str((lang_root / rel).resolve())]
-            check_pair(root, lang, rel, source, target, target_docs, forbidden[lang], allowlist, not args.no_git, report)
+            check_pair(lang, rel, source, target, target_docs, forbidden[lang], allowlist, sources.get(lang, {}).get(rel), report)
             check_resources(lang, f"Docs/{lang}/{rel}", source, target, resources, report)
             checked += 1
 

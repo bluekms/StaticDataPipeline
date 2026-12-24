@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/06-unity.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Unity での使用
 
 Unity プロジェクトに Sdp を追加し、CSV をロードする方法を説明します。レコード、テーブル、`GameStaticData` を宣言する方法はサーバーと同じなので、[クイック スタート](../01-getting-started.md)を先に終えてから読むことをお勧めします。

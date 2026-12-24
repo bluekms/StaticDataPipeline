@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/01-record-and-table.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Adding records and tables
 
 To use one sheet in your program, declare one record and one table. This document continues the `GameItems` example from [Getting started](../01-getting-started.md). It explains how to write the declarations and how to find rows in a table.

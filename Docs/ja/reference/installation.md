@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/reference/installation.md @ 75723aeddc9e6c7ac600e9646bef102fda3b1b97 -->
-
 # インストール
 
 このドキュメントでは、[Releases ページ](https://github.com/bluekms/StaticDataPipeline/releases)からダウンロードするファイルと、インストールの方法を説明します。初めての方は、まず[クイック スタートの手順 1](../01-getting-started.md#1-インストール)を試してみてください。

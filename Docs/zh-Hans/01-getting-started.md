@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/01-getting-started.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # 入门
 
 按本文档操作，就能在 C# 运行时加载并查询三个 Excel 工作表的数据。安装在第 1 步说明，不必先读其他文档。

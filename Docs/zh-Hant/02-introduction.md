@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/02-introduction.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # 簡介
 
 **StaticDataPipeline (Sdp)** 是以 C# 記錄宣告驗證 Excel 中的靜態資料、將資料載入不可變資料結構，並在記憶體中高速查詢的程式庫。適合遊戲伺服器與用戶端、模擬工具這類載入一次後只供讀取的資料。

@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/06b-unity-setup-before-6.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # 在低于 Unity 6.0 的版本中添加 Sdp
 
 本文档说明如何在低于 Unity 6.0 的 Unity 项目中添加 `Sdp.dll`，并在 Unity 之外生成代码，对应[在 Unity 中使用](./06-unity.md)的第 1 步和第 2 步。如果是 Unity 6.0 及以上版本，请按[在 Unity 6.0 及以上版本中添加 Sdp](./06a-unity-setup-6.md)操作。

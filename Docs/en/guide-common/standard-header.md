@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-common/standard-header.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Generating and using standard headers
 
 This document explains how to make the headers of a record with a complex schema with the standard header generator and put them in a sheet. It is for both data authors and code authors.

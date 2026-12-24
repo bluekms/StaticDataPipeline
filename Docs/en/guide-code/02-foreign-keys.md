@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/02-foreign-keys.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Validating references between tables
 
 When a column of one sheet points to a value in another sheet, you can declare a check that the value really exists. This document explains how. One example is a check that the reward item ID of a quest is in the item sheet.

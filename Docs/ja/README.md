@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/README.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Sdp 日本語ドキュメント
 
 Excel データを C# のレコード宣言で検証し、不変のデータ構造にロードしてメモリ上で高速に検索するライブラリ **StaticDataPipeline (Sdp)** の日本語ドキュメントです。

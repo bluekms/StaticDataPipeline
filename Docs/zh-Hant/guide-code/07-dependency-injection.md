@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/07-dependency-injection.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # DI 容器註冊
 
 本文件說明如何把 `GameStaticData`、資料表與檢視註冊到 DI 容器來使用。範例是 ASP.NET Core 伺服器。宣告與載入的方法和其他程式相同，建議先閱讀[載入與查詢](./03-load.md)。

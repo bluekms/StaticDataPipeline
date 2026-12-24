@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/03-load.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Load and lookup
 
 This document explains how to load the extracted CSV in your program and how to look up tables. It also covers how to reload the data and what happens when a load fails.

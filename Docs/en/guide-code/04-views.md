@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/04-views.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Defining views
 
 A **view** is a class that holds lookup data made by combining or processing several tables. Sdp builds each view once every time it loads the data, and the program only does lookups in the views that are already built. This document explains how to declare and use views.

@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/02-introduction.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Introduction
 
 **StaticDataPipeline (Sdp)** is a library that validates static data written in Excel against C# record declarations, loads it into immutable data structures, and looks it up in memory at high speed. It suits data that is loaded once and then only read, as in game servers and clients and simulation tools.

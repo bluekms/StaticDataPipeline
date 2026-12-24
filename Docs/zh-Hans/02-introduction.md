@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/02-introduction.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # 简介
 
 **StaticDataPipeline (Sdp)** 是一个库，用 C# 记录声明验证写在 Excel 中的静态数据，把数据加载到不可变数据结构中，并在内存中高速查询。适合游戏服务器和客户端、模拟工具这类加载一次之后只读取的数据。

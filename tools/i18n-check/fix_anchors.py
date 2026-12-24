@@ -45,8 +45,6 @@ def replace_outside_code(text: str, replace) -> str:
             if match and match.group(2).startswith(fence) and not match.group(3).strip():
                 fence = None
             continue
-        if index == 0 and line.startswith("<!-- source:"):
-            continue
         lines[index] = LINK.sub(replace, line)
     return "\n".join(lines)
 

@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/reference/installation.md @ 75723aeddc9e6c7ac600e9646bef102fda3b1b97 -->
-
 # Installation
 
 This document explains the files that you download from the [Releases page](https://github.com/bluekms/StaticDataPipeline/releases) and how to install them. If you are new to Sdp, follow [step 1 of Getting started](../01-getting-started.md#1-install) first.

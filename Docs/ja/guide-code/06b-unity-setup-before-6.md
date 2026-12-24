@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/06b-unity-setup-before-6.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Unity 6.0 未満への Sdp の追加
 
 Unity 6.0 未満の Unity プロジェクトに `Sdp.dll` を追加し、Unity の外でコードを生成する方法を説明します。[Unity での使用](./06-unity.md)の手順 1 と手順 2 に当たります。Unity 6.0 以降の場合は、[Unity 6.0 以降への Sdp の追加](./06a-unity-setup-6.md)に従います。

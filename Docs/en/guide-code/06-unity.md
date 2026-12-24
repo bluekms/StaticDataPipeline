@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/06-unity.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Using Sdp in Unity
 
 This document explains how to add Sdp to a Unity project and load CSV files. You declare records, tables, and `GameStaticData` the same way as on a server, so we recommend that you finish [Getting started](../01-getting-started.md) first.

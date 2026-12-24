@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/05-build-pipeline.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Setting up a build pipeline
 
 This document explains how to set up the pipeline so that Sdp's checks run automatically each time data or code is submitted. Sdp does not require a build pipeline. Every step in this document is the same as a command that you run by hand, so you can move each one to a step that runs a shell command in any CI product.

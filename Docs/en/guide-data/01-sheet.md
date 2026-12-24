@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-data/01-sheet.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Writing sheets
 
 This document explains how a data author fills in an Excel sheet. Only the one header row must follow rules, and you can write the rest of the sheet as you like.

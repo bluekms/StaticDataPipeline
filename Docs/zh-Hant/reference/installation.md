@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/reference/installation.md @ 75723aeddc9e6c7ac600e9646bef102fda3b1b97 -->
-
 # 安裝
 
 本文件說明從 [Releases 頁面](https://github.com/bluekms/StaticDataPipeline/releases)下載的檔案與安裝方法。第一次使用的話，請先照著[開始使用的步驟 1](../01-getting-started.md#1-安裝)做一遍。

@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/README.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Sdp 简体中文文档
 
 这里是 **StaticDataPipeline (Sdp)** 的简体中文文档。Sdp 是一个库，用 C# 记录声明验证 Excel 数据，把数据加载到不可变数据结构中，并在内存中高速查询。

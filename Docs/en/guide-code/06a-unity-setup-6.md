@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/06a-unity-setup-6.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # Adding Sdp to Unity 6.0 or later
 
 This document explains how to add `Sdp.dll` and the source generator to a Unity project on Unity 6.0 or later. It covers steps 1 and 2 of [Using Sdp in Unity](./06-unity.md). For versions before Unity 6.0, follow [Adding Sdp to Unity versions before 6.0](./06b-unity-setup-before-6.md).

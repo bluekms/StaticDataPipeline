@@ -1,5 +1,3 @@
-<!-- source: Docs/ko/guide-code/07-dependency-injection.md @ 890fa4621c66b74f6ee969571be5eb8d746b7241 -->
-
 # DI コンテナーへの登録
 
 `GameStaticData` とテーブル、ビューを DI コンテナーに登録して使う方法を説明します。例は ASP.NET Core サーバーです。宣言してロードする方法はほかのプログラムと同じなので、[ロードと検索](./03-load.md)を先に読むことをお勧めします。
