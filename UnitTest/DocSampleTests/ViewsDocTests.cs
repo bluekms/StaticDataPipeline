@@ -214,7 +214,7 @@ public partial class ViewsDocTests
 
         var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
 
-        Assert.Equal("하나 이상의 뷰 빌드에 실패했습니다. (QuestRewardView { Error = 'Sword' 아이템이 'First Steps' 퀘스트와 'Forge a Sword' 퀘스트의 보상으로 겹칩니다., Sheets = [GameItems.Items, GameItems.Quests] })", ex.Message);
+        Assert.Equal("하나 이상의 뷰 생성에 실패했습니다. (QuestRewardView { Error = 'Sword' 아이템이 'First Steps' 퀘스트와 'Forge a Sword' 퀘스트의 보상으로 겹칩니다., Sheets = [GameItems.Items, GameItems.Quests] })", ex.Message);
         var inner = Assert.Single(ex.InnerExceptions);
         Assert.Equal("QuestRewardView { Error = 'Sword' 아이템이 'First Steps' 퀘스트와 'Forge a Sword' 퀘스트의 보상으로 겹칩니다., Sheets = [GameItems.Items, GameItems.Quests] }", inner.Message);
         Assert.Equal("'Sword' 아이템이 'First Steps' 퀘스트와 'Forge a Sword' 퀘스트의 보상으로 겹칩니다.", inner.InnerException?.Message);
@@ -236,7 +236,7 @@ public partial class ViewsDocTests
             .Where(log => log.LogLevel == LogLevel.Trace)
             .Select(log => log.Message)
             .ToList();
-        Assert.Contains(traces, message => message.StartsWith("'QuestRewardView' 뷰 빌드 완료 (", StringComparison.Ordinal));
+        Assert.Contains(traces, message => message.StartsWith("'QuestRewardView' 뷰 생성 완료 (", StringComparison.Ordinal));
     }
 
     [Fact]

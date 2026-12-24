@@ -375,7 +375,7 @@ public partial class StaticDataManagerWithViewTests(ITestOutputHelper testOutput
 
     [Theory]
     [InlineData("en", "One or more views failed to build. (WeaponReadingView { Error = 공격력 100 이상인 무기가 없습니다, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
-    [InlineData("ko", "하나 이상의 뷰 빌드에 실패했습니다. (WeaponReadingView { Error = 공격력 100 이상인 무기가 없습니다, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
+    [InlineData("ko", "하나 이상의 뷰 생성에 실패했습니다. (WeaponReadingView { Error = 공격력 100 이상인 무기가 없습니다, Sheets = [Catalog.Weapons, Catalog.Armors] })")]
     public async Task LoadAsync_ViewFailureNamesTheSheetsTheViewReads(string locale, string expected)
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
