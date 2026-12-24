@@ -1,12 +1,12 @@
 {
   "en": {
     "01-getting-started.md": "80f13053007aa7349ab9aba6056806ec9251de5b",
-    "02-introduction.md": "8b42b72de26b12356921bc52d59d75cd71f9572e",
+    "02-introduction.md": "8a8093053aeb5050fbfcc920269ce54d0ca74189",
     "README.md": "d3d41ab365a770a220b63b640df7ebe2ab545f67",
     "guide-code/01-record-and-table.md": "a9bb645ab83cbeace31cb23b4c1c8060170a5205",
     "guide-code/02-foreign-keys.md": "0048d82df4160d097d6f5935630e08a49543efc0",
-    "guide-code/03-load.md": "e72e9625b9e2eb92939629554b97155a8ac58f77",
-    "guide-code/04-views.md": "4c2dd915bcd6a37df072aebe1d4e2811b7da0689",
+    "guide-code/03-load.md": "f29adab1e9b67389c35ab0f43f0d5aa13468b17a",
+    "guide-code/04-views.md": "8f3029aa32961137ad4f1fc3fb8fdb0f6220fa88",
     "guide-code/05-build-pipeline.md": "5b26fed648324bcc28218e9a58f00576ec539b60",
     "guide-code/06-unity.md": "12ff98dcc3cb7d1b9b5afac4127cbf9f6ddb426a",
     "guide-code/06a-unity-setup-6.md": "e543ddd2f86e6b210706c678cd19f7010626e765",
@@ -15,16 +15,16 @@
     "guide-common/standard-header.md": "a7134ae38c285767dc6012ebc2d5685c85942438",
     "guide-data/01-sheet.md": "63a46f2aff05d1012666968a7a42ed12a809551a",
     "guide-data/02-extract.md": "64d4ab75adfdecdfec80cb043c36938aa80704a2",
-    "reference/installation.md": "73819a5363cb28a971a677bc65ce44cded9b5995"
+    "reference/installation.md": "9a4bbd018dd32d39b5b78b27152ff05dd22cd4ea"
   },
   "ja": {
     "01-getting-started.md": "80f13053007aa7349ab9aba6056806ec9251de5b",
-    "02-introduction.md": "8b42b72de26b12356921bc52d59d75cd71f9572e",
+    "02-introduction.md": "8a8093053aeb5050fbfcc920269ce54d0ca74189",
     "README.md": "d3d41ab365a770a220b63b640df7ebe2ab545f67",
     "guide-code/01-record-and-table.md": "a9bb645ab83cbeace31cb23b4c1c8060170a5205",
     "guide-code/02-foreign-keys.md": "0048d82df4160d097d6f5935630e08a49543efc0",
-    "guide-code/03-load.md": "e72e9625b9e2eb92939629554b97155a8ac58f77",
-    "guide-code/04-views.md": "4c2dd915bcd6a37df072aebe1d4e2811b7da0689",
+    "guide-code/03-load.md": "f29adab1e9b67389c35ab0f43f0d5aa13468b17a",
+    "guide-code/04-views.md": "8f3029aa32961137ad4f1fc3fb8fdb0f6220fa88",
     "guide-code/05-build-pipeline.md": "5b26fed648324bcc28218e9a58f00576ec539b60",
     "guide-code/06-unity.md": "12ff98dcc3cb7d1b9b5afac4127cbf9f6ddb426a",
     "guide-code/06a-unity-setup-6.md": "e543ddd2f86e6b210706c678cd19f7010626e765",
@@ -33,16 +33,16 @@
     "guide-common/standard-header.md": "a7134ae38c285767dc6012ebc2d5685c85942438",
     "guide-data/01-sheet.md": "63a46f2aff05d1012666968a7a42ed12a809551a",
     "guide-data/02-extract.md": "64d4ab75adfdecdfec80cb043c36938aa80704a2",
-    "reference/installation.md": "73819a5363cb28a971a677bc65ce44cded9b5995"
+    "reference/installation.md": "9a4bbd018dd32d39b5b78b27152ff05dd22cd4ea"
   },
   "zh-Hans": {
     "01-getting-started.md": "80f13053007aa7349ab9aba6056806ec9251de5b",
-    "02-introduction.md": "8b42b72de26b12356921bc52d59d75cd71f9572e",
+    "02-introduction.md": "8a8093053aeb5050fbfcc920269ce54d0ca74189",
     "README.md": "d3d41ab365a770a220b63b640df7ebe2ab545f67",
     "guide-code/01-record-and-table.md": "a9bb645ab83cbeace31cb23b4c1c8060170a5205",
     "guide-code/02-foreign-keys.md": "0048d82df4160d097d6f5935630e08a49543efc0",
-    "guide-code/03-load.md": "e72e9625b9e2eb92939629554b97155a8ac58f77",
-    "guide-code/04-views.md": "4c2dd915bcd6a37df072aebe1d4e2811b7da0689",
+    "guide-code/03-load.md": "f29adab1e9b67389c35ab0f43f0d5aa13468b17a",
+    "guide-code/04-views.md": "8f3029aa32961137ad4f1fc3fb8fdb0f6220fa88",
     "guide-code/05-build-pipeline.md": "5b26fed648324bcc28218e9a58f00576ec539b60",
     "guide-code/06-unity.md": "12ff98dcc3cb7d1b9b5afac4127cbf9f6ddb426a",
     "guide-code/06a-unity-setup-6.md": "e543ddd2f86e6b210706c678cd19f7010626e765",
@@ -51,16 +51,16 @@
     "guide-common/standard-header.md": "a7134ae38c285767dc6012ebc2d5685c85942438",
     "guide-data/01-sheet.md": "63a46f2aff05d1012666968a7a42ed12a809551a",
     "guide-data/02-extract.md": "64d4ab75adfdecdfec80cb043c36938aa80704a2",
-    "reference/installation.md": "73819a5363cb28a971a677bc65ce44cded9b5995"
+    "reference/installation.md": "9a4bbd018dd32d39b5b78b27152ff05dd22cd4ea"
   },
   "zh-Hant": {
     "01-getting-started.md": "80f13053007aa7349ab9aba6056806ec9251de5b",
-    "02-introduction.md": "8b42b72de26b12356921bc52d59d75cd71f9572e",
+    "02-introduction.md": "8a8093053aeb5050fbfcc920269ce54d0ca74189",
     "README.md": "d3d41ab365a770a220b63b640df7ebe2ab545f67",
     "guide-code/01-record-and-table.md": "a9bb645ab83cbeace31cb23b4c1c8060170a5205",
     "guide-code/02-foreign-keys.md": "0048d82df4160d097d6f5935630e08a49543efc0",
-    "guide-code/03-load.md": "e72e9625b9e2eb92939629554b97155a8ac58f77",
-    "guide-code/04-views.md": "4c2dd915bcd6a37df072aebe1d4e2811b7da0689",
+    "guide-code/03-load.md": "f29adab1e9b67389c35ab0f43f0d5aa13468b17a",
+    "guide-code/04-views.md": "8f3029aa32961137ad4f1fc3fb8fdb0f6220fa88",
     "guide-code/05-build-pipeline.md": "5b26fed648324bcc28218e9a58f00576ec539b60",
     "guide-code/06-unity.md": "12ff98dcc3cb7d1b9b5afac4127cbf9f6ddb426a",
     "guide-code/06a-unity-setup-6.md": "e543ddd2f86e6b210706c678cd19f7010626e765",
@@ -69,6 +69,6 @@
     "guide-common/standard-header.md": "a7134ae38c285767dc6012ebc2d5685c85942438",
     "guide-data/01-sheet.md": "63a46f2aff05d1012666968a7a42ed12a809551a",
     "guide-data/02-extract.md": "64d4ab75adfdecdfec80cb043c36938aa80704a2",
-    "reference/installation.md": "73819a5363cb28a971a677bc65ce44cded9b5995"
+    "reference/installation.md": "9a4bbd018dd32d39b5b78b27152ff05dd22cd4ea"
   }
 }
