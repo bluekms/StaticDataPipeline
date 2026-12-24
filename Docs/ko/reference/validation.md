@@ -18,7 +18,7 @@ Sdp 는 [오류가 있다면 가장 이른 시점에 알립니다](../02-introdu
 
 |대상|검사|
 |-|-|
-|레코드|<ul><li>`sealed partial record` 로 선언했는지</li><li>파라미터의 타입을 지원하는지</li><li>Attribute 를 그 타입에 붙일 수 있는지</li><li>Attribute 의 인자가 맞는지. `[Range]` 의 경계, `[Length]` 의 개수</li><li>`[Key]` 를 둘 이상의 파라미터에 붙이지 않았는지, `[Key]` 를 붙인 파라미터가 nullable 이 아닌지, 키로 쓰는 레코드 안에 컬렉션이 없는지</li><li>두 컬럼을 비교하는 Attribute 와 `[Interval]` 이 가리키는 컬럼이 있고 타입이 맞는지</li></ul>|
+|레코드|<ul><li>`sealed partial record` 로 선언했는지</li><li>파라미터의 타입을 지원하는지</li><li>Attribute 를 그 타입에 붙일 수 있는지</li><li>Attribute 의 인자가 맞는지. `[Range]` 의 경계, `[Length]` 의 개수</li><li>`[Key]` 를 둘 이상의 파라미터에 붙이지 않았는지, `[Key]` 를 붙인 파라미터가 nullable 이 아닌지</li><li>두 컬럼을 비교하는 Attribute 와 `[Interval]` 이 가리키는 컬럼이 있고 타입이 맞는지</li></ul>|
 |외래 키|<ul><li>가리키는 테이블과 컬럼이 있는지</li><li>두 컬럼의 타입이 맞는지</li><li>`[SwitchForeignKey]` 의 조건 컬럼과 조건 값이 맞는지</li></ul>|
 |테이블, TableSet, `StaticDataManager` 를 상속한 타입|<ul><li>`partial` 로 선언했는지</li><li>테이블이 `StaticDataTable` 을 직접 상속하는지</li><li>TableSet 의 파라미터가 테이블이고 nullable 이 아닌지</li><li>같은 프로젝트에 선언했는지</li></ul>|
 |뷰, ViewSet|<ul><li>`partial` 로 선언했는지</li><li>뷰에 TableSet 하나를 받는 생성자 하나만 있는지</li><li>뷰의 TableSet 이 `StaticDataManager` 의 TableSet 과 같은지</li></ul>|

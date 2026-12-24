@@ -124,6 +124,30 @@ public sealed partial record InventoryRecord(
 - `TKey` 와 `TValue` 는 nullable 일 수 없습니다.
 - 한 행에 같은 키를 두 번 적으면 오류입니다.
 
+## 컬렉션이 있는 레코드로 찾을 때
+
+`ImmutableArray`, `FrozenSet` 의 원소나 `FrozenDictionary` 의 키가 컬렉션 파라미터가 있는 레코드이면 값이 같은 레코드를 새로 만들어 `Contains` 나 `TryGetValue` 로 찾아도 찾아지지 않습니다. C# 의 레코드는 컬렉션 파라미터를 내용이 아니라 같은 객체인지로 비교하기 때문입니다. .NET 문서의 [참조 형식 멤버가 있는 레코드](https://learn.microsoft.com/ko-kr/dotnet/csharp/programming-guide/statements-expressions-operators/how-to-define-value-equality-for-a-type#records-with-reference-type-members) 에서 설명합니다.
+
+값으로 찾으려면 둘 중 하나를 합니다.
+
+- 컬렉션을 펼칩니다. 길이가 정해진 컬렉션은 원소마다 파라미터 하나로 선언합니다. 정류장이 항상 둘이면 `ImmutableArray<int> Stops` 대신 `int FirstStop, int SecondStop` 으로 적습니다.
+- 혹은 그 레코드에 `Equals` 와 `GetHashCode` 를 선언합니다. 선언하면 한 행에 같은 원소나 키를 두 번 적었는지도 그 `Equals` 로 검사합니다. .NET 문서의 [값 같음](https://learn.microsoft.com/ko-kr/dotnet/csharp/language-reference/builtin-types/record#value-equality) 에서 설명합니다.
+
+```csharp
+public sealed record Route(int Id, [Length(2)] ImmutableArray<int> Stops)
+{
+    public bool Equals(Route? other)
+    {
+        return other is not null && Id == other.Id && Stops.SequenceEqual(other.Stops);
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Id, Stops.Length);
+    }
+}
+```
+
 ## 유니티에서
 
 `ImmutableArray`, `FrozenSet`, `FrozenDictionary` 는 유니티에 넣는 `System.Collections.Immutable.dll` 에 들어 있습니다. 넣는 방법은 유니티 버전에 따라 [Unity 6.0 이상에 Sdp 넣기](../../guide-code/06a-unity-setup-6.md#의존-dll-넣기) 나 [Unity 6.0 미만에 Sdp 넣기](../../guide-code/06b-unity-setup-before-6.md#의존-dll-넣기) 에서 설명합니다.

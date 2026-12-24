@@ -88,7 +88,7 @@ public sealed partial record MonsterRecord(
 
 - `[Range]` 와 `[RegularExpression]` 은 붙일 수 없습니다. 안쪽 파라미터에 붙입니다.
 - 중첩 레코드는 nullable 로 선언할 수 없습니다. `Position?` 은 오류입니다. 값이 없을 수 있는 것은 안쪽 파라미터에서 선언합니다. 강타입 래퍼만 `ItemId?` 로 선언할 수 있습니다.
-- `[Key]` 를 붙일 수 있습니다. 이때는 안쪽 파라미터의 값을 모두 합친 것이 키입니다. 키로 쓰는 레코드 안에는 컬렉션 파라미터를 둘 수 없습니다.
+- `[Key]` 를 붙일 수 있습니다. 이때는 안쪽 파라미터의 값을 모두 합친 것이 키입니다. 키로 쓰는 레코드 안에 컬렉션 파라미터가 있을 때는 [컬렉션이 있는 레코드로 찾을 때](./collections.md#컬렉션이-있는-레코드로-찾을-때) 에서 설명합니다.
 
 ```csharp
 public sealed record Slot(
@@ -117,7 +117,6 @@ var lesson = tables.TimetableTable.Get(new Slot(1, 2));
 |`SDP0004`|중첩 레코드를 nullable 로 선언했을 때. 중첩 레코드 안에 지원하지 않는 타입의 파라미터가 있을 때. 중첩 레코드 타입의 파라미터에 `[Range("min", "max")]` 형태를 붙였을 때|
 |`SDP0016`|중첩 레코드 타입의 파라미터에 `[Range]`, `[RegularExpression]`, `[NullString]` 을 붙였을 때|
 |`SDP0017`|`FrozenDictionary` 의 값 레코드에 `[Key]` 파라미터가 하나가 아닐 때|
-|`SDP0037`|`[Key]` 를 붙인 파라미터의 타입인 레코드 안에 컬렉션 파라미터가 있을 때|
 
 ## 함께 읽을 것
 
