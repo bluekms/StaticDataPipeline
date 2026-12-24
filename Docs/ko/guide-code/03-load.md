@@ -66,7 +66,7 @@ await staticData.LoadAsync(fileName => File.ReadAllTextAsync(Path.Combine("./csv
 |순서|하는 일|
 |-|-|
 |1|TableSet 의 테이블마다 CSV 를 읽어 레코드로 만듭니다. 타입, `[Range]`, `[RegularExpression]` 같은 컬럼의 조건과 `[Key]` 의 중복을 검사하고 테이블의 `Validate` 를 호출합니다|
-|2|모든 테이블이 로드되면 `[ForeignKey]` 를 붙인 컬럼의 값이 가리키는 테이블에 있는지 검사합니다|
+|2|모든 테이블이 로드되면 `[ForeignKey]` 와 `[SwitchForeignKey]` 를 붙인 컬럼의 값이 가리키는 테이블에 있는지 검사합니다|
 |3|`StaticDataManager` 를 상속한 타입에 `Validate` 를 재정의했다면 호출합니다|
 |4|`Current` 를 새 TableSet 으로 원자적으로 교체하고 걸린 시간을 로그에 남깁니다. 읽는 쪽은 이전 TableSet 과 새 TableSet 중 하나를 온전히 받습니다|
 
@@ -193,7 +193,7 @@ catch (AggregateException error)
 - **Sdp 는 실패한 로드의 오류를 생성자에 넘긴 `ILogger` 에 `Error` 로그 한 건으로 남깁니다.** 모양은 아래 [로그](#로그) 에서 설명합니다. 오류의 내용이 이미 로그에 있으므로 `catch` 에서 다시 로그에 남기지 않습니다.
 - 오류 문구는 실행 환경의 표시 언어를 따릅니다. 이 문서의 예는 한글입니다.
 
-오류 문구의 전체 목록은 [유효성 검사](../reference/validation.md) 에서 설명합니다.
+로드할 때 하는 검사와 예외의 종류는 [유효성 검사](../reference/validation.md) 에서 설명합니다.
 
 ## 로그
 
@@ -205,7 +205,7 @@ catch (AggregateException error)
 |`Error`|`LoadAsync 실패 (12ms, 오류 2개)`|로드가 실패해 예외를 던지기 전에 한 번. 다음 줄부터 오류를 한 줄에 하나씩 적습니다|
 |`Warning`|`LoadAsync 취소 (12ms)`|오류가 모두 취소(`OperationCanceledException`)일 때 `Error` 로그 대신 한 번. 오류는 적지 않습니다|
 |`Trace`|`'ItemTable' 테이블 로드 완료 (3ms)`|테이블 하나를 로드할 때마다|
-|`Trace`|`'QuestRewardView' 뷰 생성 완료 (1ms)`|뷰 하나를 만들 때마다. 뷰를 선언한 프로젝트에서만 남습니다|
+|`Trace`|`'QuestRewardView' 뷰 생성 완료 (1ms)`|뷰 하나를 생성할 때마다. 뷰를 선언한 프로젝트에서만 남습니다|
 
 `Items` 시트의 `Price` 하나가 `2000000` 이고 `Heroes` 시트의 `Level` 하나가 `high` 인 CSV 를 로드하면 `Error` 로그 한 건이 이렇게 남습니다.
 

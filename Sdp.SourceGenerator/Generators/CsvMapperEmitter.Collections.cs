@@ -229,6 +229,7 @@ internal static partial class CsvMapperEmitter
     {
         var info = param.Collection!;
         var elementKeyword = ElementTypeName(info);
+        var comparer = ComparerInstance(info.ElementNested, nestedTokens);
 
         sb.Append(indent).Append("private static global::System.Collections.Frozen.FrozenSet<")
             .Append(elementKeyword)
@@ -242,7 +243,7 @@ internal static partial class CsvMapperEmitter
         {
             EmitFixedLengthExcessColumnCheck(sb, param, indent);
             sb.Append(indent).Append("    var set = new global::System.Collections.Generic.HashSet<")
-                .Append(elementKeyword).Append(">(").Append(info.Length).AppendLine(");");
+                .Append(elementKeyword).Append(">(").Append(info.Length).Append(comparer is null ? string.Empty : ", " + comparer).AppendLine(");");
 
             for (var i = 0; i < info.Length; i++)
             {
@@ -259,7 +260,7 @@ internal static partial class CsvMapperEmitter
         else
         {
             sb.Append(indent).Append("    var set = new global::System.Collections.Generic.HashSet<")
-                .Append(elementKeyword).AppendLine(">();");
+                .Append(elementKeyword).Append(">(").Append(comparer).AppendLine(");");
             EmitDynamicElementLoopBegin(sb, param, indent);
             sb.Append(indent).Append("        var __e = ")
                 .Append(EmitColumnElementConversion(param, "__ek", ownerToken, nestedTokens)).AppendLine(";");
@@ -289,6 +290,7 @@ internal static partial class CsvMapperEmitter
         var keyParam = valueNested.Parameters.Single(static nestedParameter => nestedParameter.IsKey);
         var keyMemberAccess = EmitHelper.EscapeIdentifier(keyParam.Name);
         var valueToken = nestedTokens[valueNested.Symbol];
+        var comparer = ComparerInstance(keyParam.Nested, nestedTokens);
 
         sb.Append(indent).Append("private static global::System.Collections.Frozen.FrozenDictionary<")
             .Append(keyKeyword).Append(", ").Append(valueFullName)
@@ -301,7 +303,7 @@ internal static partial class CsvMapperEmitter
         {
             EmitFixedLengthExcessColumnCheck(sb, param, indent);
             sb.Append(indent).Append("    var dict = new global::System.Collections.Generic.Dictionary<")
-                .Append(keyKeyword).Append(", ").Append(valueFullName).Append(">(").Append(info.Length).AppendLine(");");
+                .Append(keyKeyword).Append(", ").Append(valueFullName).Append(">(").Append(info.Length).Append(comparer is null ? string.Empty : ", " + comparer).AppendLine(");");
 
             for (var i = 0; i < info.Length; i++)
             {
@@ -318,7 +320,7 @@ internal static partial class CsvMapperEmitter
         else
         {
             sb.Append(indent).Append("    var dict = new global::System.Collections.Generic.Dictionary<")
-                .Append(keyKeyword).Append(", ").Append(valueFullName).AppendLine(">();");
+                .Append(keyKeyword).Append(", ").Append(valueFullName).Append(">(").Append(comparer).AppendLine(");");
             EmitDynamicElementLoopBegin(sb, param, indent);
             sb.Append(indent).Append("        var __v = __MapNested_")
                 .Append(valueToken).AppendLine("(headers, values, __ek);");

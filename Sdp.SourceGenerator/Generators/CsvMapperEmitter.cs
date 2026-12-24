@@ -178,6 +178,7 @@ internal static partial class CsvMapperEmitter
     {
         var emittedHelperTypes = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
         EmitHelpersRecursive(sb, parameters, emittedHelperTypes, indent, ownerToken: string.Empty, nestedTokens);
+        EmitComparers(sb, parameters, indent, nestedTokens);
     }
 
     private static void EmitHelpersRecursive(

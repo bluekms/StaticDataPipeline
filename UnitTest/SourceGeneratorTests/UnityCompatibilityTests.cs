@@ -17,6 +17,7 @@ public class UnityCompatibilityTests(ITestOutputHelper testOutputHelper)
         // 소비자 코드도 C# 9 문법으로 작성한다 (block namespace, primary constructor 미사용).
         // language=C#
         const string source = """
+            using System.Collections.Frozen;
             using System.Collections.Immutable;
             using Microsoft.Extensions.Logging;
             using Sdp.Attributes;
@@ -28,8 +29,10 @@ public class UnityCompatibilityTests(ITestOutputHelper testOutputHelper)
             {
                 public sealed partial record Address(string City, string Detail);
 
+                public sealed partial record Route(int Id, ImmutableArray<int> Stops);
+
                 [StaticDataRecord("File", "Events")]
-                public sealed partial record EventRecord([Key] int Id, string Name, Address Where, ImmutableArray<int> Tags);
+                public sealed partial record EventRecord([Key] int Id, string Name, Address Where, ImmutableArray<int> Tags, FrozenSet<Route> Routes);
 
                 [StaticDataRecord("File", "Items")]
                 public sealed partial record ItemRecord(
