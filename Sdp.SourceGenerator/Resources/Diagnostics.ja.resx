@@ -32,7 +32,7 @@
     <value>レコード '{0}' のパラメーター '{1}': [Range] の境界 ({2}、{3}) を型 '{4}' の値として読み取れないか、その型の範囲を超えています</value>
   </data>
   <data name="RedundantTypedRange" xml:space="preserve">
-    <value>レコード '{0}' のパラメーター '{1}' の [Range] は、typeof 引数の形式ではなく数値の形式で指定してください: [Range({2}, {3})]</value>
+    <value>レコード '{0}' のパラメーター '{1}' の [Range] は、typeof 引数を付けずに数値の形式で指定してください: [Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">
     <value>生成対象の型 '{0}' は、ジェネリック型にすることも、ジェネリック型の中にネストすることもできません</value>
@@ -77,7 +77,7 @@
     <value>レコード '{0}' のパラメーター '{1}': [{2}] が自分自身を参照しています</value>
   </data>
   <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
-    <value>レコード '{0}' のパラメーター '{1}': [{2}] は '{3}' の [{4}] と同じ比較です。どちらか一方にだけ適用してください。</value>
+    <value>レコード '{0}' のパラメーター '{1}': [{2}] は列 '{3}' の [{4}] と同じ比較です。どちらか一方にだけ適用してください。</value>
   </data>
   <data name="IntervalColumnNotFound" xml:space="preserve">
     <value>レコード '{0}' の [Interval] が参照する列 '{1}' は、そのレコードのパラメーターではないか、[Ignore] が適用されています</value>
@@ -152,7 +152,7 @@
     <value>TableSet のパラメーター '{0}' のテーブルである型 '{1}' は、このプロジェクトで宣言しなければなりません</value>
   </data>
   <data name="StaticDataManagerTypeArgumentMustBeClosed" xml:space="preserve">
-    <value>StaticDataManager を継承した '{0}' の型引数が型パラメーター ('{1}') です。ソースは、閉じた型で直接継承した場合にのみ生成されます。</value>
+    <value>StaticDataManager を継承した型 '{0}' の型引数が型パラメーター '{1}' です。ソースは、閉じた型で直接継承した場合にのみ生成されます。</value>
   </data>
   <data name="StaticDataManagerMustBePartial" xml:space="preserve">
     <value>StaticDataManager を継承した型 '{0}' は partial で宣言してください</value>

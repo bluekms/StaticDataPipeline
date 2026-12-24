@@ -32,7 +32,7 @@
     <value>記錄 '{0}' 的參數 '{1}'：無法將 [Range] 的邊界（{2}、{3}）讀取為 '{4}' 型別的值，或邊界超出該型別的範圍</value>
   </data>
   <data name="RedundantTypedRange" xml:space="preserve">
-    <value>記錄 '{0}' 的參數 '{1}' 的 [Range] 請使用數值形式，而不是 typeof 引數形式：[Range({2}, {3})]</value>
+    <value>記錄 '{0}' 的參數 '{1}' 的 [Range] 請使用不帶 typeof 引數的數值形式：[Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">
     <value>作為產生目標的型別 '{0}' 不能是泛型型別，也不能巢狀於泛型型別中</value>
@@ -77,7 +77,7 @@
     <value>記錄 '{0}' 的參數 '{1}'：[{2}] 指向自身</value>
   </data>
   <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
-    <value>記錄 '{0}' 的參數 '{1}'：[{2}] 與 '{3}' 的 [{4}] 是同一個比較。請只套用在其中一個上。</value>
+    <value>記錄 '{0}' 的參數 '{1}'：[{2}] 與欄 '{3}' 的 [{4}] 是同一個比較。請只套用在其中一個上。</value>
   </data>
   <data name="IntervalColumnNotFound" xml:space="preserve">
     <value>記錄 '{0}' 的 [Interval] 指向的欄 '{1}' 不是該記錄的參數，或套用了 [Ignore]</value>
@@ -152,7 +152,7 @@
     <value>作為 TableSet 參數 '{0}' 的資料表的型別 '{1}' 必須在此專案中宣告</value>
   </data>
   <data name="StaticDataManagerTypeArgumentMustBeClosed" xml:space="preserve">
-    <value>繼承 StaticDataManager 的 '{0}' 的型別引數是型別參數（'{1}'）。只有用封閉型別直接繼承時才會產生原始碼。</value>
+    <value>繼承 StaticDataManager 的型別 '{0}' 的型別引數是型別參數 '{1}'。只有用封閉型別直接繼承時才會產生原始碼。</value>
   </data>
   <data name="StaticDataManagerMustBePartial" xml:space="preserve">
     <value>繼承 StaticDataManager 的型別 '{0}' 必須宣告為 partial</value>

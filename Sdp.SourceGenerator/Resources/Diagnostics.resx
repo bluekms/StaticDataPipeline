@@ -31,7 +31,7 @@
     <value>Parameter '{1}' of record '{0}': the bounds of [Range] ({2}, {3}) cannot be read as values of type '{4}' or are out of the range of that type</value>
   </data>
   <data name="RedundantTypedRange" xml:space="preserve">
-    <value>Write [Range] on parameter '{1}' of record '{0}' in the numeric form instead of the typeof form: [Range({2}, {3})]</value>
+    <value>Write [Range] on parameter '{1}' of record '{0}' in the numeric form without the typeof argument: [Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">
     <value>Generation target type '{0}' cannot be a generic type or be nested in a generic type</value>
@@ -76,7 +76,7 @@
     <value>Parameter '{1}' of record '{0}': [{2}] refers to itself</value>
   </data>
   <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
-    <value>Parameter '{1}' of record '{0}': [{2}] is the same comparison as [{4}] on '{3}'. Use it on only one of them.</value>
+    <value>Parameter '{1}' of record '{0}': [{2}] is the same comparison as [{4}] on column '{3}'. Use it on only one of them.</value>
   </data>
   <data name="IntervalColumnNotFound" xml:space="preserve">
     <value>Column '{1}', which [Interval] on record '{0}' refers to, is not a parameter of the record or has [Ignore]</value>
@@ -151,7 +151,7 @@
     <value>Type '{1}', the table of TableSet parameter '{0}', must be declared in this project</value>
   </data>
   <data name="StaticDataManagerTypeArgumentMustBeClosed" xml:space="preserve">
-    <value>A type argument of '{0}', which derives from StaticDataManager, is a type parameter ('{1}'). Source is generated only when the type derives directly with closed types.</value>
+    <value>A type argument of type '{0}', which derives from StaticDataManager, is the type parameter '{1}'. Source is generated only when the type derives directly with closed types.</value>
   </data>
   <data name="StaticDataManagerMustBePartial" xml:space="preserve">
     <value>Type '{0}' derived from StaticDataManager must be declared partial</value>
