@@ -102,6 +102,9 @@
   <data name="RecordMustBeSealed" xml:space="preserve">
     <value>Record '{0}' with [StaticDataRecord] must be declared sealed</value>
   </data>
+  <data name="KeyOnIgnoredParameter" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': when [Key] and [Ignore] are used together, the sheet value is not read and the key is the default value in every row. Remove one of them.</value>
+  </data>
   <data name="TableSetRecordMustBePartial" xml:space="preserve">
     <value>TableSet type '{0}' must be declared as a partial record</value>
   </data>

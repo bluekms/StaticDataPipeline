@@ -100,6 +100,9 @@
   <data name="KeyAttributeMustBeNonNullable" xml:space="preserve">
     <value>記錄 '{1}' 的參數 '{0}'：套用了 [Key] 的參數不能是 nullable。</value>
   </data>
+  <data name="KeyOnIgnoredParameter" xml:space="preserve">
+    <value>記錄 '{1}' 的參數 '{0}'：同時套用 [Key] 和 [Ignore] 時不會讀取工作表中的值，所有列的鍵都會是預設值。請刪除其中一個。</value>
+  </data>
   <data name="StaticDataRecordMustHaveAtMostOneKey" xml:space="preserve">
     <value>記錄 '{0}'：最多只能有一個參數套用 [Key]。不支援複合鍵，請改用記錄型別的鍵。</value>
   </data>
