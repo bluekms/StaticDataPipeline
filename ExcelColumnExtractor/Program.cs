@@ -109,11 +109,11 @@ public class Program
         sw.Restart();
 
         var rowsWithUnreadableKey = new HashSet<BodyColumnAggregator.ExtractedRow>();
-        DataBodyChecker.Check(catalogs, extractedTableMap, logger, failures, rowsWithUnreadableKey);
+        DataBodyChecker.Check(catalogs, extractedTableMap, failures, rowsWithUnreadableKey);
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(DataBodyChecker), null);
 
         sw.Restart();
-        KeyDuplicateChecker.Check(catalogs, extractedTableMap, logger, failures, rowsWithUnreadableKey);
+        KeyDuplicateChecker.Check(catalogs, extractedTableMap, failures, rowsWithUnreadableKey);
         LogTrace(logger, sw.Elapsed.TotalMilliseconds, nameof(KeyDuplicateChecker), null);
 
         if (failures.Count > 0)

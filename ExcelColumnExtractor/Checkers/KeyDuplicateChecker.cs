@@ -4,7 +4,6 @@ using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Mappings;
 using ExcelColumnExtractor.Resources;
 using ExcelColumnExtractor.Scanners;
-using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Schemata;
@@ -21,12 +20,9 @@ public static class KeyDuplicateChecker
     public static void Check(
         MetadataCatalogs metadataCatalogs,
         ExtractedTableMap extractedTableMap,
-        ILogger<Program> logger,
-        List<ExtractionException.Failure>? deferredFailures = null,
+        List<ExtractionException.Failure> failures,
         IReadOnlySet<BodyColumnAggregator.ExtractedRow>? rowsWithUnreadableKey = null)
     {
-        var failures = deferredFailures ?? new List<ExtractionException.Failure>();
-
         foreach (var (recordSchema, table) in extractedTableMap.SortedTables)
         {
             try
@@ -36,17 +32,7 @@ public static class KeyDuplicateChecker
             catch (Exception e)
             {
                 failures.Add(new(recordSchema, e));
-                if (deferredFailures is null)
-                {
-                    var exceptionForLog = InputFailure.ExceptionForLog(e);
-                    LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
-                }
             }
-        }
-
-        if (deferredFailures is null && failures.Count > 0)
-        {
-            throw new ExtractionException(failures);
         }
     }
 
@@ -216,7 +202,4 @@ public static class KeyDuplicateChecker
             return hash.ToHashCode();
         }
     }
-
-    private static readonly Action<ILogger, string, Exception?> LogError =
-        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
 }

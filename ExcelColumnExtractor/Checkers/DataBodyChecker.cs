@@ -1,7 +1,6 @@
 using ExcelColumnExtractor.Aggregator;
 using ExcelColumnExtractor.Exceptions;
 using ExcelColumnExtractor.Mappings;
-using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Schemata;
@@ -16,12 +15,9 @@ public static class DataBodyChecker
     public static void Check(
         MetadataCatalogs metadataCatalogs,
         ExtractedTableMap extractedTableMap,
-        ILogger<Program> logger,
-        List<ExtractionException.Failure>? deferredFailures = null,
+        List<ExtractionException.Failure> failures,
         HashSet<BodyColumnAggregator.ExtractedRow>? rowsWithUnreadableKey = null)
     {
-        var failures = deferredFailures ?? new List<ExtractionException.Failure>();
-
         foreach (var (recordSchema, table) in extractedTableMap.SortedTables)
         {
             var errors = new List<Exception>();
@@ -37,17 +33,7 @@ public static class DataBodyChecker
             foreach (var error in errors)
             {
                 failures.Add(new(recordSchema, error));
-                if (deferredFailures is null)
-                {
-                    var exceptionForLog = InputFailure.ExceptionForLog(error);
-                    LogError(logger, RecordErrorLine.Format(recordSchema, error.Message), exceptionForLog);
-                }
             }
-        }
-
-        if (deferredFailures is null && failures.Count > 0)
-        {
-            throw new ExtractionException(failures);
         }
     }
 
@@ -63,30 +49,22 @@ public static class DataBodyChecker
 
         foreach (var row in table.Rows)
         {
-            var context = CompatibilityContext.CreateNoCollect(metadataCatalogs, row.Data);
+            var context = CompatibilityContext.CreateNoCollect(metadataCatalogs, row.Data, errors: errors);
             var isRowReadable = true;
 
             foreach (var parameterSchema in recordSchema.ParameterSchemata)
             {
-                var startPosition = context.Position;
-                try
+                var errorCount = errors.Count;
+                parameterSchema.CheckCompatibilityOrCollect(context);
+                if (errors.Count == errorCount)
                 {
-                    parameterSchema.CheckCompatibility(context);
+                    continue;
                 }
-                catch (Exception e)
+
+                isRowReadable = false;
+                if (parameterSchema.HasAttribute<KeyAttribute>())
                 {
-                    errors.Add(e);
-                    isRowReadable = false;
-
-                    // 다음 파라미터를 이어서 검사하도록 위치를 이 파라미터의 마지막 셀 다음으로 옮기고 경로를 최상위로 되돌린다.
-                    var cellCount = CountCells(row.Data, startPosition, parameterSchema.ColumnName);
-                    context.Skip(startPosition + cellCount - context.Position);
-                    context.RestorePath(string.Empty);
-
-                    if (parameterSchema.HasAttribute<KeyAttribute>())
-                    {
-                        rowsWithUnreadableKey?.Add(row);
-                    }
+                    rowsWithUnreadableKey?.Add(row);
                 }
             }
 
@@ -97,14 +75,7 @@ public static class DataBodyChecker
                 continue;
             }
 
-            try
-            {
-                ColumnComparisonChecker.Check(recordSchema.ParameterSchemata, context);
-            }
-            catch (Exception e)
-            {
-                errors.Add(e);
-            }
+            ColumnComparisonChecker.Check(recordSchema.ParameterSchemata, context);
 
             intervalRows?.Add(context);
         }
@@ -112,31 +83,7 @@ public static class DataBodyChecker
         // 행이 빠진 채로 구간을 견주면 빠진 행의 자리를 구간 사이의 틈으로 알리게 된다.
         if (!hasUnreadableRow)
         {
-            intervalRows?.Check();
+            intervalRows?.Check(errors);
         }
     }
-
-    // 한 파라미터의 셀은 헤더가 컬럼 이름과 같거나 컬럼 이름 뒤에 '.' 이나 '[' 가 이어진다.
-    private static int CountCells(IReadOnlyList<CellData> cells, int startPosition, string columnName)
-    {
-        var count = 0;
-        while (startPosition + count < cells.Count)
-        {
-            var header = cells[startPosition + count].Header ?? string.Empty;
-            var isCellOfColumn = header == columnName
-                || header.StartsWith(columnName + ".", StringComparison.Ordinal)
-                || header.StartsWith(columnName + "[", StringComparison.Ordinal);
-            if (!isCellOfColumn)
-            {
-                break;
-            }
-
-            count++;
-        }
-
-        return count;
-    }
-
-    private static readonly Action<ILogger, string, Exception?> LogError =
-        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(DataBodyChecker)), "{Message}");
 }

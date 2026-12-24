@@ -25,11 +25,10 @@ public static class RequiredHeadersChecker
         ExcelSheetNameMap sheetNameMap,
         string? startCell,
         ILogger logger,
-        List<ExtractionException.Failure>? deferredFailures = null)
+        List<ExtractionException.Failure> failures)
     {
         var result = new Dictionary<RecordSchema, RequiredHeaderMapping>(recordSchemaCatalog.StaticDataRecordSchemata.Count);
 
-        var failures = deferredFailures ?? new List<ExtractionException.Failure>();
         var missingWorkbookFailures = new Dictionary<string, ArgumentException>(StringComparer.Ordinal);
         foreach (var recordSchema in recordSchemaCatalog.StaticDataRecordSchemata)
         {
@@ -47,10 +46,6 @@ public static class RequiredHeadersChecker
                 var missingWorkbookFailure = new ArgumentException(missingWorkbookMessage);
                 missingWorkbookFailures.Add(workbookName, missingWorkbookFailure);
                 failures.Add(new(recordSchema, missingWorkbookFailure, IsWorkbookFailure: true));
-                if (deferredFailures is null)
-                {
-                    LogWorkbookError(logger, missingWorkbookMessage, null);
-                }
 
                 continue;
             }
@@ -74,17 +69,10 @@ public static class RequiredHeadersChecker
             catch (Exception e)
             {
                 failures.Add(new(recordSchema, e));
-                if (deferredFailures is null)
-                {
-                    var exceptionForLog = InputFailure.ExceptionForLog(e);
-                    LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
-                }
             }
         }
 
-        return deferredFailures is null && failures.Count > 0
-            ? throw new ExtractionException(failures)
-            : new(result);
+        return new(result);
     }
 
     private static void EnsureSheetVisible(ExcelSheetName excelSheetName)
@@ -291,10 +279,4 @@ public static class RequiredHeadersChecker
 
         return -1;
     }
-
-    private static readonly Action<ILogger, string, Exception?> LogError =
-        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
-
-    private static readonly Action<ILogger, string, Exception?> LogWorkbookError =
-        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogWorkbookError)), "{ErrorMessage}");
 }

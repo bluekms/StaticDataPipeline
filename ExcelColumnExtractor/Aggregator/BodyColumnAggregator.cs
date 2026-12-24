@@ -24,11 +24,10 @@ public static class BodyColumnAggregator
         ExcelSheetNameMap sheetNameMap,
         RequiredHeaderMap requiredHeaderMap,
         ILogger logger,
-        List<ExtractionException.Failure>? deferredFailures = null)
+        List<ExtractionException.Failure> failures)
     {
         var result = new Dictionary<RecordSchema, ExtractedTable>();
 
-        var failures = deferredFailures ?? new List<ExtractionException.Failure>();
         var formulaCellsByWorkbook = new Dictionary<string, FormulaCellsBySheet>(StringComparer.Ordinal);
         foreach (var recordSchema in recordSchemaList)
         {
@@ -79,17 +78,10 @@ public static class BodyColumnAggregator
             catch (Exception e)
             {
                 failures.Add(new(recordSchema, e));
-                if (deferredFailures is null)
-                {
-                    var exceptionForLog = InputFailure.ExceptionForLog(e);
-                    LogError(logger, RecordErrorLine.Format(recordSchema, e.Message), exceptionForLog);
-                }
             }
         }
 
-        return deferredFailures is null && failures.Count > 0
-            ? throw new ExtractionException(failures)
-            : new(result);
+        return new(result);
     }
 
     private static FormulaCellsBySheet GetFormulaCellsBySheet(
@@ -141,9 +133,6 @@ public static class BodyColumnAggregator
     }
 
     private const int MaxReportedFormulaCells = 10;
-
-    private static readonly Action<ILogger, string, Exception?> LogError =
-        LoggerMessage.Define<string>(LogLevel.Error, new EventId(0, nameof(LogError)), "{Message}");
 
     private static readonly Action<ILogger, string, Exception?> LogInformation =
         LoggerMessage.Define<string>(LogLevel.Information, new EventId(2, nameof(LogInformation)), "{Message}");
