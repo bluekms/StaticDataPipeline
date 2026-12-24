@@ -26,6 +26,9 @@
     <EmbeddedResource Update="Resources\Messages.zh-Hans.resx">
       <DependentUpon>Messages.resx</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Messages.zh-Hant.resx">
+      <DependentUpon>Messages.resx</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
 
   <ItemGroup>

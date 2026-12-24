@@ -19,6 +19,14 @@
     <InternalsVisibleTo Include="UnitTest" />
   </ItemGroup>
 
+  <!-- 분석기는 dll 하나로 배포되므로 언어별 문구를 위성 어셈블리로 나누지 않고 이 어셈블리에 함께 넣는다 -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\Diagnostics.*.resx">
+      <WithCulture>false</WithCulture>
+      <LogicalName>Sdp.SourceGenerator.Resources.%(Filename).resources</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="5.0.0-1.25277.114">
       <PrivateAssets>all</PrivateAssets>

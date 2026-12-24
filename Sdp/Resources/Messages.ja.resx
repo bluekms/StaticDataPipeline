@@ -83,7 +83,7 @@
     <value>ビュー '{Name}' のビルド完了 ({ElapsedMs}ms)</value>
   </data>
   <data name="LoadAsyncAlreadyInProgress" xml:space="preserve">
-    <value>LoadAsync はすでに実行中です。同時ロードはサポートしていません。</value>
+    <value>LoadAsync はすでに実行中です。同時ロードはサポートされていません。</value>
   </data>
   <data name="ViewConstructorNotFound" xml:space="preserve">
     <value>ビュー '{0}' には型 '{1}' を受け取るコンストラクターが必要です。</value>
@@ -116,19 +116,19 @@
     <value>列 '{3}' の値 '{0}' を {1} 型として読み取れません。形式: {2} (例: {4})</value>
   </data>
   <data name="CellEnumMemberUndefined" xml:space="preserve">
-    <value>列 '{2}' の値 '{0}' は enum '{1}' のメンバーにしてください。</value>
+    <value>列 '{2}' の値 '{0}' は enum '{1}' のメンバーでなければなりません。</value>
   </data>
   <data name="MappedValueOutOfRange" xml:space="preserve">
-    <value>列 '{0}' の値 '{3}' は '{1}' から '{2}' の範囲にしてください。</value>
+    <value>列 '{0}' の値 '{3}' は '{1}' から '{2}' までの範囲でなければなりません。</value>
   </data>
   <data name="MappedValuePatternMismatch" xml:space="preserve">
-    <value>列 '{1}' の値 '{0}' はパターン '{2}' に一致させてください。</value>
+    <value>列 '{1}' の値 '{0}' はパターン '{2}' に一致しなければなりません。</value>
   </data>
   <data name="MappedCountOutOfRange" xml:space="preserve">
-    <value>列 '{0}' には要素が {3} 個ありますが、入力できるのは {1} 個から {2} 個までです。</value>
+    <value>列 '{0}' には要素が {3} 個ありますが、指定できるのは {1} 個から {2} 個までです。</value>
   </data>
   <data name="MappedCountNotExact" xml:space="preserve">
-    <value>列 '{0}' には要素が {3} 個ありますが、{1} 個入力してください。</value>
+    <value>列 '{0}' には要素が {3} 個ありますが、ちょうど {1} 個でなければなりません。</value>
   </data>
   <data name="MappedDuplicateSetValue" xml:space="preserve">
     <value>列 '{1}' で値 {0} が重複しています。</value>
@@ -143,22 +143,22 @@
     <value>列 '{0}' がコレクション '{2}' に宣言した長さ ({1}) を超えています。</value>
   </data>
   <data name="MapperNotSupported" xml:space="preserve">
-    <value>ソース ジェネレーターがレコード '{0}' の CSV マッパーを生成できませんでした。サポートしていないパラメーターの型があります。プロジェクトのビルド出力の SDP 診断を確認してください。</value>
+    <value>ソース ジェネレーターがレコード '{0}' の CSV マッパーを生成できませんでした。サポートされていないパラメーターの型があります。プロジェクトのビルド出力の SDP 診断を確認してください。</value>
   </data>
   <data name="SwitchFkValueNotFound" xml:space="preserve">
     <value>{6}'{0}.{1}' の値 '{2}' が '{3}' にありません (列 '{4}' の値が '{5}' の場合)。</value>
   </data>
   <data name="MappedNotGreaterThan" xml:space="preserve">
-    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' より大きくしてください。</value>
+    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' より大きくなければなりません。</value>
   </data>
   <data name="MappedNotGreaterThanOrEqual" xml:space="preserve">
-    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' 以上にしてください。</value>
+    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' 以上でなければなりません。</value>
   </data>
   <data name="MappedNotLessThan" xml:space="preserve">
-    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' より小さくしてください。</value>
+    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' より小さくなければなりません。</value>
   </data>
   <data name="MappedNotLessThanOrEqual" xml:space="preserve">
-    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' 以下にしてください。</value>
+    <value>列 '{0}' の値 '{1}' は列 '{2}' の値 '{3}' 以下でなければなりません。</value>
   </data>
   <data name="IntervalStartAfterEnd" xml:space="preserve">
     <value>{0}'{1}': 列 '{2}' の値 '{3}' が列 '{4}' の値 '{5}' より後です。</value>
@@ -170,6 +170,6 @@
     <value>{0}区間が重なっています: '{1}' の列 '{2}' に値がないため、その後に始まる区間は置けませんが、'{3}' の列 '{4}' の値が '{5}' です。</value>
   </data>
   <data name="IntervalGap" xml:space="preserve">
-    <value>{0}区間の間が空いています: '{1}' (列 '{2}' の値 '{3}')、'{4}' (列 '{5}' の値 '{6}')</value>
+    <value>{0}区間の間に空きがあります: '{1}' (列 '{2}' の値 '{3}')、'{4}' (列 '{5}' の値 '{6}')</value>
   </data>
 </root>

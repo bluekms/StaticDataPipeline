@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="RecordMustBePartial" xml:space="preserve">
+    <value>Record '{0}' with [StaticDataRecord] must be declared partial</value>
+  </data>
+  <data name="ContainingTypeMustBePartial" xml:space="preserve">
+    <value>Type '{0}', which contains an Sdp source generation target, must be declared partial</value>
+  </data>
+  <data name="MultipleKeyAttributes" xml:space="preserve">
+    <value>Record '{0}' can have [Key] on only one parameter (currently {1}: {2})</value>
+  </data>
+  <data name="UnsupportedMapperParameter" xml:space="preserve">
+    <value>Parameter {1} of record '{0}': the CSV mapper does not support this type or configuration</value>
+  </data>
+  <data name="RecordMustHaveSinglePrimaryConstructor" xml:space="preserve">
+    <value>Type '{0}' must declare a primary constructor</value>
+  </data>
+  <data name="NullableCollectionNotSupported" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': a nullable collection is not supported. A collection cannot be nullable; only its elements can be nullable. For example, ImmutableArray&lt;int?&gt; is allowed and ImmutableArray&lt;int&gt;? is not.</value>
+  </data>
+  <data name="SingleColumnCollectionNotAllowedOnDictionary" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': [SingleColumnCollection] cannot be used on a FrozenDictionary</value>
+  </data>
+  <data name="RangeBoundOutOfTypeRange" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': the bounds of [Range] ({2}, {3}) cannot be read as values of type '{4}' or are out of the range of that type</value>
+  </data>
+  <data name="RedundantTypedRange" xml:space="preserve">
+    <value>Write [Range] on parameter '{1}' of record '{0}' in the numeric form without the typeof argument: [Range({2}, {3})]</value>
+  </data>
+  <data name="RecordCannotBeGeneric" xml:space="preserve">
+    <value>Generation target type '{0}' cannot be a generic type or be nested in a generic type</value>
+  </data>
+  <data name="LengthMustBePositive" xml:space="preserve">
+    <value>The count given to [Length] on parameter '{1}' of record '{0}' (the maximum, for a range) must be at least 1 (current value: {2})</value>
+  </data>
+  <data name="RangeMinimumExceedsMaximum" xml:space="preserve">
+    <value>The range minimum ({2}) of parameter '{1}' of record '{0}' is greater than the maximum ({3})</value>
+  </data>
+  <data name="AttributeNotApplicable" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': [{2}] cannot be used on type '{3}'</value>
+  </data>
+  <data name="FrozenDictionaryValueMustHaveSingleKey" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': record '{2}', the value of the FrozenDictionary, must declare exactly one parameter with [Key] (current count: {3})</value>
+  </data>
+  <data name="FrozenDictionaryKeyTypeMismatch" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': the FrozenDictionary key type '{2}' must match type '{5}' of parameter '{4}' with [Key] in the value record '{3}'</value>
+  </data>
+  <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
+    <value>The minimum of [Length] on parameter '{1}' of record '{0}' must be 0 or greater (current value: {2})</value>
+  </data>
+  <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
+    <value>[{2}] on parameter '{1}' of record '{0}' cannot have a null argument</value>
+  </data>
+  <data name="SingleValueRecordInnerMustBeNonNullable" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': type '{2}' is a strongly typed wrapper, but the type of its inner parameter '{3}' is nullable. Remove the ? from the inner parameter, and where a value can be missing declare the type as '{2}?' with [NullString].</value>
+  </data>
+  <data name="KeyMustBeNonNullable" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': a parameter with [Key] cannot be nullable. Remove the ? from the type.</value>
+  </data>
+  <data name="ComparisonColumnNotFound" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': column '{3}', which [{2}] refers to, is not a parameter of the same record</value>
+  </data>
+  <data name="ComparisonColumnTypeMismatch" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': type '{4}' of column '{3}', which [{2}] refers to, differs from type '{5}' of parameter '{1}'</value>
+  </data>
+  <data name="ComparisonColumnNotComparable" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': column '{3}', which [{2}] refers to, is a collection or has [Ignore], so it cannot be compared</value>
+  </data>
+  <data name="ComparisonColumnIsSelf" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': [{2}] refers to itself</value>
+  </data>
+  <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': [{2}] is the same comparison as [{4}] on column '{3}'. Use it on only one of them.</value>
+  </data>
+  <data name="IntervalColumnNotFound" xml:space="preserve">
+    <value>Column '{1}', which [Interval] on record '{0}' refers to, is not a parameter of the record or has [Ignore]</value>
+  </data>
+  <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
+    <value>[Interval] on record '{0}': column '{1}' (type '{2}') and column '{3}' (type '{4}') must be numeric, char, date, time, or enum columns of the same type, and column '{1}' cannot be nullable</value>
+  </data>
+  <data name="IntervalGroupByNotSupported" xml:space="preserve">
+    <value>[Interval] on record '{0}': GroupBy column '{1}' must be a single-value column and cannot be nullable</value>
+  </data>
+  <data name="IntervalInclusiveGapRequiresInteger" xml:space="preserve">
+    <value>[Interval] on record '{0}': EndInclusive = true and AllowGap = false can be used together only with an integer type (current type: '{1}')</value>
+  </data>
+  <data name="IntervalColumnsMustDiffer" xml:space="preserve">
+    <value>[Interval] on record '{0}' uses column '{1}' as both the start and the end column</value>
+  </data>
+  <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': record '{2}' has no parameters without [Ignore]</value>
+  </data>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': [Length({2}, {2})] has the same minimum and maximum, so write it as [Length({2})]</value>
+  </data>
+  <data name="RecordMustBeSealed" xml:space="preserve">
+    <value>Record '{0}' with [StaticDataRecord] must be declared sealed</value>
+  </data>
+  <data name="TableSetRecordMustBePartial" xml:space="preserve">
+    <value>TableSet type '{0}' must be declared as a partial record</value>
+  </data>
+  <data name="StaticDataTableMustBePartial" xml:space="preserve">
+    <value>Table '{0}' derived from StaticDataTable must be declared partial</value>
+  </data>
+  <data name="ForeignKeySwitchConflict" xml:space="preserve">
+    <value>[ForeignKey] and [SwitchForeignKey] cannot be used together on parameter '{1}' of record '{0}'</value>
+  </data>
+  <data name="ForeignKeyTargetNotFound" xml:space="preserve">
+    <value>Parameter '{2}' of record '{1}': FK target parameter '{0}' not found in the TableSet</value>
+  </data>
+  <data name="ForeignKeyTargetColumnNotFound" xml:space="preserve">
+    <value>Parameter '{3}' of record '{2}': FK target column '{0}' not found in record '{1}'</value>
+  </data>
+  <data name="ForeignKeyTargetIsSingleColumnCollection" xml:space="preserve">
+    <value>Parameter '{3}' of record '{2}': column '{0}' of record '{1}' has [SingleColumnCollection], so it cannot be an FK target</value>
+  </data>
+  <data name="SwitchForeignKeyDuplicateConditionValue" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': [SwitchForeignKey] has a duplicate condition (Column='{2}', Value='{3}')</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnNotFound" xml:space="preserve">
+    <value>Parameter '{2}' of record '{1}': condition column '{0}' of [SwitchForeignKey] not found in this record</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnMismatch" xml:space="preserve">
+    <value>All [SwitchForeignKey] attributes on parameter '{1}' of record '{0}' must use the same condition column</value>
+  </data>
+  <data name="ForeignKeyColumnTypeMismatch" xml:space="preserve">
+    <value>Parameter '{0}' of record '{5}': FK type '{1}' does not match type '{4}' of target column '{2}' of record '{3}'</value>
+  </data>
+  <data name="SwitchForeignKeyConditionValueInvalid" xml:space="preserve">
+    <value>Parameter '{4}' of record '{0}': ConditionValue '{1}' of [SwitchForeignKey] matches no member name or numeric value of condition column '{2}' (enum '{3}'), so it never matches any condition at load</value>
+  </data>
+  <data name="TableSetParameterMustBeStaticDataTable" xml:space="preserve">
+    <value>Type '{1}' of TableSet parameter '{0}' must be a type derived from StaticDataTable</value>
+  </data>
+  <data name="ForeignKeyTargetColumnIsCollection" xml:space="preserve">
+    <value>Parameter '{3}' of record '{2}': column '{0}' of record '{1}' is a collection type, so it cannot be an FK target</value>
+  </data>
+  <data name="TableRecordMustHaveStaticDataRecordAttribute" xml:space="preserve">
+    <value>Type '{1}', the record of table '{0}', must have [StaticDataRecord]</value>
+  </data>
+  <data name="TableSetMustBeRecordInCurrentCompilation" xml:space="preserve">
+    <value>TableSet type '{0}' must be a record declared in this project</value>
+  </data>
+  <data name="TableMustBeDeclaredInCurrentCompilation" xml:space="preserve">
+    <value>Type '{1}', the table of TableSet parameter '{0}', must be declared in this project</value>
+  </data>
+  <data name="StaticDataManagerTypeArgumentMustBeClosed" xml:space="preserve">
+    <value>A type argument of type '{0}', which derives from StaticDataManager, is the type parameter '{1}'. Source is generated only when the type derives directly with closed types.</value>
+  </data>
+  <data name="StaticDataManagerMustBePartial" xml:space="preserve">
+    <value>Type '{0}' derived from StaticDataManager must be declared partial</value>
+  </data>
+  <data name="SwitchForeignKeyIntegralConditionValueInvalid" xml:space="preserve">
+    <value>Parameter '{4}' of record '{0}': ConditionValue '{1}' of [SwitchForeignKey] cannot be read as a value of condition column '{2}' (integer type '{3}'), so it never matches any condition at load</value>
+  </data>
+  <data name="SwitchForeignKeyBoolConditionValueInvalid" xml:space="preserve">
+    <value>Parameter '{3}' of record '{0}': ConditionValue '{1}' of [SwitchForeignKey] cannot be read as bool, so it never matches any value of condition column '{2}' at load</value>
+  </data>
+  <data name="SwitchForeignKeyCharConditionValueInvalid" xml:space="preserve">
+    <value>Parameter '{3}' of record '{0}': ConditionValue '{1}' of [SwitchForeignKey] is not a single character, so it never matches any value of the char condition column '{2}' at load</value>
+  </data>
+  <data name="SwitchForeignKeyGuidConditionValueInvalid" xml:space="preserve">
+    <value>Parameter '{3}' of record '{0}': ConditionValue '{1}' of [SwitchForeignKey] cannot be read as Guid, so it never matches any value of condition column '{2}' at load</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnIsCollection" xml:space="preserve">
+    <value>Parameter '{3}' of record '{0}': type '{2}' of condition column '{1}' of [SwitchForeignKey] is a collection type, so it cannot be used as a condition</value>
+  </data>
+  <data name="SwitchForeignKeyEquivalentConditionValue" xml:space="preserve">
+    <value>Parameter '{1}' of record '{0}': ConditionValue '{3}' is the same value as the earlier '{4}' for the same column '{2}', so it is a duplicate</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnTypeNotSupported" xml:space="preserve">
+    <value>Parameter '{3}' of record '{0}': type '{2}' of condition column '{1}' of [SwitchForeignKey] is not a single-value type, so it cannot be used as a condition</value>
+  </data>
+  <data name="SwitchForeignKeyConditionValueNotParsable" xml:space="preserve">
+    <value>Parameter '{4}' of record '{0}': ConditionValue '{1}' of [SwitchForeignKey] cannot be read as a value of condition column '{2}' (type '{3}'), so it never matches any condition at load. Write dates and times in the same format as the format attribute of the condition column.</value>
+  </data>
+  <data name="ForeignKeyInsideTypeBrandingRecord" xml:space="preserve">
+    <value>Type '{0}' is a strongly typed wrapper, so [{2}] on its inner parameter '{1}' is not checked. Use it instead on the parameters declared as type '{0}' that need the check.</value>
+  </data>
+  <data name="ForeignKeyOnIgnoredParameter" xml:space="preserve">
+    <value>[{2}] on parameter '{1}' of record '{0}', which has [Ignore], is not checked. Remove one of the two.</value>
+  </data>
+  <data name="TableSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>Parameter '{0}' of the TableSet cannot be nullable. Remove the ? from type '{1}'.</value>
+  </data>
+  <data name="StaticDataTableMustDeriveDirectly" xml:space="preserve">
+    <value>Table '{0}' must derive directly from StaticDataTable. It cannot derive through type '{1}'.</value>
+  </data>
+  <data name="ViewSetRecordMustBePartial" xml:space="preserve">
+    <value>ViewSet type '{0}' must be declared as a partial record</value>
+  </data>
+  <data name="ViewSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>Parameter '{0}' of the ViewSet cannot be nullable. Remove the ? from type '{1}'.</value>
+  </data>
+  <data name="StaticDataViewMustBePartial" xml:space="preserve">
+    <value>View '{0}' derived from StaticDataView must be declared partial</value>
+  </data>
+  <data name="StaticDataViewMustHaveTableSetConstructor" xml:space="preserve">
+    <value>View '{0}' derived from StaticDataView must have a single constructor that takes one parameter of type '{1}'</value>
+  </data>
+  <data name="ViewSetParameterMustBeStaticDataView" xml:space="preserve">
+    <value>Type '{1}' of ViewSet parameter '{0}' must be a type derived from StaticDataView</value>
+  </data>
+  <data name="ViewSetMustBeRecordInCurrentCompilation" xml:space="preserve">
+    <value>ViewSet type '{0}' must be a record declared in this project</value>
+  </data>
+  <data name="ViewSetSharedByDifferentTableSets" xml:space="preserve">
+    <value>ViewSet type '{0}' cannot be shared by types derived from StaticDataManager that use different TableSets ('{1}', '{2}')</value>
+  </data>
+  <data name="ViewSetSharedByDifferentTableSetsDescription" xml:space="preserve">
+    <value>The signature of the generated Build(TableSet, ILogger) is tied to the TableSet type, so one ViewSet corresponds to exactly one TableSet. If types derived from StaticDataManager that use different TableSets share the same ViewSet, the second Build cannot be generated and only cascading compile errors remain.</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
+    <value>View '{1}' of ViewSet parameter '{0}' targets TableSet '{2}', but the TableSet of the StaticDataManager is of type '{3}'</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSetDescription" xml:space="preserve">
+    <value>The view factory is generated for the TableSet of the StaticDataView&lt;TTableSet&gt; that the view derives from, and the Build of the ViewSet is called with the TableSet of the StaticDataManager. If the two differ, the generated code has a type mismatch (CS0311) or fails only at run time, so this is blocked at compile time.</value>
+  </data>
+  <data name="ViewMustBeDeclaredInCurrentCompilation" xml:space="preserve">
+    <value>Type '{1}', the view of ViewSet parameter '{0}', must be declared in this project</value>
+  </data>
+</root>

@@ -317,7 +317,7 @@ public partial class ForeignKeysDocTests
         Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
         Assert.Equal(
             "레코드 'QuestRecord'의 파라미터 'RewardItemId': 외래 키 타겟인 'ItemsTable' 파라미터를 TableSet 에서 찾을 수 없습니다",
-            diagnostic.GetMessage(CultureInfo.InvariantCulture));
+            diagnostic.GetMessage(CultureInfo.GetCultureInfo("ko")));
     }
 
     private static Task<GameStaticData> LoadAsync(string heroesCsv, string questsCsv, string rewardsCsv)

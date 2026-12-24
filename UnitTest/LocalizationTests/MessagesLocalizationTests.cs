@@ -9,7 +9,7 @@ public partial class MessagesLocalizationTests
 {
     private const string ScannerResourceName = "SchemaInfoScanner.Resources.Messages";
 
-    private static readonly string[] ToolCultures = ["ko", "ja", "zh-Hans"];
+    private static readonly string[] ToolCultures = ["ko", "ja", "zh-Hans", "zh-Hant"];
 
     // 스캐너에서 Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두므로 다른 언어에는 없어야 한다.
     private static readonly HashSet<string> ScannerDeveloperOnlyKeys =

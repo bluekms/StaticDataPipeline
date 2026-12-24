@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 這些繁體中文文字由 AI 機器翻譯而成，可能有不自然或不準確之處，敬請見諒。請以韓文 (Diagnostics.ko.resx) 為準。若有不自然的表達，隨時歡迎並感謝您提出修改要求。 -->
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="RecordMustBePartial" xml:space="preserve">
+    <value>套用了 [StaticDataRecord] 的記錄 '{0}' 必須宣告為 partial</value>
+  </data>
+  <data name="ContainingTypeMustBePartial" xml:space="preserve">
+    <value>包含 Sdp 原始碼產生目標的型別 '{0}' 必須宣告為 partial</value>
+  </data>
+  <data name="MultipleKeyAttributes" xml:space="preserve">
+    <value>記錄 '{0}' 中只能有一個參數套用 [Key]（目前 {1} 個：{2}）</value>
+  </data>
+  <data name="UnsupportedMapperParameter" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 {1}：CSV 對應器不支援此型別或設定</value>
+  </data>
+  <data name="RecordMustHaveSinglePrimaryConstructor" xml:space="preserve">
+    <value>型別 '{0}' 必須宣告主要建構函式</value>
+  </data>
+  <data name="NullableCollectionNotSupported" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：不支援 nullable 的集合。集合不能是 nullable，只有元素可以是 nullable。例如：ImmutableArray&lt;int?&gt; 可以，ImmutableArray&lt;int&gt;? 不可以。</value>
+  </data>
+  <data name="SingleColumnCollectionNotAllowedOnDictionary" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：[SingleColumnCollection] 不能套用於 FrozenDictionary</value>
+  </data>
+  <data name="RangeBoundOutOfTypeRange" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：無法將 [Range] 的邊界（{2}、{3}）讀取為 '{4}' 型別的值，或邊界超出該型別的範圍</value>
+  </data>
+  <data name="RedundantTypedRange" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}' 的 [Range] 請使用不帶 typeof 引數的數值形式：[Range({2}, {3})]</value>
+  </data>
+  <data name="RecordCannotBeGeneric" xml:space="preserve">
+    <value>作為產生目標的型別 '{0}' 不能是泛型型別，也不能巢狀於泛型型別中</value>
+  </data>
+  <data name="LengthMustBePositive" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}' 的 [Length] 指定的個數（範圍時為最大個數）必須大於或等於 1（目前值：{2}）</value>
+  </data>
+  <data name="RangeMinimumExceedsMaximum" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}' 的範圍最小值（{2}）大於最大值（{3}）</value>
+  </data>
+  <data name="AttributeNotApplicable" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：[{2}] 不能套用於 '{3}' 型別</value>
+  </data>
+  <data name="FrozenDictionaryValueMustHaveSingleKey" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：作為 FrozenDictionary 值的記錄 '{2}' 必須恰好宣告一個套用了 [Key] 的參數（目前個數：{3}）</value>
+  </data>
+  <data name="FrozenDictionaryKeyTypeMismatch" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：FrozenDictionary 的鍵型別 '{2}' 必須與值記錄 '{3}' 中套用了 [Key] 的參數 '{4}' 的型別 '{5}' 一致</value>
+  </data>
+  <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}' 的 [Length] 最小個數必須大於或等於 0（目前值：{2}）</value>
+  </data>
+  <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}' 上的 [{2}] 不能有 null 引數</value>
+  </data>
+  <data name="SingleValueRecordInnerMustBeNonNullable" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：'{2}' 型別是強型別包裝，但其內部參數 '{3}' 的型別是 nullable。請刪除內部的 ?，並在可以沒有值的位置宣告為 '{2}?' 型別並套用 [NullString]。</value>
+  </data>
+  <data name="KeyMustBeNonNullable" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：套用了 [Key] 的參數不能是 nullable。請刪除型別的 ?。</value>
+  </data>
+  <data name="ComparisonColumnNotFound" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：[{2}] 指向的欄 '{3}' 不是同一記錄的參數</value>
+  </data>
+  <data name="ComparisonColumnTypeMismatch" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：[{2}] 指向的欄 '{3}' 的型別 '{4}' 與參數 '{1}' 的型別 '{5}' 不同</value>
+  </data>
+  <data name="ComparisonColumnNotComparable" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：[{2}] 指向的欄 '{3}' 是集合或套用了 [Ignore]，因此無法比較</value>
+  </data>
+  <data name="ComparisonColumnIsSelf" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：[{2}] 指向自身</value>
+  </data>
+  <data name="ComparisonDeclaredOnBothColumns" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：[{2}] 與欄 '{3}' 的 [{4}] 是同一個比較。請只套用在其中一個上。</value>
+  </data>
+  <data name="IntervalColumnNotFound" xml:space="preserve">
+    <value>記錄 '{0}' 的 [Interval] 指向的欄 '{1}' 不是該記錄的參數，或套用了 [Ignore]</value>
+  </data>
+  <data name="IntervalColumnTypeNotSupported" xml:space="preserve">
+    <value>記錄 '{0}' 的 [Interval]：欄 '{1}'（'{2}' 型別）和欄 '{3}'（'{4}' 型別）必須是型別相同的數值、char、日期、時間或 enum 欄，而且欄 '{1}' 不能是 nullable</value>
+  </data>
+  <data name="IntervalGroupByNotSupported" xml:space="preserve">
+    <value>記錄 '{0}' 的 [Interval]：GroupBy 欄 '{1}' 必須是單一值欄，而且不能是 nullable</value>
+  </data>
+  <data name="IntervalInclusiveGapRequiresInteger" xml:space="preserve">
+    <value>記錄 '{0}' 的 [Interval]：EndInclusive = true 和 AllowGap = false 只能在整數型別上一起使用（目前型別：'{1}'）</value>
+  </data>
+  <data name="IntervalColumnsMustDiffer" xml:space="preserve">
+    <value>記錄 '{0}' 的 [Interval] 將同一欄 '{1}' 同時用於開始和結束</value>
+  </data>
+  <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：記錄 '{2}' 中沒有未套用 [Ignore] 的參數</value>
+  </data>
+  <data name="LengthRangeBoundsMustDiffer" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：最小值和最大值相同的 [Length({2}, {2})] 必須寫成 [Length({2})]</value>
+  </data>
+  <data name="RecordMustBeSealed" xml:space="preserve">
+    <value>套用了 [StaticDataRecord] 的記錄 '{0}' 必須宣告為 sealed</value>
+  </data>
+  <data name="TableSetRecordMustBePartial" xml:space="preserve">
+    <value>TableSet 型別 '{0}' 必須宣告為 partial record</value>
+  </data>
+  <data name="StaticDataTableMustBePartial" xml:space="preserve">
+    <value>繼承 StaticDataTable 的資料表 '{0}' 必須宣告為 partial</value>
+  </data>
+  <data name="ForeignKeySwitchConflict" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}' 不能同時套用 [ForeignKey] 和 [SwitchForeignKey]</value>
+  </data>
+  <data name="ForeignKeyTargetNotFound" xml:space="preserve">
+    <value>記錄 '{1}' 的參數 '{2}'：在 TableSet 中找不到作為外鍵目標的參數 '{0}'</value>
+  </data>
+  <data name="ForeignKeyTargetColumnNotFound" xml:space="preserve">
+    <value>記錄 '{2}' 的參數 '{3}'：在記錄 '{1}' 中找不到作為外鍵目標的欄 '{0}'</value>
+  </data>
+  <data name="ForeignKeyTargetIsSingleColumnCollection" xml:space="preserve">
+    <value>記錄 '{2}' 的參數 '{3}'：記錄 '{1}' 的欄 '{0}' 套用了 [SingleColumnCollection]，因此不能作為外鍵目標</value>
+  </data>
+  <data name="SwitchForeignKeyDuplicateConditionValue" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：[SwitchForeignKey] 中有重複的條件 (Column='{2}', Value='{3}')</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnNotFound" xml:space="preserve">
+    <value>記錄 '{1}' 的參數 '{2}'：在此記錄中找不到 [SwitchForeignKey] 的條件欄 '{0}'</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnMismatch" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}' 上的所有 [SwitchForeignKey] 必須使用同一個條件欄</value>
+  </data>
+  <data name="ForeignKeyColumnTypeMismatch" xml:space="preserve">
+    <value>記錄 '{5}' 的參數 '{0}'：外鍵的型別 '{1}' 與目標記錄 '{3}' 的欄 '{2}' 的型別 '{4}' 不一致</value>
+  </data>
+  <data name="SwitchForeignKeyConditionValueInvalid" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{4}'：[SwitchForeignKey] 的 ConditionValue '{1}' 與條件欄 '{2}'（enum '{3}'）的成員名稱和數值都不一致，因此載入時不會與任何條件相符</value>
+  </data>
+  <data name="TableSetParameterMustBeStaticDataTable" xml:space="preserve">
+    <value>TableSet 參數 '{0}' 的型別 '{1}' 必須是繼承 StaticDataTable 的型別</value>
+  </data>
+  <data name="ForeignKeyTargetColumnIsCollection" xml:space="preserve">
+    <value>記錄 '{2}' 的參數 '{3}'：記錄 '{1}' 的欄 '{0}' 是集合型別，因此不能作為外鍵目標</value>
+  </data>
+  <data name="TableRecordMustHaveStaticDataRecordAttribute" xml:space="preserve">
+    <value>作為資料表 '{0}' 的記錄的型別 '{1}' 必須套用 [StaticDataRecord]</value>
+  </data>
+  <data name="TableSetMustBeRecordInCurrentCompilation" xml:space="preserve">
+    <value>TableSet 型別 '{0}' 必須是在此專案中宣告的 record</value>
+  </data>
+  <data name="TableMustBeDeclaredInCurrentCompilation" xml:space="preserve">
+    <value>作為 TableSet 參數 '{0}' 的資料表的型別 '{1}' 必須在此專案中宣告</value>
+  </data>
+  <data name="StaticDataManagerTypeArgumentMustBeClosed" xml:space="preserve">
+    <value>繼承 StaticDataManager 的型別 '{0}' 的型別引數是型別參數 '{1}'。只有用封閉型別直接繼承時才會產生原始碼。</value>
+  </data>
+  <data name="StaticDataManagerMustBePartial" xml:space="preserve">
+    <value>繼承 StaticDataManager 的型別 '{0}' 必須宣告為 partial</value>
+  </data>
+  <data name="SwitchForeignKeyIntegralConditionValueInvalid" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{4}'：無法將 [SwitchForeignKey] 的 ConditionValue '{1}' 讀取為條件欄 '{2}'（整數型別 '{3}'）的值，因此載入時不會與任何條件相符</value>
+  </data>
+  <data name="SwitchForeignKeyBoolConditionValueInvalid" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{3}'：無法將 [SwitchForeignKey] 的 ConditionValue '{1}' 讀取為 bool 型別，因此載入時不會與條件欄 '{2}' 的任何值相符</value>
+  </data>
+  <data name="SwitchForeignKeyCharConditionValueInvalid" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{3}'：[SwitchForeignKey] 的 ConditionValue '{1}' 不是單一字元，因此載入時不會與 char 型別的條件欄 '{2}' 的任何值相符</value>
+  </data>
+  <data name="SwitchForeignKeyGuidConditionValueInvalid" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{3}'：無法將 [SwitchForeignKey] 的 ConditionValue '{1}' 讀取為 Guid 型別，因此載入時不會與條件欄 '{2}' 的任何值相符</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnIsCollection" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{3}'：[SwitchForeignKey] 的條件欄 '{1}' 的型別 '{2}' 是集合型別，因此不能用作條件</value>
+  </data>
+  <data name="SwitchForeignKeyEquivalentConditionValue" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{1}'：ConditionValue '{3}' 與同一欄 '{2}' 中前面的值 '{4}' 是同一個值，因此重複</value>
+  </data>
+  <data name="SwitchForeignKeyConditionColumnTypeNotSupported" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{3}'：[SwitchForeignKey] 的條件欄 '{1}' 的型別 '{2}' 不是單一值，因此不能用作條件</value>
+  </data>
+  <data name="SwitchForeignKeyConditionValueNotParsable" xml:space="preserve">
+    <value>記錄 '{0}' 的參數 '{4}'：無法將 [SwitchForeignKey] 的 ConditionValue '{1}' 讀取為條件欄 '{2}'（型別 '{3}'）的值，因此載入時不會與任何條件相符。日期和時間請以與條件欄的格式 Attribute 相同的格式填寫。</value>
+  </data>
+  <data name="ForeignKeyInsideTypeBrandingRecord" xml:space="preserve">
+    <value>'{0}' 型別是強型別包裝，因此不會檢查其內部參數 '{1}' 上的 [{2}]。請套用在宣告為 '{0}' 型別的參數中需要檢查的參數上。</value>
+  </data>
+  <data name="ForeignKeyOnIgnoredParameter" xml:space="preserve">
+    <value>不會檢查記錄 '{0}' 中套用了 [Ignore] 的參數 '{1}' 上的 [{2}]。請刪除兩者之一。</value>
+  </data>
+  <data name="TableSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>TableSet 的參數 '{0}' 不能是 nullable。請刪除型別 '{1}' 的 ?。</value>
+  </data>
+  <data name="StaticDataTableMustDeriveDirectly" xml:space="preserve">
+    <value>資料表 '{0}' 必須直接繼承 StaticDataTable。不能透過型別 '{1}' 間接繼承。</value>
+  </data>
+  <data name="ViewSetRecordMustBePartial" xml:space="preserve">
+    <value>ViewSet 型別 '{0}' 必須宣告為 partial record</value>
+  </data>
+  <data name="ViewSetParameterMustBeNonNullable" xml:space="preserve">
+    <value>ViewSet 的參數 '{0}' 不能是 nullable。請刪除型別 '{1}' 的 ?。</value>
+  </data>
+  <data name="StaticDataViewMustBePartial" xml:space="preserve">
+    <value>繼承 StaticDataView 的檢視 '{0}' 必須宣告為 partial</value>
+  </data>
+  <data name="StaticDataViewMustHaveTableSetConstructor" xml:space="preserve">
+    <value>繼承 StaticDataView 的檢視 '{0}' 必須只有一個建構函式，且該建構函式只接受一個 '{1}' 型別的參數</value>
+  </data>
+  <data name="ViewSetParameterMustBeStaticDataView" xml:space="preserve">
+    <value>ViewSet 參數 '{0}' 的型別 '{1}' 必須是繼承 StaticDataView 的型別</value>
+  </data>
+  <data name="ViewSetMustBeRecordInCurrentCompilation" xml:space="preserve">
+    <value>ViewSet 型別 '{0}' 必須是在此專案中宣告的 record</value>
+  </data>
+  <data name="ViewSetSharedByDifferentTableSets" xml:space="preserve">
+    <value>使用不同 TableSet（'{1}'、'{2}'）的多個 StaticDataManager 不能共用 ViewSet 型別 '{0}'</value>
+  </data>
+  <data name="ViewSetSharedByDifferentTableSetsDescription" xml:space="preserve">
+    <value>產生的 Build(TableSet, ILogger) 的簽章與 TableSet 型別繫結，因此一個 ViewSet 只對應一個 TableSet。如果使用不同 TableSet 的 StaticDataManager 共用同一個 ViewSet，就無法產生第二個 Build，只會留下連鎖的編譯錯誤。</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSet" xml:space="preserve">
+    <value>ViewSet 參數 '{0}' 的檢視 '{1}' 以 TableSet '{2}' 為目標，但 StaticDataManager 的 TableSet 是 '{3}' 型別</value>
+  </data>
+  <data name="ViewTargetsDifferentTableSetDescription" xml:space="preserve">
+    <value>檢視工廠依檢視所繼承的 StaticDataView&lt;TTableSet&gt; 的 TableSet 產生，而 ViewSet 的 Build 以 StaticDataManager 的 TableSet 呼叫。兩者不同時，產生的程式碼會出現型別不符（CS0311），或到執行時才失敗，因此在編譯時阻擋。</value>
+  </data>
+  <data name="ViewMustBeDeclaredInCurrentCompilation" xml:space="preserve">
+    <value>作為 ViewSet 參數 '{0}' 的檢視的型別 '{1}' 必須在此專案中宣告</value>
+  </data>
+</root>

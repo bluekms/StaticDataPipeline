@@ -47,7 +47,7 @@
     <value>无法将单元格 {1} ('{4}') 的值 '{0}' 读取为 {2} 类型。格式：{3}</value>
   </data>
   <data name="InvalidCellValueFormatExample" xml:space="preserve">
-    <value>无法将单元格 {1} ('{4}') 的值 '{0}' 读取为 {2} 类型。格式：{3}（例如：{5}）</value>
+    <value>无法将单元格 {1} ('{4}') 的值 '{0}' 读取为 {2} 类型。格式：{3}（例：{5}）</value>
   </data>
   <data name="InvalidCellValueWithPattern" xml:space="preserve">
     <value>单元格 {1} ('{3}') 的值 '{0}' 必须与模式 '{2}' 匹配。</value>
@@ -161,7 +161,7 @@
     <value>单元格 {0} ('{2}') 中有 {1} 个元素，但只能填写 {3} 到 {4} 个。</value>
   </data>
   <data name="CountNotExact" xml:space="preserve">
-    <value>单元格 {0} ('{2}') 中有 {1} 个元素，但必须正好是 {3} 个。</value>
+    <value>单元格 {0} ('{2}') 中有 {1} 个元素，但必须填写 {3} 个。</value>
   </data>
   <data name="SingleColumnCollectionNotForUnsupportedCollection" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}'：不是受支持的集合，因此不能使用 [SingleColumnCollection]。</value>
@@ -287,10 +287,10 @@
     <value>区间重叠：单元格 {2} ('{0}') 的值 '{1}'，单元格 {5} ('{3}') 的值 '{4}'</value>
   </data>
   <data name="IntervalOverlapAfterOpenEnd" xml:space="preserve">
-    <value>区间重叠：单元格 {1} ('{0}') 为空，其后不能再有开始的区间，但单元格 {4} ('{2}') 的值是 '{3}'。</value>
+    <value>区间重叠：单元格 {1} ('{0}') 为空，因此其后不能再有开始的区间，但单元格 {4} ('{2}') 的值为 '{3}'。</value>
   </data>
   <data name="IntervalGap" xml:space="preserve">
-    <value>区间之间有空隙：单元格 {2} ('{0}') 的值 '{1}'，单元格 {5} ('{3}') 的值 '{4}'</value>
+    <value>区间之间有空缺：单元格 {2} ('{0}') 的值 '{1}'，单元格 {5} ('{3}') 的值 '{4}'</value>
   </data>
   <data name="IntervalColumnNotFound" xml:space="preserve">
     <value>记录 '{0}' 的 [Interval] 引用了列 '{1}'，但在该记录中找不到该列。</value>

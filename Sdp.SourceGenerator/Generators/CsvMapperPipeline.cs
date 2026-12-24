@@ -423,7 +423,7 @@ internal static class CsvMapperPipeline
         return rejected;
     }
 
-    // record Slot; 처럼 괄호 없이 선언한 레코드는 primary 생성자가 없어 중첩 레코드로 분석되지 않는다.
+    // record Slot; 처럼 괄호 없이 선언한 레코드는 기본 생성자가 없어 중첩 레코드로 분석되지 않는다.
     // 생성자는 구문으로 찾으므로 이 프로젝트에 선언한 레코드만 본다. 참조한 어셈블리의 레코드는 구문이 없다.
     private static INamedTypeSymbol? FindRecordWithoutPrimaryConstructor(ITypeSymbol type)
     {

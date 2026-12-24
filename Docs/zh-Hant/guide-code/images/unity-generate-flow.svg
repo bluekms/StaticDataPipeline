@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 276" width="760" height="276" role="img" aria-label="在 Unity 外部產生程式碼的流程">
+<title>在 Unity 外部產生程式碼的流程</title>
+<style>text { font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; font-size: 14px; fill: #212121; } .lb { font-weight: 700; fill: #37474f; }</style>
+<rect width="760" height="276" fill="#ffffff"/>
+<defs>
+<marker id="ar" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+<path d="M0,0 L10,4 L0,8 z" fill="#455a64"/>
+</marker>
+</defs>
+<path d="M380,76 L380,115" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<path d="M380,172 L380,211" fill="none" stroke="#455a64" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="220" y="20" width="320" height="56" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="380" y="43" text-anchor="middle">Assets/Sdp/StaticData</text>
+<text x="380" y="63" text-anchor="middle">記錄、資料表、GameStaticData</text>
+<rect x="220" y="116" width="320" height="56" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="380" y="139" text-anchor="middle">Generator 專案</text>
+<text x="380" y="159" text-anchor="middle">dotnet build</text>
+<rect x="220" y="212" width="320" height="44" rx="6" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.5"/>
+<text x="380" y="239" text-anchor="middle">Assets/Sdp/Generated</text>
+<text x="392" y="101" text-anchor="start" class="lb">原始碼連結</text>
+<text x="392" y="197" text-anchor="start" class="lb">複製產生的 .g.cs</text>
+</svg>
