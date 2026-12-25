@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Runtime.ExceptionServices;
 using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Catalogs;
 using SchemaInfoScanner.Exceptions;
@@ -16,55 +17,29 @@ public static class RecordComplianceChecker
 {
     public static void Check(RecordSchemaCatalog recordSchemaCatalog, ILogger logger)
     {
-        var visited = new HashSet<RecordName>();
-
         if (recordSchemaCatalog.StaticDataRecordSchemata.Count is 0)
         {
             throw new InvalidOperationException(Messages.NoStaticDataRecordFound);
         }
 
-        foreach (var recordSchema in recordSchemaCatalog.StaticDataRecordSchemata)
+        var firstFailure = FindFailures(recordSchemaCatalog, logger).FirstOrDefault();
+        if (firstFailure is not null)
         {
-            if (!visited.Add(recordSchema.RecordName))
-            {
-                var msg = string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.AlreadyVisited,
-                    recordSchema.RecordName.FullName);
-                LogTrace(logger, msg, null);
-                continue;
-            }
-
-            CheckKeyAttributeCount(recordSchema, logger);
-            CheckColumnRelationDeclarations(recordSchema, logger);
-            WarnColumnComparisons(recordSchema, logger);
-
-            foreach (var parameterSchema in recordSchema.ParameterSchemata)
-            {
-                try
-                {
-                    SupportedTypeChecker.Check(parameterSchema, recordSchemaCatalog, visited, logger);
-                }
-                catch (Exception e)
-                {
-                    LogParameterFailure(logger, parameterSchema, e);
-                    throw;
-                }
-            }
+            ExceptionDispatchInfo.Capture(firstFailure).Throw();
         }
     }
 
     public static int TryCheck(RecordSchemaCatalog recordSchemaCatalog, ILogger logger)
     {
-        var exceptionCount = 0;
+        return FindFailures(recordSchemaCatalog, logger).Sum(CountViolations);
+    }
+
+    // 실패를 만날 때마다 하나씩 돌려준다. Check 는 첫 실패에서 열거를 멈추므로 그 뒤의 검사는 돌지 않는다.
+    private static IEnumerable<Exception> FindFailures(RecordSchemaCatalog recordSchemaCatalog, ILogger logger)
+    {
         var visited = new HashSet<RecordName>();
         foreach (var recordSchema in recordSchemaCatalog.StaticDataRecordSchemata)
         {
-            if (!recordSchema.HasAttribute<StaticDataRecordAttribute>())
-            {
-                continue;
-            }
-
             if (!visited.Add(recordSchema.RecordName))
             {
                 var msg = string.Format(
@@ -75,40 +50,68 @@ public static class RecordComplianceChecker
                 continue;
             }
 
-            try
+            var keyFailure = Catch(() => CheckKeyAttributeCount(recordSchema, logger));
+            if (keyFailure is not null)
             {
-                CheckKeyAttributeCount(recordSchema, logger);
-            }
-            catch (InvalidAttributeUsageException)
-            {
-                exceptionCount += 1;
+                yield return keyFailure;
             }
 
-            try
+            var relationFailure = Catch(() => CheckColumnRelationDeclarations(recordSchema, logger));
+            if (relationFailure is not null)
             {
-                CheckColumnRelationDeclarations(recordSchema, logger);
-            }
-            catch (InvalidAttributeUsageException e)
-            {
-                exceptionCount += e.Violations.Count;
+                yield return relationFailure;
             }
 
             WarnColumnComparisons(recordSchema, logger);
 
-            foreach (var recordParameter in recordSchema.ParameterSchemata)
+            foreach (var parameterSchema in recordSchema.ParameterSchemata)
             {
-                try
+                var parameterFailure = CheckParameter(parameterSchema, recordSchemaCatalog, visited, logger);
+                if (parameterFailure is not null)
                 {
-                    SupportedTypeChecker.Check(recordParameter, recordSchemaCatalog, visited, logger);
-                }
-                catch (Exception e)
-                {
-                    exceptionCount += LogParameterFailure(logger, recordParameter, e);
+                    yield return parameterFailure;
                 }
             }
         }
+    }
 
-        return exceptionCount;
+    private static InvalidAttributeUsageException? Catch(Action check)
+    {
+        try
+        {
+            check();
+
+            return null;
+        }
+        catch (InvalidAttributeUsageException e)
+        {
+            return e;
+        }
+    }
+
+    private static Exception? CheckParameter(
+        ParameterSchemaBase parameterSchema,
+        RecordSchemaCatalog recordSchemaCatalog,
+        HashSet<RecordName> visited,
+        ILogger logger)
+    {
+        try
+        {
+            SupportedTypeChecker.Check(parameterSchema, recordSchemaCatalog, visited, logger);
+
+            return null;
+        }
+        catch (Exception e)
+        {
+            LogParameterFailure(logger, parameterSchema, e);
+
+            return e;
+        }
+    }
+
+    private static int CountViolations(Exception failure)
+    {
+        return failure is InvalidAttributeUsageException invalidUsage ? invalidUsage.Violations.Count : 1;
     }
 
     private static void CheckKeyAttributeCount(RecordSchema recordSchema, ILogger logger)
@@ -145,7 +148,7 @@ public static class RecordComplianceChecker
     }
 
     // 선언 규칙을 어긴 것은 문구가 고칠 곳을 말하므로 위반마다 한 줄씩, 스택 트레이스 없이 남긴다.
-    private static int LogParameterFailure(ILogger logger, ParameterSchemaBase parameterSchema, Exception exception)
+    private static void LogParameterFailure(ILogger logger, ParameterSchemaBase parameterSchema, Exception exception)
     {
         if (exception is InvalidAttributeUsageException invalidUsage)
         {
@@ -154,19 +157,17 @@ public static class RecordComplianceChecker
                 LogException(logger, violation, null);
             }
 
-            return invalidUsage.Violations.Count;
+            return;
         }
 
         if (exception is NotSupportedException)
         {
             LogException(logger, exception.Message, null);
 
-            return 1;
+            return;
         }
 
         LogException(logger, $"{parameterSchema.ParameterName.FullName}: {exception.Message}", exception);
-
-        return 1;
     }
 
     private static void WarnColumnComparisons(RecordSchema recordSchema, ILogger logger)
