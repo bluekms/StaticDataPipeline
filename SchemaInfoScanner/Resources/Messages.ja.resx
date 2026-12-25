@@ -146,7 +146,7 @@
     <value>レコード '{1}' のパラメーター '{0}': [Range] の引数は 2 個でなければなりません。[Range(min, max)] または [Range("min", "max")] の形式で指定してください。</value>
   </data>
   <data name="RangeBoundMustNotBeNull" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}': [Range] の境界に null は指定できません。</value>
+    <value>レコード '{1}' のパラメーター '{0}': [Range] の境界には null を指定できません。</value>
   </data>
   <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': [Length] の最小個数は 0 以上でなければなりません。</value>

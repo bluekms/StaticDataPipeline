@@ -139,10 +139,10 @@
     <value>Parameter '{0}' of record '{1}': not a numeric / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum type, so [Range] cannot be used on it.</value>
   </data>
   <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': the numeric form [Range(min, max)] cannot be used on a non-numeric type. Use [Range("min", "max")].</value>
+    <value>Parameter '{0}' of record '{1}': the numeric form [Range(min, max)] cannot be used on a non-numeric type. Write it as [Range("min", "max")].</value>
   </data>
   <data name="RangeMustHaveTwoArguments" xml:space="preserve">
-    <value>Parameter '{0}' of record '{1}': [Range] must have 2 arguments. Use [Range(min, max)] or [Range("min", "max")].</value>
+    <value>Parameter '{0}' of record '{1}': [Range] must have 2 arguments. Write it as [Range(min, max)] or [Range("min", "max")].</value>
   </data>
   <data name="RangeBoundMustNotBeNull" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': a bound of [Range] cannot be null.</value>
