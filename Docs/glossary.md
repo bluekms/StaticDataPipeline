@@ -313,6 +313,7 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 | 타입 파라미터 | type parameter | 型パラメーター | 类型参数 | 型別參數 | resx (2026-12-24). Diagnostics 의 StaticDataManagerTypeArgumentMustBeClosed. 타입 인자(型引数, 类型实参, 型別引數)와 가른다 |
 | 닫힌 타입 | closed type | 閉じた型 | 封闭类型 | 封閉型別 | resx (2026-12-24). Diagnostics 의 StaticDataManagerTypeArgumentMustBeClosed |
 | 경계 ([Range] 의 경계) | bound | 境界 | 边界 | 邊界 | resx (2026-12-24). Diagnostics 의 RangeBoundOutOfTypeRange |
+| 숫자 형태 / 문자열 형태 ([Range] 를 적는 두 형태) | numeric form / string form | 数値の形式 / 文字列の形式 | 数值形式 / 字符串形式 | 數值形式 / 字串形式 | resx (2026-12-26). Diagnostics 의 RedundantStringRange. `[Range(0, 100)]` 이 숫자 형태, `[Range("A", "E")]` 가 문자열 형태다 |
 | 안쪽 파라미터 (강타입 래퍼의) | inner parameter | 内側のパラメーター | 内部参数 | 內部參數 | resx (2026-12-24). Diagnostics 의 SingleValueRecordInnerMustBeNonNullable, ForeignKeyInsideTypeBrandingRecord |
 | 지우다 (? 를 지우다) | remove | 削除する | 删除 | 刪除 | resx (2026-12-24). Diagnostics 와 SchemaInfoScanner Messages 의 SingleValueRecordInnerMustBeNonNullable |
 | 한 글자 | single character | 1 文字 | 单个字符 | 單一字元 | resx (2026-12-24). Diagnostics 의 SwitchForeignKeyCharConditionValueInvalid |

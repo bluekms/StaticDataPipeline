@@ -163,3 +163,25 @@ SDP0004 는 고치지 않았다. 파라미터 자리에 `'A' (System.Uri), 'B' (
 |절 제목을 가리키는 링크의 글자|`[로그](./03-load.md#로그)` 는 그 언어의 절 제목(Logs, ログ, 日志, 日誌)으로 손으로 바꿨다|fix_anchors.py 는 앵커만 고치고 절 제목인 링크 글자는 고치지 않는다|
 
 문서의 로그 예는 다섯 언어(ko, en, ja, zh-Hans, zh-TW)로 실제 실행해 얻은 출력과 견주었고 글자까지 같았다. 걸린 시간의 숫자는 한글 문서의 값(12ms)을 따랐다.
+
+## 2026-12-26 [Range] 의 문자열 형태 (feature/range-remove-typeof-form)
+
+기능 브랜치가 `[Range(typeof(T), "min", "max")]` 를 지우고 `[Range("min", "max")]` 를 넣으면서 리소스 문구를 고쳤다. Docs/ko 는 고치지 않았다.
+
+|항목|결정|이유|
+|-|-|-|
+|SDP0011 의 문구|"typeof 인자 없이 숫자 형태로 적으세요" 를 "문자열 형태 대신 숫자 형태로 적으세요" 로. 네 언어도 같은 뜻으로 고쳤다|typeof 인자가 없어졌다. 위의 2026-12-24 한글 진단 문구 표에 적은 SDP0011 문구는 이것으로 바뀐다|
+|숫자 형태, 문자열 형태|numeric form / string form, 数値の形式 / 文字列の形式, 数值形式 / 字符串形式, 數值形式 / 字串形式. 단어집에 넣었다|한글 낱말 표가 두 형태를 이렇게 부른다. 문자열은 단어집의 낱말(string, 文字列, 字符串, 字串)이다|
+|추출기 문구 RangeMustHaveTwoArguments 의 간체|`[Range] 的参数必须是 2 个` 를 `[Range] 的实参必须是 2 个` 로|단어집의 인자는 实参 이다. 같은 문장의 파라미터(参数)와 가른다|
+|번체 리소스의 Range 문구|RangeMustHaveTwoArguments, RangeBoundMustNotBeNull 을 넣고 RangeNumericFormOnlyForNumeric 의 안내를 `[Range("min", "max")]` 로 고쳤다|이 브랜치가 문구를 바꾼 뒤에 main 에 번체 리소스가 들어와 번체만 키가 없거나 옛 문구였다|
+
+네 언어의 문구는 polish-skills.md 의 스킬과 버전으로 윤문했고 번역하지 않은 검토자가 한글 문구와 견주었다. 뜻이 다르거나 빠진 곳은 없었고 아래를 고쳤다.
+
+|언어|문구|전|후|이유|
+|-|-|-|-|-|
+|en|RangeNumericFormOnlyForNumeric, RangeMustHaveTwoArguments|`Use [Range("min", "max")].`|`Write it as [Range("min", "max")].`|리소스에서 use 는 붙이다, write 는 적다를 옮긴 말이다. "형태로 적으세요" 의 형태로가 빠져 있었다|
+|ja|RangeBoundMustNotBeNull|`境界に null は指定できません`|`境界には null を指定できません`|한글은 경계가 주제이고 null 이 목적어다. 이웃 문구(`[{0}] には null の引数を指定できません`)와 같은 꼴|
+|zh-Hans, zh-Hant|RangeNumericFormOnlyForNumeric|`以数字指定的`, `以數字指定的`|`以数值指定的`, `以數值指定的`|단어집의 숫자는 数值, 數值 다. 한 문장에서 낱말이 둘로 갈려 있었다|
+|zh-Hans, zh-Hant|SDP0011|`请使用数值形式，不要使用字符串形式：`, `請使用數值形式，不要使用字串形式：`|`不要使用字符串形式，请改用数值形式：`, `不要使用字串形式，請改用數值形式：`|쌍점 뒤의 예가 숫자 형태인데 쌍점 바로 앞이 문자열 형태였다. 번체는 간체와 같은 순서로 맞췄다|
+
+다섯 언어의 문구는 실제로 실행해 나온 출력으로 확인했다.
