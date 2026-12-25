@@ -381,7 +381,6 @@ internal static class CsvMapperPipeline
         return rejected;
     }
 
-    // 매퍼는 만들 수 있으므로 파라미터를 거부 목록에 넣지 않는다.
     private static void ValidateKeyEnumValues(
         INamedTypeSymbol symbol,
         RecordDeclarationSyntax syntax,
