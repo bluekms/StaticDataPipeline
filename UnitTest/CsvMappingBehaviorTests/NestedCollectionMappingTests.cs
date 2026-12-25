@@ -114,7 +114,7 @@ public partial class NestedCollectionMappingTests(ITestOutputHelper testOutputHe
                 + "1,10,20,1,10,20";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, StatsSetHolderRecord.MapFromCsvRow));
         var inner = Assert.IsType<ArgumentException>(ex.InnerException);
-        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1'", "Entries"), inner.Message);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1', '[10, 20]'", "Entries"), inner.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -146,7 +146,7 @@ public partial class NestedCollectionMappingTests(ITestOutputHelper testOutputHe
                 + "1,10,20,1,10,20";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, StatsBoxSetHolderRecord.MapFromCsvRow));
         var inner = Assert.IsType<ArgumentException>(ex.InnerException);
-        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1'", "Boxes"), inner.Message);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1', '[10, 20]'", "Boxes"), inner.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -173,7 +173,11 @@ public partial class NestedCollectionMappingTests(ITestOutputHelper testOutputHe
         {
             var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, LoadoutSetHolderRecord.MapFromCsvRow));
             var inner = Assert.IsType<ArgumentException>(ex.InnerException);
-            Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1'", "Loadouts"), inner.Message);
+
+            // FrozenSet 은 원소를 적힌 순서로 돌려주지 않으므로 같은 원소로 만든 Set 의 순서를 기대값으로 쓴다.
+            var slots = string.Join(", ", ImmutableArray.Create(4, 3).ToFrozenSet());
+            var values = "'1', '[" + slots + "]', '[(100, 90)]'";
+            Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, values, "Loadouts"), inner.Message);
         }
         else
         {
@@ -181,6 +185,50 @@ public partial class NestedCollectionMappingTests(ITestOutputHelper testOutputHe
             Assert.Equal(2, record.Loadouts.Count);
         }
 
+        Assert.Empty(logger.Logs);
+    }
+
+    public sealed record Combo([Length(2)] ImmutableArray<int> Values);
+
+    [StaticDataRecord("NestedCollection", "CollectionOnlyElementSet")]
+    public sealed partial record ComboSetHolderRecord([Length(2)] FrozenSet<Combo> Entries);
+
+    [Fact]
+    public void FrozenSet_OfRecordsWithOnlyCollection_ReportsCollectionValues()
+    {
+        var logger = CreateLogger();
+        using var korean = new KoreanUiCulture();
+
+        var csv = "Entries[0].Values[0],Entries[0].Values[1],Entries[1].Values[0],Entries[1].Values[1]\n"
+                + "1,2,1,2";
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, ComboSetHolderRecord.MapFromCsvRow));
+        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.Equal("'Entries' 컬럼에 '[1, 2]' 값이 중복되어 있습니다.", inner.Message);
+        Assert.Empty(logger.Logs);
+    }
+
+    public sealed record Schedule(
+        int Id,
+        [Length(2)] [DateTimeFormat("yyyy-MM-dd")] ImmutableArray<DateTime> Days,
+        [Length(2)] ImmutableArray<ItemId> Items);
+
+    public sealed record ItemId(int Value);
+
+    [StaticDataRecord("NestedCollection", "FormattedCollectionElementSet")]
+    public sealed partial record ScheduleSetHolderRecord([Length(2)] FrozenSet<Schedule> Entries);
+
+    [Fact]
+    public void FrozenSet_OfRecordsWithFormattedAndWrapperCollections_ReportsValuesAsWritten()
+    {
+        var logger = CreateLogger();
+        using var korean = new KoreanUiCulture();
+
+        var csv = "Entries[0].Id,Entries[0].Days[0],Entries[0].Days[1],Entries[0].Items[0],Entries[0].Items[1],"
+                + "Entries[1].Id,Entries[1].Days[0],Entries[1].Days[1],Entries[1].Items[0],Entries[1].Items[1]\n"
+                + "7,2026-01-02,2026-03-04,5,6,7,2026-01-02,2026-03-04,5,6";
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, ScheduleSetHolderRecord.MapFromCsvRow));
+        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.Equal("'Entries' 컬럼에 '7', '[2026-01-02, 2026-03-04]', '[5, 6]' 값이 중복되어 있습니다.", inner.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -201,7 +249,7 @@ public partial class NestedCollectionMappingTests(ITestOutputHelper testOutputHe
                 + "1,10,20,500,1,10,20,700";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, FareHolderRecord.MapFromCsvRow));
         var inner = Assert.IsType<ArgumentException>(ex.InnerException);
-        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateDictionaryKey, "'1'", "Fares"), inner.Message);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateDictionaryKey, "'1', '[10, 20]'", "Fares"), inner.Message);
         Assert.Empty(logger.Logs);
     }
 
@@ -231,7 +279,7 @@ public partial class NestedCollectionMappingTests(ITestOutputHelper testOutputHe
                 + "1,7,10,20,1,8,10,30";
         var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, IdOnlyEqualitySetHolderRecord.MapFromCsvRow));
         var inner = Assert.IsType<ArgumentException>(ex.InnerException);
-        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1'", "Items"), inner.Message);
+        Assert.Equal(string.Format(CultureInfo.CurrentCulture, SdpMessages.Composite.MappedDuplicateSetValue, "'1', '[(8, [10, 30])]'", "Items"), inner.Message);
         Assert.Empty(logger.Logs);
     }
 
