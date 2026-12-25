@@ -12,9 +12,6 @@
   <data name="CircularReference" xml:space="preserve">
     <value>Circular reference detected: record '{0}' directly or indirectly contains itself.</value>
   </data>
-  <data name="Ignored" xml:space="preserve">
-    <value>Record '{0}' ignored.</value>
-  </data>
   <data name="RecordStarted" xml:space="preserve">
     <value>Record '{0}' started.</value>
   </data>
@@ -54,26 +51,17 @@
   <data name="DuplicateValuesInArgument" xml:space="preserve">
     <value>Duplicate values in cell(s) {0}: {1}</value>
   </data>
-  <data name="ExpectedArrayType" xml:space="preserve">
-    <value>The type of parameter '{0}' of record '{1}' must be a supported array type.</value>
-  </data>
   <data name="NullableRecordArrayNotSupported" xml:space="preserve">
     <value>The array type of parameter '{0}' of record '{1}' is not supported. A nullable record cannot be used as an array element.</value>
   </data>
   <data name="SingleColumnArrayOnlyPrimitive" xml:space="preserve">
     <value>The array type of parameter '{0}' of record '{1}' is not supported. [SingleColumnCollection] can be used only on an array of a primitive type.</value>
   </data>
-  <data name="ExpectedHashSetType" xml:space="preserve">
-    <value>The type of parameter '{0}' of record '{1}' must be a supported set type.</value>
-  </data>
   <data name="NullableRecordHashSetNotSupported" xml:space="preserve">
     <value>The set type of parameter '{0}' of record '{1}' is not supported. A nullable record cannot be used as a set element.</value>
   </data>
   <data name="SingleColumnHashSetOnlyPrimitive" xml:space="preserve">
     <value>The set type of parameter '{0}' of record '{1}' is not supported. [SingleColumnCollection] can be used only on a set of a primitive type.</value>
-  </data>
-  <data name="ExpectedDictionaryType" xml:space="preserve">
-    <value>The type of parameter '{0}' of record '{1}' must be a supported dictionary type.</value>
   </data>
   <data name="DictionaryKeyMustBeNonNullable" xml:space="preserve">
     <value>Parameter '{0}' of record '{1}': the key type of a dictionary cannot be nullable.</value>
@@ -204,12 +192,6 @@
   <data name="CompileErrorsOccurred" xml:space="preserve">
     <value>{0} compile error(s) found in record sources.</value>
   </data>
-  <data name="NotSupportedRecordType" xml:space="preserve">
-    <value>Record type '{0}' is not supported.</value>
-  </data>
-  <data name="NotSupportedCollectionType" xml:space="preserve">
-    <value>The collection type of parameter '{0}' of record '{1}' is not supported.</value>
-  </data>
   <data name="RuntimeAssembliesNotFound" xml:space="preserve">
     <value>Runtime assemblies were not found (TRUSTED_PLATFORM_ASSEMBLIES is empty), so record sources cannot be compiled.</value>
   </data>
@@ -222,35 +204,11 @@
   <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
     <value>Parameter '{0}' of record '{2}': record '{1}' has no parameters without [Ignore].</value>
   </data>
-  <data name="FactoryNotSupportedPrimitiveType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' of record '{2}' is not a supported primitive type.</value>
-  </data>
-  <data name="NotSupportedHashSetType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' of record '{2}' is not a supported set type.</value>
-  </data>
-  <data name="FactoryNotSupportedArrayType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' of record '{2}' is not a supported array type.</value>
-  </data>
-  <data name="NotRecordArrayType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' of record '{2}' is not a record array: its element type is a primitive type.</value>
-  </data>
   <data name="NotSupportedNestedCollectionType" xml:space="preserve">
     <value>Element type '{1}' of parameter '{0}' of record '{2}' is not a supported nested collection type.</value>
   </data>
-  <data name="FactoryDictionaryKeyMustBeRecordType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' of record '{2}': the key type of a dictionary must be a supported record type.</value>
-  </data>
-  <data name="FactoryDictionaryValueMustBeRecordType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' of record '{2}': the value type of a dictionary must be a supported record type.</value>
-  </data>
-  <data name="FactoryDictionaryKeyMustBePrimitiveType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' of record '{2}': the key type of a dictionary must be a supported primitive type.</value>
-  </data>
   <data name="FactoryNotSupportedRecordType" xml:space="preserve">
     <value>Type '{1}' of parameter '{0}' of record '{2}' is not a supported record type.</value>
-  </data>
-  <data name="NotRecordHashSetType" xml:space="preserve">
-    <value>Type '{1}' of parameter '{0}' of record '{2}' is not a record set: its element type is a primitive type.</value>
   </data>
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
     <value>[{0}] on parameter '{1}' of record '{2}' cannot have a null argument.</value>
@@ -335,10 +293,6 @@
   </data>
   <data name="RecordSchemaNotFound" xml:space="preserve">
     <value>The schema of record '{0}' is not in the catalog.</value>
-    <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
-  </data>
-  <data name="ExpectedRecordCollectionType" xml:space="preserve">
-    <value>Parameter '{0}' is not a record collection, so its element record cannot be looked up.</value>
     <comment>Sdp 를 고치는 사람이 보는 문구다. 영문과 한글만 두고 다른 언어로 옮기지 않는다.</comment>
   </data>
   <data name="NullStringAttributeNotFound" xml:space="preserve">

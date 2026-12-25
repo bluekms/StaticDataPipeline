@@ -13,9 +13,6 @@
   <data name="CircularReference" xml:space="preserve">
     <value>偵測到循環參考：記錄 '{0}' 直接或間接包含自身。</value>
   </data>
-  <data name="Ignored" xml:space="preserve">
-    <value>記錄 '{0}' 已忽略。</value>
-  </data>
   <data name="RecordStarted" xml:space="preserve">
     <value>開始處理記錄 '{0}'。</value>
   </data>
@@ -55,26 +52,17 @@
   <data name="DuplicateValuesInArgument" xml:space="preserve">
     <value>儲存格 {0} 中有重複的值：{1}</value>
   </data>
-  <data name="ExpectedArrayType" xml:space="preserve">
-    <value>記錄 '{1}' 的參數 '{0}' 的型別必須是支援的陣列型別。</value>
-  </data>
   <data name="NullableRecordArrayNotSupported" xml:space="preserve">
     <value>不支援記錄 '{1}' 的參數 '{0}' 的陣列型別。nullable 的記錄不能作為陣列的元素。</value>
   </data>
   <data name="SingleColumnArrayOnlyPrimitive" xml:space="preserve">
     <value>不支援記錄 '{1}' 的參數 '{0}' 的陣列型別。[SingleColumnCollection] 只能套用於基本型別的陣列。</value>
   </data>
-  <data name="ExpectedHashSetType" xml:space="preserve">
-    <value>記錄 '{1}' 的參數 '{0}' 的型別必須是支援的 Set 型別。</value>
-  </data>
   <data name="NullableRecordHashSetNotSupported" xml:space="preserve">
     <value>不支援記錄 '{1}' 的參數 '{0}' 的 Set 型別。nullable 的記錄不能作為 Set 的元素。</value>
   </data>
   <data name="SingleColumnHashSetOnlyPrimitive" xml:space="preserve">
     <value>不支援記錄 '{1}' 的參數 '{0}' 的 Set 型別。[SingleColumnCollection] 只能套用於基本型別的 Set。</value>
-  </data>
-  <data name="ExpectedDictionaryType" xml:space="preserve">
-    <value>記錄 '{1}' 的參數 '{0}' 的型別必須是支援的 Dictionary 型別。</value>
   </data>
   <data name="DictionaryKeyMustBeNonNullable" xml:space="preserve">
     <value>記錄 '{1}' 的參數 '{0}'：Dictionary 的鍵型別不能是 nullable。</value>
@@ -205,12 +193,6 @@
   <data name="CompileErrorsOccurred" xml:space="preserve">
     <value>記錄原始碼中有 {0} 個編譯錯誤。</value>
   </data>
-  <data name="NotSupportedRecordType" xml:space="preserve">
-    <value>不支援記錄型別 '{0}'。</value>
-  </data>
-  <data name="NotSupportedCollectionType" xml:space="preserve">
-    <value>不支援記錄 '{1}' 的參數 '{0}' 的集合型別。</value>
-  </data>
   <data name="RuntimeAssembliesNotFound" xml:space="preserve">
     <value>找不到執行階段組件（TRUSTED_PLATFORM_ASSEMBLIES 為空白），因此無法編譯記錄原始碼。</value>
   </data>
@@ -223,35 +205,11 @@
   <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
     <value>記錄 '{2}' 的參數 '{0}'：記錄 '{1}' 中沒有未套用 [Ignore] 的參數。</value>
   </data>
-  <data name="FactoryNotSupportedPrimitiveType" xml:space="preserve">
-    <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}' 不是支援的基本型別。</value>
-  </data>
-  <data name="NotSupportedHashSetType" xml:space="preserve">
-    <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}' 不是支援的 Set 型別。</value>
-  </data>
-  <data name="FactoryNotSupportedArrayType" xml:space="preserve">
-    <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}' 不是支援的陣列型別。</value>
-  </data>
-  <data name="NotRecordArrayType" xml:space="preserve">
-    <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}' 不是記錄陣列。其元素型別是基本型別。</value>
-  </data>
   <data name="NotSupportedNestedCollectionType" xml:space="preserve">
     <value>記錄 '{2}' 的參數 '{0}' 的元素型別 '{1}' 不是支援的巢狀集合型別。</value>
   </data>
-  <data name="FactoryDictionaryKeyMustBeRecordType" xml:space="preserve">
-    <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}'：Dictionary 的鍵型別必須是支援的記錄型別。</value>
-  </data>
-  <data name="FactoryDictionaryValueMustBeRecordType" xml:space="preserve">
-    <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}'：Dictionary 的值型別必須是支援的記錄型別。</value>
-  </data>
-  <data name="FactoryDictionaryKeyMustBePrimitiveType" xml:space="preserve">
-    <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}'：Dictionary 的鍵型別必須是支援的基本型別。</value>
-  </data>
   <data name="FactoryNotSupportedRecordType" xml:space="preserve">
     <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}' 不是支援的記錄型別。</value>
-  </data>
-  <data name="NotRecordHashSetType" xml:space="preserve">
-    <value>記錄 '{2}' 的參數 '{0}' 的型別 '{1}' 不是記錄 Set。其元素型別是基本型別。</value>
   </data>
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
     <value>記錄 '{2}' 的參數 '{1}' 上的 [{0}] 不能有 null 引數。</value>

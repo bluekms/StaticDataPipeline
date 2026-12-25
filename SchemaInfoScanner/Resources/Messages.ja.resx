@@ -13,9 +13,6 @@
   <data name="CircularReference" xml:space="preserve">
     <value>循環参照が検出されました: レコード '{0}' が直接または間接的に自分自身を含んでいます。</value>
   </data>
-  <data name="Ignored" xml:space="preserve">
-    <value>レコード '{0}' は無視されます。</value>
-  </data>
   <data name="RecordStarted" xml:space="preserve">
     <value>レコード '{0}' の処理を開始します。</value>
   </data>
@@ -55,26 +52,17 @@
   <data name="DuplicateValuesInArgument" xml:space="preserve">
     <value>セル {0} に重複した値があります: {1}</value>
   </data>
-  <data name="ExpectedArrayType" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}' の型は、サポートされている配列型でなければなりません。</value>
-  </data>
   <data name="NullableRecordArrayNotSupported" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}' の配列型はサポートされていません。nullable のレコードは配列の要素にできません。</value>
   </data>
   <data name="SingleColumnArrayOnlyPrimitive" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}' の配列型はサポートされていません。[SingleColumnCollection] はプリミティブ型の配列にのみ適用できます。</value>
   </data>
-  <data name="ExpectedHashSetType" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}' の型は、サポートされている Set 型でなければなりません。</value>
-  </data>
   <data name="NullableRecordHashSetNotSupported" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}' の Set 型はサポートされていません。nullable のレコードは Set の要素にできません。</value>
   </data>
   <data name="SingleColumnHashSetOnlyPrimitive" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}' の Set 型はサポートされていません。[SingleColumnCollection] はプリミティブ型の Set にのみ適用できます。</value>
-  </data>
-  <data name="ExpectedDictionaryType" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}' の型は、サポートされている Dictionary 型でなければなりません。</value>
   </data>
   <data name="DictionaryKeyMustBeNonNullable" xml:space="preserve">
     <value>レコード '{1}' のパラメーター '{0}': Dictionary のキーの型は nullable にできません。</value>
@@ -205,12 +193,6 @@
   <data name="CompileErrorsOccurred" xml:space="preserve">
     <value>レコードのソースにコンパイル エラーが {0} 件あります。</value>
   </data>
-  <data name="NotSupportedRecordType" xml:space="preserve">
-    <value>レコード型 '{0}' はサポートされていません。</value>
-  </data>
-  <data name="NotSupportedCollectionType" xml:space="preserve">
-    <value>レコード '{1}' のパラメーター '{0}' のコレクション型はサポートされていません。</value>
-  </data>
   <data name="RuntimeAssembliesNotFound" xml:space="preserve">
     <value>ランタイム アセンブリが見つからないため (TRUSTED_PLATFORM_ASSEMBLIES が空です)、レコードのソースをコンパイルできません。</value>
   </data>
@@ -223,35 +205,11 @@
   <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
     <value>レコード '{2}' のパラメーター '{0}': レコード '{1}' に [Ignore] のないパラメーターがありません。</value>
   </data>
-  <data name="FactoryNotSupportedPrimitiveType" xml:space="preserve">
-    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' は、サポートされているプリミティブ型ではありません。</value>
-  </data>
-  <data name="NotSupportedHashSetType" xml:space="preserve">
-    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' は、サポートされている Set 型ではありません。</value>
-  </data>
-  <data name="FactoryNotSupportedArrayType" xml:space="preserve">
-    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' は、サポートされている配列型ではありません。</value>
-  </data>
-  <data name="NotRecordArrayType" xml:space="preserve">
-    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' はレコードの配列ではありません。要素の型がプリミティブ型です。</value>
-  </data>
   <data name="NotSupportedNestedCollectionType" xml:space="preserve">
     <value>レコード '{2}' のパラメーター '{0}' の要素の型 '{1}' は、サポートされているネストされたコレクション型ではありません。</value>
   </data>
-  <data name="FactoryDictionaryKeyMustBeRecordType" xml:space="preserve">
-    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}': Dictionary のキーの型は、サポートされているレコード型でなければなりません。</value>
-  </data>
-  <data name="FactoryDictionaryValueMustBeRecordType" xml:space="preserve">
-    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}': Dictionary の値の型は、サポートされているレコード型でなければなりません。</value>
-  </data>
-  <data name="FactoryDictionaryKeyMustBePrimitiveType" xml:space="preserve">
-    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}': Dictionary のキーの型は、サポートされているプリミティブ型でなければなりません。</value>
-  </data>
   <data name="FactoryNotSupportedRecordType" xml:space="preserve">
     <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' は、サポートされているレコード型ではありません。</value>
-  </data>
-  <data name="NotRecordHashSetType" xml:space="preserve">
-    <value>レコード '{2}' のパラメーター '{0}' の型 '{1}' はレコードの Set ではありません。要素の型がプリミティブ型です。</value>
   </data>
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
     <value>レコード '{2}' のパラメーター '{1}' に適用した [{0}] には null の引数を指定できません。</value>
