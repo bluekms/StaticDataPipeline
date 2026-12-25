@@ -107,7 +107,7 @@
     <value>記錄 '{0}' 的參數 '{1}'：同時套用 [Key] 和 [Ignore] 時不會讀取工作表中的值，所有列的鍵都會是預設值。請刪除其中一個。</value>
   </data>
   <data name="KeyEnumMemberWithoutValue" xml:space="preserve">
-    <value>記錄 '{0}' 的參數 '{1}'：用作 [Key] 的 enum '{2}' 的成員 '{3}' 沒有值。enum 鍵在工作表中可以用數值填寫，因此新增成員或調整順序會改變該數值所指的成員。請像 {3} = {4} 這樣為每個成員寫上值。</value>
+    <value>記錄 '{0}' 的參數 '{1}'：用作 [Key] 的 enum '{2}' 的成員 '{3}' 沒有值。enum 鍵在工作表中可以用數值填寫，因此新增成員或調整順序會改變該數值所指向的成員。請像 {3} = {4} 這樣為每個成員寫上值。</value>
   </data>
   <data name="TableSetRecordMustBePartial" xml:space="preserve">
     <value>TableSet 型別 '{0}' 必須宣告為 partial record</value>
@@ -200,7 +200,7 @@
     <value>資料表 '{0}' 必須直接繼承 StaticDataTable。不能透過型別 '{1}' 間接繼承。</value>
   </data>
   <data name="ForeignKeyTargetEnumMemberWithoutValue" xml:space="preserve">
-    <value>記錄 '{0}' 的參數 '{1}'：enum '{2}' 的成員 '{3}' 沒有值。此外鍵可以用數值指向記錄 '{5}' 的 enum 欄 '{6}'，因此新增成員或調整順序會改變該數值所指的成員。請像 {3} = {4} 這樣為每個成員寫上值。</value>
+    <value>記錄 '{0}' 的參數 '{1}'：enum '{2}' 的成員 '{3}' 沒有值。這個外鍵可以用數值指向記錄 '{5}' 的 enum 欄 '{6}'，因此新增成員或調整順序會改變該數值所指向的成員。請像 {3} = {4} 這樣為每個成員寫上值。</value>
   </data>
   <data name="ViewSetRecordMustBePartial" xml:space="preserve">
     <value>ViewSet 型別 '{0}' 必須宣告為 partial record</value>
