@@ -83,8 +83,7 @@ internal static class SymbolResolver
             .FirstOrDefault();
     }
 
-    // 'Position.Value' 처럼 중첩 레코드 안을 가리키는 경로도 이 레코드의 파라미터(Position) 위치를 돌려준다.
-    // 중첩 레코드의 선언은 여러 레코드가 함께 쓰므로 그 선언에 두면 같은 자리에 진단이 겹친다.
+    // 'Position.Value' 도 이 레코드의 Position 에 둔다. 중첩 레코드의 선언에 두면 그 레코드를 쓰는 선언마다 같은 자리에 진단이 겹친다.
     public static Location FindParameterLocation(INamedTypeSymbol record, RecordDeclarationSyntax syntax, string path)
     {
         var separatorIndex = path.IndexOf('.');
