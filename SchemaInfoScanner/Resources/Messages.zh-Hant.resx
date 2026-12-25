@@ -140,7 +140,13 @@
     <value>記錄 '{1}' 的參數 '{0}'：不是數值 / char / DateTime / DateTimeOffset / DateOnly / TimeOnly / TimeSpan / string / enum 型別，因此不能套用 [Range]。</value>
   </data>
   <data name="RangeNumericFormOnlyForNumeric" xml:space="preserve">
-    <value>記錄 '{1}' 的參數 '{0}'：非數值型別不能套用以數字指定的 [Range(min, max)]。請使用 [Range(typeof({2}), "min", "max")] 的形式。</value>
+    <value>記錄 '{1}' 的參數 '{0}'：非數值型別不能套用以數字指定的 [Range(min, max)]。請使用 [Range("min", "max")] 的形式。</value>
+  </data>
+  <data name="RangeMustHaveTwoArguments" xml:space="preserve">
+    <value>記錄 '{1}' 的參數 '{0}'：[Range] 的引數必須是 2 個。請使用 [Range(min, max)] 或 [Range("min", "max")] 的形式。</value>
+  </data>
+  <data name="RangeBoundMustNotBeNull" xml:space="preserve">
+    <value>記錄 '{1}' 的參數 '{0}'：[Range] 的邊界不能為 null。</value>
   </data>
   <data name="LengthMinimumMustBeNonNegative" xml:space="preserve">
     <value>記錄 '{1}' 的參數 '{0}'：[Length] 的最小個數必須大於或等於 0。</value>
