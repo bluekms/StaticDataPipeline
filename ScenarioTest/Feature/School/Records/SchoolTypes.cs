@@ -11,16 +11,16 @@ public enum Gender
 
 public enum SubjectCode
 {
-    Korean,
-    Math,
-    English,
-    Science,
-    Social,
-    History,
-    PE,
-    Music,
-    Art,
-    Info,
+    Korean = 0,
+    Math = 1,
+    English = 2,
+    Science = 3,
+    Social = 4,
+    History = 5,
+    PE = 6,
+    Music = 7,
+    Art = 8,
+    Info = 9,
 }
 
 public enum Weekday

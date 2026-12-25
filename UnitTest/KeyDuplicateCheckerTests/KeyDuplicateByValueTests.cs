@@ -88,8 +88,8 @@ public partial class KeyDuplicateByValueTests(ITestOutputHelper testOutputHelper
 
     public enum Grade
     {
-        A,
-        B,
+        A = 0,
+        B = 1,
         C = B,
     }
 
