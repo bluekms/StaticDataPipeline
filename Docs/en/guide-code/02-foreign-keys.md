@@ -232,7 +232,7 @@ Sheet 'SkillBooks' of workbook 'GameItems': Value 'Meteor' of 'SkillBookRecord.S
 ```
 
 - With `[SwitchForeignKey]`, the type of the key that each line points to can differ. One `int TargetId` column can point to both an item table whose key is `int` and a skill table whose key is an enum.
-- For an enum that a numeric column points to, write the values of the members, as in `Fireball = 1001`. In an enum without written values, the numbers change if you change the order of the members. Then a number written in the sheet points to a different member.
+- For an enum that a numeric column or a `string` column points to, write a value for every member, as in `Fireball = 1001`. Without written values, the numbers change when you add a member or change the order of the members. Then a number written in the sheet points to a different member. If a member has no value, the build fails with error `SDP0037` or `SDP0233`.
 
 ## What to read next
 
