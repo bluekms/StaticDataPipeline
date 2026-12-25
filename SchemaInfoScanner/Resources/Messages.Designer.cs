@@ -30,9 +30,6 @@ internal static class Messages
     internal static string CircularReference
         => ResourceManager.GetString("CircularReference", Culture)!;
 
-    internal static string Ignored
-        => ResourceManager.GetString("Ignored", Culture)!;
-
     internal static string RecordStarted
         => ResourceManager.GetString("RecordStarted", Culture)!;
 
@@ -72,26 +69,17 @@ internal static class Messages
     internal static string DuplicateValuesInArgument
         => ResourceManager.GetString("DuplicateValuesInArgument", Culture)!;
 
-    internal static string ExpectedArrayType
-        => ResourceManager.GetString("ExpectedArrayType", Culture)!;
-
     internal static string NullableRecordArrayNotSupported
         => ResourceManager.GetString("NullableRecordArrayNotSupported", Culture)!;
 
     internal static string SingleColumnArrayOnlyPrimitive
         => ResourceManager.GetString("SingleColumnArrayOnlyPrimitive", Culture)!;
 
-    internal static string ExpectedHashSetType
-        => ResourceManager.GetString("ExpectedHashSetType", Culture)!;
-
     internal static string NullableRecordHashSetNotSupported
         => ResourceManager.GetString("NullableRecordHashSetNotSupported", Culture)!;
 
     internal static string SingleColumnHashSetOnlyPrimitive
         => ResourceManager.GetString("SingleColumnHashSetOnlyPrimitive", Culture)!;
-
-    internal static string ExpectedDictionaryType
-        => ResourceManager.GetString("ExpectedDictionaryType", Culture)!;
 
     internal static string DictionaryKeyMustBeNonNullable
         => ResourceManager.GetString("DictionaryKeyMustBeNonNullable", Culture)!;
@@ -222,47 +210,17 @@ internal static class Messages
     internal static string CompileErrorsOccurred
         => ResourceManager.GetString("CompileErrorsOccurred", Culture)!;
 
-    internal static string NotSupportedRecordType
-        => ResourceManager.GetString("NotSupportedRecordType", Culture)!;
-
-    internal static string NotSupportedCollectionType
-        => ResourceManager.GetString("NotSupportedCollectionType", Culture)!;
-
     internal static string NotSupportedParameterType
         => ResourceManager.GetString("NotSupportedParameterType", Culture)!;
 
     internal static string RecordParameterTypeHasNoParameters
         => ResourceManager.GetString("RecordParameterTypeHasNoParameters", Culture)!;
 
-    internal static string FactoryNotSupportedPrimitiveType
-        => ResourceManager.GetString("FactoryNotSupportedPrimitiveType", Culture)!;
-
-    internal static string NotSupportedHashSetType
-        => ResourceManager.GetString("NotSupportedHashSetType", Culture)!;
-
-    internal static string FactoryNotSupportedArrayType
-        => ResourceManager.GetString("FactoryNotSupportedArrayType", Culture)!;
-
-    internal static string NotRecordArrayType
-        => ResourceManager.GetString("NotRecordArrayType", Culture)!;
-
     internal static string NotSupportedNestedCollectionType
         => ResourceManager.GetString("NotSupportedNestedCollectionType", Culture)!;
 
-    internal static string FactoryDictionaryKeyMustBeRecordType
-        => ResourceManager.GetString("FactoryDictionaryKeyMustBeRecordType", Culture)!;
-
-    internal static string FactoryDictionaryValueMustBeRecordType
-        => ResourceManager.GetString("FactoryDictionaryValueMustBeRecordType", Culture)!;
-
-    internal static string FactoryDictionaryKeyMustBePrimitiveType
-        => ResourceManager.GetString("FactoryDictionaryKeyMustBePrimitiveType", Culture)!;
-
     internal static string FactoryNotSupportedRecordType
         => ResourceManager.GetString("FactoryNotSupportedRecordType", Culture)!;
-
-    internal static string NotRecordHashSetType
-        => ResourceManager.GetString("NotRecordHashSetType", Culture)!;
 
     internal static string AttributeArgumentMustNotBeNull
         => ResourceManager.GetString("AttributeArgumentMustNotBeNull", Culture)!;
@@ -351,9 +309,6 @@ internal static class Messages
     internal static string RecordSchemaNotFound
         => ResourceManager.GetString("RecordSchemaNotFound", Culture)!;
 
-    internal static string ExpectedRecordCollectionType
-        => ResourceManager.GetString("ExpectedRecordCollectionType", Culture)!;
-
     internal static string NullStringAttributeNotFound
         => ResourceManager.GetString("NullStringAttributeNotFound", Culture)!;
 
@@ -404,7 +359,6 @@ internal static class Messages
         internal static CompositeFormat AlreadyVisited => CompositeFormat.Parse(Messages.AlreadyVisited);
         internal static CompositeFormat FileOrDirectoryNotExist => CompositeFormat.Parse(Messages.FileOrDirectoryNotExist);
         internal static CompositeFormat CircularReference => CompositeFormat.Parse(Messages.CircularReference);
-        internal static CompositeFormat Ignored => CompositeFormat.Parse(Messages.Ignored);
         internal static CompositeFormat RecordStarted => CompositeFormat.Parse(Messages.RecordStarted);
         internal static CompositeFormat RecordFinished => CompositeFormat.Parse(Messages.RecordFinished);
         internal static CompositeFormat CodeNotCompilable => CompositeFormat.Parse(Messages.CodeNotCompilable);
@@ -417,13 +371,10 @@ internal static class Messages
         internal static CompositeFormat InvalidCellValueFormatExample => CompositeFormat.Parse(Messages.InvalidCellValueFormatExample);
         internal static CompositeFormat InvalidCellValueWithPattern => CompositeFormat.Parse(Messages.InvalidCellValueWithPattern);
         internal static CompositeFormat DuplicateValuesInArgument => CompositeFormat.Parse(Messages.DuplicateValuesInArgument);
-        internal static CompositeFormat ExpectedArrayType => CompositeFormat.Parse(Messages.ExpectedArrayType);
         internal static CompositeFormat NullableRecordArrayNotSupported => CompositeFormat.Parse(Messages.NullableRecordArrayNotSupported);
         internal static CompositeFormat SingleColumnArrayOnlyPrimitive => CompositeFormat.Parse(Messages.SingleColumnArrayOnlyPrimitive);
-        internal static CompositeFormat ExpectedHashSetType => CompositeFormat.Parse(Messages.ExpectedHashSetType);
         internal static CompositeFormat NullableRecordHashSetNotSupported => CompositeFormat.Parse(Messages.NullableRecordHashSetNotSupported);
         internal static CompositeFormat SingleColumnHashSetOnlyPrimitive => CompositeFormat.Parse(Messages.SingleColumnHashSetOnlyPrimitive);
-        internal static CompositeFormat ExpectedDictionaryType => CompositeFormat.Parse(Messages.ExpectedDictionaryType);
         internal static CompositeFormat KeyAttributeRequiredInDictionaryValue => CompositeFormat.Parse(Messages.KeyAttributeRequiredInDictionaryValue);
         internal static CompositeFormat NullableCollectionNotSupported => CompositeFormat.Parse(Messages.NullableCollectionNotSupported);
         internal static CompositeFormat NullableRecordNotSupported => CompositeFormat.Parse(Messages.NullableRecordNotSupported);
@@ -459,20 +410,10 @@ internal static class Messages
         internal static CompositeFormat IndexedHeadersNotContiguous => CompositeFormat.Parse(Messages.IndexedHeadersNotContiguous);
         internal static CompositeFormat IndexedHeaderExceedsLength => CompositeFormat.Parse(Messages.IndexedHeaderExceedsLength);
         internal static CompositeFormat CompileErrorsOccurred => CompositeFormat.Parse(Messages.CompileErrorsOccurred);
-        internal static CompositeFormat NotSupportedRecordType => CompositeFormat.Parse(Messages.NotSupportedRecordType);
-        internal static CompositeFormat NotSupportedCollectionType => CompositeFormat.Parse(Messages.NotSupportedCollectionType);
         internal static CompositeFormat NotSupportedParameterType => CompositeFormat.Parse(Messages.NotSupportedParameterType);
         internal static CompositeFormat RecordParameterTypeHasNoParameters => CompositeFormat.Parse(Messages.RecordParameterTypeHasNoParameters);
-        internal static CompositeFormat FactoryNotSupportedPrimitiveType => CompositeFormat.Parse(Messages.FactoryNotSupportedPrimitiveType);
-        internal static CompositeFormat NotSupportedHashSetType => CompositeFormat.Parse(Messages.NotSupportedHashSetType);
-        internal static CompositeFormat FactoryNotSupportedArrayType => CompositeFormat.Parse(Messages.FactoryNotSupportedArrayType);
-        internal static CompositeFormat NotRecordArrayType => CompositeFormat.Parse(Messages.NotRecordArrayType);
         internal static CompositeFormat NotSupportedNestedCollectionType => CompositeFormat.Parse(Messages.NotSupportedNestedCollectionType);
-        internal static CompositeFormat FactoryDictionaryKeyMustBeRecordType => CompositeFormat.Parse(Messages.FactoryDictionaryKeyMustBeRecordType);
-        internal static CompositeFormat FactoryDictionaryValueMustBeRecordType => CompositeFormat.Parse(Messages.FactoryDictionaryValueMustBeRecordType);
-        internal static CompositeFormat FactoryDictionaryKeyMustBePrimitiveType => CompositeFormat.Parse(Messages.FactoryDictionaryKeyMustBePrimitiveType);
         internal static CompositeFormat FactoryNotSupportedRecordType => CompositeFormat.Parse(Messages.FactoryNotSupportedRecordType);
-        internal static CompositeFormat NotRecordHashSetType => CompositeFormat.Parse(Messages.NotRecordHashSetType);
         internal static CompositeFormat DictionaryKeyMustBeNonNullable => CompositeFormat.Parse(Messages.DictionaryKeyMustBeNonNullable);
         internal static CompositeFormat DictionaryValueMustBeNonNullable => CompositeFormat.Parse(Messages.DictionaryValueMustBeNonNullable);
         internal static CompositeFormat DictionaryKeyValueMustBeSameType => CompositeFormat.Parse(Messages.DictionaryKeyValueMustBeSameType);
@@ -503,7 +444,6 @@ internal static class Messages
         internal static CompositeFormat ParseResultParameterNotFound => CompositeFormat.Parse(Messages.ParseResultParameterNotFound);
         internal static CompositeFormat RecordNotNamedTypeSymbol => CompositeFormat.Parse(Messages.RecordNotNamedTypeSymbol);
         internal static CompositeFormat RecordSchemaNotFound => CompositeFormat.Parse(Messages.RecordSchemaNotFound);
-        internal static CompositeFormat ExpectedRecordCollectionType => CompositeFormat.Parse(Messages.ExpectedRecordCollectionType);
         internal static CompositeFormat NullStringAttributeNotFound => CompositeFormat.Parse(Messages.NullStringAttributeNotFound);
         internal static CompositeFormat ValueTypeMustBeRecordParameterSchema => CompositeFormat.Parse(Messages.ValueTypeMustBeRecordParameterSchema);
         internal static CompositeFormat ValueRecordMustHaveOneKeyParameter => CompositeFormat.Parse(Messages.ValueRecordMustHaveOneKeyParameter);

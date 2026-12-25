@@ -18,7 +18,6 @@ public partial class MessagesLocalizationTests
         "ParseResultParameterNotFound",
         "RecordNotNamedTypeSymbol",
         "RecordSchemaNotFound",
-        "ExpectedRecordCollectionType",
         "NullStringAttributeNotFound",
         "ValueTypeMustBeRecordParameterSchema",
         "ValueRecordMustHaveOneKeyParameter",

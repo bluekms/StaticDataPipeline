@@ -13,9 +13,6 @@
   <data name="CircularReference" xml:space="preserve">
     <value>检测到循环引用：记录 '{0}' 直接或间接包含自身。</value>
   </data>
-  <data name="Ignored" xml:space="preserve">
-    <value>记录 '{0}' 已忽略。</value>
-  </data>
   <data name="RecordStarted" xml:space="preserve">
     <value>开始处理记录 '{0}'。</value>
   </data>
@@ -55,26 +52,17 @@
   <data name="DuplicateValuesInArgument" xml:space="preserve">
     <value>单元格 {0} 中有重复的值：{1}</value>
   </data>
-  <data name="ExpectedArrayType" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}' 的类型必须是受支持的数组类型。</value>
-  </data>
   <data name="NullableRecordArrayNotSupported" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}' 的数组类型不受支持。nullable 的记录不能用作数组的元素。</value>
   </data>
   <data name="SingleColumnArrayOnlyPrimitive" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}' 的数组类型不受支持。[SingleColumnCollection] 只能用于基元类型的数组。</value>
   </data>
-  <data name="ExpectedHashSetType" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}' 的类型必须是受支持的 Set 类型。</value>
-  </data>
   <data name="NullableRecordHashSetNotSupported" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}' 的 Set 类型不受支持。nullable 的记录不能用作 Set 的元素。</value>
   </data>
   <data name="SingleColumnHashSetOnlyPrimitive" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}' 的 Set 类型不受支持。[SingleColumnCollection] 只能用于基元类型的 Set。</value>
-  </data>
-  <data name="ExpectedDictionaryType" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}' 的类型必须是受支持的 Dictionary 类型。</value>
   </data>
   <data name="DictionaryKeyMustBeNonNullable" xml:space="preserve">
     <value>记录 '{1}' 的参数 '{0}'：Dictionary 的键类型不能是 nullable。</value>
@@ -205,12 +193,6 @@
   <data name="CompileErrorsOccurred" xml:space="preserve">
     <value>记录源代码中有 {0} 个编译错误。</value>
   </data>
-  <data name="NotSupportedRecordType" xml:space="preserve">
-    <value>记录类型 '{0}' 不受支持。</value>
-  </data>
-  <data name="NotSupportedCollectionType" xml:space="preserve">
-    <value>记录 '{1}' 的参数 '{0}' 的集合类型不受支持。</value>
-  </data>
   <data name="RuntimeAssembliesNotFound" xml:space="preserve">
     <value>找不到运行时程序集（TRUSTED_PLATFORM_ASSEMBLIES 为空），因此无法编译记录源代码。</value>
   </data>
@@ -223,35 +205,11 @@
   <data name="RecordParameterTypeHasNoParameters" xml:space="preserve">
     <value>记录 '{2}' 的参数 '{0}'：记录 '{1}' 中没有未使用 [Ignore] 的参数。</value>
   </data>
-  <data name="FactoryNotSupportedPrimitiveType" xml:space="preserve">
-    <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}' 不是受支持的基元类型。</value>
-  </data>
-  <data name="NotSupportedHashSetType" xml:space="preserve">
-    <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}' 不是受支持的 Set 类型。</value>
-  </data>
-  <data name="FactoryNotSupportedArrayType" xml:space="preserve">
-    <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}' 不是受支持的数组类型。</value>
-  </data>
-  <data name="NotRecordArrayType" xml:space="preserve">
-    <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}' 不是记录数组：它的元素类型是基元类型。</value>
-  </data>
   <data name="NotSupportedNestedCollectionType" xml:space="preserve">
     <value>记录 '{2}' 的参数 '{0}' 的元素类型 '{1}' 不是受支持的嵌套集合类型。</value>
   </data>
-  <data name="FactoryDictionaryKeyMustBeRecordType" xml:space="preserve">
-    <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}'：Dictionary 的键类型必须是受支持的记录类型。</value>
-  </data>
-  <data name="FactoryDictionaryValueMustBeRecordType" xml:space="preserve">
-    <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}'：Dictionary 的值类型必须是受支持的记录类型。</value>
-  </data>
-  <data name="FactoryDictionaryKeyMustBePrimitiveType" xml:space="preserve">
-    <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}'：Dictionary 的键类型必须是受支持的基元类型。</value>
-  </data>
   <data name="FactoryNotSupportedRecordType" xml:space="preserve">
     <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}' 不是受支持的记录类型。</value>
-  </data>
-  <data name="NotRecordHashSetType" xml:space="preserve">
-    <value>记录 '{2}' 的参数 '{0}' 的类型 '{1}' 不是记录 Set：它的元素类型是基元类型。</value>
   </data>
   <data name="AttributeArgumentMustNotBeNull" xml:space="preserve">
     <value>记录 '{2}' 的参数 '{1}' 上的 [{0}] 不能有 null 参数值。</value>
