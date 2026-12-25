@@ -200,7 +200,7 @@
     <value>テーブル '{0}' は StaticDataTable を直接継承しなければなりません。型 '{1}' を介して継承することはできません。</value>
   </data>
   <data name="ForeignKeyTargetEnumMemberWithoutValue" xml:space="preserve">
-    <value>レコード '{0}' のパラメーター '{1}': enum '{2}' のメンバー '{3}' に値がありません。この外部キーはレコード '{5}' の enum の列 '{6}' を数値で指せるため、メンバーを追加したり順序を変えたりすると、その数値が指すメンバーが変わります。{3} = {4} のように、すべてのメンバーに値を書いてください。</value>
+    <value>レコード '{0}' のパラメーター '{1}': enum '{2}' のメンバー '{3}' に値がありません。この外部キーはレコード '{5}' の enum 列 '{6}' を数値で指せるため、メンバーを追加したり順序を変えたりすると、その数値が指すメンバーが変わります。{3} = {4} のように、すべてのメンバーに値を書いてください。</value>
   </data>
   <data name="ViewSetRecordMustBePartial" xml:space="preserve">
     <value>ViewSet の型 '{0}' は partial record で宣言してください</value>

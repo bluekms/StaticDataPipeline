@@ -106,7 +106,7 @@
     <value>Parameter '{1}' of record '{0}': when [Key] and [Ignore] are used together, the sheet value is not read and the key is the default value in every row. Remove one of them.</value>
   </data>
   <data name="KeyEnumMemberWithoutValue" xml:space="preserve">
-    <value>Parameter '{1}' of record '{0}': member '{3}' of enum '{2}', which is used as [Key], has no value. A sheet can hold an enum key as a number, so adding or reordering members changes which member that number means. Write a value for every member, such as {3} = {4}.</value>
+    <value>Parameter '{1}' of record '{0}': member '{3}' of enum '{2}', which is used as [Key], has no value. A sheet can hold an enum key as a number, so adding or reordering members changes which member that number points to. Write a value for every member, such as {3} = {4}.</value>
   </data>
   <data name="TableSetRecordMustBePartial" xml:space="preserve">
     <value>TableSet type '{0}' must be declared as a partial record</value>
@@ -199,7 +199,7 @@
     <value>Table '{0}' must derive directly from StaticDataTable. It cannot derive through type '{1}'.</value>
   </data>
   <data name="ForeignKeyTargetEnumMemberWithoutValue" xml:space="preserve">
-    <value>Parameter '{1}' of record '{0}': member '{3}' of enum '{2}' has no value. This foreign key can point to enum column '{6}' of record '{5}' by number, so adding or reordering members changes which member that number means. Write a value for every member, such as {3} = {4}.</value>
+    <value>Parameter '{1}' of record '{0}': member '{3}' of enum '{2}' has no value. This foreign key can point to enum column '{6}' of record '{5}' by number, so adding or reordering members changes which member that number points to. Write a value for every member, such as {3} = {4}.</value>
   </data>
   <data name="ViewSetRecordMustBePartial" xml:space="preserve">
     <value>ViewSet type '{0}' must be declared as a partial record</value>
