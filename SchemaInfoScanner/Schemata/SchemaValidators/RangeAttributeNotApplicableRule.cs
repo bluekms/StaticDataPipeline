@@ -27,24 +27,21 @@ internal partial class SchemaRuleValidator
                 .DependentRules(() =>
                 {
                     RuleFor(x => x)
+                        .Cascade(CascadeMode.Stop)
                         .Must(HasTwoArguments)
                         .WithMessage(x =>
                             string.Format(
                                 CultureInfo.CurrentCulture,
                                 Messages.Composite.RangeMustHaveTwoArguments,
                                 x.ParameterName.Name,
-                                x.ParameterName.RecordName.FullName));
-
-                    RuleFor(x => x)
+                                x.ParameterName.RecordName.FullName))
                         .Must(HasNoNullBound)
                         .WithMessage(x =>
                             string.Format(
                                 CultureInfo.CurrentCulture,
                                 Messages.Composite.RangeBoundMustNotBeNull,
                                 x.ParameterName.Name,
-                                x.ParameterName.RecordName.FullName));
-
-                    RuleFor(x => x)
+                                x.ParameterName.RecordName.FullName))
                         .Must(IsNumericFormOnNumericType)
                         .WithMessage(x =>
                             string.Format(
@@ -86,11 +83,6 @@ internal partial class SchemaRuleValidator
     {
         var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
         var arguments = parameter.AttributeList.Single(x => x.Name == attributeName).Arguments;
-        if (arguments.Count != 2)
-        {
-            return true;
-        }
-
         var isStringForm = arguments.Any(x => x.Value is string);
 
         return !arguments.Any(x => x.Value is null && (x.IsConstant || (isStringForm && x.Text == "default")));
@@ -100,17 +92,7 @@ internal partial class SchemaRuleValidator
     {
         var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
         var arguments = parameter.AttributeList.Single(x => x.Name == attributeName).Arguments;
-        if (arguments.Count != 2)
-        {
-            return true;
-        }
-
         if (arguments[0].Value is string)
-        {
-            return true;
-        }
-
-        if (!HasNoNullBound(parameter))
         {
             return true;
         }
