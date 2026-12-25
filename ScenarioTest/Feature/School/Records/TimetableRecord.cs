@@ -9,7 +9,7 @@ public sealed partial record TimetableRecord(
     [Key] Slot Slot,
 
     [DateTimeFormat("HH:mm")]
-    [Range(typeof(TimeOnly), "08:00", "17:00")]
+    [Range("08:00", "17:00")]
     TimeOnly StartTime,
 
     SubjectCode Subject,

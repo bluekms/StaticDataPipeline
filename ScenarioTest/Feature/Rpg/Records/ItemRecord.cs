@@ -19,7 +19,7 @@ public sealed partial record ItemRecord(
     [Key] ItemRecord.ItemId Id,
     string Name,
     string Description,
-    [Range(typeof(Rarity), "Common", "Epic")] Rarity Rarity,
+    [Range("Common", "Epic")] Rarity Rarity,
     [NullString("")] EquipSlot? Slot,
     [Range(0, 1_000_000)] uint Price,
     [NullString("-")] ushort? MaxStack,

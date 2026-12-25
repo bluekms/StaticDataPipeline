@@ -32,7 +32,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
         var code = $$"""
                      [StaticDataRecord("Test", "TestSheet")]
                      public sealed partial record MyRecord(
-                         [Range(typeof({{type}}), {{min}}, {{max}})]
+                         [Range({{min}}, {{max}})]
                          {{type}} Parameter,
                      );
                      """;
@@ -96,16 +96,16 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
     }
 
     [Theory]
-    [InlineData("", "char", "typeof(char)")]
-    [InlineData("", "string", "typeof(string)")]
-    [InlineData("[NullString(\"\")]", "string?", "typeof(string)")]
-    [InlineData("", "System.DayOfWeek", "typeof(DayOfWeek)")]
-    [InlineData("[DateTimeFormat(\"yyyy-MM-dd\")]", "DateTime", "typeof(DateTime)")]
-    [InlineData("[TimeSpanFormat(\"c\")]", "TimeSpan", "typeof(TimeSpan)")]
-    [InlineData("[Length(3)]", "ImmutableArray<string>", "typeof(string)")]
-    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<char?>", "typeof(char)")]
-    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<char>", "typeof(char)")]
-    public void NumericFormRejectedOnNonNumericType(string attributes, string type, string expectedHint)
+    [InlineData("", "char")]
+    [InlineData("", "string")]
+    [InlineData("[NullString(\"\")]", "string?")]
+    [InlineData("", "System.DayOfWeek")]
+    [InlineData("[DateTimeFormat(\"yyyy-MM-dd\")]", "DateTime")]
+    [InlineData("[TimeSpanFormat(\"c\")]", "TimeSpan")]
+    [InlineData("[Length(3)]", "ImmutableArray<string>")]
+    [InlineData("[Length(3)][NullString(\"-\")]", "ImmutableArray<char?>")]
+    [InlineData("[SingleColumnCollection(\",\")]", "FrozenSet<char>")]
+    public void NumericFormRejectedOnNonNumericType(string attributes, string type)
     {
         var logger = CreateLogger();
 
@@ -123,7 +123,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
 
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
         var log = Assert.Single(logger.Logs);
-        Assert.Contains(expectedHint, log.Message, StringComparison.Ordinal);
+        Assert.Contains("[Range(\"min\", \"max\")]", log.Message, StringComparison.Ordinal);
     }
 
     [Theory]
@@ -225,7 +225,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Guid), "00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff")]
+                       [Range("00000000-0000-0000-0000-000000000000", "ffffffff-ffff-ffff-ffff-ffffffffffff")]
                        Guid Parameter,
                    );
                    """;
@@ -236,6 +236,110 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
 
         Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
         Assert.Single(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("[Range(typeof(char), \"A\", \"E\")] char")]
+    [InlineData("[Range(typeof(int), \"1\", \"9\")] int")]
+    [InlineData("[Range(1)] int")]
+    public void RejectedWhenArgumentCountIsNotTwo(string parameter)
+    {
+        using var korean = new KoreanUiCulture();
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         {{parameter}} Parameter,
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        var log = Assert.Single(logger.Logs);
+        Assert.Contains("[Range] 의 인자는 2개여야 합니다", log.Message, StringComparison.Ordinal);
+    }
+
+    [Theory]
+    [InlineData("[Range(null, \"E\")] char")]
+    [InlineData("[Range(\"A\", null)] char")]
+    [InlineData("[Range(null, null)] char")]
+    [InlineData("[Range(default, \"E\")] char")]
+    [InlineData("[Range(\"A\", null!)] char")]
+    [InlineData("[Range((string?)null, \"E\")] char")]
+    [InlineData("[Range(Bounds.None, \"E\")] char")]
+    [InlineData("[Range(null, \"9\")] int")]
+    [InlineData("[Range(\"a\", null)] string")]
+    [InlineData("[NullString(\"-\")][Range(null, \"E\")] char?")]
+    [InlineData("[Length(3)][Range(null, \"E\")] ImmutableArray<char>")]
+    [InlineData("[SingleColumnCollection(\",\")][Range(\"a\", null)] FrozenSet<string>")]
+    [InlineData("[Length(3)][NullString(\"-\")][Range(null, \"E\")] ImmutableArray<char?>")]
+    public void RejectedWhenBoundIsNull(string parameter)
+    {
+        AssertNullBoundRejected(string.Empty, parameter);
+        AssertNullBoundRejected("using Sdp.Attributes;", parameter);
+    }
+
+    // using 이 없으면 스캐너가 [Range] 의 타입을 찾지 못한 채 인자를 읽고, 있으면 타입을 찾아서 읽는다.
+    private void AssertNullBoundRejected(string usings, string parameter)
+    {
+        using var korean = new KoreanUiCulture();
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     {{usings}}
+
+                     public static class Bounds
+                     {
+                         public const string? None = null;
+                     }
+
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         {{parameter}} Parameter,
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        var log = Assert.Single(logger.Logs);
+        Assert.Contains("[Range] 의 경계에는 null 을 적을 수 없습니다", log.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void RejectedWhenBoundIsNullInNestedRecord()
+    {
+        using var korean = new KoreanUiCulture();
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = """
+                   public sealed record Grade(
+                       [Range(null, "E")] char Rank,
+                   );
+
+                   [StaticDataRecord("Test", "TestSheet")]
+                   public sealed partial record MyRecord(
+                       int Id,
+                       Grade Grade,
+                   );
+                   """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaSet = new RecordSchemaSet(loadResult, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(recordSchemaSet);
+
+        Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+        var log = Assert.Single(logger.Logs);
+        Assert.Contains("[Range] 의 경계에는 null 을 적을 수 없습니다", log.Message, StringComparison.Ordinal);
     }
 
     private TestOutputLogger<RangeAttributeNotApplicableRuleTests> CreateLogger()

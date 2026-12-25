@@ -23,7 +23,7 @@ public partial class RangeAttributeCharTests(ITestOutputHelper testOutputHelper)
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(char), "A", "E")]
+                       [Range("A", "E")]
                        char Parameter,
                    );
                    """;
@@ -59,7 +59,7 @@ public partial class RangeAttributeCharTests(ITestOutputHelper testOutputHelper)
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(char), "A", "E")]
+                       [Range("A", "E")]
                        char Parameter,
                    );
                    """;

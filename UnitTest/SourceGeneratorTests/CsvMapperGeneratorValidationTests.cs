@@ -180,7 +180,7 @@ public class CsvMapperGeneratorValidationTests(ITestOutputHelper testOutputHelpe
             public sealed partial record Foo(
                 int Id,
                 [DateTimeFormat("yyyy-MM-dd")]
-                [Range(typeof(DateTime), "2020-01-01", "2020-12-31")] DateTime Date);
+                [Range("2020-01-01", "2020-12-31")] DateTime Date);
             """;
 
         var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);

@@ -24,7 +24,7 @@ public partial class RangeAttributeStringTests(ITestOutputHelper testOutputHelpe
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(string), "apple", "zebra")]
+                       [Range("apple", "zebra")]
                        string Parameter,
                    );
                    """;
@@ -59,7 +59,7 @@ public partial class RangeAttributeStringTests(ITestOutputHelper testOutputHelpe
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(string), "apple", "zebra")]
+                       [Range("apple", "zebra")]
                        string Parameter,
                    );
                    """;
@@ -97,7 +97,7 @@ public partial class RangeAttributeStringTests(ITestOutputHelper testOutputHelpe
         var code = """
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(string), "apple", "zebra")]
+                       [Range("apple", "zebra")]
                        string Parameter,
                    );
                    """;
@@ -152,7 +152,7 @@ public partial class RangeAttributeStringTests(ITestOutputHelper testOutputHelpe
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [NullString("-")]
-                       [Range(typeof(string), "apple", "zebra")]
+                       [Range("apple", "zebra")]
                        string? Parameter,
                    );
                    """;

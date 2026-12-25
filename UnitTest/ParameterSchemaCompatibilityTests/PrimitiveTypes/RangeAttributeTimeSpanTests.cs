@@ -25,7 +25,7 @@ public partial class RangeAttributeTimeSpanTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
-                       [Range(typeof(TimeSpan), "00:00:00", "01:00:00")]
+                       [Range("00:00:00", "01:00:00")]
                        TimeSpan Parameter,
                    );
                    """;
@@ -62,7 +62,7 @@ public partial class RangeAttributeTimeSpanTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
-                       [Range(typeof(TimeSpan), "00:00:00", "01:00:00")]
+                       [Range("00:00:00", "01:00:00")]
                        TimeSpan Parameter,
                    );
                    """;
@@ -101,7 +101,7 @@ public partial class RangeAttributeTimeSpanTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
-                       [Range(typeof(TimeSpan), "00:00:00", "01:00:00")]
+                       [Range("00:00:00", "01:00:00")]
                        TimeSpan Parameter,
                    );
                    """;
@@ -157,7 +157,7 @@ public partial class RangeAttributeTimeSpanTests(ITestOutputHelper testOutputHel
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
                        [NullString("-")]
-                       [Range(typeof(TimeSpan), "00:00:00", "01:00:00")]
+                       [Range("00:00:00", "01:00:00")]
                        TimeSpan? Parameter,
                    );
                    """;
@@ -192,7 +192,7 @@ public partial class RangeAttributeTimeSpanTests(ITestOutputHelper testOutputHel
                    public sealed partial record MyRecord(
                        [TimeSpanFormat("c")]
                        [NullString("-")]
-                       [Range(typeof(TimeSpan), "00:00:00", "01:00:00")]
+                       [Range("00:00:00", "01:00:00")]
                        TimeSpan? Parameter,
                    );
                    """;

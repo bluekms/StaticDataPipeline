@@ -22,4 +22,4 @@ public sealed partial record RewardRecord(
     [SwitchForeignKey(nameof(Kind), "Skill", "SkillTable", "Id")]
     int TargetId,
 
-    [Range(typeof(long), "1", "9223372036854775807")] long Amount);
+    [Range("1", "9223372036854775807")] long Amount);

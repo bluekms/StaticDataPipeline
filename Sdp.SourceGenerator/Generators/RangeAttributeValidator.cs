@@ -10,14 +10,14 @@ internal sealed class RangeAttributeValidator(
     List<QualifiedParameter> allParameters,
     List<Diagnostic> diagnostics)
 {
-    public HashSet<string> ValidateRedundantTypedRange()
+    public HashSet<string> ValidateRedundantStringRange()
     {
         var rejected = new HashSet<string>();
 
         foreach (var qualified in allParameters)
         {
             var param = qualified.Parameter;
-            if (param.Range is not { ArgKind: RangeArgKind.Typed } range)
+            if (param.Range is not { ArgKind: RangeArgKind.String } range)
             {
                 continue;
             }
@@ -26,7 +26,7 @@ internal sealed class RangeAttributeValidator(
             if (IsNumericRangeLiteralExpressible(scalarKind))
             {
                 diagnostics.Add(Diagnostic.Create(
-                    SdpDiagnostics.RedundantTypedRange,
+                    SdpDiagnostics.RedundantStringRange,
                     syntax.Identifier.GetLocation(),
                     symbol.ToDisplayString(),
                     qualified.Path,
@@ -69,22 +69,21 @@ internal sealed class RangeAttributeValidator(
         return rejected;
     }
 
-    // ex) [Range(typeof(long), "0", "99999999999999999999")]
-    public HashSet<string> ValidateTypedRangeBounds()
+    public HashSet<string> ValidateStringRangeBounds()
     {
         var rejected = new HashSet<string>();
 
         foreach (var qualified in allParameters)
         {
             var param = qualified.Parameter;
-            if (param.Range is not { ArgKind: RangeArgKind.Typed } range)
+            if (param.Range is not { ArgKind: RangeArgKind.String } range)
             {
                 continue;
             }
 
             var scalarKind = param.IsCollection ? param.Collection!.ElementKind : param.Kind;
             var scalarType = param.IsCollection ? param.Collection!.ElementType : param.Type;
-            if (TypedBoundOutOfRange(param, scalarKind, scalarType, range.Minimum as string, range.Maximum as string))
+            if (StringBoundOutOfRange(param, scalarKind, scalarType, range.Minimum as string, range.Maximum as string))
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.RangeBoundOutOfTypeRange,
@@ -123,16 +122,16 @@ internal sealed class RangeAttributeValidator(
                 rejected.Add(qualified.Path);
             }
 
-            if (param.Range is { ArgKind: RangeArgKind.Typed } typedRange
-                && TypedRangeOrderInverted(param, typedRange))
+            if (param.Range is { ArgKind: RangeArgKind.String } stringRange
+                && StringRangeOrderInverted(param, stringRange))
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.RangeMinimumExceedsMaximum,
                     syntax.Identifier.GetLocation(),
                     symbol.ToDisplayString(),
                     qualified.Path,
-                    typedRange.Minimum,
-                    typedRange.Maximum));
+                    stringRange.Minimum,
+                    stringRange.Maximum));
                 rejected.Add(qualified.Path);
             }
         }
@@ -154,7 +153,7 @@ internal sealed class RangeAttributeValidator(
             or ScalarKind.Double;
     }
 
-    private static bool TypedBoundOutOfRange(
+    private static bool StringBoundOutOfRange(
         ParameterAnalysis param,
         ScalarKind kind,
         ITypeSymbol type,
@@ -302,7 +301,7 @@ internal sealed class RangeAttributeValidator(
         }
     }
 
-    private static bool TypedRangeOrderInverted(ParameterAnalysis param, RangeInfo range)
+    private static bool StringRangeOrderInverted(ParameterAnalysis param, RangeInfo range)
     {
         if (range.Minimum is not string minText || range.Maximum is not string maxText)
         {
@@ -350,7 +349,7 @@ internal sealed class RangeAttributeValidator(
         }
     }
 
-    // typeof 형태의 경계는 문자열이라 따옴표로 감싼다. null 은 빈 문자열과 구분되도록 null 로 적는다.
+    // null 은 빈 문자열과 구분되도록 따옴표 없이 null 로 적는다.
     private static string QuotedBound(object? bound)
     {
         if (bound is null)

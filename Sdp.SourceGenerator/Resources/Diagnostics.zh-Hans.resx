@@ -31,8 +31,8 @@
   <data name="RangeBoundOutOfTypeRange" xml:space="preserve">
     <value>记录 '{0}' 的参数 '{1}'：无法将 [Range] 的边界（{2}、{3}）读取为 '{4}' 类型的值，或者边界超出了该类型的范围</value>
   </data>
-  <data name="RedundantTypedRange" xml:space="preserve">
-    <value>记录 '{0}' 的参数 '{1}' 的 [Range] 请使用不带 typeof 实参的数值形式：[Range({2}, {3})]</value>
+  <data name="RedundantStringRange" xml:space="preserve">
+    <value>记录 '{0}' 的参数 '{1}' 的 [Range] 不要使用字符串形式，请改用数值形式：[Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">
     <value>作为生成目标的类型 '{0}' 不能是泛型类型，也不能嵌套在泛型类型中</value>

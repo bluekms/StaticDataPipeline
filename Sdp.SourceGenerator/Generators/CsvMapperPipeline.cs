@@ -91,11 +91,11 @@ internal static class CsvMapperPipeline
         var rangeValidator = new RangeAttributeValidator(symbol, syntax, allParameters, diagnostics);
 
         var specificallyRejected = ValidateCollectionParameterUsage(symbol, syntax, allParameters, diagnostics);
-        specificallyRejected.UnionWith(rangeValidator.ValidateRedundantTypedRange());
+        specificallyRejected.UnionWith(rangeValidator.ValidateRedundantStringRange());
 
         specificallyRejected.UnionWith(rangeValidator.ValidateNumericRangeBounds());
 
-        specificallyRejected.UnionWith(rangeValidator.ValidateTypedRangeBounds());
+        specificallyRejected.UnionWith(rangeValidator.ValidateStringRangeBounds());
 
         specificallyRejected.UnionWith(
             new AttributeApplicabilityValidator(symbol, syntax, allParameters, diagnostics).Validate());

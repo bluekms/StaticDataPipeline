@@ -100,7 +100,7 @@ internal sealed record RangeInfo(
 internal enum RangeArgKind
 {
     Numeric,
-    Typed,
+    String,
 }
 
 internal sealed record ColumnComparisonInfo(ColumnComparisonKind Kind, string OtherParameterName);

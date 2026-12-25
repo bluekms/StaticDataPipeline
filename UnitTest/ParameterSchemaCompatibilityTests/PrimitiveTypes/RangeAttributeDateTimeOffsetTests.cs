@@ -24,7 +24,7 @@ public partial class RangeAttributeDateTimeOffsetTests(ITestOutputHelper testOut
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd zzz")]
-                       [Range(typeof(DateTimeOffset), "2020-01-01 +00:00", "2020-12-31 +00:00")]
+                       [Range("2020-01-01 +00:00", "2020-12-31 +00:00")]
                        DateTimeOffset Parameter,
                    );
                    """;
@@ -60,7 +60,7 @@ public partial class RangeAttributeDateTimeOffsetTests(ITestOutputHelper testOut
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd zzz")]
-                       [Range(typeof(DateTimeOffset), "2020-01-01 +00:00", "2020-12-31 +00:00")]
+                       [Range("2020-01-01 +00:00", "2020-12-31 +00:00")]
                        DateTimeOffset Parameter,
                    );
                    """;

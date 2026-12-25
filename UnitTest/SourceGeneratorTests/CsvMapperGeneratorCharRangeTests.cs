@@ -20,7 +20,7 @@ public class CsvMapperGeneratorCharRangeTests(ITestOutputHelper testOutputHelper
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [Range(typeof(char), "A", "E")] char Rank);
+                [Range("A", "E")] char Rank);
             """;
 
         var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
@@ -51,7 +51,7 @@ public class CsvMapperGeneratorCharRangeTests(ITestOutputHelper testOutputHelper
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [NullString("-")] [Range(typeof(char), "A", "E")] char? Rank);
+                [NullString("-")] [Range("A", "E")] char? Rank);
             """;
 
         var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
@@ -81,7 +81,7 @@ public class CsvMapperGeneratorCharRangeTests(ITestOutputHelper testOutputHelper
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [Length(2)] [Range(typeof(char), "A", "E")] ImmutableArray<char> Ranks);
+                [Length(2)] [Range("A", "E")] ImmutableArray<char> Ranks);
             """;
 
         var (result, final) = SourceGeneratorTestHelper.RunWithFinal(source);
@@ -136,7 +136,7 @@ public class CsvMapperGeneratorCharRangeTests(ITestOutputHelper testOutputHelper
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [Range(typeof(char), "{{minimum}}", "{{maximum}}")] char Rank);
+                [Range("{{minimum}}", "{{maximum}}")] char Rank);
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);
@@ -161,7 +161,7 @@ public class CsvMapperGeneratorCharRangeTests(ITestOutputHelper testOutputHelper
             [StaticDataRecord("File", "Sheet")]
             public sealed partial record Foo(
                 int Id,
-                [Range(typeof(char), "E", "A")] char Rank);
+                [Range("E", "A")] char Rank);
             """;
 
         var result = SourceGeneratorTestHelper.Run(source);

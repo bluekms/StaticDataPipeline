@@ -15,7 +15,7 @@ public enum GachaGrade
 public sealed partial record GachaRecord(
     [Key] GachaGrade Grade,
 
-    [Range(typeof(decimal), "0.001", "100")] decimal Rate,
+    [Range("0.001", "100")] decimal Rate,
 
     [Length(2)]
     [ForeignKey("ItemTable", "Id")]

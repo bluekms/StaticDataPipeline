@@ -159,7 +159,7 @@ internal static class ParameterEmittability
             return false;
         }
 
-        if (param.Range is { ArgKind: RangeArgKind.Typed } && !TypeClassifier.IsTypedRangeSupported(param.Kind))
+        if (param.Range is { ArgKind: RangeArgKind.String } && !TypeClassifier.IsStringRangeSupported(param.Kind))
         {
             return false;
         }
@@ -184,8 +184,8 @@ internal static class ParameterEmittability
             return true;
         }
 
-        if (param.Range is { ArgKind: RangeArgKind.Typed }
-            && !TypeClassifier.IsTypedRangeSupported(collection.ElementKind))
+        if (param.Range is { ArgKind: RangeArgKind.String }
+            && !TypeClassifier.IsStringRangeSupported(collection.ElementKind))
         {
             return false;
         }

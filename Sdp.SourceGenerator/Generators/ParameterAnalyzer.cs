@@ -346,12 +346,12 @@ internal static class ParameterAnalyzer
         var arguments = attr.ConstructorArguments;
         if (arguments.Length == 2)
         {
-            return new RangeInfo(Minimum: arguments[0].Value, Maximum: arguments[1].Value, RangeArgKind.Numeric);
-        }
+            if (arguments[0].Type?.SpecialType == SpecialType.System_String)
+            {
+                return new RangeInfo(Minimum: arguments[0].Value, Maximum: arguments[1].Value, RangeArgKind.String);
+            }
 
-        if (arguments.Length == 3)
-        {
-            return new RangeInfo(Minimum: arguments[1].Value, Maximum: arguments[2].Value, RangeArgKind.Typed);
+            return new RangeInfo(Minimum: arguments[0].Value, Maximum: arguments[1].Value, RangeArgKind.Numeric);
         }
 
         return null;

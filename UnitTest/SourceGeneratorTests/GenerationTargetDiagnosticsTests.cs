@@ -67,7 +67,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
     }
 
     [Fact]
-    public void DateOnlyTypedRange_WithUnparsableBound_ReportsSdp0010()
+    public void DateOnlyStringRange_WithUnparsableBound_ReportsSdp0010()
     {
         var logger = CreateLogger();
 
@@ -77,7 +77,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
             [StaticDataRecord("Day", "S")]
             public sealed partial record DayRec(
                 [Key] int Id,
-                [Range(typeof(DateOnly), "2024-13-45", "2024-01-01")] [DateTimeFormat("yyyy-MM-dd")] DateOnly Day);
+                [Range("2024-13-45", "2024-01-01")] [DateTimeFormat("yyyy-MM-dd")] DateOnly Day);
             """;
 
         var diagnostics = RunDiagnostics(source);

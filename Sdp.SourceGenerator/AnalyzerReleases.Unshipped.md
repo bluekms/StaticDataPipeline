@@ -13,7 +13,7 @@ SDP0006 | Sdp.SourceGenerator | Error | Type must declare a primary constructor
 SDP0008 | Sdp.SourceGenerator | Error | Collection parameter cannot be nullable
 SDP0009 | Sdp.SourceGenerator | Error | SingleColumnCollection cannot be used on FrozenDictionary
 SDP0010 | Sdp.SourceGenerator | Error | Range bound cannot be read as the parameter type or is out of its range
-SDP0011 | Sdp.SourceGenerator | Error | Use the numeric [Range] form instead of the typed form
+SDP0011 | Sdp.SourceGenerator | Error | Use the numeric [Range] form instead of the string form
 SDP0012 | Sdp.SourceGenerator | Error | Generation target cannot be generic
 SDP0014 | Sdp.SourceGenerator | Error | Length maximum must be at least 1
 SDP0015 | Sdp.SourceGenerator | Error | Range minimum must not exceed maximum

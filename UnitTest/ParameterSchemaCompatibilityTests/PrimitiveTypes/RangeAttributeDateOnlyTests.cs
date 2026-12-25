@@ -24,7 +24,7 @@ public partial class RangeAttributeDateOnlyTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
-                       [Range(typeof(DateOnly), "2020-01-01", "2020-12-31")]
+                       [Range("2020-01-01", "2020-12-31")]
                        DateOnly Parameter,
                    );
                    """;
@@ -60,7 +60,7 @@ public partial class RangeAttributeDateOnlyTests(ITestOutputHelper testOutputHel
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
                        [DateTimeFormat("yyyy-MM-dd")]
-                       [Range(typeof(DateOnly), "2020-01-01", "2020-12-31")]
+                       [Range("2020-01-01", "2020-12-31")]
                        DateOnly Parameter,
                    );
                    """;

@@ -39,7 +39,7 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("}");
     }
 
-    private static void EmitTypedRangeHelper(
+    private static void EmitStringRangeHelper(
         StringBuilder sb,
         ParameterAnalysis param,
         ScalarKind kind,

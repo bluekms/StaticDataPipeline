@@ -286,7 +286,7 @@ public partial class EnumKeyTests(ITestOutputHelper testOutputHelper)
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Key] [Range(typeof(MonsterId), "1000", "9999")] MonsterId Id,
+                       [Key] [Range("1000", "9999")] MonsterId Id,
                    );
                    """;
 
@@ -320,7 +320,7 @@ public partial class EnumKeyTests(ITestOutputHelper testOutputHelper)
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Key] [Range(typeof(MonsterId), "1000", "9999")] MonsterId Id,
+                       [Key] [Range("1000", "9999")] MonsterId Id,
                    );
                    """;
 

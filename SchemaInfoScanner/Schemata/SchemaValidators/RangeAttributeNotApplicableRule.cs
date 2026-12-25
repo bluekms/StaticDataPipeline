@@ -1,6 +1,5 @@
 using System.Globalization;
 using FluentValidation;
-using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
@@ -28,14 +27,28 @@ internal partial class SchemaRuleValidator
                 .DependentRules(() =>
                 {
                     RuleFor(x => x)
+                        .Cascade(CascadeMode.Stop)
+                        .Must(HasTwoArguments)
+                        .WithMessage(x =>
+                            string.Format(
+                                CultureInfo.CurrentCulture,
+                                Messages.Composite.RangeMustHaveTwoArguments,
+                                x.ParameterName.Name,
+                                x.ParameterName.RecordName.FullName))
+                        .Must(HasNoNullBound)
+                        .WithMessage(x =>
+                            string.Format(
+                                CultureInfo.CurrentCulture,
+                                Messages.Composite.RangeBoundMustNotBeNull,
+                                x.ParameterName.Name,
+                                x.ParameterName.RecordName.FullName))
                         .Must(IsNumericFormOnNumericType)
                         .WithMessage(x =>
                             string.Format(
                                 CultureInfo.CurrentCulture,
                                 Messages.Composite.RangeNumericFormOnlyForNumeric,
                                 x.ParameterName.Name,
-                                x.ParameterName.RecordName.FullName,
-                                ElementTypeName(x)));
+                                x.ParameterName.RecordName.FullName));
                 });
         });
     }
@@ -57,20 +70,29 @@ internal partial class SchemaRuleValidator
         };
     }
 
-    // typeof 안에 적을 이름이다. typeof(string?) 는 쓸 수 없으므로 ? 를 뗀다.
-    private static string ElementTypeName(ParameterSchemaBase parameter)
+    private static bool HasTwoArguments(ParameterSchemaBase parameter)
     {
-        var elementType = ElementSchemaOf(parameter).NamedTypeSymbol;
-        var displayName = elementType.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat);
+        var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
+        var arguments = parameter.AttributeList.Single(x => x.Name == attributeName).Arguments;
 
-        return displayName.TrimEnd('?');
+        return arguments.Count == 2;
     }
 
-    // 인자가 둘인 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range(typeof(T), "min", "max")] 로 적는다.
+    // [Range] 의 타입을 찾지 못한 채 읽은 default 는 타입을 알 수 없다. 다른 경계가 문자열이면 문자열 형태이므로 null 이다.
+    private static bool HasNoNullBound(ParameterSchemaBase parameter)
+    {
+        var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
+        var arguments = parameter.AttributeList.Single(x => x.Name == attributeName).Arguments;
+        var isStringForm = arguments.Any(x => x.Value is string);
+
+        return !arguments.Any(x => x.Value is null && (x.IsConstant || (isStringForm && x.Text == "default")));
+    }
+
     private static bool IsNumericFormOnNumericType(ParameterSchemaBase parameter)
     {
-        var argumentCount = parameter.GetAttributeValueList<RangeAttribute>().Count;
-        if (argumentCount != 2)
+        var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
+        var arguments = parameter.AttributeList.Single(x => x.Name == attributeName).Arguments;
+        if (arguments[0].Value is string)
         {
             return true;
         }

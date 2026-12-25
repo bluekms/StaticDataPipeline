@@ -24,7 +24,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(MonsterId), "1000", "9999")]
+                       [Range("1000", "9999")]
                        MonsterId Parameter,
                    );
                    """;
@@ -59,7 +59,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(MonsterId), "2000", "9999")]
+                       [Range("2000", "9999")]
                        MonsterId Parameter,
                    );
                    """;
@@ -94,7 +94,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(MonsterId), "Slime", "BossDragon")]
+                       [Range("Slime", "BossDragon")]
                        MonsterId Parameter,
                    );
                    """;
@@ -129,7 +129,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Tier), "11", "11")]
+                       [Range("11", "11")]
                        Tier Parameter,
                    );
                    """;
@@ -164,7 +164,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Tier), "12", "12")]
+                       [Range("12", "12")]
                        Tier Parameter,
                    );
                    """;
@@ -199,7 +199,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Delta), "-10", "-1")]
+                       [Range("-10", "-1")]
                        Delta Parameter,
                    );
                    """;
@@ -234,7 +234,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Delta), "-10", "-1")]
+                       [Range("-10", "-1")]
                        Delta Parameter,
                    );
                    """;
@@ -271,7 +271,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Flags), "{{min}}", "{{max}}")]
+                       [Range("{{min}}", "{{max}}")]
                        Flags Parameter,
                    );
                    """;
@@ -302,7 +302,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Flags), "0", "10")]
+                       [Range("0", "10")]
                        Flags Parameter,
                    );
                    """;
@@ -339,7 +339,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Flags), "{{min}}", "{{max}}")]
+                       [Range("{{min}}", "{{max}}")]
                        Flags Parameter,
                    );
                    """;
@@ -374,7 +374,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Mask), "{{min}}", "{{max}}")]
+                       [Range("{{min}}", "{{max}}")]
                        Mask Parameter,
                    );
                    """;
@@ -416,7 +416,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Range(typeof(Mask), "{{min}}", "{{max}}")]
+                       [Range("{{min}}", "{{max}}")]
                        Mask Parameter,
                    );
                    """;
@@ -449,7 +449,7 @@ public class RangeAttributeExplicitValueEnumTests(ITestOutputHelper testOutputHe
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
-                       [Key] [Range(typeof(Mask), "High", "18446744073709551615")]
+                       [Key] [Range("High", "18446744073709551615")]
                        Mask Parameter,
                    );
                    """;
