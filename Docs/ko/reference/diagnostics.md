@@ -9,11 +9,11 @@
 
 |번호|대상|
 |-|-|
-|`SDP0001` 부터 `SDP0036`|[레코드](#레코드-sdp0001-부터-sdp0036)|
-|`SDP0202` 부터 `SDP0232`|[테이블, TableSet, StaticDataManager, 외래 키](#테이블-tableset-staticdatamanager-외래-키-sdp0202-부터-sdp0232)|
+|`SDP0001` 부터 `SDP0037`|[레코드](#레코드-sdp0001-부터-sdp0037)|
+|`SDP0202` 부터 `SDP0233`|[테이블, TableSet, StaticDataManager, 외래 키](#테이블-tableset-staticdatamanager-외래-키-sdp0202-부터-sdp0233)|
 |`SDP0301` 부터 `SDP0309`|[뷰와 ViewSet](#뷰와-viewset-sdp0301-부터-sdp0309)|
 
-## 레코드 (SDP0001 부터 SDP0036)
+## 레코드 (SDP0001 부터 SDP0037)
 
 ### 선언의 모양
 
@@ -41,6 +41,7 @@
 |`SDP0022`|`[Key]` 를 붙인 파라미터가 nullable 입니다|타입의 `?` 를 지웁니다|
 |`SDP0033`|파라미터의 타입으로 쓴 레코드에 `[Ignore]` 가 아닌 파라미터가 하나도 없습니다|그 레코드에 파라미터를 선언하거나 `[Ignore]` 를 지웁니다|
 |`SDP0036`|경고입니다. 한 파라미터에 `[Key]` 와 `[Ignore]` 를 함께 붙였습니다. 시트의 값을 읽지 않아 모든 행의 키가 기본값이 됩니다|둘 중 하나를 지웁니다|
+|`SDP0037`|`[Key]` 를 붙인 파라미터의 enum 에 값이 없는 멤버가 있습니다. 강타입 래퍼가 감싼 enum 도 해당합니다. enum 키는 시트에 숫자로 적을 수 있어 멤버를 더하거나 순서를 바꾸면 그 숫자가 가리키는 멤버가 달라집니다|`Fireball = 1001` 처럼 멤버마다 값을 적습니다|
 
 ### Attribute 의 인자와 대상
 
@@ -77,7 +78,7 @@
 |`SDP0031`|정수가 아닌 타입에서 `EndInclusive = true` 와 `AllowGap = false` 를 함께 썼습니다|둘 중 하나를 바꾸거나 컬럼을 정수 타입으로 선언합니다|
 |`SDP0032`|시작과 끝에 같은 컬럼을 적었습니다|서로 다른 컬럼을 적습니다|
 
-## 테이블, TableSet, StaticDataManager, 외래 키 (SDP0202 부터 SDP0232)
+## 테이블, TableSet, StaticDataManager, 외래 키 (SDP0202 부터 SDP0233)
 
 ### 테이블, TableSet, StaticDataManager
 
@@ -96,7 +97,7 @@
 
 ### `[ForeignKey]`
 
-`SDP0205`, `SDP0206`, `SDP0207`, `SDP0211`, `SDP0214` 는 `[SwitchForeignKey]` 가 가리키는 대상에서도 납니다.
+`SDP0205`, `SDP0206`, `SDP0207`, `SDP0211`, `SDP0214`, `SDP0233` 은 `[SwitchForeignKey]` 가 가리키는 대상에서도 납니다.
 
 |코드|뜻|고치는 방법|
 |-|-|-|
@@ -108,6 +109,7 @@
 |`SDP0214`|외래 키가 가리키는 컬럼이 컬렉션입니다|단일 값 컬럼을 가리킵니다|
 |`SDP0229`|강타입 래퍼의 안쪽 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였습니다. 이 자리의 Attribute 는 검사되지 않습니다|안쪽에서 지우고 그 래퍼 타입으로 선언한 파라미터 가운데 검사가 필요한 곳에 붙입니다|
 |`SDP0230`|`[Ignore]` 를 붙인 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였습니다|둘 중 하나를 지웁니다|
+|`SDP0233`|숫자 컬럼이나 `string` 컬럼의 외래 키가 가리키는 enum 컬럼에 값이 없는 멤버가 있습니다. 이 외래 키는 enum 을 숫자로 가리킬 수 있어 멤버를 더하거나 순서를 바꾸면 그 숫자가 가리키는 멤버가 달라집니다. 가리키는 컬럼에 `[Key]` 가 있으면 `SDP0037` 이 대신 납니다|`Fireball = 1001` 처럼 멤버마다 값을 적습니다|
 
 ### `[SwitchForeignKey]`
 

@@ -98,7 +98,7 @@ var heal = tables.SkillTable.Get(SkillId.Heal);
 - 숫자는 enum 의 바탕 타입으로 읽습니다. `enum SkillId : byte` 로 선언했다면 `byte` 의 범위를 벗어난 숫자는 오류입니다.
 - 멤버 이름은 대소문자까지 같아야 합니다.
 - `[Key]` 가 없는 enum 컬럼에는 멤버 이름을 적습니다.
-- 숫자로 적을 enum 은 `Fireball = 1001` 처럼 멤버의 값을 적어 둡니다. 값을 적지 않은 enum 은 멤버의 순서를 바꾸면 숫자가 바뀝니다.
+- 키로 쓰는 enum 은 `Fireball = 1001` 처럼 멤버마다 값을 적어야 합니다. 값을 적지 않으면 멤버를 더하거나 순서를 바꿀 때 숫자가 바뀌어 시트에 적은 숫자가 다른 멤버를 가리키게 됩니다. 값이 없는 멤버가 있으면 프로젝트 빌드가 `SDP0037` 오류로 멈춥니다.
 
 ### 외래 키
 
@@ -110,10 +110,12 @@ var heal = tables.SkillTable.Get(SkillId.Heal);
 |-|-|
 |`SDP0021`|강타입 래퍼가 감싸는 값을 nullable 로 선언했을 때|
 |`SDP0022`|`[Key]` 를 붙인 파라미터를 nullable 로 선언했을 때|
+|`SDP0037`|`[Key]` 를 붙인 파라미터의 enum 에 값이 없는 멤버가 있을 때|
 |`SDP0016`|래퍼 타입의 파라미터에 `[Range]` 처럼 붙일 수 없는 Attribute 를 붙였을 때|
 |`SDP0004`|`ItemId?` 로 선언하고 `[NullString]` 을 붙이지 않았을 때. 래퍼 타입의 파라미터에 `[Range("min", "max")]` 형태를 붙였을 때|
 |`SDP0211`|외래 키 컬럼의 타입이 가리키는 컬럼의 타입과 맞지 않을 때|
 |`SDP0229`|래퍼 안쪽 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였을 때|
+|`SDP0233`|숫자 컬럼이나 `string` 컬럼의 외래 키가 가리키는 enum 컬럼에 값이 없는 멤버가 있을 때|
 
 ## 함께 읽을 것
 
