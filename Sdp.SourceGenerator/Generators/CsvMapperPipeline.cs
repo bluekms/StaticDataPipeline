@@ -208,7 +208,7 @@ internal static class CsvMapperPipeline
         {
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.MultipleKeyAttributes,
-                syntax.Identifier.GetLocation(),
+                SymbolResolver.FindParameterLocation(symbol, syntax, keyNames[1]),
                 symbol.ToDisplayString(),
                 keyNames.Count,
                 string.Join(", ", keyNames)));
@@ -257,7 +257,7 @@ internal static class CsvMapperPipeline
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.NullableCollectionNotSupported,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path));
                 rejected.Add(qualified.Path);
@@ -268,7 +268,7 @@ internal static class CsvMapperPipeline
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.SingleColumnCollectionNotAllowedOnDictionary,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path));
                 rejected.Add(qualified.Path);
@@ -310,7 +310,7 @@ internal static class CsvMapperPipeline
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.LengthMustBePositive,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     maxLength));
@@ -320,7 +320,7 @@ internal static class CsvMapperPipeline
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.LengthMinimumMustBeNonNegative,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     minLength));
@@ -330,7 +330,7 @@ internal static class CsvMapperPipeline
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.RangeMinimumExceedsMaximum,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     minLength,
@@ -341,7 +341,7 @@ internal static class CsvMapperPipeline
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.LengthRangeBoundsMustDiffer,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     maxLength));
@@ -370,7 +370,7 @@ internal static class CsvMapperPipeline
 
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.KeyMustBeNonNullable,
-                syntax.Identifier.GetLocation(),
+                SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                 symbol.ToDisplayString(),
                 qualified.Path));
             rejected.Add(qualified.Path);
@@ -404,7 +404,7 @@ internal static class CsvMapperPipeline
 
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.SingleValueRecordInnerMustBeNonNullable,
-                syntax.Identifier.GetLocation(),
+                SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                 symbol.ToDisplayString(),
                 qualified.Path,
                 EmitHelper.DisplayNameWithoutNullable(singleValueRecord.Symbol),
@@ -441,7 +441,7 @@ internal static class CsvMapperPipeline
 
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.RecordParameterTypeHasNoParameters,
-                syntax.Identifier.GetLocation(),
+                SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                 symbol.ToDisplayString(),
                 qualified.Path,
                 EmitHelper.DisplayNameWithoutNullable(recordWithoutParameters)));
@@ -501,7 +501,7 @@ internal static class CsvMapperPipeline
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.FrozenDictionaryValueMustHaveSingleKey,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     valueNested.Symbol.ToDisplayString(),
@@ -525,7 +525,7 @@ internal static class CsvMapperPipeline
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.FrozenDictionaryKeyTypeMismatch,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     info.KeyType!.ToDisplayString(),

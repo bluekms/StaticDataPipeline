@@ -83,6 +83,22 @@ internal static class SymbolResolver
             .FirstOrDefault();
     }
 
+    // 'Position.Value' 처럼 중첩 레코드 안을 가리키는 경로도 이 레코드의 파라미터(Position) 위치를 돌려준다.
+    // 중첩 레코드의 선언은 여러 레코드가 함께 쓰므로 그 선언에 두면 같은 자리에 진단이 겹친다.
+    public static Location FindParameterLocation(INamedTypeSymbol record, RecordDeclarationSyntax syntax, string path)
+    {
+        var separatorIndex = path.IndexOf('.');
+        var parameterName = separatorIndex < 0 ? path : path.Substring(0, separatorIndex);
+        var primaryConstructor = FindPrimaryConstructor(record);
+        var parameter = primaryConstructor?.Parameters.FirstOrDefault(candidate => candidate.Name == parameterName);
+        if (parameter is null)
+        {
+            return syntax.Identifier.GetLocation();
+        }
+
+        return parameter.Locations[0];
+    }
+
     public static IMethodSymbol? FindPrimaryConstructor(INamedTypeSymbol type)
     {
         return type.InstanceConstructors

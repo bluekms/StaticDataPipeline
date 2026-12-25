@@ -27,7 +27,7 @@ internal sealed class RangeAttributeValidator(
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.RedundantStringRange,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     range.Minimum,
@@ -56,7 +56,7 @@ internal sealed class RangeAttributeValidator(
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.RangeBoundOutOfTypeRange,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     Convert.ToString(range.Minimum, CultureInfo.InvariantCulture),
@@ -87,7 +87,7 @@ internal sealed class RangeAttributeValidator(
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.RangeBoundOutOfTypeRange,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     QuotedBound(range.Minimum),
@@ -114,7 +114,7 @@ internal sealed class RangeAttributeValidator(
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.RangeMinimumExceedsMaximum,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     range.Minimum,
@@ -127,7 +127,7 @@ internal sealed class RangeAttributeValidator(
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.RangeMinimumExceedsMaximum,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     stringRange.Minimum,
