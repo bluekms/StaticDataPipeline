@@ -244,6 +244,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
     [InlineData("[Range(1)] int")]
     public void RejectedWhenArgumentCountIsNotTwo(string parameter)
     {
+        using var korean = new KoreanUiCulture();
         var logger = CreateLogger();
 
         // language=C#
@@ -286,6 +287,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
     // using 이 없으면 스캐너가 [Range] 의 타입을 찾지 못한 채 인자를 읽고, 있으면 타입을 찾아서 읽는다.
     private void AssertNullBoundRejected(string usings, string parameter)
     {
+        using var korean = new KoreanUiCulture();
         var logger = CreateLogger();
 
         // language=C#
@@ -315,6 +317,7 @@ public partial class RangeAttributeNotApplicableRuleTests(ITestOutputHelper test
     [Fact]
     public void RejectedWhenBoundIsNullInNestedRecord()
     {
+        using var korean = new KoreanUiCulture();
         var logger = CreateLogger();
 
         // language=C#
