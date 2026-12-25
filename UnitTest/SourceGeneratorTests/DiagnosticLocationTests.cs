@@ -11,6 +11,7 @@ public class DiagnosticLocationTests(ITestOutputHelper testOutputHelper)
     [InlineData("SDP0008", "int Id, ImmutableArray<int>? Tags", "Tags")]
     [InlineData("SDP0022", "[Key] [NullString(\"\")] int? Id, string Name", "Id")]
     [InlineData("SDP0027", "[LessThan(nameof(Max))] int Min, [GreaterThan(nameof(Min))] int Max", "Max")]
+    [InlineData("SDP0023", "int Min, [GreaterThan(\"Missing\")] int Max", "Max")]
     [InlineData("SDP0020", "int Id, [NullString(null)] int? Bonus", "Bonus")]
     public void ParameterDiagnostic_IsLocatedOnTheParameter(string diagnosticId, string parameters, string expected)
     {
