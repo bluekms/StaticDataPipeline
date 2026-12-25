@@ -1,9 +1,6 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.RecordTypes;
-using SchemaInfoScanner.TypeCheckers;
 
 namespace SchemaInfoScanner.Schemata.TypedParameterSchemaFactories.RecordTypes;
 
@@ -17,27 +14,7 @@ public static class RecordKeyAndValueMapParameterSchemaFactory
         SchemaFactoryContext context)
     {
         var keySymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments[0];
-        if (!RecordTypeChecker.IsSupportedRecordType(keySymbol))
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryDictionaryKeyMustBeRecordType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var valueSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments[1];
-        if (!RecordTypeChecker.IsSupportedRecordType(valueSymbol))
-        {
-            throw new NotSupportedException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryDictionaryValueMustBeRecordType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var keySchema = new RecordTypeGenericArgumentSchema(
             RecordTypeGenericArgumentSchema.CollectionKind.DictionaryKey,
             RecordParameterSchemaFactory.Create(parameterName, keySymbol, attributeList, parentRecordSymbol, context));

@@ -16,26 +16,6 @@ public static class RecordArrayParameterSchemaFactory
         INamedTypeSymbol parentRecordSymbol,
         SchemaFactoryContext context)
     {
-        if (!ArrayTypeChecker.IsSupportedArrayType(parameterSymbol))
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryNotSupportedArrayType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
-        if (ArrayTypeChecker.IsPrimitiveArrayType(parameterSymbol))
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.NotRecordArrayType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var typeArgumentSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments.Single();
         if (CollectionTypeChecker.IsSupportedCollectionType(typeArgumentSymbol))
         {

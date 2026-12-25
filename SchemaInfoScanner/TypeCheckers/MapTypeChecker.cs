@@ -19,15 +19,6 @@ public static class MapTypeChecker
         HashSet<RecordName> visited,
         ILogger logger)
     {
-        if (!IsSupportedMapType(parameter.NamedTypeSymbol))
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.ExpectedDictionaryType,
-                parameter.ParameterName.Name,
-                parameter.ParameterName.RecordName.FullName));
-        }
-
         var keySymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments[0];
         if (keySymbol.NullableAnnotation is NullableAnnotation.Annotated)
         {
