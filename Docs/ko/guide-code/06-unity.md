@@ -109,7 +109,7 @@ Sdp 는 읽기 델리게이트가 돌려준 `Task` 를 기다린 뒤 CSV 파싱�
 
 ## 로그 보기
 
-Sdp 는 로드에 걸린 시간을 `Microsoft.Extensions.Logging.ILogger` 에 남깁니다. 테이블마다 걸린 시간을 보려면 로거를 넘깁니다.
+Sdp 는 로드에 걸린 시간과 실패한 로드의 오류를 `Microsoft.Extensions.Logging.ILogger` 에 남깁니다. 테이블마다 걸린 시간을 보려면 로거를 넘깁니다.
 
 먼저 `GameStaticData` 에 `ILogger` 를 받는 생성자를 적습니다.
 

@@ -45,7 +45,7 @@ public partial class GameStaticData(ILogger<GameStaticData> logger)
 
 |멤버|설명|
 |-|-|
-|`public StaticDataManager(ILogger logger)`|로거를 받는 생성자입니다. 로드에 걸린 시간이 이 로거에 남습니다|
+|`public StaticDataManager(ILogger logger)`|로거를 받는 생성자입니다. 로드에 걸린 시간과 실패한 로드의 오류가 이 로거에 남습니다|
 |`protected StaticDataManager()`|로거를 받지 않는 생성자입니다. 로그를 남기지 않습니다|
 |`public Task LoadAsync(string csvDir)`|`csvDir` 폴더에서 테이블마다 `{파일}.{시트}.csv` 를 읽어 로드합니다|
 |`public Task LoadAsync(Func<string, Task<string>> readCsvAsync)`|읽기 델리게이트로 로드합니다. 델리게이트는 CSV 파일 이름을 받아 그 파일의 내용을 돌려줍니다|
