@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -112,6 +113,7 @@ internal static class CsvMapperPipeline
         specificallyRejected.UnionWith(rejectedSingleValueRecords);
 
         specificallyRejected.UnionWith(ValidateKeyNullability(symbol, syntax, allParameters, diagnostics));
+        ValidateKeyEnumValues(symbol, syntax, allParameters, diagnostics);
 
         var comparisonValidator = new ColumnComparisonValidator(symbol, syntax, parameters, diagnostics);
         specificallyRejected.UnionWith(comparisonValidator.Validate());
@@ -377,6 +379,41 @@ internal static class CsvMapperPipeline
         }
 
         return rejected;
+    }
+
+    // 매퍼는 만들 수 있으므로 파라미터를 거부 목록에 넣지 않는다.
+    private static void ValidateKeyEnumValues(
+        INamedTypeSymbol symbol,
+        RecordDeclarationSyntax syntax,
+        List<QualifiedParameter> allParameters,
+        List<Diagnostic> diagnostics)
+    {
+        foreach (var qualified in allParameters)
+        {
+            var param = qualified.Parameter;
+            if (!param.IsKey)
+            {
+                continue;
+            }
+
+            var valueType = param.Nested is { IsTypeBrandingRecord: true } wrapper
+                ? wrapper.Parameters[0].Type
+                : param.Type;
+            var member = SymbolResolver.FindEnumMemberWithoutValue(valueType);
+            if (member is null)
+            {
+                continue;
+            }
+
+            diagnostics.Add(Diagnostic.Create(
+                SdpDiagnostics.KeyEnumMemberWithoutValue,
+                syntax.Identifier.GetLocation(),
+                symbol.ToDisplayString(),
+                qualified.Path,
+                member.ContainingType.ToDisplayString(),
+                member.Name,
+                Convert.ToString(member.ConstantValue, CultureInfo.InvariantCulture)));
+        }
     }
 
     private static HashSet<string> ValidateSingleValueRecordInnerValues(
