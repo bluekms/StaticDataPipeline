@@ -270,6 +270,14 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Warning,
         isEnabledByDefault: true);
 
+    public static readonly DiagnosticDescriptor KeyEnumMemberWithoutValue = new(
+        id: "SDP0037",
+        title: "Member of an enum used as [Key] must have an explicit value",
+        messageFormat: new LocalizedDiagnosticMessage(nameof(KeyEnumMemberWithoutValue)),
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
     public static readonly DiagnosticDescriptor TableSetRecordMustBePartial = new(
         id: "SDP0202",
         title: "TableSet record must be partial",
@@ -506,6 +514,14 @@ internal static class SdpDiagnostics
         id: "SDP0232",
         title: "Table must derive directly from StaticDataTable",
         messageFormat: new LocalizedDiagnosticMessage(nameof(StaticDataTableMustDeriveDirectly)),
+        category: Category,
+        defaultSeverity: DiagnosticSeverity.Error,
+        isEnabledByDefault: true);
+
+    public static readonly DiagnosticDescriptor ForeignKeyTargetEnumMemberWithoutValue = new(
+        id: "SDP0233",
+        title: "Member of an enum targeted by a numeric or string foreign key must have an explicit value",
+        messageFormat: new LocalizedDiagnosticMessage(nameof(ForeignKeyTargetEnumMemberWithoutValue)),
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);

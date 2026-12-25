@@ -38,6 +38,7 @@ SDP0033 | Sdp.SourceGenerator | Error | Record used as a parameter type must hav
 SDP0034 | Sdp.SourceGenerator | Error | Length range bounds must differ
 SDP0035 | Sdp.SourceGenerator | Error | StaticDataRecord must be sealed
 SDP0036 | Sdp.SourceGenerator | Warning | [Key] and [Ignore] are used on the same parameter
+SDP0037 | Sdp.SourceGenerator | Error | Member of an enum used as [Key] must have an explicit value
 SDP0202 | Sdp.SourceGenerator | Error | TableSet record must be partial
 SDP0203 | Sdp.SourceGenerator | Error | Type derived from StaticDataTable must be partial
 SDP0204 | Sdp.SourceGenerator | Error | [ForeignKey] and [SwitchForeignKey] cannot coexist
@@ -68,6 +69,7 @@ SDP0229 | Sdp.SourceGenerator | Error | ForeignKey cannot be used inside a stron
 SDP0230 | Sdp.SourceGenerator | Error | ForeignKey cannot be used on an ignored parameter
 SDP0231 | Sdp.SourceGenerator | Error | TableSet parameter cannot be nullable
 SDP0232 | Sdp.SourceGenerator | Error | Table must derive directly from StaticDataTable
+SDP0233 | Sdp.SourceGenerator | Error | Member of an enum targeted by a numeric or string foreign key must have an explicit value
 SDP0301 | Sdp.SourceGenerator | Error | ViewSet record must be partial
 SDP0302 | Sdp.SourceGenerator | Error | ViewSet parameter cannot be nullable
 SDP0303 | Sdp.SourceGenerator | Error | Type derived from StaticDataView must be partial
