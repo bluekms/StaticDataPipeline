@@ -350,7 +350,7 @@ internal sealed class RangeAttributeValidator(
         }
     }
 
-    // 문자열 형태의 경계는 따옴표로 감싼다. null 은 빈 문자열과 구분되도록 null 로 적는다.
+    // null 은 빈 문자열과 구분되도록 따옴표 없이 null 로 적는다.
     private static string QuotedBound(object? bound)
     {
         if (bound is null)

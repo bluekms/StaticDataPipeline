@@ -96,7 +96,6 @@ internal partial class SchemaRuleValidator
         return !arguments.Any(x => x.Value is null && (x.IsConstant || (isStringForm && x.Text == "default")));
     }
 
-    // 숫자를 적는 [Range(min, max)] 는 숫자형에만 쓴다. 그 밖의 타입은 [Range("min", "max")] 로 적는다.
     private static bool IsNumericFormOnNumericType(ParameterSchemaBase parameter)
     {
         var attributeName = AttributeAccessors.AttributeName<RangeAttribute>();
