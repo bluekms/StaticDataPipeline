@@ -70,10 +70,10 @@ internal static class SdpDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    public static readonly DiagnosticDescriptor RedundantTypedRange = new(
+    public static readonly DiagnosticDescriptor RedundantStringRange = new(
         id: "SDP0011",
         title: "Use the numeric [Range] form instead of the string form",
-        messageFormat: new LocalizedDiagnosticMessage(nameof(RedundantTypedRange)),
+        messageFormat: new LocalizedDiagnosticMessage(nameof(RedundantStringRange)),
         category: Category,
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);

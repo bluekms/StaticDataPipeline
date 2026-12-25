@@ -205,10 +205,10 @@ internal static partial class CsvMapperEmitter
                 sb.AppendLine();
                 EmitNumericRangeHelper(sb, param, effectiveKind, indent, ownerToken);
             }
-            else if (param.Range is { ArgKind: RangeArgKind.Typed })
+            else if (param.Range is { ArgKind: RangeArgKind.String })
             {
                 sb.AppendLine();
-                EmitTypedRangeHelper(sb, param, effectiveKind, effectiveType, indent, ownerToken);
+                EmitStringRangeHelper(sb, param, effectiveKind, effectiveType, indent, ownerToken);
             }
 
             if (param.RegexPattern is not null)

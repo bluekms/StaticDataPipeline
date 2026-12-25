@@ -7,7 +7,7 @@ using Xunit.Abstractions;
 
 namespace UnitTest.CsvMappingBehaviorTests;
 
-public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
+public partial class StringRangeMappingTests(ITestOutputHelper testOutputHelper)
 {
     public enum Grade
     {
@@ -17,7 +17,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         Extreme,
     }
 
-    [StaticDataRecord("TypedRange", "Enum")]
+    [StaticDataRecord("StringRange", "Enum")]
     public sealed partial record EnumRangeRecord(
         int Id,
         [Range("Low", "High")] Grade Grade);
@@ -51,7 +51,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         All = ulong.MaxValue,
     }
 
-    [StaticDataRecord("TypedRange", "UlongEnum")]
+    [StaticDataRecord("StringRange", "UlongEnum")]
     public sealed partial record UlongEnumRangeRecord(
         [Key] [Range("High", "18446744073709551615")] Mask Id);
 
@@ -80,7 +80,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
-    [StaticDataRecord("TypedRange", "String")]
+    [StaticDataRecord("StringRange", "String")]
     public sealed partial record StringRangeRecord(
         int Id,
         [Range("apple", "zebra")] string Fruit);
@@ -112,7 +112,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
-    [StaticDataRecord("TypedRange", "DateTime")]
+    [StaticDataRecord("StringRange", "DateTime")]
     public sealed partial record DateTimeRangeRecord(
         int Id,
         [DateTimeFormat("yyyy-MM-dd")]
@@ -145,7 +145,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
-    [StaticDataRecord("TypedRange", "TimeSpan")]
+    [StaticDataRecord("StringRange", "TimeSpan")]
     public sealed partial record TimeSpanRangeRecord(
         int Id,
         [TimeSpanFormat(@"hh\:mm\:ss")]
@@ -178,8 +178,8 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
-    [StaticDataRecord("TypedRange", "Numeric")]
-    public sealed partial record NumericTypedRangeRecord(
+    [StaticDataRecord("StringRange", "Numeric")]
+    public sealed partial record NumericStringRangeRecord(
         int Id,
         [Range("1", "10")] long Level);
 
@@ -187,12 +187,12 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     [InlineData("1")]
     [InlineData("5")]
     [InlineData("10")]
-    public void NumericTypedValueInRange_Maps(string cell)
+    public void NumericStringValueInRange_Maps(string cell)
     {
         var logger = CreateLogger();
 
         var csv = $"Id,Level\n1,{cell}";
-        var record = Assert.Single(CsvLoader.Parse(csv, NumericTypedRangeRecord.MapFromCsvRow));
+        var record = Assert.Single(CsvLoader.Parse(csv, NumericStringRangeRecord.MapFromCsvRow));
         Assert.Equal(long.Parse(cell, CultureInfo.InvariantCulture), record.Level);
         Assert.Empty(logger.Logs);
     }
@@ -200,17 +200,17 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
     [Theory]
     [InlineData("0")]
     [InlineData("11")]
-    public void NumericTypedValueOutOfRange_Throws(string cell)
+    public void NumericStringValueOutOfRange_Throws(string cell)
     {
         var logger = CreateLogger();
 
         var csv = $"Id,Level\n1,{cell}";
-        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, NumericTypedRangeRecord.MapFromCsvRow));
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, NumericStringRangeRecord.MapFromCsvRow));
         Assert.IsType<ArgumentOutOfRangeException>(ex.InnerException);
         Assert.Empty(logger.Logs);
     }
 
-    [StaticDataRecord("TypedRange", "Char")]
+    [StaticDataRecord("StringRange", "Char")]
     public sealed partial record CharRangeRecord(
         int Id,
         [Range("A", "E")] char Rank);
@@ -246,7 +246,7 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
-    [StaticDataRecord("TypedRange", "NullableChar")]
+    [StaticDataRecord("StringRange", "NullableChar")]
     public sealed partial record NullableCharRangeRecord(
         int Id,
         [NullString("")] [Range("A", "E")] char? Rank);
@@ -273,10 +273,10 @@ public partial class TypedRangeMappingTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
-    private TestOutputLogger<TypedRangeMappingTests> CreateLogger()
+    private TestOutputLogger<StringRangeMappingTests> CreateLogger()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<TypedRangeMappingTests>() is not TestOutputLogger<TypedRangeMappingTests> logger)
+        if (factory.CreateLogger<StringRangeMappingTests>() is not TestOutputLogger<StringRangeMappingTests> logger)
         {
             throw new InvalidOperationException("Logger creation failed.");
         }

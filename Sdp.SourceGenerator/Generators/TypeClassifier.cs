@@ -117,7 +117,7 @@ internal static class TypeClassifier
         return null;
     }
 
-    public static bool IsTypedRangeSupported(ScalarKind kind)
+    public static bool IsStringRangeSupported(ScalarKind kind)
     {
         return IsNumeric(kind) || kind
             is ScalarKind.String

@@ -31,7 +31,7 @@
   <data name="RangeBoundOutOfTypeRange" xml:space="preserve">
     <value>レコード '{0}' のパラメーター '{1}': [Range] の境界 ({2}、{3}) を型 '{4}' の値として読み取れないか、その型の範囲を超えています</value>
   </data>
-  <data name="RedundantTypedRange" xml:space="preserve">
+  <data name="RedundantStringRange" xml:space="preserve">
     <value>レコード '{0}' のパラメーター '{1}' の [Range] は、文字列の形式ではなく数値の形式で指定してください: [Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">

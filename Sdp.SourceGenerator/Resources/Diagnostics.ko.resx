@@ -30,7 +30,7 @@
   <data name="RangeBoundOutOfTypeRange" xml:space="preserve">
     <value>레코드 '{0}'의 파라미터 '{1}': [Range] 의 경계({2}, {3})를 '{4}' 타입의 값으로 읽을 수 없거나 그 타입의 범위를 벗어납니다</value>
   </data>
-  <data name="RedundantTypedRange" xml:space="preserve">
+  <data name="RedundantStringRange" xml:space="preserve">
     <value>레코드 '{0}'의 파라미터 '{1}'의 [Range] 는 문자열 형태 대신 숫자 형태로 적으세요: [Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">

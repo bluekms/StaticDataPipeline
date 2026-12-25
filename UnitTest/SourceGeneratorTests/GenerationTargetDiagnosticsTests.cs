@@ -67,7 +67,7 @@ public partial class GenerationTargetDiagnosticsTests(ITestOutputHelper testOutp
     }
 
     [Fact]
-    public void DateOnlyTypedRange_WithUnparsableBound_ReportsSdp0010()
+    public void DateOnlyStringRange_WithUnparsableBound_ReportsSdp0010()
     {
         var logger = CreateLogger();
 

@@ -30,7 +30,7 @@
   <data name="RangeBoundOutOfTypeRange" xml:space="preserve">
     <value>Parameter '{1}' of record '{0}': the bounds of [Range] ({2}, {3}) cannot be read as values of type '{4}' or are out of the range of that type</value>
   </data>
-  <data name="RedundantTypedRange" xml:space="preserve">
+  <data name="RedundantStringRange" xml:space="preserve">
     <value>Write [Range] on parameter '{1}' of record '{0}' in the numeric form instead of the string form: [Range({2}, {3})]</value>
   </data>
   <data name="RecordCannotBeGeneric" xml:space="preserve">
