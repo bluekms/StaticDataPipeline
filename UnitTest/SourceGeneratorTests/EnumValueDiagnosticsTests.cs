@@ -6,9 +6,10 @@ using Xunit.Abstractions;
 
 namespace UnitTest.SourceGeneratorTests;
 
-// 숫자가 시트에 적힐 수 있는 enum(키, int 나 string 외래 키의 타겟)은 멤버마다 값을 적어야 한다.
 public class EnumValueDiagnosticsTests(ITestOutputHelper testOutputHelper)
 {
+    private const string KeyEnumSkill = "[Key] SkillId Id, string Name";
+
     [Theory]
     [InlineData("Fireball, Smash, Heal", "Fireball", "0")]
     [InlineData("Fireball = 1, Smash, Heal", "Smash", "2")]
@@ -17,12 +18,18 @@ public class EnumValueDiagnosticsTests(ITestOutputHelper testOutputHelper)
     {
         var logger = CreateLogger();
 
-        var diagnostic = Assert.Single(Run(members, "[Key] SkillId Id, string Name", "Id", string.Empty), d => d.Id == "SDP0037");
+        var diagnostics = Run(members, KeyEnumSkill, string.Empty);
 
-        Assert.Equal(DiagnosticSeverity.Error, diagnostic.Severity);
-        var expected = "레코드 'Test.SkillRecord'의 파라미터 'Id': [Key] 로 쓰는 'Test.SkillId' enum 의 '" + member + "' 멤버에 값이 없습니다. "
-            + "enum 키는 시트에 숫자로 적을 수 있어 멤버를 더하거나 순서를 바꾸면 그 숫자가 가리키는 멤버가 달라집니다. "
-            + member + " = " + value + " 처럼 멤버마다 값을 적으세요.";
+        var diagnostic = Assert.Single(diagnostics, d => d.Severity == DiagnosticSeverity.Error);
+        Assert.Equal("SDP0037", diagnostic.Id);
+        var expected = "레코드 'Test.SkillRecord'의 파라미터 'Id': [Key] 로 쓰는 'Test.SkillId' enum 의 '"
+            + member
+            + "' 멤버에 값이 없습니다. enum 키는 시트에 숫자로 적을 수 있어 "
+            + "멤버를 더하거나 순서를 바꾸면 그 숫자가 가리키는 멤버가 달라집니다. "
+            + member
+            + " = "
+            + value
+            + " 처럼 멤버마다 값을 적으세요.";
         Assert.Equal(expected, diagnostic.GetMessage(CultureInfo.GetCultureInfo("ko")));
         Assert.Empty(logger.Logs);
     }
@@ -30,80 +37,86 @@ public class EnumValueDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [Theory]
     [InlineData("[Key] SkillKey Id, string Name", "Id")]
     [InlineData("[Key] int Id, [Length(1)] FrozenDictionary<SkillId, SkillLevel> Levels", "Levels.Skill")]
-    public void Reports_SDP0037_for_a_wrapped_key_and_a_dictionary_key(string parameters, string path)
+    public void Reports_SDP0037_for_a_wrapped_key_and_a_dictionary_key(string skillParameters, string path)
     {
         var logger = CreateLogger();
 
-        var diagnostic = Assert.Single(Run("Fireball, Heal", parameters, "Id", string.Empty), d => d.Id == "SDP0037");
+        var diagnostics = Run("Fireball, Heal", skillParameters, string.Empty);
 
-        Assert.Contains("파라미터 '" + path + "'", diagnostic.GetMessage(CultureInfo.GetCultureInfo("ko")), StringComparison.Ordinal);
+        var diagnostic = Assert.Single(diagnostics, d => d.Severity == DiagnosticSeverity.Error);
+        Assert.Equal("SDP0037", diagnostic.Id);
+        var message = diagnostic.GetMessage(CultureInfo.GetCultureInfo("ko"));
+        Assert.Contains("파라미터 '" + path + "'", message, StringComparison.Ordinal);
         Assert.Empty(logger.Logs);
     }
 
     [Theory]
-    [InlineData("Fireball = 1, Heal = 2", "[Key] SkillId Id, string Name")]
-    [InlineData("Fireball = 1, Heal = Fireball", "[Key] SkillId Id, string Name")]
+    [InlineData("Fireball = 1, Heal = 2", KeyEnumSkill)]
+    [InlineData("Fireball = 1, Heal = Fireball", KeyEnumSkill)]
     [InlineData("Fireball, Heal", "[Key] int Id, SkillId Skill")]
     [InlineData("Fireball, Heal", "[Key] DayOfWeek Id, SkillId Skill")]
-    public void Does_not_report_when_every_member_has_a_value_or_the_enum_is_not_a_key(string members, string parameters)
+    public void Does_not_report_an_enum_with_values_or_an_enum_that_is_not_a_key(string members, string skillParameters)
     {
         var logger = CreateLogger();
 
-        var diagnostics = Run(members, parameters, "Id", string.Empty);
+        var diagnostics = Run(members, skillParameters, string.Empty);
 
         Assert.DoesNotContain(diagnostics, d => d.Severity == DiagnosticSeverity.Error);
         Assert.Empty(logger.Logs);
     }
 
     [Theory]
-    [InlineData("SkillId", "int")]
-    [InlineData("SkillId", "string")]
-    [InlineData("SkillKey", "int")]
-    [InlineData("SkillKey", "string")]
-    public void Reports_SDP0233_when_an_int_or_string_foreign_key_targets_an_enum_without_values(string targetType, string foreignKeyType)
+    [InlineData("SkillId", "[ForeignKey(\"Skill\", \"Skill\")] int TargetId")]
+    [InlineData("SkillId", "[ForeignKey(\"Skill\", \"Skill\")] string TargetId")]
+    [InlineData("SkillKey", "[ForeignKey(\"Skill\", \"Skill\")] int TargetId")]
+    [InlineData("SkillKey", "[ForeignKey(\"Skill\", \"Skill\")] string TargetId")]
+    [InlineData("SkillId", "int Kind, [SwitchForeignKey(\"Kind\", \"1\", \"Skill\", \"Skill\")] int TargetId")]
+    public void Reports_SDP0233_when_an_int_or_string_foreign_key_targets_an_enum_without_values(
+        string targetType,
+        string rewardParameters)
     {
         var logger = CreateLogger();
 
-        var diagnostics = Run("Fireball, Heal", "[Key] int Id, " + targetType + " Skill", "Skill", foreignKeyType);
+        var diagnostics = Run("Fireball, Heal", "[Key] int Id, " + targetType + " Skill", rewardParameters);
 
         var diagnostic = Assert.Single(diagnostics, d => d.Severity == DiagnosticSeverity.Error);
         Assert.Equal("SDP0233", diagnostic.Id);
         var expected = "레코드 'Test.RewardRecord'의 파라미터 'TargetId': 'Test.SkillId' enum 의 'Fireball' 멤버에 값이 없습니다. "
-            + "이 외래 키는 'Test.SkillRecord' 레코드의 'Skill' enum 컬럼을 숫자로 가리킬 수 있어 멤버를 더하거나 순서를 바꾸면 그 숫자가 가리키는 멤버가 달라집니다. "
-            + "Fireball = 0 처럼 멤버마다 값을 적으세요.";
+            + "이 외래 키는 'Test.SkillRecord' 레코드의 'Skill' enum 컬럼을 숫자로 가리킬 수 있어 "
+            + "멤버를 더하거나 순서를 바꾸면 그 숫자가 가리키는 멤버가 달라집니다. Fireball = 0 처럼 멤버마다 값을 적으세요.";
         Assert.Equal(expected, diagnostic.GetMessage(CultureInfo.GetCultureInfo("ko")));
         Assert.Empty(logger.Logs);
     }
 
     [Theory]
-    [InlineData("Fireball, Heal", "SkillId")]
-    [InlineData("Fireball = 1, Heal = 2", "int")]
-    [InlineData("Fireball = 1, Heal = 2", "string")]
-    public void Does_not_report_SDP0233_for_an_enum_foreign_key_or_an_enum_with_values(string members, string foreignKeyType)
+    [InlineData("Fireball, Heal", "[ForeignKey(\"Skill\", \"Skill\")] SkillId TargetId")]
+    [InlineData("Fireball = 1, Heal = 2", "[ForeignKey(\"Skill\", \"Skill\")] int TargetId")]
+    [InlineData("Fireball = 1, Heal = 2", "[ForeignKey(\"Skill\", \"Skill\")] string TargetId")]
+    public void Does_not_report_an_enum_foreign_key_or_a_target_with_values(string members, string rewardParameters)
     {
         var logger = CreateLogger();
 
-        var diagnostics = Run(members, "[Key] int Id, SkillId Skill", "Skill", foreignKeyType);
+        var diagnostics = Run(members, "[Key] int Id, SkillId Skill", rewardParameters);
 
         Assert.DoesNotContain(diagnostics, d => d.Severity == DiagnosticSeverity.Error);
         Assert.Empty(logger.Logs);
     }
 
     [Theory]
-    [InlineData("[Key] SkillId Id, string Name")]
+    [InlineData(KeyEnumSkill)]
     [InlineData("[Key] SkillKey Id, string Name")]
     public void Reports_only_SDP0037_when_the_foreign_key_targets_the_key_column(string skillParameters)
     {
         var logger = CreateLogger();
 
-        var diagnostics = Run("Fireball, Heal", skillParameters, "Id", "int");
+        var diagnostics = Run("Fireball, Heal", skillParameters, "[ForeignKey(\"Skill\", \"Id\")] int TargetId");
 
         var diagnostic = Assert.Single(diagnostics, d => d.Severity == DiagnosticSeverity.Error);
         Assert.Equal("SDP0037", diagnostic.Id);
         Assert.Empty(logger.Logs);
     }
 
-    private static List<Diagnostic> Run(string members, string skillParameters, string targetColumn, string foreignKeyType)
+    private static List<Diagnostic> Run(string members, string skillParameters, string rewardParameters)
     {
         // language=C#
         var source = $$"""
@@ -133,15 +146,13 @@ public class EnumValueDiagnosticsTests(ITestOutputHelper testOutputHelper)
                 : StaticDataTable<SkillRecord>(records);
             """;
 
-        if (foreignKeyType.Length > 0)
+        if (rewardParameters.Length > 0)
         {
             // language=C#
             source += $$"""
 
                 [StaticDataRecord("GameItems", "Rewards")]
-                public sealed partial record RewardRecord(
-                    [Key] int Id,
-                    [ForeignKey("Skill", "{{targetColumn}}")] {{foreignKeyType}} TargetId);
+                public sealed partial record RewardRecord([Key] int Id, {{rewardParameters}});
 
                 public partial class RewardTable(ImmutableArray<RewardRecord> records)
                     : StaticDataTable<RewardRecord>(records);
@@ -163,7 +174,8 @@ public class EnumValueDiagnosticsTests(ITestOutputHelper testOutputHelper)
     private TestOutputLogger<EnumValueDiagnosticsTests> CreateLogger()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
-        if (factory.CreateLogger<EnumValueDiagnosticsTests>() is not TestOutputLogger<EnumValueDiagnosticsTests> logger)
+        var logger = factory.CreateLogger<EnumValueDiagnosticsTests>() as TestOutputLogger<EnumValueDiagnosticsTests>;
+        if (logger is null)
         {
             throw new InvalidOperationException("로거를 만들지 못했습니다.");
         }
