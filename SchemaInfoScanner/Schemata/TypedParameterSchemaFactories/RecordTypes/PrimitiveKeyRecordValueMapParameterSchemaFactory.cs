@@ -1,11 +1,8 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.TypedParameterSchemaFactories.PrimitiveTypes;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.CollectionTypes;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.RecordTypes;
-using SchemaInfoScanner.TypeCheckers;
 
 namespace SchemaInfoScanner.Schemata.TypedParameterSchemaFactories.RecordTypes;
 
@@ -19,27 +16,7 @@ public static class PrimitiveKeyRecordValueMapParameterSchemaFactory
         SchemaFactoryContext context)
     {
         var keySymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments[0];
-        if (!PrimitiveTypeChecker.IsSupportedPrimitiveType(keySymbol))
-        {
-            throw new NotSupportedException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryDictionaryKeyMustBePrimitiveType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var valueSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments[1];
-        if (!RecordTypeChecker.IsSupportedRecordType(valueSymbol))
-        {
-            throw new NotSupportedException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryDictionaryValueMustBeRecordType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var keySchema = new PrimitiveTypeGenericArgumentSchema(
             PrimitiveTypeGenericArgumentSchema.CollectionKind.DictionaryKey,
             PrimitiveParameterSchemaFactory.Create(parameterName, keySymbol, attributeList));

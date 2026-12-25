@@ -4,11 +4,9 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.Extensions.Logging;
 using SchemaInfoScanner.Catalogs;
-using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata;
-using Sdp.Attributes;
 
 namespace SchemaInfoScanner.TypeCheckers;
 
@@ -20,26 +18,6 @@ internal static class RecordTypeChecker
         HashSet<RecordName> visited,
         ILogger logger)
     {
-        if (recordSchema.HasAttribute<IgnoreAttribute>())
-        {
-            var ignoredMsg = string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.Ignored,
-                recordSchema.RecordName.FullName);
-            LogTrace(logger, ignoredMsg, null);
-
-            return;
-        }
-
-        if (!IsSupportedRecordType(recordSchema.NamedTypeSymbol))
-        {
-            throw new InvalidOperationException(
-                string.Format(
-                    CultureInfo.CurrentCulture,
-                    Messages.Composite.NotSupportedRecordType,
-                    recordSchema.RecordName.FullName));
-        }
-
         if (!visited.Add(recordSchema.RecordName))
         {
             var visitedMsg = string.Format(

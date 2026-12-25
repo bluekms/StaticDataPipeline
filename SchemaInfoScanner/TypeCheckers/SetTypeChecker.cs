@@ -18,15 +18,6 @@ public static class SetTypeChecker
         HashSet<RecordName> visited,
         ILogger logger)
     {
-        if (!IsSupportedSetType(parameter.NamedTypeSymbol))
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.ExpectedHashSetType,
-                parameter.ParameterName.Name,
-                parameter.ParameterName.RecordName.FullName));
-        }
-
         var typeArgument = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
 
         if (PrimitiveTypeChecker.IsSupportedPrimitiveType(typeArgument))

@@ -13,7 +13,8 @@ public static class ParameterSchemaInnerSchemaFinder
         this ParameterSchemaBase parameter,
         RecordSchemaCatalog recordSchemaCatalog)
     {
-        var typeArgument = GetTypeArgument(parameter);
+        var elementSymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
+        var typeArgument = RecordTypeChecker.UnwrapNullable(elementSymbol);
         var typeArgumentSchema = recordSchemaCatalog.TryFind(typeArgument);
         if (typeArgumentSchema is null)
         {
@@ -31,25 +32,5 @@ public static class ParameterSchemaInnerSchemaFinder
         }
 
         return typeArgumentSchema;
-    }
-
-    private static INamedTypeSymbol GetTypeArgument(ParameterSchemaBase parameter)
-    {
-        if (ArrayTypeChecker.IsSupportedArrayType(parameter.NamedTypeSymbol) ||
-            SetTypeChecker.IsSupportedSetType(parameter.NamedTypeSymbol))
-        {
-            var elementSymbol = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
-
-            return RecordTypeChecker.UnwrapNullable(elementSymbol);
-        }
-        else if (MapTypeChecker.IsSupportedMapType(parameter.NamedTypeSymbol))
-        {
-            return (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Last();
-        }
-
-        throw new InvalidOperationException(string.Format(
-            CultureInfo.CurrentCulture,
-            Messages.Composite.ExpectedRecordCollectionType,
-            parameter.ParameterName.FullName));
     }
 }

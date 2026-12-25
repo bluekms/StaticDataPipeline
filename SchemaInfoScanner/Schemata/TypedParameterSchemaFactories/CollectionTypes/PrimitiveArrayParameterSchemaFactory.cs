@@ -18,16 +18,6 @@ public static class PrimitiveArrayParameterSchemaFactory
         INamedTypeSymbol parameterSymbol,
         IReadOnlyList<AttributeInfo> attributeList)
     {
-        if (!ArrayTypeChecker.IsPrimitiveArrayType(parameterSymbol))
-        {
-            throw new NotSupportedException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryNotSupportedArrayType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var typeArgumentSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments.Single();
         var isNullable = PrimitiveTypeChecker.IsNullablePrimitiveType(typeArgumentSymbol);
 
@@ -35,8 +25,6 @@ public static class PrimitiveArrayParameterSchemaFactory
             parameterName,
             typeArgumentSymbol,
             attributeList);
-
-        PrimitiveTypeChecker.Check(nestedSchema);
 
         var genericArgumentSchema = new PrimitiveTypeGenericArgumentSchema(
             PrimitiveTypeGenericArgumentSchema.CollectionKind.Array,
@@ -58,16 +46,6 @@ public static class PrimitiveArrayParameterSchemaFactory
         INamedTypeSymbol parameterSymbol,
         IReadOnlyList<AttributeInfo> attributeList)
     {
-        if (!ArrayTypeChecker.IsPrimitiveArrayType(parameterSymbol))
-        {
-            throw new NotSupportedException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryNotSupportedArrayType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var hasSeparator = AttributeAccessors.TryGetAttributeValue<SingleColumnCollectionAttribute, string>(attributeList, out var separator);
         if (!hasSeparator)
         {
@@ -86,8 +64,6 @@ public static class PrimitiveArrayParameterSchemaFactory
             parameterName,
             typeArgumentSymbol,
             attributeList);
-
-        PrimitiveTypeChecker.Check(nestedSchema);
 
         var genericArgumentSchema = new PrimitiveTypeGenericArgumentSchema(
             PrimitiveTypeGenericArgumentSchema.CollectionKind.Array,

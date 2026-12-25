@@ -18,15 +18,6 @@ internal static class ArrayTypeChecker
         HashSet<RecordName> visited,
         ILogger logger)
     {
-        if (!IsSupportedArrayType(parameter.NamedTypeSymbol))
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.ExpectedArrayType,
-                parameter.ParameterName.Name,
-                parameter.ParameterName.RecordName.FullName));
-        }
-
         var typeArgument = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
 
         if (PrimitiveTypeChecker.IsSupportedPrimitiveType(typeArgument))

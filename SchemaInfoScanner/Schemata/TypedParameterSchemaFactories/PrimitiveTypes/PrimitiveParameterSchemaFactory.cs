@@ -1,7 +1,6 @@
-using System.Globalization;
+using System.Diagnostics;
 using Microsoft.CodeAnalysis;
 using SchemaInfoScanner.NameObjects;
-using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes;
 using SchemaInfoScanner.Schemata.TypedParameterSchemata.PrimitiveTypes.NullableTypes;
 using SchemaInfoScanner.TypeCheckers;
@@ -15,16 +14,6 @@ public static class PrimitiveParameterSchemaFactory
         INamedTypeSymbol parameterSymbol,
         IReadOnlyList<AttributeInfo> attributeList)
     {
-        if (!PrimitiveTypeChecker.IsSupportedPrimitiveType(parameterSymbol))
-        {
-            throw new NotSupportedException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryNotSupportedPrimitiveType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var isNullable = PrimitiveTypeChecker.IsNullablePrimitiveType(parameterSymbol);
         var underlyingType = parameterSymbol.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T
             ? parameterSymbol.TypeArguments[0]
@@ -100,13 +89,7 @@ public static class PrimitiveParameterSchemaFactory
                     "Double" => new NullableDoubleParameterSchema(parameterName, parameterSymbol, attributeList),
                     "Decimal" => new NullableDecimalParameterSchema(parameterName, parameterSymbol, attributeList),
                     "String" => new NullableStringParameterSchema(parameterName, parameterSymbol, attributeList),
-                    _ => throw new NotSupportedException(
-                        string.Format(
-                            CultureInfo.CurrentCulture,
-                            Messages.Composite.FactoryNotSupportedPrimitiveType,
-                            parameterName.Name,
-                            parameterSymbol.DisplayName(),
-                            parameterName.RecordName.FullName))
+                    _ => throw new UnreachableException(),
                 };
             }
             else
@@ -127,13 +110,7 @@ public static class PrimitiveParameterSchemaFactory
                     "Double" => new DoubleParameterSchema(parameterName, parameterSymbol, attributeList),
                     "Decimal" => new DecimalParameterSchema(parameterName, parameterSymbol, attributeList),
                     "String" => new StringParameterSchema(parameterName, parameterSymbol, attributeList),
-                    _ => throw new NotSupportedException(
-                        string.Format(
-                            CultureInfo.CurrentCulture,
-                            Messages.Composite.FactoryNotSupportedPrimitiveType,
-                            parameterName.Name,
-                            parameterSymbol.DisplayName(),
-                            parameterName.RecordName.FullName))
+                    _ => throw new UnreachableException(),
                 };
             }
         }
@@ -156,13 +133,7 @@ public static class PrimitiveParameterSchemaFactory
                 SpecialType.System_Double => new NullableDoubleParameterSchema(parameterName, parameterSymbol, attributeList),
                 SpecialType.System_Decimal => new NullableDecimalParameterSchema(parameterName, parameterSymbol, attributeList),
                 SpecialType.System_String => new NullableStringParameterSchema(parameterName, parameterSymbol, attributeList),
-                _ => throw new NotSupportedException(
-                    string.Format(
-                        CultureInfo.CurrentCulture,
-                        Messages.Composite.FactoryNotSupportedPrimitiveType,
-                        parameterName.Name,
-                        parameterSymbol.DisplayName(),
-                        parameterName.RecordName.FullName))
+                _ => throw new UnreachableException(),
             };
         }
         else
@@ -183,13 +154,7 @@ public static class PrimitiveParameterSchemaFactory
                 SpecialType.System_Double => new DoubleParameterSchema(parameterName, parameterSymbol, attributeList),
                 SpecialType.System_Decimal => new DecimalParameterSchema(parameterName, parameterSymbol, attributeList),
                 SpecialType.System_String => new StringParameterSchema(parameterName, parameterSymbol, attributeList),
-                _ => throw new NotSupportedException(
-                    string.Format(
-                        CultureInfo.CurrentCulture,
-                        Messages.Composite.FactoryNotSupportedPrimitiveType,
-                        parameterName.Name,
-                        parameterSymbol.DisplayName(),
-                        parameterName.RecordName.FullName))
+                _ => throw new UnreachableException(),
             };
         }
     }

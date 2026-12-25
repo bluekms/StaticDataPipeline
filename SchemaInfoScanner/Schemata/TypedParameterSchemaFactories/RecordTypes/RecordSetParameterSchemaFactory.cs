@@ -16,26 +16,6 @@ public class RecordSetParameterSchemaFactory
         INamedTypeSymbol parentRecordSymbol,
         SchemaFactoryContext context)
     {
-        if (!SetTypeChecker.IsSupportedSetType(parameterSymbol))
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.NotSupportedHashSetType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
-        if (SetTypeChecker.IsPrimitiveSetType(parameterSymbol))
-        {
-            throw new InvalidOperationException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.NotRecordHashSetType,
-                parameterName.Name,
-                parameterSymbol.DisplayName(),
-                parameterName.RecordName.FullName));
-        }
-
         var typeArgumentSymbol = (INamedTypeSymbol)parameterSymbol.TypeArguments.Single();
         if (CollectionTypeChecker.IsSupportedCollectionType(typeArgumentSymbol))
         {
