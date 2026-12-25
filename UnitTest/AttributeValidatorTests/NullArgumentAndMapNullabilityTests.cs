@@ -135,25 +135,80 @@ public class NullArgumentAndMapNullabilityTests(ITestOutputHelper testOutputHelp
         Assert.Equal(Format(ScannerMessages.Composite.NotSupportedParameterType, "Rewards", "Reward", "MyRecord"), ex.Message);
     }
 
-    [Fact]
-    public void SetOfSets_ReportsElementType()
+    [Theory]
+    [InlineData("FrozenSet<FrozenSet<int>>", "FrozenSet<int>")]
+    [InlineData("ImmutableArray<ImmutableArray<int>>", "ImmutableArray<int>")]
+    public void CollectionOfCollections_ReportsElementType(string collectionType, string elementType)
     {
         var logger = CreateLogger();
 
         // language=C#
-        var code = """
-                   [StaticDataRecord("Test", "TestSheet")]
-                   public sealed partial record MyRecord(
-                       int Id,
-                       [Length(2)] FrozenSet<FrozenSet<int>> Groups
-                   );
-                   """;
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         int Id,
+                         [Length(2)] {{collectionType}} Groups
+                     );
+                     """;
 
         var loadResult = RecordSchemaLoader.OnLoad(code, logger);
 
         var ex = Assert.Throws<NotSupportedException>(() => new RecordSchemaSet(loadResult, logger));
 
-        Assert.Equal(Format(ScannerMessages.Composite.NotSupportedNestedCollectionType, "Groups", "FrozenSet<int>", "MyRecord"), ex.Message);
+        Assert.Equal(Format(ScannerMessages.Composite.NotSupportedNestedCollectionType, "Groups", elementType, "MyRecord"), ex.Message);
+    }
+
+    [Theory]
+    [InlineData("ImmutableArray<object>")]
+    [InlineData("FrozenSet<object>")]
+    public void CollectionOfNonRecordType_ReportsElementType(string collectionType)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         int Id,
+                         [Length(2)] {{collectionType}} Items
+                     );
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+
+        var ex = Assert.Throws<NotSupportedException>(() => new RecordSchemaSet(loadResult, logger));
+
+        Assert.Equal(Format(ScannerMessages.Composite.FactoryNotSupportedRecordType, "Items", "object", "MyRecord"), ex.Message);
+    }
+
+    [Theory]
+    [InlineData("Reward Bonus", "Reward")]
+    [InlineData("[Length(2)] ImmutableArray<Reward> Bonus", "ImmutableArray<Reward>")]
+    [InlineData("[Length(2)] FrozenSet<Reward> Bonus", "FrozenSet<Reward>")]
+    public void IgnoredRecordAsParameterType_ReportsRecordAndParameter(string parameter, string parameterType)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = $$"""
+                     [StaticDataRecord("Test", "TestSheet")]
+                     public sealed partial record MyRecord(
+                         int Id,
+                         {{parameter}}
+                     );
+
+                     [Ignore]
+                     public sealed record Reward(int Grade, int Amount);
+                     """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(new RecordSchemaSet(loadResult, logger));
+
+        var ex = Assert.Throws<NotSupportedException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+
+        Assert.Equal(Format(ScannerMessages.Composite.NotSupportedParameterType, "Bonus", parameterType, "MyRecord"), ex.Message);
+        var inner = Assert.IsType<KeyNotFoundException>(ex.InnerException);
+        Assert.Equal(Format(ScannerMessages.Composite.RecordSchemaNotFound, "Reward"), inner.Message);
     }
 
     [Fact]
