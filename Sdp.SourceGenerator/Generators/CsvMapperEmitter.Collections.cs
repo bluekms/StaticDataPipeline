@@ -92,7 +92,7 @@ internal static partial class CsvMapperEmitter
     // 풀 것도 형식도 없는 값은 그대로 넘겨 런타임 도우미가 문화권 없이 적게 한다.
     private static string DuplicateValueExpression(ITypeSymbol valueType, string access, string? format)
     {
-        var parts = KeyParameterResolver.Flatten(valueType, string.Empty, access, format);
+        var parts = KeyParameterResolver.Flatten(valueType, string.Empty, access, format, includeCollections: true);
         if (parts.Count == 1 && parts[0].Access == access && format is null)
         {
             return access;
