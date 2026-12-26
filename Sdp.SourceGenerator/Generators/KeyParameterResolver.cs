@@ -32,12 +32,22 @@ internal static class KeyParameterResolver
     {
         var access = instanceVariable + "." + EmitHelper.EscapeIdentifier(keyParameter.Name);
 
-        return Flatten(keyParameter.Type, ColumnNameOf(keyParameter), access, FormatOf(keyParameter), includeCollections: false);
+        return Flatten(
+            keyParameter.Type,
+            ColumnNameOf(keyParameter),
+            access,
+            FormatOf(keyParameter),
+            includeCollections: false);
     }
 
     // record 의 ToString() 은 "ItemId { Value = 3 }" 꼴이라 오류 문구에 그대로 적지 않는다.
     // 강타입 래퍼는 안쪽 값 하나로, 중첩 레코드는 파라미터마다 하나씩 CSV 컬럼 경로와 함께 푼다.
-    public static List<ValuePart> Flatten(ITypeSymbol type, string path, string access, string? format, bool includeCollections)
+    public static List<ValuePart> Flatten(
+        ITypeSymbol type,
+        string path,
+        string access,
+        string? format,
+        bool includeCollections)
     {
         var parts = new List<ValuePart>();
         var visiting = new HashSet<ITypeSymbol>(SymbolEqualityComparer.Default);
@@ -129,7 +139,11 @@ internal static class KeyParameterResolver
     }
 
     // 컬렉션은 "[1, 2]" 처럼 대괄호로 묶은 글자 하나로 적는다. 원소가 값이 여럿인 레코드이면 "[(1, a), (2, b)]" 처럼 소괄호로 묶는다.
-    private static string CollectionText(HashSet<ITypeSymbol> visiting, CollectionInfo collection, string access, string? format)
+    private static string CollectionText(
+        HashSet<ITypeSymbol> visiting,
+        CollectionInfo collection,
+        string access,
+        string? format)
     {
         // 풀고 있는 레코드가 늘 때마다 이름이 달라져 겹친 람다의 파라미터가 서로 가리지 않는다.
         var element = "__c" + visiting.Count.ToString(CultureInfo.InvariantCulture);
@@ -197,7 +211,8 @@ internal static class KeyParameterResolver
             .Where(static parameter => !parameter.GetAttributes()
                 .Where(static attribute => attribute.AttributeClass?.Name == SdpAttributeNames.Ignore)
                 .Any(SdpAttributeNames.IsSdpAttribute))
-            .Where(parameter => includeCollections || TypeClassifier.ClassifyCollection(TypeClassifier.UnwrapNullable(parameter.Type)) is null)
+            .Where(parameter => includeCollections
+                || TypeClassifier.ClassifyCollection(TypeClassifier.UnwrapNullable(parameter.Type)) is null)
             .ToList();
     }
 }
