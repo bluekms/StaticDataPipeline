@@ -164,7 +164,8 @@ internal sealed class ColumnComparisonValidator(
         var messageArguments = new List<object> { symbol.ToDisplayString(), path };
         messageArguments.AddRange(arguments);
 
-        diagnostics.Add(Diagnostic.Create(descriptor, SymbolResolver.FindParameterLocation(symbol, syntax, path), messageArguments.ToArray()));
+        var location = SymbolResolver.FindParameterLocation(symbol, syntax, path);
+        diagnostics.Add(Diagnostic.Create(descriptor, location, messageArguments.ToArray()));
         rejected.Add(path);
     }
 }
