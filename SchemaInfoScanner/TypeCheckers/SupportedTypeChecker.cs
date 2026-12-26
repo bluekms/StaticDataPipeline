@@ -33,8 +33,6 @@ internal static class SupportedTypeChecker
 
         if (PrimitiveTypeChecker.IsSupportedPrimitiveType(parameter.NamedTypeSymbol))
         {
-            PrimitiveTypeChecker.Check(parameter);
-
             return;
         }
 
@@ -89,17 +87,9 @@ internal static class SupportedTypeChecker
         {
             ArrayTypeChecker.Check(parameter, recordSchemaCatalog, visited, logger);
         }
-        else if (MapTypeChecker.IsSupportedMapType(parameter.NamedTypeSymbol))
-        {
-            MapTypeChecker.Check(parameter, recordSchemaCatalog, visited, logger);
-        }
         else
         {
-            throw new NotSupportedException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.NotSupportedCollectionType,
-                parameter.ParameterName.Name,
-                parameter.ParameterName.RecordName.FullName));
+            MapTypeChecker.Check(parameter, recordSchemaCatalog, visited, logger);
         }
     }
 

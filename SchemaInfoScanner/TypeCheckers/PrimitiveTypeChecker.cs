@@ -1,25 +1,9 @@
-using System.Globalization;
 using Microsoft.CodeAnalysis;
-using SchemaInfoScanner.Resources;
-using SchemaInfoScanner.Schemata;
 
 namespace SchemaInfoScanner.TypeCheckers;
 
 internal static class PrimitiveTypeChecker
 {
-    public static void Check(ParameterSchemaBase parameter)
-    {
-        if (!IsSupportedPrimitiveType(parameter.NamedTypeSymbol))
-        {
-            throw new NotSupportedException(string.Format(
-                CultureInfo.CurrentCulture,
-                Messages.Composite.FactoryNotSupportedPrimitiveType,
-                parameter.ParameterName.Name,
-                parameter.NamedTypeSymbol.DisplayName(),
-                parameter.ParameterName.RecordName.FullName));
-        }
-    }
-
     // 소스 제너레이터의 TypeClassifier.IsNullable 과 같은 규칙이어야 한다.
     public static bool IsNullablePrimitiveType(ITypeSymbol symbol)
     {
