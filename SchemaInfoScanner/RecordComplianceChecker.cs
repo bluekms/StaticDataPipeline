@@ -34,7 +34,7 @@ public static class RecordComplianceChecker
         return FindFailures(recordSchemaCatalog, logger).Sum(CountViolations);
     }
 
-    // 실패를 만날 때마다 하나씩 돌려준다. Check 는 첫 실패에서 열거를 멈추므로 그 뒤의 검사는 돌지 않는다.
+    // Check 는 첫 실패에서 열거를 멈추므로 그 뒤의 검사는 돌지 않는다.
     private static IEnumerable<Exception> FindFailures(RecordSchemaCatalog recordSchemaCatalog, ILogger logger)
     {
         var visited = new HashSet<RecordName>();
@@ -50,13 +50,13 @@ public static class RecordComplianceChecker
                 continue;
             }
 
-            var keyFailure = Catch(() => CheckKeyAttributeCount(recordSchema, logger));
+            var keyFailure = CheckKeyAttributeCount(recordSchema, logger);
             if (keyFailure is not null)
             {
                 yield return keyFailure;
             }
 
-            var relationFailure = Catch(() => CheckColumnRelationDeclarations(recordSchema, logger));
+            var relationFailure = CheckColumnRelationDeclarations(recordSchema, logger);
             if (relationFailure is not null)
             {
                 yield return relationFailure;
@@ -72,20 +72,6 @@ public static class RecordComplianceChecker
                     yield return parameterFailure;
                 }
             }
-        }
-    }
-
-    private static InvalidAttributeUsageException? Catch(Action check)
-    {
-        try
-        {
-            check();
-
-            return null;
-        }
-        catch (InvalidAttributeUsageException e)
-        {
-            return e;
         }
     }
 
@@ -114,12 +100,12 @@ public static class RecordComplianceChecker
         return failure is InvalidAttributeUsageException invalidUsage ? invalidUsage.Violations.Count : 1;
     }
 
-    private static void CheckKeyAttributeCount(RecordSchema recordSchema, ILogger logger)
+    private static InvalidAttributeUsageException? CheckKeyAttributeCount(RecordSchema recordSchema, ILogger logger)
     {
         var keyCount = recordSchema.ParameterSchemata.Count(p => p.HasAttribute<KeyAttribute>());
         if (keyCount <= 1)
         {
-            return;
+            return null;
         }
 
         var message = string.Format(
@@ -127,16 +113,19 @@ public static class RecordComplianceChecker
             Messages.Composite.StaticDataRecordMustHaveAtMostOneKey,
             recordSchema.RecordName.FullName);
         LogException(logger, message, null);
-        throw new InvalidAttributeUsageException(message);
+
+        return new InvalidAttributeUsageException(message);
     }
 
-    private static void CheckColumnRelationDeclarations(RecordSchema recordSchema, ILogger logger)
+    private static InvalidAttributeUsageException? CheckColumnRelationDeclarations(
+        RecordSchema recordSchema,
+        ILogger logger)
     {
         var defects = ColumnComparisonChecker.FindDeclarationDefects(recordSchema.ParameterSchemata);
         defects.AddRange(IntervalChecker.FindDeclarationDefects(recordSchema));
         if (defects.Count == 0)
         {
-            return;
+            return null;
         }
 
         foreach (var defect in defects)
@@ -144,7 +133,7 @@ public static class RecordComplianceChecker
             LogException(logger, defect, null);
         }
 
-        throw new InvalidAttributeUsageException(defects);
+        return new InvalidAttributeUsageException(defects);
     }
 
     // 선언 규칙을 어긴 것은 문구가 고칠 곳을 말하므로 위반마다 한 줄씩, 스택 트레이스 없이 남긴다.
