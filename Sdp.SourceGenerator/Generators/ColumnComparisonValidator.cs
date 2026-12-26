@@ -73,11 +73,12 @@ internal sealed class ColumnComparisonValidator(
                     continue;
                 }
 
+                var path = PathOf(pathPrefix, param.Name);
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.ComparisonDeclaredOnBothColumns,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, path),
                     symbol.ToDisplayString(),
-                    PathOf(pathPrefix, param.Name),
+                    path,
                     comparison.Kind.ToString(),
                     earlier.Name,
                     mirrorKind.ToString()));
@@ -163,7 +164,8 @@ internal sealed class ColumnComparisonValidator(
         var messageArguments = new List<object> { symbol.ToDisplayString(), path };
         messageArguments.AddRange(arguments);
 
-        diagnostics.Add(Diagnostic.Create(descriptor, syntax.Identifier.GetLocation(), messageArguments.ToArray()));
+        var location = SymbolResolver.FindParameterLocation(symbol, syntax, path);
+        diagnostics.Add(Diagnostic.Create(descriptor, location, messageArguments.ToArray()));
         rejected.Add(path);
     }
 }

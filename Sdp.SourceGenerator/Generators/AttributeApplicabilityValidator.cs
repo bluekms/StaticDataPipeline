@@ -20,7 +20,7 @@ internal sealed class AttributeApplicabilityValidator(
             {
                 diagnostics.Add(Diagnostic.Create(
                     SdpDiagnostics.AttributeArgumentMustNotBeNull,
-                    syntax.Identifier.GetLocation(),
+                    SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
                     symbol.ToDisplayString(),
                     qualified.Path,
                     nullArgumentAttribute));
@@ -78,7 +78,7 @@ internal sealed class AttributeApplicabilityValidator(
     {
         diagnostics.Add(Diagnostic.Create(
             SdpDiagnostics.AttributeNotApplicable,
-            syntax.Identifier.GetLocation(),
+            SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path),
             symbol.ToDisplayString(),
             qualified.Path,
             attributeName,

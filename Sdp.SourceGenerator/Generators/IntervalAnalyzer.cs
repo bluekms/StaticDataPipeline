@@ -34,7 +34,8 @@ internal static class IntervalAnalyzer
             return null;
         }
 
-        var location = syntax.Identifier.GetLocation();
+        var attributeSyntax = attribute.ApplicationSyntaxReference?.GetSyntax();
+        var location = attributeSyntax is null ? syntax.Identifier.GetLocation() : attributeSyntax.GetLocation();
         var recordName = symbol.ToDisplayString();
         var arguments = attribute.ConstructorArguments;
         var startName = arguments.Length > 0 ? arguments[0].Value as string : null;
