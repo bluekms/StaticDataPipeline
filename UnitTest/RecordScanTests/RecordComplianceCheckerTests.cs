@@ -15,7 +15,10 @@ public class RecordComplianceCheckerTests(ITestOutputHelper testOutputHelper)
     // language=C#
     private const string SeveralViolations =
         """
+        using System.Collections.Immutable;
         using Sdp.Attributes;
+
+        public sealed record Subject(int Code, string Title);
 
         [StaticDataRecord("Invalid", "Students")]
         public sealed partial record StudentRecord(
@@ -28,7 +31,8 @@ public class RecordComplianceCheckerTests(ITestOutputHelper testOutputHelper)
         [StaticDataRecord("Invalid", "Teachers")]
         public sealed partial record TeacherRecord(
             [Key] int Id,
-            [ColumnName("c,d")] string Name);
+            [ColumnName("c,d")] string Name,
+            [SingleColumnCollection(",")] ImmutableArray<Subject> Subjects);
         """;
 
     [Fact]
@@ -39,14 +43,15 @@ public class RecordComplianceCheckerTests(ITestOutputHelper testOutputHelper)
 
         var count = RecordComplianceChecker.TryCheck(catalog, logger);
 
-        Assert.Equal(5, count);
-        Assert.Equal(5, logger.Logs.Count);
+        Assert.Equal(6, count);
+        Assert.Equal(6, logger.Logs.Count);
         Assert.All(logger.Logs, log => Assert.Equal(LogLevel.Error, log.LogLevel));
         Assert.Equal(TwoKeysMessage(), logger.Logs[0].Message);
         Assert.Contains("Missing", logger.Logs[1].Message, StringComparison.Ordinal);
         Assert.Contains("Absent", logger.Logs[2].Message, StringComparison.Ordinal);
         Assert.Contains("a,b", logger.Logs[3].Message, StringComparison.Ordinal);
         Assert.Contains("c,d", logger.Logs[4].Message, StringComparison.Ordinal);
+        Assert.Equal(SingleColumnRecordArrayMessage(), logger.Logs[5].Message);
     }
 
     [Fact]
@@ -86,6 +91,12 @@ public class RecordComplianceCheckerTests(ITestOutputHelper testOutputHelper)
     private static string TwoKeysMessage()
     {
         return string.Format(CultureInfo.CurrentCulture, Messages.Composite.StaticDataRecordMustHaveAtMostOneKey, "StudentRecord");
+    }
+
+    // 타입 검사기가 NotSupportedException 으로 알리는 위반이다.
+    private static string SingleColumnRecordArrayMessage()
+    {
+        return string.Format(CultureInfo.CurrentCulture, Messages.Composite.SingleColumnArrayOnlyPrimitive, "Subjects", "TeacherRecord");
     }
 
     private static RecordSchemaCatalog CreateCatalog(string code, ILogger logger)
