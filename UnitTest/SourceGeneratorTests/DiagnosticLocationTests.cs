@@ -27,6 +27,8 @@ public class DiagnosticLocationTests(ITestOutputHelper testOutputHelper)
     [InlineData("SDP0021", "int Id, NullableId Item", "Item")]
     [InlineData("SDP0033", "int Id, Empty Slot", "Slot")]
     [InlineData("SDP0034", "int Id, [Length(3, 3)] ImmutableArray<int> Tags", "Tags")]
+    [InlineData("SDP0037", "[Key] Rank Id, string Name", "Id")]
+    [InlineData("SDP0037", "int Id, [Length(1)] FrozenDictionary<Rank, Ranked> Map", "Map")]
     public void ParameterDiagnostic_IsLocatedOnTheParameter(string diagnosticId, string parameters, string expected)
     {
         var logger = CreateLogger();
@@ -117,6 +119,14 @@ public class DiagnosticLocationTests(ITestOutputHelper testOutputHelper)
             public sealed record NullableId(int? Value);
 
             public sealed record Empty();
+
+            public enum Rank
+            {
+                Low,
+                High,
+            }
+
+            public sealed record Ranked([Key] Rank Grade, int Count);
 
             [StaticDataRecord("File", "Sheet")]
             {{recordAttribute}}

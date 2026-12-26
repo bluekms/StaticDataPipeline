@@ -401,9 +401,10 @@ internal static class CsvMapperPipeline
                 continue;
             }
 
+            var location = SymbolResolver.FindParameterLocation(symbol, syntax, qualified.Path);
             diagnostics.Add(Diagnostic.Create(
                 SdpDiagnostics.KeyEnumMemberWithoutValue,
-                syntax.Identifier.GetLocation(),
+                location,
                 symbol.ToDisplayString(),
                 qualified.Path,
                 member.ContainingType.ToDisplayString(),
