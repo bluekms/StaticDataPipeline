@@ -13,6 +13,20 @@ public class DiagnosticLocationTests(ITestOutputHelper testOutputHelper)
     [InlineData("SDP0027", "[LessThan(nameof(Max))] int Min, [GreaterThan(nameof(Min))] int Max", "Max")]
     [InlineData("SDP0023", "int Min, [GreaterThan(\"Missing\")] int Max", "Max")]
     [InlineData("SDP0020", "int Id, [NullString(null)] int? Bonus", "Bonus")]
+    [InlineData("SDP0009", "int Id, [SingleColumnCollection(\",\")] FrozenDictionary<int, Keyed> Map", "Map")]
+    [InlineData("SDP0010", "int Id, [Range(\"AB\", \"E\")] char Grade", "Grade")]
+    [InlineData("SDP0011", "int Id, [Range(\"0\", \"10\")] int Level", "Level")]
+    [InlineData("SDP0014", "int Id, [Length(0)] ImmutableArray<int> Tags", "Tags")]
+    [InlineData("SDP0015", "int Id, [Length(5, 3)] ImmutableArray<int> Tags", "Tags")]
+    [InlineData("SDP0015", "int Id, [Range(5, 3)] int Level", "Level")]
+    [InlineData("SDP0015", "int Id, [Range(\"E\", \"A\")] char Grade", "Grade")]
+    [InlineData("SDP0016", "int Id, [Length(3)] int Level", "Level")]
+    [InlineData("SDP0017", "int Id, [Length(1)] FrozenDictionary<int, NoKey> Map", "Map")]
+    [InlineData("SDP0018", "int Id, [Length(1)] FrozenDictionary<string, Keyed> Map", "Map")]
+    [InlineData("SDP0019", "int Id, [Length(-1, 3)] ImmutableArray<int> Tags", "Tags")]
+    [InlineData("SDP0021", "int Id, NullableId Item", "Item")]
+    [InlineData("SDP0033", "int Id, Empty Slot", "Slot")]
+    [InlineData("SDP0034", "int Id, [Length(3, 3)] ImmutableArray<int> Tags", "Tags")]
     public void ParameterDiagnostic_IsLocatedOnTheParameter(string diagnosticId, string parameters, string expected)
     {
         var logger = CreateLogger();
@@ -88,11 +102,21 @@ public class DiagnosticLocationTests(ITestOutputHelper testOutputHelper)
     {
         // language=C#
         var source = $$"""
+            using System;
+            using System.Collections.Frozen;
             using System.Collections.Immutable;
             using Sdp.Attributes;
             namespace Test;
 
             public sealed record Inner([Range(0, 300)] byte Value);
+
+            public sealed record Keyed([Key] int Id, int Count);
+
+            public sealed record NoKey(int Count);
+
+            public sealed record NullableId(int? Value);
+
+            public sealed record Empty();
 
             [StaticDataRecord("File", "Sheet")]
             {{recordAttribute}}
