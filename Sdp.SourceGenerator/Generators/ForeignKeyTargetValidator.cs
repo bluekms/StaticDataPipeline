@@ -112,12 +112,13 @@ internal static class ForeignKeyTargetValidator
             return;
         }
 
-        // [Key] 컬럼의 enum 은 그 컬럼을 선언한 레코드에서 SDP0037 로 알린다.
+        // enum 을 그대로 [Key] 로 쓰는 컬럼은 그 컬럼을 선언한 레코드에서 SDP0037 로 알린다.
         var readsEnumNumber = conversion.CastsEnumToValueType || conversion.EnumParsedFromString is not null;
         var isTargetKey = targetParam.GetAttributes()
             .Where(SdpAttributeNames.IsSdpAttribute)
             .Any(static targetAttribute => targetAttribute.AttributeClass!.Name == SdpAttributeNames.Key);
-        if (readsEnumNumber && !isTargetKey)
+        var isReportedAtTarget = isTargetKey && conversion.BrandingValue is null;
+        if (readsEnumNumber && !isReportedAtTarget)
         {
             var targetValueType = conversion.BrandingValue?.Type ?? targetParam.Type;
             var member = SymbolResolver.FindEnumMemberWithoutValue(targetValueType);

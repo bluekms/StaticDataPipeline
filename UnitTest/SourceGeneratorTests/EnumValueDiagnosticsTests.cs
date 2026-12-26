@@ -35,9 +35,8 @@ public class EnumValueDiagnosticsTests(ITestOutputHelper testOutputHelper)
     }
 
     [Theory]
-    [InlineData("[Key] SkillKey Id, string Name", "Id")]
     [InlineData("[Key] int Id, [Length(1)] FrozenDictionary<SkillId, SkillLevel> Levels", "Levels.Skill")]
-    public void Reports_SDP0037_for_a_wrapped_key_and_a_dictionary_key(string skillParameters, string path)
+    public void Reports_SDP0037_for_the_key_of_a_dictionary_value_record(string skillParameters, string path)
     {
         var logger = CreateLogger();
 
@@ -54,6 +53,7 @@ public class EnumValueDiagnosticsTests(ITestOutputHelper testOutputHelper)
     [InlineData("Fireball = 1, Heal = 2", KeyEnumSkill)]
     [InlineData("Fireball = 1, Heal = Fireball", KeyEnumSkill)]
     [InlineData("Fireball, Heal", "[Key] int Id, SkillId Skill")]
+    [InlineData("Fireball, Heal", "[Key] SkillKey Id, string Name")]
     [InlineData("Fireball, Heal", "[Key] DayOfWeek Id, SkillId Skill")]
     public void Does_not_report_an_enum_with_values_or_an_enum_that_is_not_a_key(string members, string skillParameters)
     {
@@ -103,16 +103,16 @@ public class EnumValueDiagnosticsTests(ITestOutputHelper testOutputHelper)
     }
 
     [Theory]
-    [InlineData(KeyEnumSkill)]
-    [InlineData("[Key] SkillKey Id, string Name")]
-    public void Reports_only_SDP0037_when_the_foreign_key_targets_the_key_column(string skillParameters)
+    [InlineData(KeyEnumSkill, "SDP0037")]
+    [InlineData("[Key] SkillKey Id, string Name", "SDP0233")]
+    public void Reports_SDP0037_for_an_enum_key_target_and_SDP0233_for_a_wrapped_one(string skillParameters, string id)
     {
         var logger = CreateLogger();
 
         var diagnostics = Run("Fireball, Heal", skillParameters, "[ForeignKey(\"Skill\", \"Id\")] int TargetId");
 
         var diagnostic = Assert.Single(diagnostics, d => d.Severity == DiagnosticSeverity.Error);
-        Assert.Equal("SDP0037", diagnostic.Id);
+        Assert.Equal(id, diagnostic.Id);
         Assert.Empty(logger.Logs);
     }
 

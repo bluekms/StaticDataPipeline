@@ -395,10 +395,7 @@ internal static class CsvMapperPipeline
                 continue;
             }
 
-            var valueType = param.Nested is { IsTypeBrandingRecord: true } wrapper
-                ? wrapper.Parameters[0].Type
-                : param.Type;
-            var member = SymbolResolver.FindEnumMemberWithoutValue(valueType);
+            var member = SymbolResolver.FindEnumMemberWithoutValue(param.Type);
             if (member is null)
             {
                 continue;
