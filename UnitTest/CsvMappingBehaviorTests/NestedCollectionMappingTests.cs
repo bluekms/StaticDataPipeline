@@ -253,6 +253,24 @@ public partial class NestedCollectionMappingTests(ITestOutputHelper testOutputHe
         Assert.Empty(logger.Logs);
     }
 
+    [StaticDataRecord("NestedCollection", "DynamicCollectionKeyDictionary")]
+    public sealed partial record DynamicFareHolderRecord(FrozenDictionary<Route, Fare> Fares);
+
+    [Fact]
+    public void DynamicFrozenDictionary_KeyRecordWithCollection_ReportsCollectionValues()
+    {
+        var logger = CreateLogger();
+        using var korean = new KoreanUiCulture();
+
+        var csv = "Fares[0].Route.Id,Fares[0].Route.Stops[0],Fares[0].Route.Stops[1],Fares[0].Price,"
+                + "Fares[1].Route.Id,Fares[1].Route.Stops[0],Fares[1].Route.Stops[1],Fares[1].Price\n"
+                + "1,10,20,500,1,10,20,700";
+        var ex = Assert.Throws<InvalidOperationException>(() => CsvLoader.Parse(csv, DynamicFareHolderRecord.MapFromCsvRow));
+        var inner = Assert.IsType<ArgumentException>(ex.InnerException);
+        Assert.Equal("'Fares' 컬럼에 '1', '[10, 20]' 키가 중복되어 있습니다.", inner.Message);
+        Assert.Empty(logger.Logs);
+    }
+
     public sealed record IdOnlyEquality(int Id, [Length(1)] FrozenSet<Stats> Entries)
     {
         public bool Equals(IdOnlyEquality? other)
