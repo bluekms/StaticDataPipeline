@@ -78,6 +78,10 @@ An enum column, such as `Category`, takes one of a fixed set of names. Write the
 
 Names are case-sensitive. If `Weapon` is the correct name, `weapon` and `WEAPON` are wrong values and extraction fails. The same is true for a name that is not in the list.
 
+If a key column is an enum, you can write a number instead of a name. You can also write a number that is not in the list. The same is true for a column in another sheet that points to that key column. A key column, such as `Id`, is a column whose value must be different in every row, and the schema decides which column is the key column.
+
+If you wrote a number and the message says `must be a member of enum 'ItemCategory'`, that column is neither a key column nor a column that points to a key column. Write a name.
+
 ## String cells
 
 In a string cell, you can put a comma, a double quote, or a line break (`Alt+Enter`) as it is. The value is extracted exactly as it appears in the sheet. The same is true for emoji.

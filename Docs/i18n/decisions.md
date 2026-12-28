@@ -185,3 +185,34 @@ SDP0004 는 고치지 않았다. 파라미터 자리에 `'A' (System.Uri), 'B' (
 |zh-Hans, zh-Hant|SDP0011|`请使用数值形式，不要使用字符串形式：`, `請使用數值形式，不要使用字串形式：`|`不要使用字符串形式，请改用数值形式：`, `不要使用字串形式，請改用數值形式：`|쌍점 뒤의 예가 숫자 형태인데 쌍점 바로 앞이 문자열 형태였다. 번체는 간체와 같은 순서로 맞췄다|
 
 다섯 언어의 문구는 실제로 실행해 나온 출력으로 확인했다.
+
+## 2026-12-29 enum 키 컬럼의 숫자 (feature/key-enum-explicit-values)
+
+기능 브랜치가 리소스 문구 둘(SchemaInfoScanner 의 InvalidCellValueForKeyEnum, Sdp 의 CellEnumMemberOrIntegerUndefined)에 기반 타입의 이름을 넣고 Docs/ko 의 guide-code/02-foreign-keys.md, guide-data/01-sheet.md, guide-data/02-extract.md 를 고쳤다. 바뀐 구간만 네 언어에 옮겼다.
+
+|항목|결정|이유|
+|-|-|-|
+|underlying type 의 한글 낱말|바탕 타입을 기반 타입으로. 오류 문구, Docs/ko, 단어집을 함께 고쳤다. 네 언어의 낱말(underlying type, 基になる型, 基础类型, 基礎型別)은 그대로다|검수에서 정했다. Microsoft Learn ko-kr 은 기본 형식이라고 적지만 한글 문서는 type 을 타입으로, 형식을 format 의 뜻으로 쓴다|
+|키 컬럼을 가리키는 컬럼|column that points to a key column, キー列を指す列, 指向键列的列, 指向鍵欄的欄|단어집의 키 컬럼과 가리키다를 그대로 이었다|
+|키가 아닌 enum 컬럼|enum column that is not the key, キー以外の enum 列, 非键的 enum 列, 非鍵的 enum 欄|단어집의 '키가 아닌 컬럼' 에 enum 을 넣은 꼴이다|
+|'가리키는 컬럼' 의 두 뜻|가리킴을 받는 컬럼은 the column that it points to, 参照先の列, 所指向的列, 所指向的欄. 가리키는 쪽 컬럼은 the column that points to it, それを指す列, 指向它的列, 指向它的欄|한글은 한 낱말이지만 문장마다 뜻이 다르다. 영어 문서가 고른 뜻을 따랐다|
+|표의 '가능', '불가능'|Accepts only a member name / Does not accept `1002`, メンバー名のみ可能 / `1002` は不可, 只能填成员名 / 不能填 `1002`, 只能填成員名稱 / 不能填 `1002`|한글 표는 명사형으로 적는다. 일문은 명사형을 그대로 두고 영문과 중문은 그 언어에서 자연스러운 서술로 옮겼다|
+|키가 있는 테이블을 직접 가리킵니다|the table that has the key, キーのあるテーブル, 该键所在的表, 鍵所在的資料表|중문에서 带键的表 는 키가 있는 아무 테이블로 읽힌다. 예의 레코드는 키가 아닌 enum 컬럼이 있는 쪽에도 `[Key]` 가 있다|
+|번역 기준 기록|guide-data/01-sheet.md, guide-data/02-extract.md 만 sources.json 에서 고쳤다. `check.py --record` 를 쓰지 않고 두 문서의 값만 손으로 바꿨다|`--record` 는 모든 문서를 한꺼번에 적어 앞선 구간이 남은 문서(guide-code/02-foreign-keys.md, 03-load.md, 04-views.md, 05-build-pipeline.md)의 경고까지 지운다|
+
+네 언어의 구간은 polish-skills.md 의 스킬과 버전으로 윤문했고 번역하지 않은 검토자가 한글, 영어와 견주었다. 뜻이 빠지거나 뒤집힌 곳은 없었고 아래를 고쳤다.
+
+|언어|전|후|이유|
+|-|-|-|-|
+|en|`must be in the column that it points to`|`must be in the column that the numeric column points to`|it 이 멤버나 숫자로 읽힌다|
+|en|`it can contain a number such as 1003, but only member names are accepted.`|`It accepts only member names even when that column is a foreign key column that points to a key and therefore contains a number such as 1003.`|수동태에서 받는 쪽이 가리킴을 받는 컬럼으로 읽힌다|
+|en|`The extractor does not know which column a foreign key points to.`|`This is because the extractor does not know which column a foreign key points to.`|한글의 '때문입니다' 가 빠져 있었다|
+|ja|`` `string` の列が数値を受け付けるのは、参照先の列に [Key] がある場合だけです。``|`` `string` の列は、参照先の列に [Key] がある場合にだけ数値を受け付けます。``|주제가 서지 않아 다음 문장의 주어가 参照先の列 로 읽힌다|
+|ja|`別のシート`, `かっこ内`, `抽出時`, `ロード時`|`ほかのシート`, `括弧内`, `抽出するとき`, `ロードするとき`|같은 문서의 다른 문장이 쓰는 낱말에 맞췄다|
+|zh-Hans|`像声明为 … 的记录中的 Skill 这样，不是键的 enum 列也可以指向。`|`也可以指向非键的 enum 列，例如声明为 … 的记录中的 Skill。`|긴 像…这样 틀을 풀고 단어집의 非键 에 맞췄다|
+|zh-Hans|`可以填写数值来代替名称`, `也会出现这个错误`|`可以不填名称，改填数值`, `也会导致这个错误`|번역투, 주어와 서술어가 맞지 않는다|
+|zh-Hans, zh-Hant|`其中有 1003 这样的数值`, `裡面有 1003 這類數值`|`因而其中存有 1003 这样的数值`, `因而裡面有 1003 這類數值`|한글의 '외래 키 컬럼이어서' 의 인과가 빠져 있었다|
+|zh-Hant|`這一欄就既不是鍵欄`|`表示這一欄既不是鍵欄`|就既不是 가 붙어 읽기 거북하다. 같은 문서가 表示 를 쓴다|
+|zh-Hant|`以與所指向欄的儲存格相同的規則讀取`, `容納不下`|`讀取規則與所指向欄的儲存格相同`, `無法容納`|번역투, 01-sheet.md 가 無法容納 를 쓴다|
+
+문서가 인용한 오류 문구는 그 언어의 리소스 문구에 값을 넣은 글자 그대로다.

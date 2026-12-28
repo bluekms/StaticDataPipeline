@@ -197,7 +197,7 @@ Sheet 'Rewards' of workbook 'GameItems': 'RewardRecord[Id=5].TargetId': no [Swit
 
 ## Pointing to a table whose key is an enum
 
-A column of the same enum type can point to a table whose key is declared as an enum. A numeric column or a `string` column can also point to it.
+A column of the same enum type can point to a table whose key is declared as an enum. A numeric column or a `string` column can also point to it. The cell of a foreign key column is read by the same rules as the cell of the column that it points to. A key column accepts member names and numbers, so a column that points to the key also accepts both.
 
 ```csharp
 public enum SkillId
@@ -221,9 +221,9 @@ public sealed partial record SkillBookRecord(
 
 |Type of the column|Value written in the cell|How Sdp finds it|
 |-|-|-|
-|`SkillId`|`Heal`|Finds the same enum value|
+|`SkillId`|`Heal` or `1002`|Reads the cell by the same rules as an enum key cell and finds the same enum value. You can also write a number that is not declared as a member, such as `1003`|
 |`int`|`1002`|Finds the enum value that has the same number. The type of the column must be the same as the underlying type of the enum. If you declared `enum SkillId : byte`, point to it with a `byte` column|
-|`string`|`Heal` or `1002`|Reads the cell by the same rules as an enum cell and finds that enum value. The member name must match exactly, including case|
+|`string`|`Heal` or `1002`|Reads the cell by the same rules as an enum key cell and finds that enum value. The member name must match exactly, including case. A `string` column accepts any text at extraction, and Sdp checks at load whether the value is correct|
 
 If the `SkillName` cell of the `SkillBooks` sheet contains `Meteor`, which is not in the skill sheet, the message is as follows.
 
@@ -232,7 +232,22 @@ Sheet 'SkillBooks' of workbook 'GameItems': Value 'Meteor' of 'SkillBookRecord.S
 ```
 
 - With `[SwitchForeignKey]`, the type of the key that each line points to can differ. One `int TargetId` column can point to both an item table whose key is `int` and a skill table whose key is an enum.
-- For an enum that a numeric column or a `string` column points to, write a value for every member, as in `Fireball = 1001`. Without written values, the numbers change when you add a member or change the order of the members. Then a number written in the sheet points to a different member. If a member has no value, the build fails with error `SDP0037` or `SDP0233`.
+- The same is true for a table whose key is a strongly typed wrapper that holds an enum, such as `SkillKey(SkillId Value)`. A `SkillKey` column, a `SkillId` column, a numeric column, or a `string` column can point to it, and the values written in the cells are the same as in the table above.
+- For an enum that is used as a key, write a value for every member, as in `Fireball = 1001`. Without written values, the numbers change when you add a member or change the order of the members. Then a number written in the sheet points to a different member. If a member has no value, the build fails with error `SDP0037`.
+
+### Pointing to an enum column that is not the key
+
+A column can also point to an enum column that is not the key, such as `Skill` in a record declared as `[Key] int Id, SkillId Skill`. The cells of this column contain only member names, so write member names in the column that points to it too. Write the number of a member only in a numeric column.
+
+|Type of the column|Value written in the cell|Reason|
+|-|-|-|
+|`SkillId`|`Heal`|Accepts only a member name, because the cell is read by the same rules as the cell of the column that it points to|
+|`int`|`1002`|A numeric column cannot contain a name, so write the number of the member. The member that has that number must be in the column that the numeric column points to|
+|`string`|`Heal`|Accepts only a member name, because the cell is read by the same rules as the cell of the column that it points to. Does not accept `1002`|
+
+- For an enum that a numeric column points to, write a value for every member, as in `Fireball = 1001`. If a member has no value, the build fails with error `SDP0233`. A `SkillId` column and a `string` column point by name, so they can also point to an enum that has no written values.
+- A `string` column accepts numbers only when the column that it points to has `[Key]`. It accepts only member names even when that column is a foreign key column that points to a key and therefore contains a number such as `1003`. To point by number, point directly to the table that has the key.
+- If another record uses `SkillId` as `[Key]`, a foreign key column of type `SkillId` also accepts numbers at extraction. This is because the extractor does not know which column a foreign key points to. At load, Sdp checks whether the member that has that number is in the column that the foreign key points to.
 
 ## What to read next
 
