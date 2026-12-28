@@ -24,14 +24,19 @@ public sealed record EnumParameterSchema(
 
         if (!isMember)
         {
-            // 로더가 키 enum 셀의 숫자를 기반 정수 타입으로 읽어 캐스팅하므로 추출도 그 타입으로 읽히는 값만 받는다.
-            var isKey = AttributeAccessors.HasAttribute<KeyAttribute>(AttributeList);
-            var isAccepted = isKey && IsUnderlyingInteger(NamedTypeSymbol, value);
+            // 로더가 키와 외래 키 enum 셀의 숫자를 기반 정수 타입으로 읽어 캐스팅하므로 추출도 그 타입으로 읽히는 값만 받는다.
+            // 추출은 외래 키가 가리키는 컬럼을 모르므로 그 enum 을 [Key] 로 쓰는 레코드가 있을 때만 외래 키 셀의 숫자를 받는다.
+            var columnAttributeList = context.SingleValueRecordAttributeList ?? AttributeList;
+            var isForeignKey = AttributeAccessors.HasAttribute<ForeignKeyAttribute>(columnAttributeList) ||
+                               AttributeAccessors.HasAttribute<SwitchForeignKeyAttribute>(columnAttributeList);
+            var isForeignKeyOfKeyEnum = isForeignKey && context.MetadataCatalogs.RecordSchemaCatalog.IsKeyEnum(NamedTypeSymbol);
+            var readsNumber = AttributeAccessors.HasAttribute<KeyAttribute>(columnAttributeList) || isForeignKeyOfKeyEnum;
+            var isAccepted = readsNumber && IsUnderlyingInteger(NamedTypeSymbol, value);
             if (!isAccepted)
             {
                 var enumName = new EnumName(NamedTypeSymbol);
 
-                throw CellValueErrors.NotEnumMember(cell, ColumnNameOf(cell), enumName.FullName, isKey);
+                throw CellValueErrors.NotEnumMember(cell, ColumnNameOf(cell), enumName.FullName, readsNumber);
             }
         }
 

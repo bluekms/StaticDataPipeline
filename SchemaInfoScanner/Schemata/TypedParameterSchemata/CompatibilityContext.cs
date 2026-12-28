@@ -56,6 +56,9 @@ public sealed class CompatibilityContext
 
     public string PathPrefix { get; private set; }
 
+    // 강타입 래퍼의 값을 검사하는 동안 그 래퍼를 쓴 컬럼의 Attribute 다. 래퍼의 값은 [Key], 외래 키를 이 목록에서 본다.
+    public IReadOnlyList<AttributeInfo>? SingleValueRecordAttributeList { get; set; }
+
     public string EnterPath(string segment)
     {
         var previous = PathPrefix;
