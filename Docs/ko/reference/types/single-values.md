@@ -21,7 +21,7 @@
 - 숫자는 PC 의 지역 설정과 상관없이 소수점을 `.` 으로 읽습니다.
 - 날짜와 시간 타입은 형식을 꼭 선언합니다. `[DateTimeFormat]` 이나 `[TimeSpanFormat]` 이 없으면 프로젝트 빌드가 오류로 멈춥니다.
 - `string` 이 아닌 타입은 셀을 비워 둘 수 없습니다. 값이 없을 수 있는 컬럼은 [nullable 로 선언](#값이-없을-수-있는-컬럼) 합니다.
-- `[Key]` 를 붙인 enum 컬럼은 숫자도 받습니다. [강타입 래퍼와 enum 키](./strongly-typed-wrappers.md#enum-키) 에서 설명합니다.
+- `[Key]` 를 붙인 enum 컬럼과 그 enum 타입의 외래 키 컬럼은 숫자도 받습니다. [강타입 래퍼와 enum 키](./strongly-typed-wrappers.md#enum-키) 에서 설명합니다.
 
 ## 예제
 

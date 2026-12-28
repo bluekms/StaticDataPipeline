@@ -28,7 +28,7 @@ Docs 의 다섯 언어 문서(ko, en, ja, zh-Hans, zh-Hant)가 따르는 유일�
 | enum | enum | enum | enum | enum | 옮기지 않는다. 列挙型, 枚举, 列舉 를 쓰지 않는다 |
 | enum 멤버 | enum member | enum のメンバー | enum 的成员 | enum 的成員 | resx. 번체 제안 |
 | enum 키 | enum key | enum キー | enum 键 | enum 鍵 | 제안. 키를 enum 으로 선언한 것. 강타입 래퍼와 구별한다 |
-| 바탕 타입 | underlying type | 基になる型 | 基础类型 | 基礎型別 | resx. 번체 제안. 간체 基元类型(기본 타입)과 글자가 비슷하니 주의 |
+| 기반 타입 | underlying type | 基になる型 | 基础类型 | 基礎型別 | resx. 번체 제안. 간체 基元类型(기본 타입)과 글자가 비슷하니 주의 |
 | 소스 제너레이터 | source generator | ソース ジェネレーター | 源生成器 | 原始碼產生器 | 일문, 간체는 resx 이고 Microsoft Learn 과 같다. 번체 제안: Microsoft Learn zh-tw 에는 來源產生器 와 原始碼產生器 가 함께 나온다. 뜻이 바로 읽히는 原始碼產生器 를 골랐다 |
 | 이 프로젝트 | this project | このプロジェクト | 此项目 | 此專案 | 일문, 간체, 번체 제안 |
 | StaticDataManager, 예제에서는 GameStaticData | StaticDataManager | StaticDataManager | StaticDataManager | StaticDataManager | 매니저, manager, マネージャー, 管理器 를 단독으로 쓰지 않는다 |
