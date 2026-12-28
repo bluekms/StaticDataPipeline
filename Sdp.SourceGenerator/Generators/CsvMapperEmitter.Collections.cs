@@ -42,7 +42,7 @@ internal static partial class CsvMapperEmitter
         }
 
         var valueExpr = $"values[headers[{keyExpression}]]";
-        var baseConversion = EmitElementBaseConversion(info, valueExpr, keyExpression, param, nestedTokens);
+        var baseConversion = EmitElementBaseConversion(info, valueExpr, keyExpression, param, ownerToken, nestedTokens);
         var converted = WrapValidations(param, baseConversion, keyExpression, ownerToken);
 
         if (TypeClassifier.IsNullable(info.ElementType) && param.NullString is not null)
@@ -60,10 +60,16 @@ internal static partial class CsvMapperEmitter
         string valueExpr,
         string columnExpr,
         ParameterAnalysis param,
+        string ownerToken,
         Dictionary<INamedTypeSymbol, string> nestedTokens)
     {
         if (info.ElementKind == ScalarKind.Enum)
         {
+            if (param.IsForeignKey)
+            {
+                return $"{HelperName(ForeignKeyElementEnumHelperPrefix, ownerToken, param.Name)}({valueExpr}, {columnExpr})";
+            }
+
             var enumType = (INamedTypeSymbol)TypeClassifier.UnwrapNullable(info.ElementType);
 
             return $"__MapElementEnum_{nestedTokens[enumType]}({valueExpr}, {columnExpr})";
@@ -433,7 +439,7 @@ internal static partial class CsvMapperEmitter
         Dictionary<INamedTypeSymbol, string> nestedTokens)
     {
         var info = param.Collection!;
-        var baseConversion = EmitElementBaseConversion(info, rawVar, columnVar, param, nestedTokens);
+        var baseConversion = EmitElementBaseConversion(info, rawVar, columnVar, param, ownerToken, nestedTokens);
         var converted = WrapValidations(param, baseConversion, columnVar, ownerToken);
 
         if (TypeClassifier.IsNullable(info.ElementType) && param.NullString is not null)

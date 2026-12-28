@@ -244,7 +244,7 @@ internal static partial class CsvMapperEmitter
             {
                 sb.AppendLine();
 
-                EmitCollectionElementEnumHelper(sb, param, emittedHelperTypes, indent, nestedTokens);
+                EmitCollectionElementEnumHelper(sb, param, emittedHelperTypes, indent, ownerToken, nestedTokens);
 
                 if (param.Collection.Kind == CollectionKind.ImmutableArray)
                 {

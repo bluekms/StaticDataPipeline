@@ -22,7 +22,7 @@ internal static partial class CsvMapperEmitter
             enumType,
             indent,
             HelperName("__MapColumn_", ownerToken, param.Name),
-            param.IsKey);
+            param.IsKey || param.IsForeignKey || param.IsBrandingValue);
     }
 
     private static void EmitEnumSwitchHelper(
@@ -30,7 +30,7 @@ internal static partial class CsvMapperEmitter
         INamedTypeSymbol enumType,
         string indent,
         string helperName,
-        bool isKey)
+        bool readsNumber)
     {
         var enumFullName = enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
         var underlyingKind = TypeClassifier.ClassifyScalar(enumType.EnumUnderlyingType!);
@@ -54,7 +54,7 @@ internal static partial class CsvMapperEmitter
         }
 
         sb.Append(indent).AppendLine("        default:");
-        if (isKey)
+        if (readsNumber)
         {
             sb.Append(indent).Append("            return (").Append(enumFullName).Append(")global::Sdp.Csv.CsvMapperHelper.")
                 .Append(CellParseMethod(underlyingKind)).AppendLine("(value, column);");
