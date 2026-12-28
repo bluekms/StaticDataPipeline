@@ -15,7 +15,7 @@ public class CsvTamperingTests(ExtractedCsvFixture fixture)
             Load.Rpg(csv.Root),
             LoadAssert.TablesFailed,
             "Sheet 'Quests' of workbook 'Rpg' (record QuestRecord, CSV row 3)",
-            "Value 'Orc' in column 'Kill.Monster' must be a member of enum 'ScenarioTest.Records.Rpg.MonsterId'.");
+            "Value 'Orc' in column 'Kill.Monster' must be a member of enum 'ScenarioTest.Records.Rpg.MonsterId' or an integer of its underlying type (int).");
     }
 
     [Fact]

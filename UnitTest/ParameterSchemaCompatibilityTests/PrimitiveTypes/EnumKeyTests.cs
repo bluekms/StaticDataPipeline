@@ -343,6 +343,84 @@ public partial class EnumKeyTests(ITestOutputHelper testOutputHelper)
         Assert.Empty(logger.Logs);
     }
 
+    [Fact]
+    public void DictionaryKeyEnum_SameValueWrittenAsNameAndNumber_ThrowsShowingBothTexts()
+    {
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
+        if (factory.CreateLogger<EnumKeyTests>() is not TestOutputLogger<EnumKeyTests> logger)
+        {
+            throw new InvalidOperationException("로거를 만들지 못했습니다.");
+        }
+
+        // language=C#
+        var code = """
+                   public enum SkillId { Heal = 1002 }
+
+                   public sealed record SkillLevel([Key] SkillId Skill, int Level);
+
+                   [StaticDataRecord("Test", "TestSheet")]
+                   public sealed partial record MyRecord(
+                       [Length(2)] FrozenDictionary<SkillId, SkillLevel> Levels,
+                   );
+                   """;
+
+        var catalogs = CreateCatalogs(code, logger);
+        var cells = new[]
+        {
+            new CellData("A1", "Heal"),
+            new CellData("B1", "1"),
+            new CellData("C1", "1002"),
+            new CellData("D1", "2"),
+        };
+        var context = CompatibilityContext.CreateNoCollect(catalogs, cells);
+        var recordSchema = Assert.Single(catalogs.RecordSchemaCatalog.StaticDataRecordSchemata);
+        var parameterSchema = Assert.Single(recordSchema.ParameterSchemata);
+
+        var exception = Assert.Throws<InvalidOperationException>(() => parameterSchema.CheckCompatibility(context));
+
+        var format = ScannerMessages.Composite.DuplicateValuesInArgument;
+        var expected = string.Format(CultureInfo.CurrentCulture, format, "A1, C1", "'Heal', '1002'");
+        Assert.Equal(expected, exception.Message);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("1002")]
+    [InlineData("1003")]
+    public void EnumInsideNestedKeyRecord_Number_ThrowsAsAnEnumThatReadsNamesOnly(string argument)
+    {
+        var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
+        if (factory.CreateLogger<EnumKeyTests>() is not TestOutputLogger<EnumKeyTests> logger)
+        {
+            throw new InvalidOperationException("로거를 만들지 못했습니다.");
+        }
+
+        // language=C#
+        var code = """
+                   public enum SkillId { Heal = 1002 }
+
+                   public sealed record Slot(int Index, SkillId Skill);
+
+                   [StaticDataRecord("Test", "TestSheet")]
+                   public sealed partial record MyRecord(
+                       [Key] Slot Id,
+                   );
+                   """;
+
+        var catalogs = CreateCatalogs(code, logger);
+        var cells = new[] { new CellData("A1", "1"), new CellData("B1", argument) };
+        var context = CompatibilityContext.CreateNoCollect(catalogs, cells);
+        var recordSchema = Assert.Single(catalogs.RecordSchemaCatalog.StaticDataRecordSchemata);
+        var parameterSchema = Assert.Single(recordSchema.ParameterSchemata);
+
+        var exception = Assert.Throws<InvalidOperationException>(() => parameterSchema.CheckCompatibility(context));
+
+        var format = ScannerMessages.Composite.InvalidCellValueForEnum;
+        var expected = string.Format(CultureInfo.CurrentCulture, format, argument, "B1", "SkillId", "Skill");
+        Assert.Equal(expected, exception.Message);
+        Assert.Empty(logger.Logs);
+    }
+
     private static string KeyEnumMessage(string value, string address, ParameterSchemaBase parameterSchema)
     {
         return string.Format(
@@ -351,7 +429,8 @@ public partial class EnumKeyTests(ITestOutputHelper testOutputHelper)
             value,
             address,
             parameterSchema.NamedTypeSymbol.ToString(),
-            parameterSchema.ColumnName);
+            parameterSchema.ColumnName,
+            parameterSchema.NamedTypeSymbol.EnumUnderlyingType!.ToDisplayString());
     }
 
     private static MetadataCatalogs CreateCatalogs(string code, ILogger logger)

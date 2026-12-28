@@ -151,14 +151,15 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         99,Token,
         """;
 
-    // enum 셀이 받는 표기를 모두 쓴다: 이름(Gold), 값이 같은 다른 이름(Coin), 멤버의 숫자(2), 멤버에 없는 숫자 키(99, 099).
+    // enum 키가 받는 표기를 모두 쓴다: 이름(Gold), 값이 같은 다른 이름(Coin), 멤버의 숫자(2), 멤버에 없는 숫자 키(99, 099, 7).
+    // SubstituteName 은 키가 아닌 컬럼을 가리켜 이름만 쓴다.
     private const string ValidLabelCsv =
         """
         Id,CurrencyName,SubstituteName,EquipName
         1,Gold,Gem,Weapon
-        2,Coin,2,Armor
+        2,Coin,Gem,Armor
         3,99,,2
-        4,099,,
+        4,099,,7
         """;
 
     // Item 갈래의 타겟은 string 컬럼이라 글자 그대로 찾고, 나머지 갈래의 타겟은 enum 키라 enum 값으로 바꿔 찾는다.
@@ -175,6 +176,7 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
         Id,Name,Backup
         Weapon,Blade,
         Armor,Plate,Weapon
+        7,Relic,
         """;
 
     private const string ValidPriceCsv =
@@ -320,7 +322,9 @@ public partial class ForeignKeyPrimitiveColumnToEnumKeyTests(ITestOutputHelper t
     }
 
     // 멤버에 없는 이름, 키에 없는 숫자, 대소문자가 다른 이름, 다른 테이블의 이름은 받지 않는다.
+    // 키가 아닌 컬럼을 가리키면 그 컬럼에 있는 멤버의 숫자(2 는 Gem)도 받지 않는다.
     [Theory]
+    [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,Gold,2,", ValidNamedRewardCsv, "SubstituteName", "2")]
     [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,Silver,,", ValidNamedRewardCsv, "CurrencyName", "Silver")]
     [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,3,,", ValidNamedRewardCsv, "CurrencyName", "3")]
     [InlineData("Id,CurrencyName,SubstituteName,EquipName\n1,gold,,", ValidNamedRewardCsv, "CurrencyName", "gold")]
