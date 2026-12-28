@@ -6,6 +6,7 @@ internal sealed record FkTargetResolution(
     string? TargetUnwrapMember,
     bool CastsTargetEnumToValueType,
     INamedTypeSymbol? TargetEnumParsedFromString,
+    bool IsTargetKey,
     bool IsTargetNullable,
     bool TargetValueMayBeNull);
 
@@ -88,6 +89,13 @@ internal static class FkTargetResolver
 
         return primaryCtor.Parameters
             .FirstOrDefault(param => param.Name == columnName);
+    }
+
+    public static bool IsKeyParameter(IParameterSymbol parameter)
+    {
+        return parameter.GetAttributes()
+            .Where(SdpAttributeNames.IsSdpAttribute)
+            .Any(static attribute => attribute.AttributeClass!.Name == SdpAttributeNames.Key);
     }
 
     private static IParameterSymbol? FindBrandingValueParameter(ITypeSymbol type)
@@ -249,6 +257,7 @@ internal static class FkTargetResolver
             conversion.BrandingValue?.Name,
             conversion.CastsEnumToValueType,
             conversion.EnumParsedFromString,
+            IsKeyParameter(targetParam),
             isTargetNullable,
             TargetValueMayBeNull: isTargetNullable || isBrandingValueNullable);
     }
