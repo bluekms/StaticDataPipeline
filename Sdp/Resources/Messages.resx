@@ -120,6 +120,9 @@
   <data name="CellEnumMemberUndefined" xml:space="preserve">
     <value>Value '{0}' in column '{2}' must be a member of enum '{1}'.</value>
   </data>
+  <data name="CellEnumMemberOrIntegerUndefined" xml:space="preserve">
+    <value>Value '{0}' in column '{2}' must be a member of enum '{1}' or an integer of its underlying type ({3}).</value>
+  </data>
   <data name="MappedValueOutOfRange" xml:space="preserve">
     <value>Value '{3}' in column '{0}' must be between '{1}' and '{2}'.</value>
   </data>

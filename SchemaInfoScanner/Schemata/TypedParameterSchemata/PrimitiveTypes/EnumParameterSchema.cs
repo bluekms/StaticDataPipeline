@@ -35,8 +35,9 @@ public sealed record EnumParameterSchema(
             if (!isAccepted)
             {
                 var enumName = new EnumName(NamedTypeSymbol);
+                var underlyingTypeName = NamedTypeSymbol.EnumUnderlyingType!.ToDisplayString();
 
-                throw CellValueErrors.NotEnumMember(cell, ColumnNameOf(cell), enumName.FullName, readsNumber);
+                throw CellValueErrors.NotEnumMember(cell, ColumnNameOf(cell), enumName.FullName, underlyingTypeName, readsNumber);
             }
         }
 
@@ -53,21 +54,21 @@ public sealed record EnumParameterSchema(
         switch (enumType.EnumUnderlyingType?.SpecialType)
         {
             case SpecialType.System_SByte:
-                return IntegerCell.TryParse<sbyte>(value, out _);
+                return IntegerCell.TryParseWithoutWhiteSpace<sbyte>(value, out _);
             case SpecialType.System_Byte:
-                return IntegerCell.TryParse<byte>(value, out _);
+                return IntegerCell.TryParseWithoutWhiteSpace<byte>(value, out _);
             case SpecialType.System_Int16:
-                return IntegerCell.TryParse<short>(value, out _);
+                return IntegerCell.TryParseWithoutWhiteSpace<short>(value, out _);
             case SpecialType.System_UInt16:
-                return IntegerCell.TryParse<ushort>(value, out _);
+                return IntegerCell.TryParseWithoutWhiteSpace<ushort>(value, out _);
             case SpecialType.System_UInt32:
-                return IntegerCell.TryParse<uint>(value, out _);
+                return IntegerCell.TryParseWithoutWhiteSpace<uint>(value, out _);
             case SpecialType.System_Int64:
-                return IntegerCell.TryParse<long>(value, out _);
+                return IntegerCell.TryParseWithoutWhiteSpace<long>(value, out _);
             case SpecialType.System_UInt64:
-                return IntegerCell.TryParse<ulong>(value, out _);
+                return IntegerCell.TryParseWithoutWhiteSpace<ulong>(value, out _);
             default:
-                return IntegerCell.TryParse<int>(value, out _);
+                return IntegerCell.TryParseWithoutWhiteSpace<int>(value, out _);
         }
     }
 }

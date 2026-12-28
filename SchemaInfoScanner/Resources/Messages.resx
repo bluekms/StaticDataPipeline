@@ -181,7 +181,7 @@
     <value>Value '{0}' in cell {1} ('{3}') must be a member of enum '{2}'.</value>
   </data>
   <data name="InvalidCellValueForKeyEnum" xml:space="preserve">
-    <value>Value '{0}' in cell {1} ('{3}') must be a member of enum '{2}' or an integer of its underlying type.</value>
+    <value>Value '{0}' in cell {1} ('{3}') must be a member of enum '{2}' or an integer of its underlying type ({4}).</value>
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>Numbered headers for '{0}' must run contiguously from [0]: only {1} contiguous group(s) found, but column '{2}' exists.</value>

@@ -33,7 +33,7 @@ internal static partial class CsvMapperEmitter
         bool readsNumber)
     {
         var enumFullName = enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
-        var underlyingKind = TypeClassifier.ClassifyScalar(enumType.EnumUnderlyingType!);
+        var enumNameLiteral = SymbolDisplay.FormatLiteral(enumType.ToDisplayString(), quote: true);
 
         sb.Append(indent).Append("private static ").Append(enumFullName).Append(' ')
             .Append(helperName).AppendLine("(string value, string column)");
@@ -56,13 +56,21 @@ internal static partial class CsvMapperEmitter
         sb.Append(indent).AppendLine("        default:");
         if (readsNumber)
         {
-            sb.Append(indent).Append("            return (").Append(enumFullName).Append(")global::Sdp.Csv.CsvMapperHelper.")
-                .Append(CellParseMethod(underlyingKind)).AppendLine("(value, column);");
+            var underlyingTypeName = enumType.EnumUnderlyingType!.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+            sb.Append(indent).Append("            if (!").Append(underlyingTypeName)
+                .Append(".TryParse(value, global::System.Globalization.NumberStyles.AllowLeadingSign, ")
+                .AppendLine("global::System.Globalization.CultureInfo.InvariantCulture, out var __number))");
+            sb.Append(indent).AppendLine("            {");
+            sb.Append(indent).Append("                throw global::Sdp.Csv.CsvMapperHelper.UndefinedEnumMemberOrInteger(value, ")
+                .Append(enumNameLiteral).Append(", column, \"").Append(underlyingTypeName).AppendLine("\");");
+            sb.Append(indent).AppendLine("            }");
+            sb.AppendLine();
+            sb.Append(indent).Append("            return (").Append(enumFullName).AppendLine(")__number;");
         }
         else
         {
             sb.Append(indent).Append("            throw global::Sdp.Csv.CsvMapperHelper.UndefinedEnumMember(value, ")
-                .Append(SymbolDisplay.FormatLiteral(enumType.ToDisplayString(), quote: true)).AppendLine(", column);");
+                .Append(enumNameLiteral).AppendLine(", column);");
         }
 
         sb.Append(indent).AppendLine("    }");

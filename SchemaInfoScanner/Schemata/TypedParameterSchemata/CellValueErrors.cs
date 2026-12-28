@@ -65,9 +65,14 @@ internal static class CellValueErrors
             columnName));
     }
 
-    public static InvalidOperationException NotEnumMember(CellData cell, string columnName, string enumName, bool isKey)
+    public static InvalidOperationException NotEnumMember(
+        CellData cell,
+        string columnName,
+        string enumName,
+        string underlyingTypeName,
+        bool readsNumber)
     {
-        var format = isKey
+        var format = readsNumber
             ? Messages.Composite.InvalidCellValueForKeyEnum
             : Messages.Composite.InvalidCellValueForEnum;
 
@@ -77,7 +82,8 @@ internal static class CellValueErrors
             cell.Value,
             cell.Address,
             enumName,
-            columnName));
+            columnName,
+            underlyingTypeName));
     }
 
     // 파라미터 이름과 실제 값을 넘기면 런타임이 문구 뒤에 "(Parameter '...')" 와 "Actual value was ..." 를 덧붙이므로 문구만 넘긴다.

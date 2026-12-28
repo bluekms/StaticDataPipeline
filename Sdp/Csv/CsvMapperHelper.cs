@@ -228,6 +228,13 @@ public static class CsvMapperHelper
         return new ArgumentException(message);
     }
 
+    public static Exception UndefinedEnumMemberOrInteger(string value, string enumName, string column, string underlyingTypeName)
+    {
+        var message = string.Format(CultureInfo.CurrentCulture, Messages.Composite.CellEnumMemberOrIntegerUndefined, value, enumName, column, underlyingTypeName);
+
+        return new ArgumentException(message);
+    }
+
     // 런타임이 문구 뒤에 붙이는 Parameter, Actual value 줄이 나오지 않도록 파라미터 이름과 값을 예외에 넘기지 않는다.
     public static Exception ValueOutOfRange(string column, string min, string max, object value)
     {

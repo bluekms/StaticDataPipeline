@@ -135,7 +135,7 @@ internal static class FkTargetSetEmitter
         }
 
         sb.Append(indent).Append("            var __parsed = ").Append(underlyingTypeName)
-            .Append(".TryParse(value, global::System.Globalization.NumberStyles.Integer, ")
+            .Append(".TryParse(value, global::System.Globalization.NumberStyles.AllowLeadingSign, ")
             .AppendLine("global::System.Globalization.CultureInfo.InvariantCulture, out var __number);");
         sb.Append(indent).Append("            result = (").Append(enumTypeName).AppendLine(")__number;");
         sb.Append(indent).AppendLine("            return __parsed;");
