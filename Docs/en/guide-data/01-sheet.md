@@ -11,7 +11,7 @@ The data author and the code author design the data schema together. After they 
 |Workbook name and sheet names|The record declaration needs them. They must match exactly, including case|
 |Column names|The names written in the header of the sheet. They must match exactly, including case|
 |Start cell of the header|Examples: `A1`, `B3`. Sheets are easier to manage when all sheets of a project start at the same cell|
-|Values allowed in enum columns|The list of names for a column that takes one of a fixed set of names|
+|Values allowed in enum columns|The list of names for a column that takes one of a fixed set of names. If a key column is an enum column, also decide whether to write a name or a number|
 |How to write columns that hold several values, and how many|Decide whether to write the values in one cell joined by a separator or to spread them over several cells. Also decide how many values can be written. You can decide on an exact count, or on a range such as 1 to 3|
 |Columns that can have no value, and their marker|Decide which columns can have no value and what to write in the cell when there is none. Decide on a marker such as `-`, `x`, or `none` so that `0` or `-1` is not used to mean no value in a numeric column|
 |Range and format of values|Rules such as a price of 0 or more and a date in `yyyy-MM-dd`. If the schema defines them, extraction checks them|
@@ -78,7 +78,11 @@ An enum column, such as `Category`, takes one of a fixed set of names. Write the
 
 Names are case-sensitive. If `Weapon` is the correct name, `weapon` and `WEAPON` are wrong values and extraction fails. The same is true for a name that is not in the list.
 
-If a key column is an enum, you can write a number instead of a name. You can also write a number that is not in the list. The same is true for a column in another sheet that points to that key column. A key column, such as `Id`, is a column whose value must be different in every row, and the schema decides which column is the key column.
+You can decide that a key column takes a number instead of a name. The same is true for a column that points to a key column in another sheet. You decide whether to write a name or a number for each column when you design the schema, and you write each cell exactly as decided.
+
+![The order of checking whether you can write a number in a cell of an enum column. In a key column, you write a name or a number, whichever the schema decides. If the schema decides on a number, you can also write a number that is not in the list. In a column that is not a key column but points to a key column in another sheet, you write the cell by the same rules as that key column. In any other column, you can write only a name.](./images/enum-number-flow.svg)
+
+A key column, such as `Id`, is a column whose value must be different in every row, and the schema decides which column is the key column.
 
 If you wrote a number and the message says `must be a member of enum 'ItemCategory'`, that column is neither a key column nor a column that points to a key column. Write a name.
 

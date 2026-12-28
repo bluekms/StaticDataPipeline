@@ -216,3 +216,36 @@ SDP0004 는 고치지 않았다. 파라미터 자리에 `'A' (System.Uri), 'B' (
 |zh-Hant|`以與所指向欄的儲存格相同的規則讀取`, `容納不下`|`讀取規則與所指向欄的儲存格相同`, `無法容納`|번역투, 01-sheet.md 가 無法容納 를 쓴다|
 
 문서가 인용한 오류 문구는 그 언어의 리소스 문구에 값을 넣은 글자 그대로다.
+
+## 2026-12-29 enum 컬럼의 숫자 규칙을 그림으로 (feature/key-enum-explicit-values)
+
+Docs/ko 의 reference/types/strongly-typed-wrappers.md 에서 "컬럼마다 적을 수 있는 값" 의 표를 흐름도로 바꾸고 guide-data/01-sheet.md 의 "enum 컬럼" 에 데이터 작업자의 낱말로 적은 흐름도를 넣었다. 시트 작성 문서는 이름을 적을지 숫자를 적을지를 스키마를 설계할 때 정하고 셀에는 정한 대로 적는다고 적는다. 데이터 작업자가 셀마다 마음대로 고르는 것으로 읽히지 않게 하기 위해서다. 01-sheet.md 의 바뀐 문단, 표의 행, 그림을 네 언어에 옮겼다. 참조 문서는 아직 네 언어에 없어 그림(reference/types/images/enum-cell-number-flow.svg)만 먼저 두었다. 한글 문서에 있는 그림이 언어 폴더에 없으면 검사가 오류로 세기 때문이다.
+
+|항목|결정|이유|
+|-|-|-|
+|참조 문서 그림의 '멤버 이름, 숫자 모두 가능', '멤버 이름만 가능'|Accepts a member name or a number / Accepts only a member name, メンバー名と数値のどちらも可能 / メンバー名のみ可能, 成员名和数值都可以填 / 只能填成员名, 成員名稱和數值都可以填 / 只能填成員名稱|앞서 표의 '가능', '불가능' 을 옮긴 꼴을 그대로 썼다|
+|시트 작성 문서 그림의 '이름과 숫자 가운데 스키마에서 정한 쪽'|Whichever the schema decides: a name or a number, 名前と数値のうちスキーマで決めたほう, 填名称还是数值，以架构中定好的为准, 填名稱還是數值，以結構描述中定好的為準|상자만 떼어 읽어도 정한 쪽만 적는다고 읽혀야 한다. '스키마에서 정한 대로 이름이나 숫자' 꼴은 이름이나 숫자가 적어도 되는 범위로 읽힐 여지가 있어 한글부터 바꿨다|
+|'숫자로 정했다면 목록에 없는 숫자도 가능'|If a number was decided, also a number not in the list, 数値を書くと決めた場合は一覧にない数値も可能, 定为填数值时，列表中没有的数值也可以填, 定為填數值時，清單中沒有的數值也可以填|영문에서 you 를 주어로 적으면 데이터 작업자가 셀을 채우며 고른 것으로 읽힌다|
+|'셀에는 정한 대로 적습니다'|you write each cell exactly as decided, セルには決めたとおりに書きます, 单元格要按定好的方式填写, 儲存格要照定好的方式填寫|같은 문서의 '표시는 정한 그대로 적습니다' 를 옮긴 꼴(exactly as decided, 決めたとおりに, 要按定好的, 要照定好的)에 맞췄다|
+|그림 상자의 질문|Is the column a key column?, キー列か, 是否为键列, 是否為鍵欄|중문에서 吗 로 끝나는 물음은 물음표가 없으면 덜 끝난 문장으로 읽힌다. 是否 꼴은 물음표가 필요 없고 갈림 글자 是, 否 와 맞는다. 영문은 위 상자가 셀이라 it 이 셀로 읽히므로 주어를 적었다|
+|'가리키는 키 컬럼과 같은 규칙'|Same rules as the key column that it points to, そのキー列と同じ規則, 与所指向的键列规则相同, 與所指向的鍵欄規則相同|일문의 指しているキー列 는 가리킴을 받는 쪽과 가리키는 쪽으로 다 읽힌다. 시트 작성 문서는 参照先 를 쓴 적이 없어 대체 글과 같은 そのキー列 로 적었다|
+|'다른 시트의 키 컬럼'|a key column in another sheet, ほかのシートのキー列, 其他工作表中键列, 其他工作表中鍵欄|중문에서 其他工作表键列 는 其他 가 키 컬럼을 꾸미는 것으로도 읽혀 中 을 넣었다|
+|참조 문서 그림의 Attribute 나열|영문은 쉼표, 일문과 중문은 `、`|언어별 표기가 문장 부호를 전각으로 정한다|
+|참조 문서 그림의 '강타입 래퍼 키도 같음'|The same for a strongly typed wrapper key that holds an enum, enum を包んだ厳密に型指定されたラッパーのキーも同じ, 键为包裹 enum 的强类型包装时也一样, 鍵為包住 enum 的強型別包裝時也一樣|중문의 强类型包装键 은 단어집에 없는 합성어라 02-foreign-keys.md 의 꼴로 풀어 적었다|
+|번역 기준 기록|guide-data/01-sheet.md 만 sources.json 에서 고쳤다|앞선 구간이 남은 문서의 경고를 지우지 않기 위해서다|
+
+네 언어의 구간과 그림 글자는 polish-skills.md 의 스킬과 버전으로 윤문했고 번역하지 않은 검토자가 한글, 영어와 견주었다. 뜻이 빠지거나 뒤집힌 곳은 없었고 아래를 고쳤다.
+
+|언어|전|후|이유|
+|-|-|-|-|
+|en|`by the same rule as that key column`, `Same rule as …`|`by the same rules as that key column`, `Same rules as …`|다른 문장은 모두 same rules 다|
+|en|`Is it a key column?`, `Cell in an enum column`|`Is the column a key column?`, `Cell of an enum column`|it 이 위 상자의 셀로 읽힌다. 제목과 대체 글이 cell of 를 쓴다|
+|en|`The order that decides whether …`, `Sdp checks at load that …`|`The order of deciding whether …`, `Sdp checks at load whether …`|다른 그림 제목의 꼴, 한글의 '~인지는' 에 맞췄다|
+|ja|`指しているキー列と同じ規則`, `[ForeignKey], [SwitchForeignKey]`|`そのキー列と同じ規則`, `[ForeignKey]、[SwitchForeignKey]`|두 뜻으로 읽힌다. 문장 부호는 전각이다|
+|zh-Hans, zh-Hant|`就按与该键列相同的规则，名称和数值都可以填写`, `就依照與該鍵欄相同的規則，名稱和數值都可以填寫`|`就按与该键列相同的规则填写`, `就依照與該鍵欄相同的規則填寫`|按…的规则 를 받는 동사가 없었다. 정한 쪽만 적는다는 뜻으로 고치면서 받는 동사 填写 를 붙였다|
+|zh-Hans, zh-Hant|`是键列吗`, `列上有 [Key] 吗`, `是鍵欄嗎`, `欄上有 [Key] 嗎`|`是否为键列`, `列是否带有 [Key]`, `是否為鍵欄`, `欄是否有 [Key]`|물음표 없는 吗 물음, 02-foreign-keys.md 의 带有 [Key], 有 [Key] 에 맞췄다|
+|zh-Hans, zh-Hant|`决定 … 的顺序`, `決定 … 的順序`|`判定 … 的顺序`, `判定 … 的順序`|决定…的顺序 는 순서를 정한다는 뜻으로 먼저 읽힌다|
+|en|`If you decided to write a number, …`, `With numbers, also …`|`If the schema decides on a number, …`, `If a number was decided, also …`|you 가 셀을 채우는 사람의 선택으로 읽힌다. With numbers 는 '정했다면' 이 빠진다|
+|en|`write a name or a number as decided in the schema`, `If a key column is an enum`|`you write a name or a number, whichever the schema decides`, `If a key column is an enum column`|설명은 평서문으로 적는다. 이 문서의 낱말은 enum column 이다|
+|ja|`数値と決めた場合は一覧にない数値も可能`|`数値を書くと決めた場合は一覧にない数値も可能`|대체 글과 같은 말로 맞췄다|
+|zh-Hans, zh-Hant|`单元格按定好的方式填写`, `儲存格照定好的方式填寫`, `要填名稱還是數值`|`单元格要按定好的方式填写`, `儲存格要照定好的方式填寫`, `要填名稱還是填數值`|要 가 없으면 서술로만 읽혀 구속력이 약하다. 표의 칸과 같은 말로 맞췄다|
