@@ -22,7 +22,9 @@ internal sealed record ParameterAnalysis(
     bool HasSingleColumnCollectionAttribute,
     bool IsIgnored,
     ImmutableArray<ColumnComparisonInfo> Comparisons,
-    string? NullArgumentAttribute = null)
+    string? NullArgumentAttribute = null,
+    bool IsForeignKey = false,
+    bool IsBrandingValue = false)
 {
     public bool IsCollection => Collection is not null;
 

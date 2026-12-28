@@ -80,7 +80,7 @@ internal static class FkTargetSetEmitter
 
         if (enumType is not null)
         {
-            EmitEnumCellParser(sb, enumType, EnumCellParserName(setVariable), indent);
+            EmitEnumCellParser(sb, enumType, EnumCellParserName(setVariable), branch.Target.IsTargetKey, indent);
         }
     }
 
@@ -90,11 +90,13 @@ internal static class FkTargetSetEmitter
     }
 
     // enum 셀과 같은 규칙으로 string 셀을 enum 값으로 바꾼다. 받는 표기는 CsvMapperEmitter.BuildEnumCellCases 와 그 밖의 정수다.
+    // 키가 아닌 컬럼을 가리키면 그 컬럼의 셀처럼 멤버 이름만 받는다.
     // Enum.TryParse 는 AOT 빌드에서 리플렉션이 제거되어 동작하지 않으므로 switch 로 쓴다.
     private static void EmitEnumCellParser(
         StringBuilder sb,
         INamedTypeSymbol enumType,
         string parserName,
+        bool readsNumber,
         string indent)
     {
         var enumTypeName = enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
@@ -109,7 +111,7 @@ internal static class FkTargetSetEmitter
         foreach (var cellCase in CsvMapperEmitter.BuildEnumCellCases(enumType))
         {
             sb.Append(indent).Append("        case \"").Append(cellCase.MemberName).AppendLine("\":");
-            if (cellCase.NumericLabel is not null)
+            if (readsNumber && cellCase.NumericLabel is not null)
             {
                 sb.Append(indent).Append("        case \"").Append(cellCase.NumericLabel).AppendLine("\":");
             }
@@ -121,8 +123,19 @@ internal static class FkTargetSetEmitter
         }
 
         sb.Append(indent).AppendLine("        default:");
+        if (!readsNumber)
+        {
+            sb.Append(indent).AppendLine("            result = default;");
+            sb.Append(indent).AppendLine("            return false;");
+            sb.Append(indent).AppendLine("    }");
+            sb.Append(indent).AppendLine("}");
+            sb.AppendLine();
+
+            return;
+        }
+
         sb.Append(indent).Append("            var __parsed = ").Append(underlyingTypeName)
-            .Append(".TryParse(value, global::System.Globalization.NumberStyles.Integer, ")
+            .Append(".TryParse(value, global::System.Globalization.NumberStyles.AllowLeadingSign, ")
             .AppendLine("global::System.Globalization.CultureInfo.InvariantCulture, out var __number);");
         sb.Append(indent).Append("            result = (").Append(enumTypeName).AppendLine(")__number;");
         sb.Append(indent).AppendLine("            return __parsed;");

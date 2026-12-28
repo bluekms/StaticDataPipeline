@@ -182,7 +182,7 @@
     <value>儲存格 {1} ('{3}') 的值 '{0}' 必須是 enum '{2}' 的成員。</value>
   </data>
   <data name="InvalidCellValueForKeyEnum" xml:space="preserve">
-    <value>儲存格 {1} ('{3}') 的值 '{0}' 必須是 enum '{2}' 的成員或其基礎型別的整數。</value>
+    <value>儲存格 {1} ('{3}') 的值 '{0}' 必須是 enum '{2}' 的成員或其基礎型別 ({4}) 的整數。</value>
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>'{0}' 的帶編號表頭必須從 [0] 開始連續排列。連續的群組只有 {1} 個，但存在欄 '{2}'。</value>

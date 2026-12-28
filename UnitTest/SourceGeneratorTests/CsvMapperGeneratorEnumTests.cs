@@ -62,7 +62,9 @@ public class CsvMapperGeneratorEnumTests(ITestOutputHelper testOutputHelper)
         var mapperTree = SourceGeneratorTestHelper.GetSingleTree(result, "CsvMapper.g.cs");
         var code = mapperTree.ToString();
         Assert.DoesNotContain("value.Split(',')", code);
-        Assert.Contains("return (global::Test.Flag)global::Sdp.Csv.CsvMapperHelper.ParseInt32(value, column);", code);
+        Assert.Contains("if (!int.TryParse(value, global::System.Globalization.NumberStyles.AllowLeadingSign, ", code);
+        Assert.Contains("throw global::Sdp.Csv.CsvMapperHelper.UndefinedEnumMemberOrInteger(value, \"Test.Flag\", column, \"int\");", code);
+        Assert.Contains("return (global::Test.Flag)__number;", code);
 
         var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
         Assert.Empty(errors);
@@ -121,7 +123,8 @@ public class CsvMapperGeneratorEnumTests(ITestOutputHelper testOutputHelper)
         var mapperTree = SourceGeneratorTestHelper.GetSingleTree(result, "CsvMapper.g.cs");
         var code = mapperTree.ToString();
         Assert.Contains("case \"-9223372036854775808\":", code);
-        Assert.Contains("return (global::Test.Level)global::Sdp.Csv.CsvMapperHelper.ParseInt64(value, column);", code);
+        Assert.Contains("if (!long.TryParse(value, global::System.Globalization.NumberStyles.AllowLeadingSign, ", code);
+        Assert.Contains("return (global::Test.Level)__number;", code);
 
         var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
         Assert.Empty(errors);

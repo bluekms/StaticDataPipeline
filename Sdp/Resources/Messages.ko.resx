@@ -120,6 +120,9 @@
   <data name="CellEnumMemberUndefined" xml:space="preserve">
     <value>'{2}' 컬럼의 '{0}' 값은 enum '{1}'의 멤버여야 합니다.</value>
   </data>
+  <data name="CellEnumMemberOrIntegerUndefined" xml:space="preserve">
+    <value>'{2}' 컬럼의 '{0}' 값은 enum '{1}'의 멤버이거나 그 기반 타입({3})의 정수여야 합니다.</value>
+  </data>
   <data name="MappedValueOutOfRange" xml:space="preserve">
     <value>'{0}' 컬럼의 '{3}' 값은 '{1}'에서 '{2}' 사이여야 합니다.</value>
   </data>

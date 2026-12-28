@@ -2,6 +2,44 @@
 
 영어 문서(Docs/en)를 바꾼 내역을 작업마다 적습니다. 나머지 언어는 한글 문서를 기준으로 옮기되 한글이 여러 뜻으로 읽히는 곳은 영어 문서가 고른 뜻을 따르므로, 영어에서 달라진 곳을 여기서 확인합니다. 새 작업은 위에 추가합니다.
 
+## 2026-12-29 enum 컬럼의 숫자 규칙을 그림으로 바꾼 변경
+
+|문서|구간|내용|
+|-|-|-|
+|guide-data/01-sheet.md|"Designing the data schema" 의 표, enum 컬럼 행|키 컬럼이 enum 이면 이름을 적을지 숫자를 적을지도 정한다는 문장을 넣었다|
+|guide-data/01-sheet.md|"enum columns" 의 셋째 문단|숫자를 적을 수 있는 컬럼을 설명하던 문장들을 세 문장으로 바꾸고 그 아래에 그림 `images/enum-number-flow.svg` 를 넣었다. 키 컬럼을 숫자를 적는 컬럼으로 정할 수 있고, 이름을 적을지 숫자를 적을지는 스키마를 설계할 때 컬럼마다 정하며, 셀에는 정한 대로 적는다는 내용이다. 키 컬럼을 설명하는 문장은 그림 아래의 문단으로 옮겼고 글자는 그대로다|
+|guide-data/images/enum-number-flow.svg|새 그림|enum 컬럼의 셀에 숫자를 적을 수 있는지 확인하는 순서|
+|reference/types/images/enum-cell-number-flow.svg|새 그림|한글 참조 문서 strongly-typed-wrappers.md 의 그림. 영어 참조 문서는 아직 없고 그림만 먼저 두었다|
+
+데이터 작업자가 셀마다 이름과 숫자를 마음대로 고르는 것으로 읽히지 않아야 한다. 그래서 시트 작성 문서 그림의 '이름과 숫자 가운데 스키마에서 정한 쪽' 은 정한 쪽이 앞에 오도록 'Whichever the schema decides: a name or a number' 로, '숫자로 정했다면' 은 주어가 데이터 작업자로 읽히지 않도록 'If a number was decided', 대체 글에서는 'If the schema decides on a number' 로 옮겼다. 본문의 '정한 대로 적습니다' 는 같은 문서의 'exactly as decided' 를 따랐다. 표의 '키 컬럼이 enum 이면' 은 이 문서의 낱말에 맞춰 'If a key column is an enum column' 이다. 참조 문서 그림의 '멤버 이름, 숫자 모두 가능', '멤버 이름만 가능' 은 앞선 표의 꼴에 맞춰 'Accepts a member name or a number', 'Accepts only a member name' 으로 옮겼다. '가리키는 키 컬럼과 같은 규칙' 의 가리키는 컬럼은 가리킴을 받는 쪽이라 'the key column that it points to' 이고 규칙은 다른 문장처럼 복수 'the same rules' 다. '키 컬럼인가' 는 위 상자가 셀이라 it 이 셀로 읽히므로 주어를 적어 'Is the column a key column?' 으로 옮겼다. 참조 문서 그림의 '가리키는 컬럼' 도 받는 쪽이라 'the target column' 이고, '로드할 때 검사' 는 본문처럼 Sdp 를 주어로 적었다.
+
+## 2026-12-29 enum 키 컬럼이 숫자를 받는 데 따른 변경
+
+|문서|구간|내용|
+|-|-|-|
+|guide-code/02-foreign-keys.md|"Pointing to a table whose key is an enum" 의 첫 문단|외래 키 컬럼의 셀을 가리키는 컬럼의 셀과 같은 규칙으로 읽는다는 문장과 키를 가리키는 컬럼도 이름과 숫자를 받는다는 문장을 넣었다|
+|guide-code/02-foreign-keys.md|같은 절의 표, `SkillId` 행과 `string` 행|`SkillId` 컬럼도 `1002` 를 적을 수 있고 선언하지 않은 숫자 `1003` 도 적을 수 있다고 고쳤다. `string` 행에 추출할 때와 로드할 때의 차이를 넣었다|
+|guide-code/02-foreign-keys.md|같은 절의 마지막 목록 항목|항목 하나를 둘로 바꿨다. enum 을 감싼 강타입 래퍼 키, 키로 쓰는 enum 의 멤버 값과 `SDP0037`|
+|guide-code/02-foreign-keys.md|새 절 "Pointing to an enum column that is not the key"|문단 하나, 세 행짜리 표, 목록 세 항목을 넣었다|
+|guide-data/01-sheet.md|"enum columns" 의 끝|키 컬럼이 enum 이면 숫자를 적을 수 있다는 문단과 숫자를 적었는데 오류가 날 때의 문단을 넣었다|
+|guide-data/02-extract.md|"Common errors" 의 표|enum 멤버 오류 행의 원인에 숫자를 적은 경우를 넣고 그 아래에 키 enum 의 오류 행을 넣었다|
+
+오류 문구는 영문 리소스의 모양 그대로다: `Value 'Lightning' in cell A3 ('Id') must be a member of enum 'SkillId' or an integer of its underlying type (int).`
+
+한글의 '가리키는 컬럼' 은 두 뜻으로 읽힌다. 두 표의 칸과 "그 숫자의 멤버가 가리키는 컬럼에 있어야 합니다", "가리키는 컬럼에 `[Key]` 가 있을 때만" 에서는 가리킴을 받는 컬럼(the column that it points to)으로, "가리키는 컬럼에도 멤버 이름을 적습니다" 에서는 가리키는 쪽 컬럼(the column that points to it)으로 옮겼다. 대명사가 멤버나 숫자로 읽히는 자리는 the numeric column, the foreign key 로 풀어 적었다.
+
+표의 '멤버 이름만 가능', '`1002` 는 불가능' 은 'Accepts only a member name', 'Does not accept `1002`' 로 옮겼다. '로드할 때 검사합니다' 는 같은 문서의 다른 문장처럼 'Sdp checks' 를 주어로 적었다. '래퍼가 감싼 enum' 은 46행의 'the type that the wrapper holds' 에 맞춰 'a strongly typed wrapper that holds an enum' 이다.
+
+이 문서에는 이번 작업 전부터 옮기지 않은 구간이 둘 남아 있다(강타입 래퍼 링크, 중첩 레코드의 `[SwitchForeignKey]` 문장). 그래서 guide-code/02-foreign-keys.md 의 번역 기준은 고치지 않았다.
+
+## 2026-12-26 enum 멤버의 값 진단에 따른 변경
+
+|문서|구간|내용|
+|-|-|-|
+|guide-code/02-foreign-keys.md|"When the target table has an enum key" 의 마지막 목록 항목|enum 멤버의 값을 적어 두라는 권고를 꼭 적어야 한다는 문장으로 바꾸고 `string` 컬럼, 멤버를 추가하는 경우, 빌드 오류 `SDP0037` 과 `SDP0233` 을 넣었다|
+
+'빌드가 오류로 멈춥니다' 는 같은 문서의 다른 문장처럼 'the build fails with error' 로 옮겼다.
+
 ## 2026-12-24 추출기가 오류를 모두 알리는 데 따른 변경
 
 |문서|구간|내용|

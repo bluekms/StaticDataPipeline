@@ -185,3 +185,67 @@ SDP0004 는 고치지 않았다. 파라미터 자리에 `'A' (System.Uri), 'B' (
 |zh-Hans, zh-Hant|SDP0011|`请使用数值形式，不要使用字符串形式：`, `請使用數值形式，不要使用字串形式：`|`不要使用字符串形式，请改用数值形式：`, `不要使用字串形式，請改用數值形式：`|쌍점 뒤의 예가 숫자 형태인데 쌍점 바로 앞이 문자열 형태였다. 번체는 간체와 같은 순서로 맞췄다|
 
 다섯 언어의 문구는 실제로 실행해 나온 출력으로 확인했다.
+
+## 2026-12-29 enum 키 컬럼의 숫자 (feature/key-enum-explicit-values)
+
+기능 브랜치가 리소스 문구 둘(SchemaInfoScanner 의 InvalidCellValueForKeyEnum, Sdp 의 CellEnumMemberOrIntegerUndefined)에 기반 타입의 이름을 넣고 Docs/ko 의 guide-code/02-foreign-keys.md, guide-data/01-sheet.md, guide-data/02-extract.md 를 고쳤다. 바뀐 구간만 네 언어에 옮겼다.
+
+|항목|결정|이유|
+|-|-|-|
+|underlying type 의 한글 낱말|바탕 타입을 기반 타입으로. 오류 문구, Docs/ko, 단어집을 함께 고쳤다. 네 언어의 낱말(underlying type, 基になる型, 基础类型, 基礎型別)은 그대로다|검수에서 정했다. Microsoft Learn ko-kr 은 기본 형식이라고 적지만 한글 문서는 type 을 타입으로, 형식을 format 의 뜻으로 쓴다|
+|키 컬럼을 가리키는 컬럼|column that points to a key column, キー列を指す列, 指向键列的列, 指向鍵欄的欄|단어집의 키 컬럼과 가리키다를 그대로 이었다|
+|키가 아닌 enum 컬럼|enum column that is not the key, キー以外の enum 列, 非键的 enum 列, 非鍵的 enum 欄|단어집의 '키가 아닌 컬럼' 에 enum 을 넣은 꼴이다|
+|'가리키는 컬럼' 의 두 뜻|가리킴을 받는 컬럼은 the column that it points to, 参照先の列, 所指向的列, 所指向的欄. 가리키는 쪽 컬럼은 the column that points to it, それを指す列, 指向它的列, 指向它的欄|한글은 한 낱말이지만 문장마다 뜻이 다르다. 영어 문서가 고른 뜻을 따랐다|
+|표의 '가능', '불가능'|Accepts only a member name / Does not accept `1002`, メンバー名のみ可能 / `1002` は不可, 只能填成员名 / 不能填 `1002`, 只能填成員名稱 / 不能填 `1002`|한글 표는 명사형으로 적는다. 일문은 명사형을 그대로 두고 영문과 중문은 그 언어에서 자연스러운 서술로 옮겼다|
+|키가 있는 테이블을 직접 가리킵니다|the table that has the key, キーのあるテーブル, 该键所在的表, 鍵所在的資料表|중문에서 带键的表 는 키가 있는 아무 테이블로 읽힌다. 예의 레코드는 키가 아닌 enum 컬럼이 있는 쪽에도 `[Key]` 가 있다|
+|번역 기준 기록|guide-data/01-sheet.md, guide-data/02-extract.md 만 sources.json 에서 고쳤다. `check.py --record` 를 쓰지 않고 두 문서의 값만 손으로 바꿨다|`--record` 는 모든 문서를 한꺼번에 적어 앞선 구간이 남은 문서(guide-code/02-foreign-keys.md, 03-load.md, 04-views.md, 05-build-pipeline.md)의 경고까지 지운다|
+
+네 언어의 구간은 polish-skills.md 의 스킬과 버전으로 윤문했고 번역하지 않은 검토자가 한글, 영어와 견주었다. 뜻이 빠지거나 뒤집힌 곳은 없었고 아래를 고쳤다.
+
+|언어|전|후|이유|
+|-|-|-|-|
+|en|`must be in the column that it points to`|`must be in the column that the numeric column points to`|it 이 멤버나 숫자로 읽힌다|
+|en|`it can contain a number such as 1003, but only member names are accepted.`|`It accepts only member names even when that column is a foreign key column that points to a key and therefore contains a number such as 1003.`|수동태에서 받는 쪽이 가리킴을 받는 컬럼으로 읽힌다|
+|en|`The extractor does not know which column a foreign key points to.`|`This is because the extractor does not know which column a foreign key points to.`|한글의 '때문입니다' 가 빠져 있었다|
+|ja|`` `string` の列が数値を受け付けるのは、参照先の列に [Key] がある場合だけです。``|`` `string` の列は、参照先の列に [Key] がある場合にだけ数値を受け付けます。``|주제가 서지 않아 다음 문장의 주어가 参照先の列 로 읽힌다|
+|ja|`別のシート`, `かっこ内`, `抽出時`, `ロード時`|`ほかのシート`, `括弧内`, `抽出するとき`, `ロードするとき`|같은 문서의 다른 문장이 쓰는 낱말에 맞췄다|
+|zh-Hans|`像声明为 … 的记录中的 Skill 这样，不是键的 enum 列也可以指向。`|`也可以指向非键的 enum 列，例如声明为 … 的记录中的 Skill。`|긴 像…这样 틀을 풀고 단어집의 非键 에 맞췄다|
+|zh-Hans|`可以填写数值来代替名称`, `也会出现这个错误`|`可以不填名称，改填数值`, `也会导致这个错误`|번역투, 주어와 서술어가 맞지 않는다|
+|zh-Hans, zh-Hant|`其中有 1003 这样的数值`, `裡面有 1003 這類數值`|`因而其中存有 1003 这样的数值`, `因而裡面有 1003 這類數值`|한글의 '외래 키 컬럼이어서' 의 인과가 빠져 있었다|
+|zh-Hant|`這一欄就既不是鍵欄`|`表示這一欄既不是鍵欄`|就既不是 가 붙어 읽기 거북하다. 같은 문서가 表示 를 쓴다|
+|zh-Hant|`以與所指向欄的儲存格相同的規則讀取`, `容納不下`|`讀取規則與所指向欄的儲存格相同`, `無法容納`|번역투, 01-sheet.md 가 無法容納 를 쓴다|
+
+문서가 인용한 오류 문구는 그 언어의 리소스 문구에 값을 넣은 글자 그대로다.
+
+## 2026-12-29 enum 컬럼의 숫자 규칙을 그림으로 (feature/key-enum-explicit-values)
+
+Docs/ko 의 reference/types/strongly-typed-wrappers.md 에서 "컬럼마다 적을 수 있는 값" 의 표를 흐름도로 바꾸고 guide-data/01-sheet.md 의 "enum 컬럼" 에 데이터 작업자의 낱말로 적은 흐름도를 넣었다. 시트 작성 문서는 이름을 적을지 숫자를 적을지를 스키마를 설계할 때 정하고 셀에는 정한 대로 적는다고 적는다. 데이터 작업자가 셀마다 마음대로 고르는 것으로 읽히지 않게 하기 위해서다. 01-sheet.md 의 바뀐 문단, 표의 행, 그림을 네 언어에 옮겼다. 참조 문서는 아직 네 언어에 없어 그림(reference/types/images/enum-cell-number-flow.svg)만 먼저 두었다. 한글 문서에 있는 그림이 언어 폴더에 없으면 검사가 오류로 세기 때문이다.
+
+|항목|결정|이유|
+|-|-|-|
+|참조 문서 그림의 '멤버 이름, 숫자 모두 가능', '멤버 이름만 가능'|Accepts a member name or a number / Accepts only a member name, メンバー名と数値のどちらも可能 / メンバー名のみ可能, 成员名和数值都可以填 / 只能填成员名, 成員名稱和數值都可以填 / 只能填成員名稱|앞서 표의 '가능', '불가능' 을 옮긴 꼴을 그대로 썼다|
+|시트 작성 문서 그림의 '이름과 숫자 가운데 스키마에서 정한 쪽'|Whichever the schema decides: a name or a number, 名前と数値のうちスキーマで決めたほう, 填名称还是数值，以架构中定好的为准, 填名稱還是數值，以結構描述中定好的為準|상자만 떼어 읽어도 정한 쪽만 적는다고 읽혀야 한다. '스키마에서 정한 대로 이름이나 숫자' 꼴은 이름이나 숫자가 적어도 되는 범위로 읽힐 여지가 있어 한글부터 바꿨다|
+|'숫자로 정했다면 목록에 없는 숫자도 가능'|If a number was decided, also a number not in the list, 数値を書くと決めた場合は一覧にない数値も可能, 定为填数值时，列表中没有的数值也可以填, 定為填數值時，清單中沒有的數值也可以填|영문에서 you 를 주어로 적으면 데이터 작업자가 셀을 채우며 고른 것으로 읽힌다|
+|'셀에는 정한 대로 적습니다'|you write each cell exactly as decided, セルには決めたとおりに書きます, 单元格要按定好的方式填写, 儲存格要照定好的方式填寫|같은 문서의 '표시는 정한 그대로 적습니다' 를 옮긴 꼴(exactly as decided, 決めたとおりに, 要按定好的, 要照定好的)에 맞췄다|
+|그림 상자의 질문|Is the column a key column?, キー列か, 是否为键列, 是否為鍵欄|중문에서 吗 로 끝나는 물음은 물음표가 없으면 덜 끝난 문장으로 읽힌다. 是否 꼴은 물음표가 필요 없고 갈림 글자 是, 否 와 맞는다. 영문은 위 상자가 셀이라 it 이 셀로 읽히므로 주어를 적었다|
+|'가리키는 키 컬럼과 같은 규칙'|Same rules as the key column that it points to, そのキー列と同じ規則, 与所指向的键列规则相同, 與所指向的鍵欄規則相同|일문의 指しているキー列 는 가리킴을 받는 쪽과 가리키는 쪽으로 다 읽힌다. 시트 작성 문서는 参照先 를 쓴 적이 없어 대체 글과 같은 そのキー列 로 적었다|
+|'다른 시트의 키 컬럼'|a key column in another sheet, ほかのシートのキー列, 其他工作表中键列, 其他工作表中鍵欄|중문에서 其他工作表键列 는 其他 가 키 컬럼을 꾸미는 것으로도 읽혀 中 을 넣었다|
+|참조 문서 그림의 Attribute 나열|영문은 쉼표, 일문과 중문은 `、`|언어별 표기가 문장 부호를 전각으로 정한다|
+|참조 문서 그림의 '강타입 래퍼 키도 같음'|The same for a strongly typed wrapper key that holds an enum, enum を包んだ厳密に型指定されたラッパーのキーも同じ, 键为包裹 enum 的强类型包装时也一样, 鍵為包住 enum 的強型別包裝時也一樣|중문의 强类型包装键 은 단어집에 없는 합성어라 02-foreign-keys.md 의 꼴로 풀어 적었다|
+|번역 기준 기록|guide-data/01-sheet.md 만 sources.json 에서 고쳤다|앞선 구간이 남은 문서의 경고를 지우지 않기 위해서다|
+
+네 언어의 구간과 그림 글자는 polish-skills.md 의 스킬과 버전으로 윤문했고 번역하지 않은 검토자가 한글, 영어와 견주었다. 뜻이 빠지거나 뒤집힌 곳은 없었고 아래를 고쳤다.
+
+|언어|전|후|이유|
+|-|-|-|-|
+|en|`by the same rule as that key column`, `Same rule as …`|`by the same rules as that key column`, `Same rules as …`|다른 문장은 모두 same rules 다|
+|en|`Is it a key column?`, `Cell in an enum column`|`Is the column a key column?`, `Cell of an enum column`|it 이 위 상자의 셀로 읽힌다. 제목과 대체 글이 cell of 를 쓴다|
+|en|`The order that decides whether …`, `Sdp checks at load that …`|`The order of deciding whether …`, `Sdp checks at load whether …`|다른 그림 제목의 꼴, 한글의 '~인지는' 에 맞췄다|
+|ja|`指しているキー列と同じ規則`, `[ForeignKey], [SwitchForeignKey]`|`そのキー列と同じ規則`, `[ForeignKey]、[SwitchForeignKey]`|두 뜻으로 읽힌다. 문장 부호는 전각이다|
+|zh-Hans, zh-Hant|`就按与该键列相同的规则，名称和数值都可以填写`, `就依照與該鍵欄相同的規則，名稱和數值都可以填寫`|`就按与该键列相同的规则填写`, `就依照與該鍵欄相同的規則填寫`|按…的规则 를 받는 동사가 없었다. 정한 쪽만 적는다는 뜻으로 고치면서 받는 동사 填写 를 붙였다|
+|zh-Hans, zh-Hant|`是键列吗`, `列上有 [Key] 吗`, `是鍵欄嗎`, `欄上有 [Key] 嗎`|`是否为键列`, `列是否带有 [Key]`, `是否為鍵欄`, `欄是否有 [Key]`|물음표 없는 吗 물음, 02-foreign-keys.md 의 带有 [Key], 有 [Key] 에 맞췄다|
+|zh-Hans, zh-Hant|`决定 … 的顺序`, `決定 … 的順序`|`判定 … 的顺序`, `判定 … 的順序`|决定…的顺序 는 순서를 정한다는 뜻으로 먼저 읽힌다|
+|en|`If you decided to write a number, …`, `With numbers, also …`|`If the schema decides on a number, …`, `If a number was decided, also …`|you 가 셀을 채우는 사람의 선택으로 읽힌다. With numbers 는 '정했다면' 이 빠진다|
+|en|`write a name or a number as decided in the schema`, `If a key column is an enum`|`you write a name or a number, whichever the schema decides`, `If a key column is an enum column`|설명은 평서문으로 적는다. 이 문서의 낱말은 enum column 이다|
+|ja|`数値と決めた場合は一覧にない数値も可能`|`数値を書くと決めた場合は一覧にない数値も可能`|대체 글과 같은 말로 맞췄다|
+|zh-Hans, zh-Hant|`单元格按定好的方式填写`, `儲存格照定好的方式填寫`, `要填名稱還是數值`|`单元格要按定好的方式填写`, `儲存格要照定好的方式填寫`, `要填名稱還是填數值`|要 가 없으면 서술로만 읽혀 구속력이 약하다. 표의 칸과 같은 말로 맞췄다|

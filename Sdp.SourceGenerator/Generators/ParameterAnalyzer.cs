@@ -39,6 +39,7 @@ internal static class ParameterAnalyzer
     {
         var columnName = param.Name;
         var isKey = false;
+        var isForeignKey = false;
         string? nullString = null;
         string? dateTimeFormat = null;
         string? timeSpanFormat = null;
@@ -188,6 +189,7 @@ internal static class ParameterAnalyzer
                 case SdpAttributeNames.ForeignKey:
                 case SdpAttributeNames.SwitchForeignKey:
                 {
+                    isForeignKey = true;
                     break;
                 }
 
@@ -302,7 +304,8 @@ internal static class ParameterAnalyzer
             hasSingleColumnCollectionAttribute,
             isIgnored,
             comparisons.ToImmutable(),
-            nullArgumentAttribute);
+            nullArgumentAttribute,
+            isForeignKey);
     }
 
     private static NestedRecordInfo? AnalyzeNestedRecord(
@@ -338,7 +341,15 @@ internal static class ParameterAnalyzer
 
         visiting.Remove(named);
 
-        return new NestedRecordInfo(named, parameters);
+        var nested = new NestedRecordInfo(named, parameters);
+        if (!nested.IsTypeBrandingRecord)
+        {
+            return nested;
+        }
+
+        var brandingValue = parameters[0] with { IsBrandingValue = true };
+
+        return nested with { Parameters = ImmutableArray.Create(brandingValue) };
     }
 
     private static RangeInfo? ExtractRangeInfo(AttributeData attr)

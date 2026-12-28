@@ -60,6 +60,7 @@ if (tables.ItemTable.TryGet(99, out var item))
 |`SDP0018`|`FrozenDictionary` 의 키 타입이 값 레코드의 `[Key]` 파라미터의 타입과 다를 때|
 |`SDP0022`|`[Key]` 를 붙인 파라미터가 nullable 일 때|
 |`SDP0036`|`[Key]` 를 붙인 파라미터에 `[Ignore]` 를 함께 붙였을 때. 경고입니다|
+|`SDP0037`|`[Key]` 를 붙인 파라미터의 enum 에 값이 없는 멤버가 있을 때|
 
 ## 함께 읽을 것
 

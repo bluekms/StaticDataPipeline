@@ -1,3 +1,4 @@
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 
 namespace Sdp.SourceGenerator.Generators;
@@ -109,6 +110,28 @@ internal static class ForeignKeyTargetValidator
                 declaringRecord));
 
             return;
+        }
+
+        // [Key] 컬럼의 enum 은 그 컬럼을 선언한 레코드에서 SDP0037 로 알린다.
+        // string 외래 키는 키가 아닌 enum 컬럼을 멤버 이름으로만 가리키므로 값이 없는 멤버가 있어도 된다.
+        var isTargetKey = FkTargetResolver.IsKeyParameter(targetParam);
+        if (conversion.CastsEnumToValueType && !isTargetKey)
+        {
+            var targetValueType = conversion.BrandingValue?.Type ?? targetParam.Type;
+            var member = SymbolResolver.FindEnumMemberWithoutValue(targetValueType);
+            if (member is not null)
+            {
+                diagnostics.Add(Diagnostic.Create(
+                    SdpDiagnostics.ForeignKeyTargetEnumMemberWithoutValue,
+                    ParameterLocation(param),
+                    declaringRecord,
+                    param.Name,
+                    member.ContainingType.ToDisplayString(),
+                    member.Name,
+                    Convert.ToString(member.ConstantValue, CultureInfo.InvariantCulture),
+                    targetRecord.ToDisplayString(),
+                    columnName));
+            }
         }
 
         // [SwitchForeignKey] 는 컬럼 하나가 여러 타겟을 가리켜 타겟마다 nullable 을 맞출 수 없으므로 nullable 타겟을 받는다.

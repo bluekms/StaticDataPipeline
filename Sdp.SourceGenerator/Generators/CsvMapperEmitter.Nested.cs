@@ -7,6 +7,7 @@ namespace Sdp.SourceGenerator.Generators;
 internal static partial class CsvMapperEmitter
 {
     private const string NullableBrandingHelperPrefix = "__MapNullableBranding_";
+    private const string ForeignKeyElementEnumHelperPrefix = "__MapForeignKeyElementEnum_";
 
     private static void EmitNestedHelper(
         StringBuilder sb,
@@ -162,6 +163,7 @@ internal static partial class CsvMapperEmitter
         ParameterAnalysis param,
         HashSet<INamedTypeSymbol> emittedHelperTypes,
         string indent,
+        string ownerToken,
         Dictionary<INamedTypeSymbol, string> nestedTokens)
     {
         if (param.Collection is not { ElementKind: ScalarKind.Enum, ElementNested: null } info)
@@ -170,6 +172,22 @@ internal static partial class CsvMapperEmitter
         }
 
         var enumType = (INamedTypeSymbol)TypeClassifier.UnwrapNullable(info.ElementType);
+
+        // 외래 키 컬렉션의 원소만 숫자를 받으므로 같은 enum 을 쓰는 다른 컬렉션과 헬퍼를 나눈다.
+        if (param.IsForeignKey)
+        {
+            EmitEnumSwitchHelper(
+                sb,
+                enumType,
+                indent,
+                HelperName(ForeignKeyElementEnumHelperPrefix, ownerToken, param.Name),
+                readsNumber: true);
+
+            sb.AppendLine();
+
+            return;
+        }
+
         if (!emittedHelperTypes.Add(enumType))
         {
             return;
@@ -180,7 +198,7 @@ internal static partial class CsvMapperEmitter
             enumType,
             indent,
             "__MapElementEnum_" + nestedTokens[enumType],
-            isKey: false);
+            readsNumber: false);
 
         sb.AppendLine();
     }

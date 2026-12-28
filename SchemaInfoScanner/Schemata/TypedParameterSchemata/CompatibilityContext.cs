@@ -56,6 +56,9 @@ public sealed class CompatibilityContext
 
     public string PathPrefix { get; private set; }
 
+    // 강타입 래퍼의 값을 검사하는 동안 그 래퍼를 쓴 컬럼의 Attribute 다. 래퍼의 값은 [Key], 외래 키를 이 목록에서 본다.
+    public IReadOnlyList<AttributeInfo>? SingleValueRecordAttributeList { get; set; }
+
     public string EnterPath(string segment)
     {
         var previous = PathPrefix;
@@ -115,8 +118,13 @@ public sealed class CompatibilityContext
 
     public void Collect(object? key)
     {
-        RememberParsedCell(key);
-        CollectKeyComponent(key);
+        Collect(key, key);
+    }
+
+    public void Collect(object? value, object? duplicateKey)
+    {
+        RememberParsedCell(value);
+        CollectKeyComponent(duplicateKey);
     }
 
     private void RememberParsedCell(object? value)
@@ -171,9 +179,13 @@ public sealed class CompatibilityContext
                 .SelectMany(x => x)
                 .SelectMany(x => x.Cells)
                 .Select(x => x.Address);
+
+            // 적은 글자가 달라도 같은 값으로 읽은 원소는 적은 글자를 모두 보인다.
             var values = duplicatedGroups
-                .Select(x => x.First().Cells.Select(cell => cell.Value))
-                .Select(x => "'" + string.Join(", ", x) + "'");
+                .SelectMany(x => x
+                    .Select(candidate => string.Join(", ", candidate.Cells.Select(cell => cell.Value)))
+                    .Distinct())
+                .Select(x => "'" + x + "'");
             throw new InvalidOperationException(string.Format(
                 CultureInfo.CurrentCulture,
                 Messages.Composite.DuplicateValuesInArgument,

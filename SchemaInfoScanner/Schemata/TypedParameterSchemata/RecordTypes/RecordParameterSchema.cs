@@ -45,9 +45,18 @@ public sealed record RecordParameterSchema(
         }
 
         var errorCount = context.Errors?.Count ?? 0;
-        foreach (var schema in ParameterSchemata)
+        var previousAttributeList = context.SingleValueRecordAttributeList;
+        context.SingleValueRecordAttributeList = IsSingleValueRecord() ? AttributeList : null;
+        try
         {
-            schema.CheckCompatibilityOrCollect(context);
+            foreach (var schema in ParameterSchemata)
+            {
+                schema.CheckCompatibilityOrCollect(context);
+            }
+        }
+        finally
+        {
+            context.SingleValueRecordAttributeList = previousAttributeList;
         }
 
         // 읽지 못한 셀이 있으면 두 컬럼을 견주지 않는다.

@@ -182,7 +182,7 @@
     <value>セル {1} ('{3}') の値 '{0}' は enum '{2}' のメンバーでなければなりません。</value>
   </data>
   <data name="InvalidCellValueForKeyEnum" xml:space="preserve">
-    <value>セル {1} ('{3}') の値 '{0}' は enum '{2}' のメンバーか、その基になる型の整数でなければなりません。</value>
+    <value>セル {1} ('{3}') の値 '{0}' は enum '{2}' のメンバーか、その基になる型 ({4}) の整数でなければなりません。</value>
   </data>
   <data name="IndexedHeadersNotContiguous" xml:space="preserve">
     <value>'{0}' の番号付きヘッダーは [0] から連続していなければなりません。連続しているグループは {1} 個だけですが、列 '{2}' があります。</value>

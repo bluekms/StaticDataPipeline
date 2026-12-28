@@ -138,6 +138,9 @@ internal static class Messages
     internal static string CellEnumMemberUndefined
         => ResourceManager.GetString("CellEnumMemberUndefined", Culture)!;
 
+    internal static string CellEnumMemberOrIntegerUndefined
+        => ResourceManager.GetString("CellEnumMemberOrIntegerUndefined", Culture)!;
+
     internal static string MappedValueOutOfRange
         => ResourceManager.GetString("MappedValueOutOfRange", Culture)!;
 
@@ -223,6 +226,7 @@ internal static class Messages
         internal static CompositeFormat CellValueInvalidFormat => CompositeFormat.Parse(Messages.CellValueInvalidFormat);
         internal static CompositeFormat CellValueInvalidFormatExample => CompositeFormat.Parse(Messages.CellValueInvalidFormatExample);
         internal static CompositeFormat CellEnumMemberUndefined => CompositeFormat.Parse(Messages.CellEnumMemberUndefined);
+        internal static CompositeFormat CellEnumMemberOrIntegerUndefined => CompositeFormat.Parse(Messages.CellEnumMemberOrIntegerUndefined);
         internal static CompositeFormat MappedValueOutOfRange => CompositeFormat.Parse(Messages.MappedValueOutOfRange);
         internal static CompositeFormat MappedValuePatternMismatch => CompositeFormat.Parse(Messages.MappedValuePatternMismatch);
         internal static CompositeFormat MappedCountOutOfRange => CompositeFormat.Parse(Messages.MappedCountOutOfRange);
@@ -272,6 +276,7 @@ internal static class Messages
         internal static string CellValueInvalidFormat => Messages.CellValueInvalidFormat;
         internal static string CellValueInvalidFormatExample => Messages.CellValueInvalidFormatExample;
         internal static string CellEnumMemberUndefined => Messages.CellEnumMemberUndefined;
+        internal static string CellEnumMemberOrIntegerUndefined => Messages.CellEnumMemberOrIntegerUndefined;
         internal static string MappedValueOutOfRange => Messages.MappedValueOutOfRange;
         internal static string MappedValuePatternMismatch => Messages.MappedValuePatternMismatch;
         internal static string MappedCountOutOfRange => Messages.MappedCountOutOfRange;

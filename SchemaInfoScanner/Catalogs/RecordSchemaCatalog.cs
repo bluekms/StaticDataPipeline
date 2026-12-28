@@ -6,6 +6,7 @@ using SchemaInfoScanner.Extensions;
 using SchemaInfoScanner.NameObjects;
 using SchemaInfoScanner.Resources;
 using SchemaInfoScanner.Schemata;
+using SchemaInfoScanner.Schemata.TypedParameterSchemata.RecordTypes;
 using Sdp.Attributes;
 
 namespace SchemaInfoScanner.Catalogs;
@@ -13,6 +14,7 @@ namespace SchemaInfoScanner.Catalogs;
 public sealed class RecordSchemaCatalog
 {
     private readonly Dictionary<RecordName, RecordSchema> recordSchemaDictionary;
+    private readonly HashSet<INamedTypeSymbol> keyEnumTypes;
 
     public IReadOnlyList<RecordSchema> StaticDataRecordSchemata { get; init; }
 
@@ -33,6 +35,13 @@ public sealed class RecordSchemaCatalog
         recordSchemaDictionary = recordSchemata.Values
             .Where(x => !x.HasAttribute<IgnoreAttribute>())
             .ToDictionary(x => x.RecordName);
+
+        keyEnumTypes = recordSchemaDictionary.Values
+            .SelectMany(x => x.ParameterSchemata)
+            .Where(x => x.HasAttribute<KeyAttribute>())
+            .Select(KeyValueTypeOf)
+            .Where(x => x.TypeKind == TypeKind.Enum)
+            .ToHashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
 
         StaticDataRecordSchemata = recordSchemaDictionary.Values
             .Where(x => x.HasAttribute<StaticDataRecordAttribute>())
@@ -62,6 +71,21 @@ public sealed class RecordSchemaCatalog
         var name = new RecordName(namedTypeSymbol);
 
         return recordSchemaDictionary.GetValueOrDefault(name);
+    }
+
+    public bool IsKeyEnum(INamedTypeSymbol enumType)
+    {
+        return keyEnumTypes.Contains(enumType);
+    }
+
+    private static INamedTypeSymbol KeyValueTypeOf(ParameterSchemaBase key)
+    {
+        if (key is RecordParameterSchema record && record.IsSingleValueRecord())
+        {
+            return record.ParameterSchemata[0].NamedTypeSymbol;
+        }
+
+        return key.NamedTypeSymbol;
     }
 
     public IReadOnlyList<RecordSchema> FindAll(string recordName)

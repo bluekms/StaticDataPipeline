@@ -121,6 +121,9 @@
   <data name="CellEnumMemberUndefined" xml:space="preserve">
     <value>列 '{2}' 的值 '{0}' 必须是 enum '{1}' 的成员。</value>
   </data>
+  <data name="CellEnumMemberOrIntegerUndefined" xml:space="preserve">
+    <value>列 '{2}' 的值 '{0}' 必须是 enum '{1}' 的成员或其基础类型 ({3}) 的整数。</value>
+  </data>
   <data name="MappedValueOutOfRange" xml:space="preserve">
     <value>列 '{0}' 的值 '{3}' 必须在 '{1}' 到 '{2}' 之间。</value>
   </data>

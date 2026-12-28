@@ -121,6 +121,9 @@
   <data name="CellEnumMemberUndefined" xml:space="preserve">
     <value>列 '{2}' の値 '{0}' は enum '{1}' のメンバーでなければなりません。</value>
   </data>
+  <data name="CellEnumMemberOrIntegerUndefined" xml:space="preserve">
+    <value>列 '{2}' の値 '{0}' は enum '{1}' のメンバーか、その基になる型 ({3}) の整数でなければなりません。</value>
+  </data>
   <data name="MappedValueOutOfRange" xml:space="preserve">
     <value>列 '{0}' の値 '{3}' は '{1}' から '{2}' までの範囲でなければなりません。</value>
   </data>

@@ -98,6 +98,27 @@ internal static class SymbolResolver
         return parameter.Locations[0];
     }
 
+    // 참조한 어셈블리의 enum 은 값을 적었는지 알 수 없으므로 소스에 선언한 enum 만 본다.
+    public static IFieldSymbol? FindEnumMemberWithoutValue(ITypeSymbol type)
+    {
+        var enumType = TypeClassifier.UnwrapNullable(type);
+        if (enumType.TypeKind != TypeKind.Enum)
+        {
+            return null;
+        }
+
+        foreach (var member in enumType.GetMembers().OfType<IFieldSymbol>())
+        {
+            var memberSyntax = member.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax();
+            if (memberSyntax is EnumMemberDeclarationSyntax { EqualsValue: null })
+            {
+                return member;
+            }
+        }
+
+        return null;
+    }
+
     public static IMethodSymbol? FindPrimaryConstructor(INamedTypeSymbol type)
     {
         return type.InstanceConstructors
