@@ -34,7 +34,7 @@ Sdp 는 [오류가 있다면 가장 이른 시점에 알립니다](../02-introdu
 |레코드 선언|추출기도 레코드의 타입과 Attribute 를 검사합니다. 오류가 레코드를 가리키면 시트에서 고칠 것이 없습니다|
 |Excel 파일과 시트|<ul><li>레코드에 적은 Excel 파일과 시트가 있는지</li><li>시트가 숨겨져 있지 않은지</li></ul>|
 |헤더|<ul><li>레코드의 컬럼이 시트에 모두 있는지. 대소문자까지 봅니다</li><li>같은 헤더가 두 번 있지 않은지</li><li>컬렉션 헤더의 번호가 0 부터 이어지는지, `[Length]` 로 선언한 개수 안인지</li></ul>|
-|셀|<ul><li>레코드의 컬럼에 수식이 없는지</li><li>값을 파라미터의 타입으로 읽을 수 있는지</li><li>enum 의 멤버 이름인지</li><li>날짜와 시간이 선언한 형식에 맞는지</li></ul>|
+|셀|<ul><li>레코드의 컬럼에 수식이 없는지</li><li>값을 파라미터의 타입으로 읽을 수 있는지</li><li>enum 의 멤버 이름인지. [숫자를 적을 수 있는 컬럼](./types/strongly-typed-wrappers.md#컬럼마다-적을-수-있는-값) 은 기반 타입의 정수인지도 봅니다</li><li>날짜와 시간이 선언한 형식에 맞는지</li></ul>|
 |Attribute 로 선언한 조건|<ul><li>`[Range]`, `[RegularExpression]`</li><li>두 컬럼을 비교하는 Attribute</li><li>`[Interval]`</li><li>한 셀에 이어 적은 컬렉션의 원소 개수(`[Length]`)</li></ul>|
 |중복|<ul><li>`[Key]` 를 붙인 컬럼의 값이 행마다 다른지</li><li>`FrozenSet` 의 원소와 `FrozenDictionary` 의 키가 한 행 안에서 겹치지 않는지</li></ul>|
 
