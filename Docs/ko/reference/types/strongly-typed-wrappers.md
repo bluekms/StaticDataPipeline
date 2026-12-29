@@ -1,8 +1,20 @@
 # 강타입 래퍼와 enum 키
 
-**강타입 래퍼** 는 `ItemId(int Value)` 처럼 값 하나를 감싼 레코드입니다. 아이템 ID 와 퀘스트 ID 를 서로 다른 타입으로 선언하면 둘을 바꿔 쓴 코드가 컴파일되지 않습니다. ID 를 감싼 래퍼를 흔히 strongly typed ID 라고 부릅니다. 금액이나 비율처럼 ID 가 아닌 값도 감쌀 수 있습니다.
+**강타입 래퍼** 는 `ItemId(int Value)` 처럼 값 하나를 감싼 레코드입니다. ID 를 감싼 래퍼를 흔히 strongly typed ID 라고 부릅니다. Sdp 의 코드에는 타입 브랜딩(type branding) 이라는 이름으로 나옵니다.
 
 키의 타입을 enum 으로 선언하는 방법도 이 문서에서 함께 설명합니다.
+
+## 왜 쓰는가
+
+ID 를 모두 `int` 로 선언하면 아이템 ID 자리에 퀘스트 ID 를 넣은 코드도 컴파일됩니다.
+
+```csharp
+var item = tables.ItemTable.Get(quest.Id);
+```
+
+번호가 같은 아이템이 있으면 오류도 나지 않습니다. 엉뚱한 아이템을 찾은 채로 실행됩니다.
+
+아이템 ID 와 퀘스트 ID 를 서로 다른 타입으로 선언하면 이 코드는 컴파일되지 않습니다. 실수가 실행하기 전에 드러납니다. 강타입 래퍼와 enum 키는 ID 마다 타입을 따로 선언하는 두 가지 방법입니다.
 
 ## 강타입 래퍼 선언
 
@@ -34,35 +46,17 @@ var sword = tables.ItemTable.Get(new ItemId(2));
 
 ### 규칙
 
-- `record struct`, `readonly record struct`, `record` 가운데 어느 것으로 선언해도 됩니다.
-- 래퍼에는 `[StaticDataRecord]` 를 붙이지 않습니다.
-- 래퍼가 감싸는 값은 nullable 일 수 없습니다. 값이 없을 수 있는 컬럼은 래퍼 쪽에 `?` 를 붙여 `ItemId?` 로 선언하고 `[NullString]` 을 붙입니다.
-- 값의 조건은 래퍼 안쪽 파라미터에 붙입니다. `ItemId([Range(10000, 19999)] int Value)` 로 선언하면 `ItemId` 로 선언한 모든 컬럼에 적용됩니다. 래퍼 타입의 파라미터에는 `[Range]` 와 `[RegularExpression]` 을 붙일 수 없습니다.
-- `[Key]`, `[NullString]`, `[ForeignKey]`, `[SwitchForeignKey]` 는 래퍼 타입으로 선언한 파라미터에 붙입니다. 래퍼 안쪽 파라미터에는 `[ForeignKey]` 와 `[SwitchForeignKey]` 를 붙일 수 없습니다.
-- 헤더는 `Id` 대신 `Id.Value` 로 적어도 읽습니다. 표준 헤더 생성기는 `Id` 로 만듭니다.
-- 컬렉션의 원소로도 씁니다. `ImmutableArray<ItemId>` 의 헤더는 `ItemIds[0]`, `ItemIds[1]` 입니다. `[SingleColumnCollection]` 을 붙이면 헤더는 `ItemIds` 하나이고 값을 한 셀에 `10001,10002` 로 이어 적습니다.
-
-### 외래 키
-
-```csharp
-public readonly record struct QuestId(int Value);
-
-[StaticDataRecord("GameItems", "Quests")]
-public sealed partial record QuestRecord(
-    [Key] QuestId Id,
-    string Title,
-    [ForeignKey("ItemTable", "Id")] ItemId RewardItemId,
-    [NullString("-")][ForeignKey("QuestTable", "Id")] QuestId? PrevQuestId);
-```
-
-|`[ForeignKey]` 를 붙인 컬럼|가리키는 컬럼|결과|
+|하려는 것|가능|불가능|
 |-|-|-|
-|`ItemId`|`ItemId`|가리킬 수 있습니다|
-|`int`|`ItemId(int Value)`|가리킬 수 있습니다. 래퍼가 감싼 타입의 컬럼으로 가리키는 경우입니다|
-|`ItemId`|`int`|타입이 달라 프로젝트 빌드가 오류로 멈춥니다|
-|`QuestId`|`ItemId`|타입이 달라 프로젝트 빌드가 오류로 멈춥니다|
+|외래 키|`[ForeignKey("ItemTable", "Id")] ItemId RewardItemId`|`ItemId([ForeignKey("ItemTable", "Id")] int Value)`|
+|값이 없을 수 있는 컬럼|`[NullString("-")] ItemId? UpgradeItemId`|`ItemId(int? Value)`|
+|값의 조건|`ItemId([Range(10000, 19999)] int Value)`|`[Range(10000, 19999)] ItemId Id`|
+|컬렉션의 원소|`ImmutableArray<ItemId> ItemIds`|`[SingleColumnCollection(",")] ImmutableArray<ItemId> ItemIds`|
 
-`QuestId?` 처럼 값이 없을 수 있는 컬럼은 값이 있는 행만 검사합니다.
+- 래퍼 안쪽에 붙인 조건은 그 래퍼로 선언한 모든 컬럼에 적용됩니다.
+- 키가 `ItemId` 인 테이블은 `ItemId` 컬럼뿐 아니라 `int` 컬럼으로도 가리킬 수 있습니다. 타입이 달라도 되는 경우는 [`[ForeignKey]`](../attributes/ForeignKey.md#가리킬-수-있는-대상) 에서 설명합니다.
+- 컬렉션의 헤더는 `ItemIds[0]`, `ItemIds[1]` 입니다. 헤더를 `Id` 대신 `Id.Value` 로 적어도 읽고, 표준 헤더 생성기는 `Id` 로 만듭니다.
+- `record struct`, `readonly record struct`, `record` 가운데 어느 것으로 선언해도 됩니다. 래퍼에는 `[StaticDataRecord]` 를 붙이지 않습니다.
 
 ## enum 키
 
