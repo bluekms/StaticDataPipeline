@@ -148,6 +148,12 @@ public sealed record Route(int Id, [Length(2)] ImmutableArray<int> Stops)
 }
 ```
 
+한 행에 같은 원소나 키를 두 번 적으면 로드가 실패하고 예외의 문구에 겹친 값이 파라미터 순서대로 나옵니다. 컬렉션 파라미터의 값은 대괄호로 묶어 값 하나로 적습니다. `Route` 를 키로 쓰는 `Fares` 컬럼에 `Id` 가 `1` 이고 `Stops` 가 `10`, `20` 인 키를 두 번 적으면 문구는 이렇습니다.
+
+```
+'Fares' 컬럼에 '1', '[10, 20]' 키가 중복되어 있습니다.
+```
+
 ## 유니티에서
 
 `ImmutableArray`, `FrozenSet`, `FrozenDictionary` 는 유니티에 넣는 `System.Collections.Immutable.dll` 에 들어 있습니다. 넣는 방법은 유니티 버전에 따라 [Unity 6.0 이상에 Sdp 넣기](../../guide-code/06a-unity-setup-6.md#의존-dll-넣기) 나 [Unity 6.0 미만에 Sdp 넣기](../../guide-code/06b-unity-setup-before-6.md#의존-dll-넣기) 에서 설명합니다.
