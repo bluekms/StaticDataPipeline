@@ -60,13 +60,12 @@ var sword = tables.ItemTable.Get(new ItemId(2));
 
 ## enum 키
 
-`[Key]` 를 붙인 파라미터의 타입을 enum 으로 선언할 수 있습니다.
+`[Key]` 를 붙인 파라미터의 타입을 enum 으로 선언할 수 있습니다. `None` 만 선언한 enum 을 ID 의 타입으로 쓰는 예입니다.
 
 ```csharp
 public enum SkillId
 {
-    Fireball = 1001,
-    Heal = 1002,
+    None = 0,
 }
 
 [StaticDataRecord("GameItems", "Skills")]
@@ -77,30 +76,56 @@ public sealed partial record SkillRecord(
 public partial class SkillTable : StaticDataTable<SkillRecord>;
 ```
 
+|       | **A** | **B**    |
+|-------|-------|----------|
+| **1** | Id    | Name     |
+| **2** | 1001  | Fireball |
+| **3** | 1002  | Heal     |
+
+데이터 작업자는 `Id` 컬럼에 숫자를 자유롭게 적습니다. 멤버로 선언하지 않은 숫자도 읽으므로 행을 추가할 때 enum 을 고치지 않아도 됩니다.
+
+코드에서는 그 숫자가 `SkillId` 타입입니다. `int` 변수나 다른 enum 의 값은 `SkillId` 에 대입할 수 없어서 강타입 래퍼처럼 ID 를 바꿔 쓴 코드가 컴파일되지 않습니다.
+
+```csharp
+var heal = tables.SkillTable.Get((SkillId)1002);
+
+int number = 1002;
+SkillId id = number;              // 컴파일되지 않습니다.
+tables.SkillTable.Get(number);    // 컴파일되지 않습니다.
+```
+
+- 멤버로 선언하지 않은 숫자는 그 숫자를 enum 타입으로 바꾼 값으로 읽습니다. `(SkillId)1002` 는 `ToString()` 이 `1002` 이고 `Enum.IsDefined` 가 `false` 입니다.
+- 숫자는 enum 의 기반 타입으로 읽습니다. `enum SkillId : byte` 로 선언했다면 `byte` 의 범위를 벗어난 숫자는 오류입니다.
+- 멤버를 하나도 선언하지 않은 enum 도 키로 쓸 수 있습니다. `enum SkillId : long { }` 로 선언하면 셀에는 `long` 범위의 숫자만 적습니다.
+
+### 멤버를 선언한 enum
+
+멤버를 선언하면 셀에 멤버 이름도 적을 수 있고 코드에서 이름으로 찾을 수 있습니다.
+
+```csharp
+public enum SkillId
+{
+    None = 0,
+    Fireball = 1001,
+    Heal = 1002,
+}
+```
+
 ```csharp
 var heal = tables.SkillTable.Get(SkillId.Heal);
 ```
 
-`[Key]` 를 붙인 enum 컬럼의 셀에는 멤버 이름과 숫자를 모두 적을 수 있습니다.
+키로 쓰는 enum 은 `Fireball = 1001` 처럼 멤버마다 값을 적어야 합니다. 값을 적지 않으면 멤버를 추가하거나 순서를 바꿀 때 숫자가 바뀌어 시트에 적은 숫자가 다른 멤버를 가리키게 됩니다. 값이 없는 멤버가 있으면 프로젝트 빌드가 `SDP0037` 오류로 멈춥니다.
+
+키로 쓰는 enum 은 레코드와 같은 어셈블리에 선언합니다. 다른 어셈블리에 선언한 enum 은 멤버에 값을 적었는지 확인할 수 없어 `SDP0037` 이 나지 않습니다.
 
 |셀에 적은 값|읽은 결과|
 |-|-|
 |`Heal`|`SkillId.Heal`|
-|`1002`|`SkillId.Heal`|
+|`1002`|`SkillId.Heal`. 멤버 이름과 그 멤버의 숫자는 같은 키입니다. 한 행에 `Heal` 을 적고 다른 행에 `1002` 를 적으면 키 중복으로 추출과 로드가 실패합니다|
 |`1003`|`(SkillId)1003`. 멤버로 선언하지 않은 숫자는 그 숫자를 enum 타입으로 바꾼 값이 됩니다|
-
-멤버로 선언하지 않은 숫자의 행은 숫자를 enum 타입으로 바꿔 찾습니다. 이 값은 `ToString()` 이 `1003` 이고 `Enum.IsDefined` 가 `false` 입니다.
-
-```csharp
-var unnamed = tables.SkillTable.Get((SkillId)1003);
-```
-
-- 숫자는 enum 의 기반 타입으로 읽습니다. `enum SkillId : byte` 로 선언했다면 `byte` 의 범위를 벗어난 숫자는 오류입니다.
-- 멤버 이름은 대소문자까지 같아야 합니다.
-- 앞뒤에 공백이 있는 셀은 멤버 이름이든 숫자든 오류입니다.
-- 키로 쓰는 enum 은 `Fireball = 1001` 처럼 멤버마다 값을 적어야 합니다. 값을 적지 않으면 멤버를 추가하거나 순서를 바꿀 때 숫자가 바뀌어 시트에 적은 숫자가 다른 멤버를 가리키게 됩니다. 값이 없는 멤버가 있으면 프로젝트 빌드가 `SDP0037` 오류로 멈춥니다.
-- 키로 쓰는 enum 은 레코드와 같은 어셈블리에 선언합니다. 다른 어셈블리에 선언한 enum 은 멤버에 값을 적었는지 확인할 수 없어 `SDP0037` 이 나지 않습니다.
-- 멤버를 하나도 선언하지 않은 enum 도 키로 쓸 수 있습니다. `enum SkillId : long { }` 로 선언하면 셀에는 `long` 범위의 숫자만 적습니다.
+|`heal`|오류. 멤버 이름은 대소문자까지 같아야 합니다|
+|앞뒤에 공백이 있는 `Heal`, `1002`|오류. 멤버 이름이든 숫자든 같습니다|
 
 ### 컬럼마다 적을 수 있는 값
 
@@ -108,10 +133,10 @@ var unnamed = tables.SkillTable.Get((SkillId)1003);
 
 ![enum 타입의 셀에 숫자를 적을 수 있는지 정하는 순서. 컬럼이 키이면 멤버 이름과 숫자를 모두 적을 수 있고 멤버로 선언하지 않은 숫자도 적을 수 있습니다. enum 을 감싼 강타입 래퍼 키도 같습니다. 키가 아니어도 enum 키를 가리키는 외래 키 컬럼이면 멤버 이름과 숫자를 모두 적을 수 있고 그 값이 가리키는 컬럼에 있는지는 로드할 때 검사합니다. 둘 다 아니면 멤버 이름만 적을 수 있습니다.](./images/enum-cell-number-flow.svg)
 
-- `SkillId?` 로 선언한 컬럼과 컬렉션의 원소도 같은 규칙입니다.
-- 집합의 원소나 딕셔너리의 키에 `Heal` 과 `1002` 를 함께 적으면 같은 값이므로 중복 오류입니다.
 - 한 enum 을 어떤 레코드는 키로 쓰고 다른 레코드는 키가 아닌 컬럼으로 써도 됩니다. 키가 아닌 쪽에는 멤버 이름만 적습니다.
 - enum 을 감싼 강타입 래퍼는 감싼 enum 과 같은 규칙으로 읽습니다. 래퍼 타입의 컬럼이 키이면 숫자를 받고 키가 아니면 멤버 이름만 받습니다. 키로 쓰면 감싼 enum 의 멤버마다 값을 적어야 하는 것도 같습니다.
+- `SkillId?` 로 선언한 컬럼과 컬렉션의 원소도 같은 규칙입니다.
+- 집합의 원소나 딕셔너리의 키에 `Heal` 과 `1002` 를 함께 적으면 같은 값이므로 중복 오류입니다.
 - `[Key] Slot Id` 의 `Slot(int Index, SkillId Skill)` 처럼 `[Key]` 를 붙인 중첩 레코드 안의 enum 컬럼은 키가 아닌 컬럼과 같아 멤버 이름만 적습니다.
 
 ### 외래 키
