@@ -233,9 +233,9 @@ public sealed partial record SkillBookRecord(
 'GameItems' Excel 파일의 'SkillBooks' 시트: 'SkillBookRecord.SkillName'의 'Meteor' 값이 'SkillTable.Id'에 없습니다.
 ```
 
+- 키로 쓰는 enum 은 `Fireball = 1001` 처럼 멤버마다 값을 적어야 합니다. 값을 적지 않으면 멤버를 추가하거나 순서를 바꿀 때 숫자가 바뀌어 시트에 적은 숫자가 다른 멤버를 가리키게 됩니다. 값이 없는 멤버가 있으면 프로젝트 빌드가 `SDP0037` 오류로 멈춥니다.
 - `[SwitchForeignKey]` 에서는 줄마다 가리키는 키의 타입이 달라도 됩니다. `int TargetId` 한 컬럼이 키가 `int` 인 아이템 테이블과 키가 enum 인 스킬 테이블을 함께 가리킬 수 있습니다.
 - 키가 `SkillKey(SkillId Value)` 처럼 enum 을 감싼 강타입 래퍼인 테이블도 같습니다. `SkillKey` 컬럼, `SkillId` 컬럼, 숫자 컬럼, `string` 컬럼으로 가리킬 수 있고 셀에 적는 값도 위 표와 같습니다.
-- 키로 쓰는 enum 은 `Fireball = 1001` 처럼 멤버마다 값을 적어야 합니다. 값을 적지 않으면 멤버를 추가하거나 순서를 바꿀 때 숫자가 바뀌어 시트에 적은 숫자가 다른 멤버를 가리키게 됩니다. 값이 없는 멤버가 있으면 프로젝트 빌드가 `SDP0037` 오류로 멈춥니다.
 
 ### 키가 아닌 enum 컬럼을 가리킬 때
 
