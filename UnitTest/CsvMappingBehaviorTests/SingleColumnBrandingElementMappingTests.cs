@@ -62,6 +62,38 @@ public partial class SingleColumnBrandingElementMappingTests(ITestOutputHelper t
         int Id,
         Reward Reward);
 
+    public sealed record Bundle(int Count, [SingleColumnCollection(",")] ImmutableArray<ItemId> ItemIds);
+
+    [StaticDataRecord("SingleColumnBranding", "SetElement")]
+    public sealed partial record SetElementRecord(
+        int Id,
+        [Length(2)] FrozenSet<Bundle> Bundles);
+
+    [Fact]
+    public void InsideSetElement_DifferentPartsAreDifferentElements()
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Bundles[0].Count,Bundles[0].ItemIds,Bundles[1].Count,Bundles[1].ItemIds\n1,1,\"1,2\",1,\"3,4\"";
+
+        var record = Assert.Single(CsvLoader.Parse(csv, SetElementRecord.MapFromCsvRow));
+        Assert.Equal(2, record.Bundles.Count);
+        Assert.Empty(logger.Logs);
+    }
+
+    [Theory]
+    [InlineData("\"1,2\",1,\"1,2\"")]
+    [InlineData("\"1,2\",1,\"1, 2\"")]
+    public void InsideSetElement_SamePartsAreDuplicateElements(string cells)
+    {
+        var logger = CreateLogger();
+
+        var csv = "Id,Bundles[0].Count,Bundles[0].ItemIds,Bundles[1].Count,Bundles[1].ItemIds\n1,1," + cells;
+
+        Assert.ThrowsAny<Exception>(() => CsvLoader.Parse(csv, SetElementRecord.MapFromCsvRow));
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void InsideNestedRecord_UsesInnerDateTimeFormat()
     {
