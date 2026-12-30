@@ -439,6 +439,11 @@ internal static partial class CsvMapperEmitter
         Dictionary<INamedTypeSymbol, string> nestedTokens)
     {
         var info = param.Collection!;
+        if (info.ElementNested is { } elementNested)
+        {
+            return EmitBrandingElementConversion(param, elementNested, rawVar, columnVar, nestedTokens);
+        }
+
         var baseConversion = EmitElementBaseConversion(info, rawVar, columnVar, param, ownerToken, nestedTokens);
         var converted = WrapValidations(param, baseConversion, columnVar, ownerToken);
 
@@ -447,6 +452,27 @@ internal static partial class CsvMapperEmitter
             var nullLiteral = SymbolDisplay.FormatLiteral(param.NullString, quote: true);
 
             return $"({rawVar} == {nullLiteral} ? {EmitElementNullCast(info)} : {converted})";
+        }
+
+        return converted;
+    }
+
+    private static string EmitBrandingElementConversion(
+        ParameterAnalysis param,
+        NestedRecordInfo elementNested,
+        string rawVar,
+        string columnVar,
+        Dictionary<INamedTypeSymbol, string> nestedTokens)
+    {
+        var typeFullName = elementNested.Symbol.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
+        var value = EmitScalarConversion(elementNested.Parameters[0], rawVar, columnVar, nestedTokens[elementNested.Symbol]);
+        var converted = $"new {typeFullName}({value})";
+
+        if (TypeClassifier.IsNullable(param.Collection!.ElementType) && param.NullString is not null)
+        {
+            var nullLiteral = SymbolDisplay.FormatLiteral(param.NullString, quote: true);
+
+            return $"({rawVar} == {nullLiteral} ? ({typeFullName}?)null : {converted})";
         }
 
         return converted;
