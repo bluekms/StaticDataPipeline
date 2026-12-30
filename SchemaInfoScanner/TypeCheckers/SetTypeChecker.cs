@@ -30,7 +30,7 @@ public static class SetTypeChecker
             NullableSingleValueRecordChecker.CheckElement(parameter, Messages.Composite.NullableRecordHashSetNotSupported);
         }
 
-        if (parameter.HasAttribute<SingleColumnCollectionAttribute>())
+        if (parameter.HasAttribute<SingleColumnCollectionAttribute>() && !SingleValueRecordChecker.IsElement(parameter))
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,
