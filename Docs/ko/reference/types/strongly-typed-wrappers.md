@@ -40,7 +40,7 @@ var sword = tables.ItemTable.Get(new ItemId(2));
 - 값의 조건은 래퍼 안쪽 파라미터에 붙입니다. `ItemId([Range(10000, 19999)] int Value)` 로 선언하면 `ItemId` 로 선언한 모든 컬럼에 적용됩니다. 래퍼 타입의 파라미터에는 `[Range]` 와 `[RegularExpression]` 을 붙일 수 없습니다.
 - `[Key]`, `[NullString]`, `[ForeignKey]`, `[SwitchForeignKey]` 는 래퍼 타입으로 선언한 파라미터에 붙입니다. 래퍼 안쪽 파라미터에는 `[ForeignKey]` 와 `[SwitchForeignKey]` 를 붙일 수 없습니다.
 - 헤더는 `Id` 대신 `Id.Value` 로 적어도 읽습니다. 표준 헤더 생성기는 `Id` 로 만듭니다.
-- 컬렉션의 원소로도 씁니다. `ImmutableArray<ItemId>` 의 헤더는 `ItemIds[0]`, `ItemIds[1]` 입니다. 한 셀에 이어 적는 컬렉션(`[SingleColumnCollection]`)의 원소로는 쓸 수 없습니다.
+- 컬렉션의 원소로도 씁니다. `ImmutableArray<ItemId>` 의 헤더는 `ItemIds[0]`, `ItemIds[1]` 입니다. `[SingleColumnCollection]` 을 붙이면 헤더는 `ItemIds` 하나이고 값을 한 셀에 `10001,10002` 로 이어 적습니다.
 
 ### 외래 키
 
