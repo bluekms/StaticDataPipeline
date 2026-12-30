@@ -85,7 +85,22 @@ public abstract record ParameterSchemaBase(
         return indices.Count;
     }
 
-    protected void CheckElementCount(CellData cell, int count)
+    // 소스 제너레이터의 CsvMapperEmitter.EmitSingleColumnSplit 과 같은 규칙이어야 한다.
+    protected List<CellData> ConsumeSingleColumnElements(CompatibilityContext context, string separator)
+    {
+        var cell = context.Consume();
+        var parts = string.IsNullOrWhiteSpace(cell.Value) && !EmptyCellMeansNullElement()
+            ? Array.Empty<string>()
+            : cell.Value.Split(separator);
+
+        CheckElementCount(cell, parts.Length);
+
+        return parts
+            .Select(x => new CellData(cell.Address, x.Trim(), cell.Header))
+            .ToList();
+    }
+
+    private void CheckElementCount(CellData cell, int count)
     {
         var bounds = LengthBounds.Find(AttributeList);
         if (bounds is null)
@@ -115,7 +130,7 @@ public abstract record ParameterSchemaBase(
         return cell.Header ?? ColumnName;
     }
 
-    protected bool EmptyCellMeansNullElement()
+    private bool EmptyCellMeansNullElement()
     {
         var hasNullString = TryGetAttributeValue<NullStringAttribute, string>(out var nullString);
 

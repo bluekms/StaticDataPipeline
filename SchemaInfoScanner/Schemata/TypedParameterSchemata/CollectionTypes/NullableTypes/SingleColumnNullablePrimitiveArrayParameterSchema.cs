@@ -12,23 +12,16 @@ public sealed record SingleColumnNullablePrimitiveArrayParameterSchema(
 {
     protected override void OnCheckCompatibility(CompatibilityContext context)
     {
-        var cell = context.Consume();
-        var parts = string.IsNullOrWhiteSpace(cell.Value) && !EmptyCellMeansNullElement()
-            ? Array.Empty<string>()
-            : cell.Value.Split(Separator);
-
-        CheckElementCount(cell, parts.Length);
-
-        foreach (var rawPart in parts)
+        var elementCells = ConsumeSingleColumnElements(context, Separator);
+        foreach (var elementCell in elementCells)
         {
-            var part = rawPart.Trim();
-            var result = NullStringAttributeChecker.Check(this, part);
+            var result = NullStringAttributeChecker.Check(this, elementCell.Value);
             if (result.IsNull)
             {
                 continue;
             }
 
-            var nestedCells = new[] { new CellData(cell.Address, part, cell.Header) };
+            var nestedCells = new[] { elementCell };
             var nestedContext = CompatibilityContext.CreateNoCollect(context.MetadataCatalogs, nestedCells, errors: context.Errors);
             GenericArgumentSchema.CheckCompatibility(nestedContext);
         }

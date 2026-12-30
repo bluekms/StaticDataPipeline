@@ -11,17 +11,10 @@ public sealed record SingleColumnPrimitiveSetParameterSchema(
 {
     protected override void OnCheckCompatibility(CompatibilityContext context)
     {
-        var cell = context.Consume();
-        var parts = string.IsNullOrWhiteSpace(cell.Value) ? Array.Empty<string>() : cell.Value.Split(Separator);
-
-        CheckElementCount(cell, parts.Length);
-
-        var nestedCells = parts
-            .Select(x => new CellData(cell.Address, x.Trim(), cell.Header))
-            .ToArray();
+        var nestedCells = ConsumeSingleColumnElements(context, Separator);
 
         var nestedContext = CompatibilityContext.CreateCollectKey(context.MetadataCatalogs, nestedCells, errors: context.Errors);
-        for (var i = 0; i < parts.Length; i++)
+        for (var i = 0; i < nestedCells.Count; i++)
         {
             nestedContext.BeginKeyScope();
             GenericArgumentSchema.CheckCompatibility(nestedContext);
