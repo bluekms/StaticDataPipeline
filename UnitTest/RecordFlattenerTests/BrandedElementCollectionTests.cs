@@ -28,6 +28,53 @@ public partial class BrandedElementCollectionTests(ITestOutputHelper testOutputH
         Assert.Empty(logger.Logs);
     }
 
+    [Theory]
+    [InlineData("ImmutableArray<ItemId>")]
+    [InlineData("FrozenSet<ItemId>")]
+    [InlineData("[NullString(\"-\")] ImmutableArray<ItemId?>")]
+    public void SingleColumnBrandedElements_UseOneHeader(string collectionType)
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string template = """
+            public readonly record struct ItemId(int Value);
+
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord(int Id, [SingleColumnCollection(",")] __COLLECTION__ Ids);
+            """;
+        var code = template.Replace("__COLLECTION__", collectionType, StringComparison.Ordinal);
+        var parseResult = SimpleCordParser.Parse(code, logger);
+
+        var results = RecordFlattener.FlattenHeaders(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger);
+
+        Assert.Equal(["Id", "Ids"], results.Select(x => x.Name));
+        Assert.All(results, x => Assert.Null(x.ExpandedName));
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public void SingleColumnBrandedElementWithDateTimeFormat_KeepsFormat()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string code = """
+            public sealed partial record Day([DateTimeFormat("yyyy-MM-dd")] DateTime Value);
+
+            [StaticDataRecord("Test", "TestSheet")]
+            public sealed partial record MyRecord([SingleColumnCollection(",")] ImmutableArray<Day> Days);
+            """;
+        var parseResult = SimpleCordParser.Parse(code, logger);
+
+        var results = RecordFlattener.FlattenHeaders(parseResult.RawRecordSchemata[0], parseResult.RecordSchemaCatalog, logger);
+
+        var header = Assert.Single(results);
+        Assert.Equal("Days", header.Name);
+        Assert.Equal("yyyy-MM-dd", header.DateTimeFormat);
+        Assert.Empty(logger.Logs);
+    }
+
     [Fact]
     public void SingleValueElementWithOtherParameterName_ExpandsToThatName()
     {

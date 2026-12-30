@@ -49,6 +49,22 @@ public partial class ForeignKeyBrandingCollectionElementTests(ITestOutputHelper 
         public GachaTable GachaTable => Current.Gacha;
     }
 
+    [StaticDataRecord("Shop", "Sheet1")]
+    private sealed partial record ShopRecord(
+        int Id,
+        [SingleColumnCollection(",")] [ForeignKey("Item", "Id")] ImmutableArray<ItemRecord.ItemId> ItemIds);
+
+    private partial class ShopTable(ImmutableArray<ShopRecord> records)
+        : StaticDataTable<ShopRecord>(records);
+
+    private partial class SingleColumnBrandingElementStaticData(ILogger logger)
+        : StaticDataManager<SingleColumnBrandingElementStaticData.TableSet>(logger)
+    {
+        public sealed partial record TableSet(ItemTable Item, ShopTable Shop);
+
+        public ShopTable ShopTable => Current.Shop;
+    }
+
     private const string ItemCsv =
         """
         Id,Name
@@ -144,5 +160,46 @@ public partial class ForeignKeyBrandingCollectionElementTests(ITestOutputHelper 
         var gacha = Assert.Single(staticData.GachaTable.Records);
         Assert.Equal(2, gacha.PickupItemIds.Count);
         Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public async Task Load_SingleColumnBrandingElementToBrandingKey_Succeeds()
+    {
+        var logger = CreateLogger();
+
+        using var dir = new CsvTestDirectory();
+        dir.Write("Item.Sheet1.csv", ItemCsv);
+        dir.Write("Shop.Sheet1.csv", SingleColumnShopCsv("10002, 10001"));
+
+        var staticData = new SingleColumnBrandingElementStaticData(logger);
+        await staticData.LoadAsync(dir.Path);
+
+        var shop = Assert.Single(staticData.ShopTable.Records);
+        Assert.Equal([10002, 10001], shop.ItemIds.Select(id => id.Value));
+        Assert.Empty(logger.Logs);
+    }
+
+    [Fact]
+    public async Task Load_SingleColumnBrandingElementMissingFromTarget_ThrowsAggregateException()
+    {
+        var logger = CreateLogger();
+
+        using var dir = new CsvTestDirectory();
+        dir.Write("Item.Sheet1.csv", ItemCsv);
+        dir.Write("Shop.Sheet1.csv", SingleColumnShopCsv("10001,19999"));
+
+        var staticData = new SingleColumnBrandingElementStaticData(logger);
+
+        var ex = await Assert.ThrowsAsync<AggregateException>(() => staticData.LoadAsync(dir.Path));
+
+        var inner = Assert.Single(ex.InnerExceptions);
+        Assert.Contains("ItemIds", inner.Message, StringComparison.Ordinal);
+        Assert.Contains("19999", inner.Message, StringComparison.Ordinal);
+        Assert.Single(logger.Logs);
+    }
+
+    private static string SingleColumnShopCsv(string itemIds)
+    {
+        return "Id,ItemIds" + Environment.NewLine + "1,\"" + itemIds + "\"";
     }
 }

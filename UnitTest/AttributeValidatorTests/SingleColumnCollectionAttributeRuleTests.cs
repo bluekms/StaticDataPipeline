@@ -99,7 +99,7 @@ public partial class SingleColumnCollectionAttributeRuleTests(ITestOutputHelper 
 
         // language=C#
         var code = """
-                   public sealed partial record InnerRecord(int Value);
+                   public sealed partial record InnerRecord(int Value, string Name);
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
@@ -127,7 +127,7 @@ public partial class SingleColumnCollectionAttributeRuleTests(ITestOutputHelper 
 
         // language=C#
         var code = """
-                   public sealed partial record InnerRecord(int Value);
+                   public sealed partial record InnerRecord(int Value, string Name);
 
                    [StaticDataRecord("Test", "TestSheet")]
                    public sealed partial record MyRecord(
