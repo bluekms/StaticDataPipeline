@@ -95,9 +95,15 @@ public abstract record ParameterSchemaBase(
 
         CheckElementCount(cell, parts.Length);
 
-        return parts
+        var elementCells = parts
             .Select(x => new CellData(cell.Address, x.Trim(), cell.Header))
             .ToList();
+
+        // 이 셀이 Set 의 원소 레코드 안에 있으면 조각들을 이은 글자도 원소를 견주는 값에 들어간다.
+        var joinedElements = string.Join(separator, elementCells.Select(x => x.Value));
+        context.Collect(joinedElements);
+
+        return elementCells;
     }
 
     private void CheckElementCount(CellData cell, int count)
