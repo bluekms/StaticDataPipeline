@@ -259,9 +259,14 @@ internal static class ParameterAnalyzer
             {
                 valueNested = AnalyzeNestedRecord(classified.ElementType, visiting, cancellationToken);
             }
-            else if (isMultiColumnArrayOrSet && elementIsNonScalar)
+            else if (elementIsNonScalar)
             {
-                elementNested = AnalyzeNestedRecord(classified.ElementType, visiting, cancellationToken);
+                // 한 셀에 이어 적는 컬렉션은 조각 하나가 원소 하나라서 레코드 가운데 강타입 래퍼만 원소로 받는다.
+                var analyzedElement = AnalyzeNestedRecord(classified.ElementType, visiting, cancellationToken);
+                if (isMultiColumnArrayOrSet || analyzedElement is { IsTypeBrandingRecord: true })
+                {
+                    elementNested = analyzedElement;
+                }
             }
 
             var hasFixedColumnCount = singleColumnSeparator is null && !isLengthRange && maxLength > 0;

@@ -61,6 +61,30 @@ public class NullArgumentAndMapNullabilityTests(ITestOutputHelper testOutputHelp
         Assert.Single(logger.Logs);
     }
 
+    [Fact]
+    public void SingleColumnCollectionOfBrandingWithNullSeparator_IsRejectedWithDedicatedMessage()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        var code = """
+                   public readonly record struct ItemId(int Value);
+
+                   [StaticDataRecord("Test", "TestSheet")]
+                   public sealed partial record MyRecord(
+                       int Id,
+                       [SingleColumnCollection(null)] ImmutableArray<ItemId> ItemIds
+                   );
+                   """;
+
+        var loadResult = RecordSchemaLoader.OnLoad(code, logger);
+        var recordSchemaCatalog = new RecordSchemaCatalog(new RecordSchemaSet(loadResult, logger));
+
+        var ex = Assert.Throws<InvalidAttributeUsageException>(() => RecordComplianceChecker.Check(recordSchemaCatalog, logger));
+
+        Assert.Contains(Format(ScannerMessages.Composite.AttributeArgumentMustNotBeNull, "SingleColumnCollection", "ItemIds", "MyRecord"), ex.Message, StringComparison.Ordinal);
+    }
+
     [Theory]
     [InlineData("null, \"End\"", "startColumnName")]
     [InlineData("\"Start\", null", "endColumnName")]

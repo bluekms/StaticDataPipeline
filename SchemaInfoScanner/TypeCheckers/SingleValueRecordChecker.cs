@@ -24,6 +24,13 @@ internal static class SingleValueRecordChecker
         }
     }
 
+    public static bool IsElement(ParameterSchemaBase parameter)
+    {
+        var elementSchema = NullableSingleValueRecordChecker.FindElementSchema(parameter);
+
+        return elementSchema is not null && elementSchema.IsSingleValueRecord();
+    }
+
     private static void CheckInnerValue(ParameterSchemaBase parameter, RecordParameterSchema recordParameter)
     {
         if (!recordParameter.IsSingleValueRecord())

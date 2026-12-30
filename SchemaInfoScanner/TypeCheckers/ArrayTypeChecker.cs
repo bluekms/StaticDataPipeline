@@ -30,7 +30,7 @@ internal static class ArrayTypeChecker
             NullableSingleValueRecordChecker.CheckElement(parameter, Messages.Composite.NullableRecordArrayNotSupported);
         }
 
-        if (parameter.HasAttribute<SingleColumnCollectionAttribute>())
+        if (parameter.HasAttribute<SingleColumnCollectionAttribute>() && !SingleValueRecordChecker.IsElement(parameter))
         {
             throw new NotSupportedException(string.Format(
                 CultureInfo.CurrentCulture,

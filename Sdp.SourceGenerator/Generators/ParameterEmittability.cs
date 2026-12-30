@@ -32,8 +32,14 @@ internal static class ParameterEmittability
     private static bool CanEmitCollection(ParameterAnalysis param)
     {
         var collection = param.Collection!;
-        if (collection.Kind is CollectionKind.ImmutableArray or CollectionKind.FrozenSet)
+        var isSingleColumn = collection.Kind is CollectionKind.SingleColumnImmutableArray or CollectionKind.SingleColumnFrozenSet;
+        if (isSingleColumn || collection.Kind is CollectionKind.ImmutableArray or CollectionKind.FrozenSet)
         {
+            if (isSingleColumn && collection.Separator is not { Length: > 0 })
+            {
+                return false;
+            }
+
             if (!AreValidationAttributesApplicable(param, collection))
             {
                 return false;
@@ -48,31 +54,6 @@ internal static class ParameterEmittability
                 }
 
                 return elementNested.Parameters.All(IsParameterEmittable);
-            }
-
-            if (!IsEmittableCollectionElement(collection.ElementKind, param))
-            {
-                return false;
-            }
-
-            if (TypeClassifier.IsNullable(collection.ElementType) && param.NullString is null)
-            {
-                return false;
-            }
-
-            return true;
-        }
-
-        if (collection.Kind is CollectionKind.SingleColumnImmutableArray or CollectionKind.SingleColumnFrozenSet)
-        {
-            if (collection.Separator is not { Length: > 0 })
-            {
-                return false;
-            }
-
-            if (!AreValidationAttributesApplicable(param, collection))
-            {
-                return false;
             }
 
             if (!IsEmittableCollectionElement(collection.ElementKind, param))

@@ -124,6 +124,38 @@ public class BrandedElementCollectionExtractionTests(ITestOutputHelper testOutpu
         Assert.Equal(["1", "7", "8"], Assert.Single(expanded.Rows).Data.Select(cell => cell.Value));
     }
 
+    // language=C#
+    private const string SingleColumnSource = """
+        using System.Collections.Frozen;
+        using Sdp.Attributes;
+
+        namespace BrandedElement;
+
+        public sealed record ItemId(int Value);
+
+        [StaticDataRecord("Gacha", "Items")]
+        public sealed record GachaRecord(int Id, [SingleColumnCollection(",")] FrozenSet<ItemId> PickupItemIds);
+        """;
+
+    [Fact]
+    public void SingleColumn_CellIsExtractedAsIs()
+    {
+        var table = Extract(SingleColumnSource, ["Id", "PickupItemIds"], [["1", "10001, 10002"]]);
+
+        Assert.Equal(["Id", "PickupItemIds"], table.Headers);
+        Assert.Equal(["1", "10001, 10002"], Assert.Single(table.Rows).Data.Select(cell => cell.Value));
+    }
+
+    [Theory]
+    [InlineData("10001,not-a-number")]
+    [InlineData("10001,10001")]
+    public void SingleColumn_PartIsValidated(string cellValue)
+    {
+        var ex = Record.Exception(() => Extract(SingleColumnSource, ["Id", "PickupItemIds"], [["1", cellValue]]));
+
+        Assert.IsType<ExtractionException>(ex);
+    }
+
     [Fact]
     public void FoldedHeader_ValueIsValidated()
     {

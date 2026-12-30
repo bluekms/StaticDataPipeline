@@ -36,7 +36,7 @@ public sealed partial record ItemRecord(
 ## 규칙
 
 - `ImmutableArray<T>` 와 `FrozenSet<T>` 파라미터에 붙일 수 있습니다. 컬렉션이 아닌 파라미터와 `FrozenDictionary` 에는 붙일 수 없습니다.
-- 원소는 숫자, 문자열, enum, 날짜와 시간처럼 셀의 글자에서 바로 읽는 타입이어야 합니다. 레코드가 원소인 컬렉션에는 붙일 수 없습니다.
+- 원소는 숫자, 문자열, enum, 날짜와 시간처럼 셀의 글자에서 바로 읽는 타입이어야 합니다. 레코드가 원소인 컬렉션에는 붙일 수 없습니다. 다만 [강타입 래퍼](../types/strongly-typed-wrappers.md) 는 원소로 쓸 수 있습니다.
 - 구분자로 나눈 값은 앞뒤 공백을 뺀 뒤 읽습니다.
 - 비어 있거나 공백만 있는 셀은 원소가 0개입니다. 다만 원소가 nullable 이고 `[NullString("")]` 을 붙인 컬렉션은 빈 셀을 값이 없는 원소 하나로 읽습니다.
 - 구분자는 빈 문자열일 수 없습니다.
@@ -49,7 +49,7 @@ public sealed partial record ItemRecord(
 
 |코드|나오는 때|
 |-|-|
-|`SDP0004`|구분자가 빈 문자열이거나 원소가 레코드일 때|
+|`SDP0004`|구분자가 빈 문자열이거나 원소가 강타입 래퍼가 아닌 레코드일 때|
 |`SDP0009`|`FrozenDictionary` 에 붙였을 때|
 |`SDP0016`|컬렉션이 아닌 파라미터에 붙였을 때|
 |`SDP0020`|인자에 `null` 을 적었을 때|

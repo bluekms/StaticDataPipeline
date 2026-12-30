@@ -177,7 +177,8 @@ internal static partial class CsvMapperEmitter
         Dictionary<INamedTypeSymbol, string> nestedTokens)
     {
         var emittedHelperTypes = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
-        EmitHelpersRecursive(sb, parameters, emittedHelperTypes, indent, ownerToken: string.Empty, nestedTokens);
+        var emittedNestedMappers = new HashSet<INamedTypeSymbol>(SymbolEqualityComparer.Default);
+        EmitHelpersRecursive(sb, parameters, emittedHelperTypes, emittedNestedMappers, indent, ownerToken: string.Empty, nestedTokens);
         EmitComparers(sb, parameters, indent, nestedTokens);
     }
 
@@ -185,6 +186,7 @@ internal static partial class CsvMapperEmitter
         StringBuilder sb,
         ImmutableArray<ParameterAnalysis> parameters,
         HashSet<INamedTypeSymbol> emittedHelperTypes,
+        HashSet<INamedTypeSymbol> emittedNestedMappers,
         string indent,
         string ownerToken,
         Dictionary<INamedTypeSymbol, string> nestedTokens)
@@ -227,11 +229,18 @@ internal static partial class CsvMapperEmitter
                 EmitNullableScalarHelper(sb, param, indent, ownerToken);
             }
 
-            if (param.Nested is { } nested && emittedHelperTypes.Add(nested.Symbol))
+            if (param.Nested is { } nested)
             {
-                sb.AppendLine();
-                EmitNestedHelper(sb, nested, indent, nestedTokens);
-                EmitHelpersRecursive(sb, nested.Parameters, emittedHelperTypes, indent, nestedTokens[nested.Symbol], nestedTokens);
+                if (emittedNestedMappers.Add(nested.Symbol))
+                {
+                    sb.AppendLine();
+                    EmitNestedHelper(sb, nested, indent, nestedTokens);
+                }
+
+                if (emittedHelperTypes.Add(nested.Symbol))
+                {
+                    EmitHelpersRecursive(sb, nested.Parameters, emittedHelperTypes, emittedNestedMappers, indent, nestedTokens[nested.Symbol], nestedTokens);
+                }
             }
 
             if (param.Nested is { } nullableBranding && param.IsNullable)
@@ -248,34 +257,40 @@ internal static partial class CsvMapperEmitter
 
                 if (param.Collection.Kind == CollectionKind.ImmutableArray)
                 {
-                    EmitCollectionElementNestedHelpers(sb, param, emittedHelperTypes, indent, nestedTokens);
+                    EmitCollectionElementNestedHelpers(sb, param, emittedHelperTypes, emittedNestedMappers, indent, nestedTokens);
                     EmitCollectionElementNullableBrandingHelper(sb, param, indent, ownerToken, nestedTokens);
                     EmitArrayHelper(sb, param, indent, ownerToken, nestedTokens);
                 }
                 else if (param.Collection.Kind == CollectionKind.FrozenSet)
                 {
-                    EmitCollectionElementNestedHelpers(sb, param, emittedHelperTypes, indent, nestedTokens);
+                    EmitCollectionElementNestedHelpers(sb, param, emittedHelperTypes, emittedNestedMappers, indent, nestedTokens);
                     EmitCollectionElementNullableBrandingHelper(sb, param, indent, ownerToken, nestedTokens);
                     EmitSetHelper(sb, param, indent, ownerToken, nestedTokens);
                 }
                 else if (param.Collection.Kind == CollectionKind.FrozenDictionary)
                 {
                     var valueNested = param.Collection.ValueNested!;
-                    if (emittedHelperTypes.Add(valueNested.Symbol))
+                    if (emittedNestedMappers.Add(valueNested.Symbol))
                     {
                         EmitNestedHelper(sb, valueNested, indent, nestedTokens);
                         sb.AppendLine();
-                        EmitHelpersRecursive(sb, valueNested.Parameters, emittedHelperTypes, indent, nestedTokens[valueNested.Symbol], nestedTokens);
+                    }
+
+                    if (emittedHelperTypes.Add(valueNested.Symbol))
+                    {
+                        EmitHelpersRecursive(sb, valueNested.Parameters, emittedHelperTypes, emittedNestedMappers, indent, nestedTokens[valueNested.Symbol], nestedTokens);
                     }
 
                     EmitDictHelper(sb, param, indent, ownerToken, nestedTokens);
                 }
                 else if (param.Collection.Kind == CollectionKind.SingleColumnImmutableArray)
                 {
+                    EmitCollectionElementNestedHelpers(sb, param, emittedHelperTypes, emittedNestedMappers, indent, nestedTokens);
                     EmitSingleColumnArrayHelper(sb, param, indent, ownerToken, nestedTokens);
                 }
                 else if (param.Collection.Kind == CollectionKind.SingleColumnFrozenSet)
                 {
+                    EmitCollectionElementNestedHelpers(sb, param, emittedHelperTypes, emittedNestedMappers, indent, nestedTokens);
                     EmitSingleColumnSetHelper(sb, param, indent, ownerToken, nestedTokens);
                 }
             }

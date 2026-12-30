@@ -131,12 +131,21 @@ internal static partial class CsvMapperEmitter
         StringBuilder sb,
         ParameterAnalysis param,
         HashSet<INamedTypeSymbol> emittedHelperTypes,
+        HashSet<INamedTypeSymbol> emittedNestedMappers,
         string indent,
         Dictionary<INamedTypeSymbol, string> nestedTokens)
     {
-        if (param.Collection?.ElementNested is not { } elementNested)
+        if (param.Collection is not { ElementNested: { } elementNested } collection)
         {
             return;
+        }
+
+        // 한 셀에 이어 적는 컬렉션은 조각에서 래퍼를 바로 만들어서 __MapNested_ 를 부르지 않는다.
+        var isSingleColumn = collection.Kind is CollectionKind.SingleColumnImmutableArray or CollectionKind.SingleColumnFrozenSet;
+        if (!isSingleColumn && emittedNestedMappers.Add(elementNested.Symbol))
+        {
+            EmitNestedHelper(sb, elementNested, indent, nestedTokens);
+            sb.AppendLine();
         }
 
         if (!emittedHelperTypes.Add(elementNested.Symbol))
@@ -144,13 +153,11 @@ internal static partial class CsvMapperEmitter
             return;
         }
 
-        EmitNestedHelper(sb, elementNested, indent, nestedTokens);
-        sb.AppendLine();
-
         EmitHelpersRecursive(
             sb,
             elementNested.Parameters,
             emittedHelperTypes,
+            emittedNestedMappers,
             indent,
             nestedTokens[elementNested.Symbol],
             nestedTokens);

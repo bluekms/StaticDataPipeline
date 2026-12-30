@@ -115,7 +115,11 @@ public static class RecordFlattener
                 var typeArgument = (INamedTypeSymbol)parameter.NamedTypeSymbol.TypeArguments.Single();
                 var innerRecordSchema = recordSchemaCatalog.Find(RecordTypeChecker.UnwrapNullable(typeArgument));
 
-                if (IsSingleValueRecord(innerRecordSchema))
+                if (IsSingleValueRecord(innerRecordSchema) && parameter.HasAttribute<SingleColumnCollectionAttribute>())
+                {
+                    headers.Add(new(headerName, FindDateTimeFormat(innerRecordSchema.ParameterSchemata[0])));
+                }
+                else if (IsSingleValueRecord(innerRecordSchema))
                 {
                     AddSingleValueElementHeaders(headers, parameter, headerName, innerRecordSchema, sheetHeaders);
                 }
