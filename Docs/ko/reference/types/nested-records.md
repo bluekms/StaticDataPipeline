@@ -59,8 +59,6 @@ public sealed partial record ZoneRecord(
 
 - `[ColumnName]` 을 붙인 파라미터는 `[ColumnName]` 에 적은 이름을 씁니다. `Stats([ColumnName("Spd")] float Speed, int Power)` 타입의 `Stats Stats` 는 `Stats.Spd`, `Stats.Power` 입니다.
 
-헤더가 길어지면 손으로 적지 않고 [표준 헤더 생성기](../../guide-common/standard-header.md) 로 만듭니다.
-
 ## 컬렉션 안의 중첩 레코드
 
 여러 셀에 나누어 적는 [컬렉션](./collections.md) 의 원소로 중첩 레코드를 쓸 수 있습니다. 헤더는 번호 뒤에 `.` 으로 이어집니다. 한 셀에 이어 적는 컬렉션(`[SingleColumnCollection]`)의 원소로는 쓸 수 없습니다.
@@ -134,6 +132,10 @@ Console.WriteLine(slime.Drops[10002].Rate);    // 10
 ```
 
 - 한 행에 같은 키를 두 번 적으면 추출과 로드가 실패합니다. `Rate` 가 달라도 마찬가지입니다.
+
+## 헤더가 길어질 때
+
+중첩 레코드를 겹쳐 쓰거나 컬렉션의 원소로 쓰면 헤더가 금방 길어집니다. 앞의 `ZoneRecord` 는 파라미터가 셋이지만 헤더의 컬럼은 여덟 개입니다. 이런 헤더는 [표준 헤더 생성기](../../guide-common/standard-header.md) 로 만들기를 권합니다. 레코드 선언에서 헤더를 만들어 주므로 `.` 과 번호를 하나씩 맞춰 적지 않아도 됩니다. 파라미터를 추가하거나 `[Length]` 를 바꿨을 때도 헤더를 다시 만들면 됩니다.
 
 ## 키로 쓰는 중첩 레코드
 
