@@ -342,6 +342,29 @@ public class CsvMapperGeneratorAttributeUsageTests(ITestOutputHelper testOutputH
         Assert.Empty(logger.Logs);
     }
 
+    [Fact]
+    public void Ignore_on_record_is_compile_error_CS0592()
+    {
+        var logger = CreateLogger();
+
+        // language=C#
+        const string source = """
+            using Sdp.Attributes;
+            namespace Test;
+
+            [Ignore]
+            [StaticDataRecord("File", "Sheet")]
+            public sealed partial record Foo(int Id, string Name);
+            """;
+
+        var (_, final) = SourceGeneratorTestHelper.RunWithFinal(source);
+
+        var errors = SourceGeneratorTestHelper.GetCompilationErrors(final);
+        var error = Assert.Single(errors);
+        Assert.Equal("CS0592", error.Id);
+        Assert.Empty(logger.Logs);
+    }
+
     private TestOutputLogger<CsvMapperGeneratorAttributeUsageTests> CreateLogger()
     {
         var factory = new TestOutputLoggerFactory(testOutputHelper, LogLevel.Warning);
