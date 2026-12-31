@@ -28,7 +28,7 @@ AI 에게 데이터를 로드하는 코드를 맡기면 같은 요청에도 매�
 
 #### 로드한 데이터는 바뀌지 않습니다
 
-레코드가 불변이고 컬렉션도 `ImmutableArray`, `FrozenSet`, `FrozenDictionary` 같은 불변 타입입니다. 로드한 뒤에는 데이터를 실수로 바꿀 수 없습니다. [`FrozenSet`](https://learn.microsoft.com/ko-kr/dotnet/api/system.collections.frozen.frozenset-1) 과 [`FrozenDictionary`](https://learn.microsoft.com/ko-kr/dotnet/api/system.collections.frozen.frozendictionary-2) 는 빠른 조회에 특화된 자료구조입니다.
+레코드가 불변이고 컬렉션도 `ImmutableArray`, `FrozenSet`, `FrozenDictionary` 같은 불변 타입입니다. 로드한 뒤에는 데이터를 실수로 바꿀 수 없습니다. 그중 [`FrozenSet`](https://learn.microsoft.com/ko-kr/dotnet/api/system.collections.frozen.frozenset-1) 과 [`FrozenDictionary`](https://learn.microsoft.com/ko-kr/dotnet/api/system.collections.frozen.frozendictionary-2) 는 빠른 조회에 특화된 자료구조입니다.
 
 ## 2.0 에서 달라진 것
 
