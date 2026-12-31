@@ -40,7 +40,7 @@ public sealed partial record HeroRecord(
     int Level);
 ```
 
-셋째 인자를 적은 레코드는 `--start-cell` 과 상관없이 그 셀에서 읽습니다.
+셋째 인자를 명시한 레코드는 `--start-cell` 과 상관없이 그 셀에서 읽습니다.
 
 ## 컬럼에 조건 붙이기
 
