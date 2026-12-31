@@ -22,16 +22,33 @@ public sealed partial record ItemRecord(
     [Key] int Id,
     string Name,
     [NullString("-")] int? MaxStack,
-    [NullString("-")] string? Description);
+    [NullString("")] string? Description);
 ```
 
 |       | **A** | **B**  | **C**    | **D**       |
 |-------|-------|--------|----------|-------------|
 | **1** | Id    | Name   | MaxStack | Description |
 | **2** | 1     | Potion | 99       | Heals 50 HP |
-| **3** | 2     | Sword  | -        | -           |
+| **3** | 2     | Sword  | -        |             |
 
-3행의 `MaxStack` 과 `Description` 은 `null` 로 읽습니다.
+표시는 컬럼마다 따로 정합니다. 3행의 `MaxStack` 은 `-` 가 적혀 있어서, `Description` 은 셀이 비어 있어서 `null` 로 읽습니다.
+
+컬렉션에 붙이면 표시와 같은 원소를 `null` 로 읽습니다. 무기의 빈 소켓을 `-` 로 적는 예입니다.
+
+```csharp
+[StaticDataRecord("GameItems", "Weapons")]
+public sealed partial record WeaponRecord(
+    [Key] int Id,
+    string Name,
+    [Length(3)][NullString("-")] ImmutableArray<int?> GemIds);
+```
+
+|       | **A** | **B** | **C**     | **D**     | **E**     |
+|-------|-------|-------|-----------|-----------|-----------|
+| **1** | Id    | Name  | GemIds[0] | GemIds[1] | GemIds[2] |
+| **2** | 1     | Sword | 501       | -         | 502       |
+
+`GemIds` 의 원소는 셋이고 둘째 원소가 `null` 입니다.
 
 ## 규칙
 
