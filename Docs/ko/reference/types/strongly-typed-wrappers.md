@@ -54,7 +54,7 @@ var sword = tables.ItemTable.Get(new ItemId(2));
 |컬렉션의 원소|<ul><li>`ImmutableArray<ItemId> ItemIds`</li><li>`[SingleColumnCollection(",")] ImmutableArray<ItemId> ItemIds`</li></ul>|
 
 - 래퍼 안쪽에 붙인 조건은 그 래퍼로 선언한 모든 컬럼에 적용됩니다.
-- `[ForeignKey]` 를 래퍼 안쪽에 붙이거나, 래퍼가 감싼 값을 `int?` 로 선언하거나, `[Range]` 를 래퍼 타입의 파라미터에 붙이면 프로젝트 빌드가 오류로 멈춥니다.
+- `[ForeignKey]` 나 `[SwitchForeignKey]` 를 래퍼 안쪽에 붙이거나, 래퍼가 감싼 값을 `int?` 로 선언하거나, `[Range]` 를 래퍼 타입의 파라미터에 붙이면 프로젝트 빌드가 오류로 멈춥니다.
 - `ImmutableArray<ItemId> ItemIds` 의 헤더는 `ItemIds[0]`, `ItemIds[1]` 입니다. `[SingleColumnCollection]` 을 붙이면 헤더는 `ItemIds` 하나이고 값을 한 셀에 `10001,10002` 로 이어 적습니다.
 - 헤더는 `Id` 대신 `Id.Value` 로 적어도 됩니다. 표준 헤더 생성기는 `Id` 로 만듭니다.
 - `record struct`, `readonly record struct`, `record` 가운데 어느 것으로 선언해도 됩니다.
