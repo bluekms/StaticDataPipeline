@@ -42,8 +42,7 @@ public sealed partial record HeroRecord(
 - 레코드는 `sealed partial record` 로, 괄호 안에 파라미터를 적는 형태(primary 생성자)로 선언합니다.
 - 제네릭 레코드는 쓸 수 없습니다.
 - 다른 타입 안에 선언한 레코드라면 감싸는 타입도 모두 `partial` 이어야 합니다.
-- 테이블의 레코드에는 꼭 붙입니다. `StaticDataTable<레코드>` 의 레코드에 `[StaticDataRecord]` 가 없으면 프로젝트 빌드가 오류로 멈춥니다.
-- 중첩 레코드와 강타입 래퍼에는 붙이지 않습니다. 시트를 읽는 레코드가 아니기 때문입니다.
+- 시트를 읽는 레코드에만 붙입니다. `StaticDataTable<레코드>` 의 레코드에 `[StaticDataRecord]` 가 없으면 프로젝트 빌드가 오류로 멈춥니다.
 - Excel 파일 이름과 시트 이름은 대소문자까지 같아야 합니다.
 - `startCell` 을 명시한 레코드는 `--start-cell` 과 상관없이 그 셀에서 읽습니다. 두 값이 다르면 추출기가 경고를 남기고 `startCell` 을 따릅니다.
 - `startCell` 에 빈 문자열이나 공백만 적으면 추출이 실패합니다.
