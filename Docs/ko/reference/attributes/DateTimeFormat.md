@@ -41,13 +41,6 @@ public sealed partial record ScheduleRecord(
 - `FrozenDictionary` 파라미터에는 붙이지 않습니다. 형식은 값인 레코드의 날짜와 시각 파라미터에 붙입니다.
 - `TimeSpan` 에는 [`[TimeSpanFormat]`](./TimeSpanFormat.md) 을 붙입니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0004`|날짜와 시각 타입의 파라미터에 `[DateTimeFormat]` 이 없을 때|
-|`SDP0016`|날짜와 시각 타입이 아닌 단일 값이나 원소가 날짜와 시각 타입이 아닌 `ImmutableArray`, `FrozenSet` 에 `[DateTimeFormat]` 을 붙였을 때|
-
 ## 함께 읽을 것
 
 - [시트 작성의 날짜와 시각 셀](../../guide-data/01-sheet.md#날짜와-시각-셀)

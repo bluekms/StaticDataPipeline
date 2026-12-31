@@ -78,26 +78,13 @@ var reward = current.Views.QuestRewardView.Get(2);
 - `LoadAsync` 를 다시 호출하면 새 테이블로 뷰를 모두 새로 생성합니다. 뷰를 따로 갱신하는 코드는 필요하지 않습니다.
 - 뷰의 생성자와 `Validate` 는 로드할 때만 실행됩니다. 추출기는 이 검사를 하지 않습니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0303`|뷰를 `partial` 로 선언하지 않았을 때|
-|`SDP0304`|뷰에 TableSet 하나를 받는 단일 생성자가 없을 때|
-|`SDP0308`|뷰의 TableSet 이 이 뷰를 ViewSet 에 적은 `StaticDataManager` 의 TableSet 과 다를 때|
-|`SDP0305`|ViewSet 의 파라미터가 `StaticDataView` 를 상속한 타입이 아닐 때|
-|`SDP0309`|ViewSet 에 적은 뷰가 다른 프로젝트에 선언되어 있을 때|
-|`SDP0012`|뷰가 제네릭 타입이거나 제네릭 타입 안에 선언되었을 때|
-|`SDP0002`|뷰를 감싸는 타입이 `partial` 이 아닐 때|
-
-각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
-
 ## 함께 읽을 것
 
 - [뷰 정의](../../guide-code/04-views.md): [뷰 선언](../../guide-code/04-views.md#뷰-선언), [ViewSet 에 등록](../../guide-code/04-views.md#viewset-에-등록), [뷰에서 하는 검증](../../guide-code/04-views.md#뷰에서-하는-검증)
 - [`StaticDataManager`](./StaticDataManager.md): ViewSet 과 `Current.Views`
 - [`UniqueIndex`](./UniqueIndex.md), [`MultiIndex`](./MultiIndex.md): 뷰 안에 두는 인덱스
 - [DI 컨테이너 등록](../../guide-code/07-dependency-injection.md#뷰를-함께-쓸-때): 뷰를 DI 컨테이너에 등록하는 방법
+- [진단 코드](../diagnostics.md): 프로젝트를 빌드할 때 나는 `SDP` 오류의 뜻과 고치는 방법
 
 ---
 

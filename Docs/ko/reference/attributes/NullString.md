@@ -44,15 +44,6 @@ public sealed partial record ItemRecord(
 - 값이 없는 셀에는 `[Range]`, `[RegularExpression]`, 두 컬럼을 비교하는 Attribute 의 검사를 하지 않습니다.
 - 이 규칙은 CSV 를 추출할 때와 데이터를 로드할 때 같습니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0004`|nullable 파라미터나 원소가 nullable 인 컬렉션에 `[NullString]` 이 없을 때|
-|`SDP0016`|nullable 이 아닌 파라미터, 원소가 nullable 이 아닌 컬렉션, `FrozenDictionary` 에 붙였을 때|
-|`SDP0020`|인자에 `null` 을 적었을 때|
-|`SDP0021`|강타입 래퍼가 감싼 값을 nullable 로 선언했을 때. 래퍼 쪽을 nullable 로 선언하고 `[NullString]` 을 붙입니다|
-
 ## 함께 읽을 것
 
 - [레코드와 테이블 추가의 "컬럼에 조건 붙이기"](../../guide-code/01-record-and-table.md#컬럼에-조건-붙이기)

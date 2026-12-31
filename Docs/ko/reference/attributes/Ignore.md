@@ -46,16 +46,6 @@ public sealed partial record ItemRecord(
 - 소스 제너레이터는 레코드에 붙인 `[Ignore]` 를 보지 않습니다. 레코드에 덧붙이는 코드는 그대로 생성됩니다.
 - 레코드에 `[Ignore]` 를 붙였다면 그 테이블을 TableSet 에서도 뺍니다. CSV 가 만들어지지 않아 로드가 실패합니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0025`|두 컬럼을 비교하는 Attribute 가 `[Ignore]` 를 붙인 파라미터를 가리킬 때|
-|`SDP0028`|`[Interval]` 이 `[Ignore]` 를 붙인 파라미터를 가리킬 때|
-|`SDP0033`|파라미터 타입으로 쓴 레코드에 `[Ignore]` 가 아닌 파라미터가 없을 때|
-|`SDP0036`|`[Key]` 를 붙인 파라미터에 `[Ignore]` 를 함께 붙였을 때. 경고입니다|
-|`SDP0230`|`[Ignore]` 를 붙인 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였을 때|
-
 ## 함께 읽을 것
 
 - [레코드와 테이블 추가](../../guide-code/01-record-and-table.md#레코드-선언)

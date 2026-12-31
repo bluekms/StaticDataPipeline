@@ -45,17 +45,6 @@ public sealed partial record HeroRecord(
 - `startCell` 을 적은 레코드는 `--start-cell` 과 상관없이 그 셀에서 읽습니다. 두 값이 다르면 추출기가 경고를 남기고 `startCell` 을 따릅니다.
 - `startCell` 에 빈 문자열이나 공백만 적으면 추출이 실패합니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0001`|레코드를 `partial` 로 선언하지 않았을 때|
-|`SDP0002`|레코드를 감싸는 타입이 `partial` 이 아닐 때|
-|`SDP0006`|레코드에 primary 생성자가 없을 때|
-|`SDP0012`|레코드가 제네릭이거나 제네릭 타입 안에 있을 때|
-|`SDP0035`|레코드를 `sealed` 로 선언하지 않았을 때|
-|`SDP0215`|테이블의 레코드에 `[StaticDataRecord]` 가 없을 때|
-
 ## 함께 읽을 것
 
 - [레코드와 테이블 추가의 "레코드 선언"](../../guide-code/01-record-and-table.md#레코드-선언)

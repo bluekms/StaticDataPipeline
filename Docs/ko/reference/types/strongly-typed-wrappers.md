@@ -124,26 +124,13 @@ tables.SkillTable.Get(number);    // 컴파일되지 않습니다.
 
 키가 `SkillId` 인 테이블은 `SkillId` 컬럼으로 가리킵니다. `[ForeignKey("SkillTable", "Id")] int SkillNumber` 처럼 enum 의 기반 타입과 같은 숫자 컬럼이나 `string` 컬럼으로도 가리킬 수 있습니다. 컬럼의 타입마다 셀에 적는 값은 [키가 enum 인 테이블을 가리킬 때](../../guide-code/02-foreign-keys.md#키가-enum-인-테이블을-가리킬-때) 에 있습니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0021`|강타입 래퍼가 감싸는 값을 nullable 로 선언했을 때|
-|`SDP0022`|`[Key]` 를 붙인 파라미터를 nullable 로 선언했을 때|
-|`SDP0037`|`[Key]` 를 붙인 파라미터의 enum 에 값이 없는 멤버가 있을 때. 강타입 래퍼가 감싼 enum 도 해당합니다|
-|`SDP0016`|래퍼 타입의 파라미터에 `[Range]` 처럼 붙일 수 없는 Attribute 를 붙였을 때|
-|`SDP0004`|`ItemId?` 로 선언하고 `[NullString]` 을 붙이지 않았을 때. 래퍼 타입의 파라미터에 `[Range("min", "max")]` 형태를 붙였을 때|
-|`SDP0211`|외래 키 컬럼의 타입이 가리키는 컬럼의 타입과 맞지 않을 때|
-|`SDP0229`|래퍼 안쪽 파라미터에 `[ForeignKey]` 나 `[SwitchForeignKey]` 를 붙였을 때|
-|`SDP0233`|숫자 컬럼의 외래 키가 가리키는 enum 컬럼에 값이 없는 멤버가 있을 때|
-
 ## 함께 읽을 것
 
 - 키로 찾는 방법은 [레코드와 테이블 추가](../../guide-code/01-record-and-table.md#키로-찾기) 에서 설명합니다.
 - 외래 키가 가리킬 수 있는 대상의 조건은 [테이블 사이의 참조 검증](../../guide-code/02-foreign-keys.md#foreignkey-선언) 에서 설명합니다.
 - 래퍼가 감쌀 수 있는 타입은 [단일 값](./single-values.md) 에서 설명합니다.
 - 파라미터가 둘 이상인 레코드는 [중첩 레코드](./nested-records.md) 에서 설명합니다.
-- 각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
+- 프로젝트를 빌드할 때 나는 `SDP` 오류의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
 
 ---
 

@@ -109,21 +109,12 @@ var lesson = tables.TimetableTable.Get(new Slot(1, 2));
 
 이 시트의 헤더는 `Slot.Day`, `Slot.Period`, `Subject` 입니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0033`|파라미터 타입으로 쓴 레코드에 `[Ignore]` 가 아닌 파라미터가 없을 때|
-|`SDP0004`|중첩 레코드를 nullable 로 선언했을 때. 중첩 레코드 안에 지원하지 않는 타입의 파라미터가 있을 때. 중첩 레코드 타입의 파라미터에 `[Range("min", "max")]` 형태를 붙였을 때|
-|`SDP0016`|중첩 레코드 타입의 파라미터에 `[Range]`, `[RegularExpression]`, `[NullString]` 을 붙였을 때|
-|`SDP0017`|`FrozenDictionary` 의 값 레코드에 `[Key]` 파라미터가 하나가 아닐 때|
-
 ## 함께 읽을 것
 
 - 묶음이 되풀이되는 시트의 헤더를 만드는 방법은 [표준 헤더 생성과 사용](../../guide-common/standard-header.md) 에서 설명합니다.
 - 중첩 레코드를 원소로 쓰는 컬렉션은 [컬렉션](./collections.md) 에서 설명합니다.
 - 강타입 래퍼는 [강타입 래퍼와 enum 키](./strongly-typed-wrappers.md) 에서 설명합니다.
-- 각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
+- 프로젝트를 빌드할 때 나는 `SDP` 오류의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
 
 ---
 

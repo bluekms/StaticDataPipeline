@@ -45,16 +45,6 @@ public sealed partial record ItemRecord(
 - `[SingleColumnCollection]` 을 붙인 컬럼은 외래 키의 대상이 될 수 없습니다.
 - `FrozenSet<T>` 에서 같은 값을 두 번 적으면 추출과 로드가 실패합니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0004`|구분자가 빈 문자열이거나 원소가 강타입 래퍼가 아닌 레코드일 때|
-|`SDP0009`|`FrozenDictionary` 에 붙였을 때|
-|`SDP0016`|컬렉션이 아닌 파라미터에 붙였을 때|
-|`SDP0020`|인자에 `null` 을 적었을 때|
-|`SDP0207`|`[ForeignKey]` 나 `[SwitchForeignKey]` 가 `[SingleColumnCollection]` 을 붙인 컬럼을 가리킬 때|
-
 ## 함께 읽을 것
 
 - [시트 작성의 "한 셀에 구분자로 이어 적기"](../../guide-data/01-sheet.md#한-셀에-구분자로-이어-적기)

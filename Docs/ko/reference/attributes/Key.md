@@ -51,17 +51,6 @@ if (tables.ItemTable.TryGet(99, out var item))
 - `FrozenDictionary` 의 값으로 쓰는 레코드에는 `[Key]` 를 붙인 파라미터가 정확히 하나 있어야 합니다. 그 파라미터의 타입은 Dictionary 의 키 타입과 같아야 합니다.
 - `[ForeignKey]` 가 가리키는 컬럼에 `[Key]` 가 없어도 됩니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0003`|한 레코드의 파라미터 둘 이상에 `[Key]` 를 붙였을 때|
-|`SDP0017`|`FrozenDictionary` 의 값인 레코드에 `[Key]` 를 붙인 파라미터가 하나가 아닐 때|
-|`SDP0018`|`FrozenDictionary` 의 키 타입이 값 레코드의 `[Key]` 파라미터의 타입과 다를 때|
-|`SDP0022`|`[Key]` 를 붙인 파라미터가 nullable 일 때|
-|`SDP0036`|`[Key]` 를 붙인 파라미터에 `[Ignore]` 를 함께 붙였을 때. 경고입니다|
-|`SDP0037`|`[Key]` 를 붙인 파라미터의 enum 에 값이 없는 멤버가 있을 때|
-
 ## 함께 읽을 것
 
 - [레코드와 테이블 추가의 키로 찾기](../../guide-code/01-record-and-table.md#키로-찾기): `Get` 이 던지는 예외의 문구

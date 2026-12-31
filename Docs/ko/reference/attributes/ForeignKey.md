@@ -80,20 +80,6 @@ public sealed partial record TableSet(
 - 값이 대상에 없으면 `LoadAsync` 가 `AggregateException` 을 던지고 `Current` 는 바뀌지 않습니다. 오류 문구의 예는 [검사하는 때와 실패했을 때](../../guide-code/02-foreign-keys.md#검사하는-때와-실패했을-때) 에 있습니다.
 - 검사는 TableSet 에 넣은 테이블의 레코드에만 합니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0204`|한 파라미터에 `[ForeignKey]` 와 `[SwitchForeignKey]` 를 함께 붙였을 때|
-|`SDP0205`|첫째 인자에 적은 이름이 TableSet 의 파라미터에 없을 때|
-|`SDP0206`|둘째 인자에 적은 이름이 대상 레코드의 파라미터에 없을 때|
-|`SDP0207`|대상 컬럼에 `[SingleColumnCollection]` 이 붙어 있을 때|
-|`SDP0211`|외래 키 컬럼과 대상 컬럼의 타입이 맞지 않을 때. `int` 컬럼이 `int?` 컬럼을 가리킬 때도 나옵니다|
-|`SDP0214`|대상 컬럼이 컬렉션 타입일 때|
-|`SDP0229`|강타입 래퍼의 안쪽 파라미터에 붙였을 때|
-|`SDP0230`|`[Ignore]` 를 붙인 파라미터에 붙였을 때|
-|`SDP0233`|숫자 컬럼으로 가리킨 enum 컬럼에 값이 없는 멤버가 있을 때|
-
 ## 함께 읽을 것
 
 - [테이블 사이의 참조 검증](../../guide-code/02-foreign-keys.md): nullable 컬럼, 컬렉션 컬럼, 중첩 레코드, enum 키를 가리키는 예제와 오류 문구

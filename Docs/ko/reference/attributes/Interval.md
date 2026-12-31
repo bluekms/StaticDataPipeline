@@ -58,16 +58,6 @@ public sealed partial record LevelExpRecord(
 - 인자에는 파라미터 이름을 적습니다. `nameof` 로 적으면 이름을 바꿀 때 함께 바뀝니다.
 - 선언이 맞는지는 프로젝트를 빌드할 때 검사하고 값은 CSV 를 추출할 때와 데이터를 로드할 때 둘 다 검사합니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0028`|인자에 적은 이름이 그 레코드의 파라미터가 아니거나 그 파라미터에 `[Ignore]` 가 붙어 있을 때|
-|`SDP0029`|시작과 끝의 타입이 다르거나 쓸 수 없는 타입일 때, 시작이 nullable 일 때|
-|`SDP0030`|`GroupBy` 의 파라미터가 단일 값이 아니거나 nullable 일 때|
-|`SDP0031`|정수가 아닌 타입에 `EndInclusive = true` 와 `AllowGap = false` 를 함께 썼을 때|
-|`SDP0032`|시작과 끝에 같은 파라미터를 적었을 때|
-
 ## 함께 읽을 것
 
 - [두 컬럼을 비교하는 Attribute](./comparison.md)
