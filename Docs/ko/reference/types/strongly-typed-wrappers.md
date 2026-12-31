@@ -46,17 +46,19 @@ var sword = tables.ItemTable.Get(new ItemId(2));
 
 ### 규칙
 
-|하려는 것|가능|불가능|
-|-|-|-|
-|외래 키|`[ForeignKey("ItemTable", "Id")] ItemId RewardItemId`|`ItemId([ForeignKey("ItemTable", "Id")] int Value)`|
-|값이 없을 수 있는 컬럼|`[NullString("-")] ItemId? UpgradeItemId`|`ItemId(int? Value)`|
-|값의 조건|`ItemId([Range(10000, 19999)] int Value)`|`[Range(10000, 19999)] ItemId Id`|
-|컬렉션의 원소|`ImmutableArray<ItemId> ItemIds`|`[SingleColumnCollection(",")] ImmutableArray<ItemId> ItemIds`|
+|하려는 것|선언|
+|-|-|
+|외래 키|`[ForeignKey("ItemTable", "Id")] ItemId RewardItemId`|
+|값이 없을 수 있는 컬럼|`[NullString("-")] ItemId? UpgradeItemId`|
+|값의 조건|`ItemId([Range(10000, 19999)] int Value)`|
+|컬렉션의 원소|<ul><li>`ImmutableArray<ItemId> ItemIds`</li><li>`[SingleColumnCollection(",")] ImmutableArray<ItemId> ItemIds`</li></ul>|
 
 - 래퍼 안쪽에 붙인 조건은 그 래퍼로 선언한 모든 컬럼에 적용됩니다.
+- `[ForeignKey]` 를 래퍼 안쪽에 붙이거나, 래퍼가 감싼 값을 `int?` 로 선언하거나, `[Range]` 를 래퍼 타입의 파라미터에 붙이면 프로젝트 빌드가 오류로 멈춥니다.
 - 키가 `ItemId` 인 테이블은 `ItemId` 컬럼뿐 아니라 `int` 컬럼으로도 가리킬 수 있습니다. 타입이 달라도 되는 경우는 [`[ForeignKey]`](../attributes/ForeignKey.md#가리킬-수-있는-대상) 에서 설명합니다.
-- 컬렉션의 헤더는 `ItemIds[0]`, `ItemIds[1]` 입니다. 헤더를 `Id` 대신 `Id.Value` 로 적어도 읽고, 표준 헤더 생성기는 `Id` 로 만듭니다.
-- `record struct`, `readonly record struct`, `record` 가운데 어느 것으로 선언해도 됩니다. 래퍼에는 `[StaticDataRecord]` 를 붙이지 않습니다.
+- `ImmutableArray<ItemId> ItemIds` 의 헤더는 `ItemIds[0]`, `ItemIds[1]` 입니다. `[SingleColumnCollection]` 을 붙이면 헤더는 `ItemIds` 하나이고 값을 한 셀에 `10001,10002` 로 이어 적습니다.
+- 헤더는 `Id` 대신 `Id.Value` 로 적어도 됩니다. 표준 헤더 생성기는 `Id` 로 만듭니다.
+- `record struct`, `readonly record struct`, `record` 가운데 어느 것으로 선언해도 됩니다.
 
 ## enum 키
 
