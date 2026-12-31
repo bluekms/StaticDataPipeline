@@ -14,7 +14,7 @@
     <value>logPath が必要です。</value>
   </data>
   <data name="NoStaticDataRecordInPath" xml:space="preserve">
-    <value>'{0}' に [StaticDataRecord] を適用したレコードがないか、すべてに [Ignore] が適用されています。</value>
+    <value>'{0}' に [StaticDataRecord] を適用したレコードがありません。</value>
   </data>
   <data name="HelpRequiredWord" xml:space="preserve">
     <value>必須。</value>

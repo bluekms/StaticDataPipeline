@@ -13,7 +13,7 @@
     <value>logPath is required.</value>
   </data>
   <data name="NoStaticDataRecordInPath" xml:space="preserve">
-    <value>No record with [StaticDataRecord] found in '{0}', or all of them have [Ignore].</value>
+    <value>No record with [StaticDataRecord] found in '{0}'.</value>
   </data>
   <data name="HelpRequiredWord" xml:space="preserve">
     <value>Required.</value>

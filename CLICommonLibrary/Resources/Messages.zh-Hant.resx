@@ -14,7 +14,7 @@
     <value>需要 logPath。</value>
   </data>
   <data name="NoStaticDataRecordInPath" xml:space="preserve">
-    <value>'{0}' 中沒有套用了 [StaticDataRecord] 的記錄，或者全部都套用了 [Ignore]。</value>
+    <value>'{0}' 中沒有套用了 [StaticDataRecord] 的記錄。</value>
   </data>
   <data name="HelpRequiredWord" xml:space="preserve">
     <value>必填。</value>
