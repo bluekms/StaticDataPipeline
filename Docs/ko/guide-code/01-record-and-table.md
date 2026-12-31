@@ -76,7 +76,7 @@ public sealed partial record ItemRecord(
 
 |선언|뜻|
 |-|-|
-|`[ColumnName("ItemName")]`|시트의 헤더 이름이 파라미터 이름과 다를 때 적습니다. 이 컬럼의 헤더는 `ItemName` 입니다|
+|`[ColumnName("ItemName")]`|시트의 헤더 이름이 레코드의 파라미터 이름과 다를 때 적습니다. 이 컬럼의 헤더는 `ItemName` 입니다|
 |`[Range(0, 1_000_000)]`|값이 0 에서 1,000,000 사이여야 합니다|
 |`ItemCategory Category`|enum 타입이면 셀에 멤버 이름을 적습니다. 대소문자를 구분합니다|
 |`[NullString("-")] string?`|값이 없을 수 있는 컬럼입니다. 셀에 `-` 를 적으면 `null` 로 읽습니다|
