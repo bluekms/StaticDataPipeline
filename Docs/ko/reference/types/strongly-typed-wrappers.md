@@ -18,7 +18,7 @@ var item = tables.ItemTable.Get(quest.Id);
 
 ## 강타입 래퍼 선언
 
-파라미터가 하나이고 그 타입이 [단일 값](./single-values.md) 인 레코드를 선언하면 Sdp 가 강타입 래퍼로 읽습니다. 따로 붙이는 Attribute 는 없습니다.
+파라미터가 하나이고 그 타입이 [단일 값](./single-values.md) 인 레코드를 선언하면 강타입 래퍼가 됩니다. 따로 붙이는 Attribute 는 없습니다.
 
 ```csharp
 public readonly record struct ItemId(int Value);
@@ -87,7 +87,7 @@ public partial class SkillTable : StaticDataTable<SkillRecord>;
 | **2** | 1001  | Fireball |
 | **3** | 1002  | Heal     |
 
-데이터 작업자는 `Id` 컬럼에 숫자를 자유롭게 적습니다. 멤버로 선언하지 않은 숫자도 읽으므로 행을 추가할 때 enum 을 고치지 않아도 됩니다.
+데이터 작업자는 `Id` 컬럼에 숫자를 자유롭게 적습니다. 멤버로 선언하지 않은 숫자도 적을 수 있으므로 행을 추가할 때 enum 을 고치지 않아도 됩니다.
 
 코드에서는 그 숫자가 `SkillId` 타입입니다. `int` 변수나 다른 enum 의 값은 `SkillId` 에 대입할 수 없어서 강타입 래퍼처럼 ID 를 바꿔 쓴 코드가 컴파일되지 않습니다.
 
@@ -99,8 +99,8 @@ SkillId id = number;              // 컴파일되지 않습니다.
 tables.SkillTable.Get(number);    // 컴파일되지 않습니다.
 ```
 
-- 멤버로 선언하지 않은 숫자는 그 숫자를 enum 타입으로 바꾼 값으로 읽습니다. `(SkillId)1002` 는 `ToString()` 이 `1002` 이고 `Enum.IsDefined` 가 `false` 입니다.
-- 숫자는 enum 의 기반 타입으로 읽습니다. `enum SkillId : byte` 로 선언했다면 `byte` 의 범위를 벗어난 숫자는 오류입니다.
+- 멤버로 선언하지 않은 숫자 `1002` 는 코드에서 `(SkillId)1002` 입니다. 이 값은 `ToString()` 이 `1002` 이고 `Enum.IsDefined` 가 `false` 입니다.
+- 숫자는 enum 의 기반 타입의 범위 안에서 적습니다. `enum SkillId : byte` 로 선언했다면 `0` 부터 `255` 까지 적을 수 있고 그 밖의 숫자는 오류입니다.
 - 멤버를 하나도 선언하지 않은 enum 도 키로 쓸 수 있습니다. `enum SkillId : long { }` 로 선언하면 셀에는 `long` 범위의 숫자만 적습니다.
 
 ### 멤버를 선언한 enum
