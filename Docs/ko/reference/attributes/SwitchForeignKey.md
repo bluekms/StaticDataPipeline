@@ -5,7 +5,11 @@
 ## 선언
 
 ```csharp
-[SwitchForeignKey(string conditionColumnName, string conditionValue, string tableSetName, string recordColumnName)]
+[SwitchForeignKey(
+    string conditionColumnName,
+    string conditionValue,
+    string tableSetName,
+    string recordColumnName)]
 ```
 
 파라미터에 붙입니다. 한 파라미터에 여러 번 붙일 수 있습니다.

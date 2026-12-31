@@ -5,7 +5,10 @@
 ## 선언
 
 ```csharp
-[StaticDataRecord(string excelFileName, string sheetName, string? startCell = null)]
+[StaticDataRecord(
+    string excelFileName,
+    string sheetName,
+    string? startCell = null)]
 ```
 
 레코드에 붙입니다.
