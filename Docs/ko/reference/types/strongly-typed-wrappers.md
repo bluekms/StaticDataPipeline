@@ -55,10 +55,13 @@ var sword = tables.ItemTable.Get(new ItemId(2));
 
 - 래퍼 안쪽에 붙인 조건은 그 래퍼로 선언한 모든 컬럼에 적용됩니다.
 - `[ForeignKey]` 를 래퍼 안쪽에 붙이거나, 래퍼가 감싼 값을 `int?` 로 선언하거나, `[Range]` 를 래퍼 타입의 파라미터에 붙이면 프로젝트 빌드가 오류로 멈춥니다.
-- 키가 `ItemId` 인 테이블은 `ItemId` 컬럼뿐 아니라 `int` 컬럼으로도 가리킬 수 있습니다. 타입이 달라도 되는 경우는 [`[ForeignKey]`](../attributes/ForeignKey.md#가리킬-수-있는-대상) 에서 설명합니다.
 - `ImmutableArray<ItemId> ItemIds` 의 헤더는 `ItemIds[0]`, `ItemIds[1]` 입니다. `[SingleColumnCollection]` 을 붙이면 헤더는 `ItemIds` 하나이고 값을 한 셀에 `10001,10002` 로 이어 적습니다.
 - 헤더는 `Id` 대신 `Id.Value` 로 적어도 됩니다. 표준 헤더 생성기는 `Id` 로 만듭니다.
 - `record struct`, `readonly record struct`, `record` 가운데 어느 것으로 선언해도 됩니다.
+
+### 래퍼 컬럼을 가리키는 외래 키
+
+타입이 `ItemId(int Value)` 인 컬럼은 `ItemId` 컬럼으로 가리킵니다. `[ForeignKey("ItemTable", "Id")] int RewardItemId` 처럼 래퍼가 감싼 타입의 컬럼으로도 가리킬 수 있습니다. 다른 래퍼의 컬럼이나 `long` 컬럼으로는 가리킬 수 없습니다. 타입마다 가능한지는 [`[ForeignKey]`](../attributes/ForeignKey.md#대상이-강타입-래퍼일-때) 의 표에 있습니다.
 
 ## enum 키
 
@@ -141,9 +144,9 @@ var heal = tables.SkillTable.Get(SkillId.Heal);
 - 집합의 원소나 딕셔너리의 키에 `Heal` 과 `1002` 를 함께 적으면 같은 값이므로 중복 오류입니다.
 - `[Key] Slot Id` 의 `Slot(int Index, SkillId Skill)` 처럼 `[Key]` 를 붙인 중첩 레코드 안의 enum 컬럼은 키가 아닌 컬럼과 같아 멤버 이름만 적습니다.
 
-### 외래 키
+### enum 키를 가리키는 외래 키
 
-키가 enum 인 테이블은 같은 enum 타입의 컬럼, enum 의 기반 타입과 같은 숫자 컬럼, `string` 컬럼으로 가리킬 수 있습니다. 외래 키 컬럼의 셀은 가리키는 컬럼의 셀과 같은 규칙으로 읽습니다. 키를 가리키는 컬럼에는 키 컬럼처럼 멤버 이름과 숫자를 모두 적고, 키가 아닌 enum 컬럼을 가리키는 컬럼에는 멤버 이름만 적습니다. 컬럼의 타입마다 셀에 적는 값과 이 규칙의 예외는 [키가 enum 인 테이블을 가리킬 때](../../guide-code/02-foreign-keys.md#키가-enum-인-테이블을-가리킬-때) 에서 설명합니다.
+키가 `SkillId` 인 테이블은 `SkillId` 컬럼으로 가리킵니다. `[ForeignKey("SkillTable", "Id")] int SkillNumber` 처럼 enum 의 기반 타입과 같은 숫자 컬럼이나 `string` 컬럼으로도 가리킬 수 있습니다. 컬럼의 타입마다 셀에 적는 값은 [키가 enum 인 테이블을 가리킬 때](../../guide-code/02-foreign-keys.md#키가-enum-인-테이블을-가리킬-때) 에 있습니다.
 
 ## 관련 진단
 
