@@ -45,7 +45,7 @@ public partial class GameStaticData(ILogger<GameStaticData> logger)
 
 |멤버|설명|
 |-|-|
-|`public StaticDataManager(ILogger logger)`|로거를 받는 생성자입니다. 로드에 걸린 시간이 이 로거에 남습니다|
+|`public StaticDataManager(ILogger logger)`|로거를 받는 생성자입니다. 로드에 걸린 시간과 실패한 로드의 오류가 이 로거에 남습니다|
 |`protected StaticDataManager()`|로거를 받지 않는 생성자입니다. 로그를 남기지 않습니다|
 |`public Task LoadAsync(string csvDir)`|`csvDir` 폴더에서 테이블마다 `{파일}.{시트}.csv` 를 읽어 로드합니다|
 |`public Task LoadAsync(Func<string, Task<string>> readCsvAsync)`|읽기 델리게이트로 로드합니다. 델리게이트는 CSV 파일 이름을 받아 그 파일의 내용을 돌려줍니다|
@@ -124,25 +124,6 @@ var staticData = new GameStaticData();
 
 - 로거에 남는 문구와 레벨은 [로그](../../guide-code/03-load.md#로그) 에서 설명합니다. 실패한 로드의 오류는 `Error` 로그 한 건으로 남고, 오류가 모두 취소이면 `Warning` 한 줄만 남습니다. `LoadAsync` 를 호출한 곳에서 다시 로그에 남기지 않습니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0219`|`StaticDataManager` 를 상속한 타입을 `partial` 로 선언하지 않았을 때|
-|`SDP0218`|`StaticDataManager` 의 타입 인자로 타입 파라미터를 넘겼을 때|
-|`SDP0202`, `SDP0301`|TableSet, ViewSet 을 `partial record` 로 선언하지 않았을 때|
-|`SDP0216`, `SDP0306`|TableSet, ViewSet 이 이 프로젝트에 선언된 record 가 아닐 때|
-|`SDP0006`|TableSet, ViewSet 에 괄호 안의 파라미터 선언이 없을 때|
-|`SDP0213`, `SDP0305`|TableSet 의 파라미터가 테이블이 아닐 때, ViewSet 의 파라미터가 뷰가 아닐 때|
-|`SDP0217`, `SDP0309`|파라미터로 적은 테이블, 뷰가 다른 프로젝트에 선언되어 있을 때|
-|`SDP0231`, `SDP0302`|TableSet, ViewSet 의 파라미터에 `?` 를 붙였을 때|
-|`SDP0307`|TableSet 이 서로 다른 두 타입이 같은 ViewSet 을 쓸 때|
-|`SDP0308`|ViewSet 에 적은 뷰의 TableSet 이 `StaticDataManager` 의 TableSet 과 다를 때|
-|`SDP0012`|`StaticDataManager` 를 상속한 타입, TableSet, ViewSet 이 제네릭 타입이거나 제네릭 타입 안에 선언되었을 때|
-|`SDP0002`|이들을 감싸는 타입이 `partial` 이 아닐 때|
-
-각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
-
 ## 함께 읽을 것
 
 - [로드 및 조회](../../guide-code/03-load.md): [LoadAsync](../../guide-code/03-load.md#loadasync), [로드 순서](../../guide-code/03-load.md#로드-순서), [Current 로 조회](../../guide-code/03-load.md#current-로-조회), [다시 로드](../../guide-code/03-load.md#다시-로드)
@@ -151,6 +132,7 @@ var staticData = new GameStaticData();
 - [유니티에서 사용](../../guide-code/06-unity.md#4-csv-로드): 읽기 델리게이트로 로드하는 예
 - [`StaticDataTable`](./StaticDataTable.md), [`StaticDataView`](./StaticDataView.md)
 - [유효성 검사](../validation.md): 로드에서 하는 검사의 전체 목록
+- [진단 코드](../diagnostics.md): 프로젝트를 빌드할 때 나는 `SDP` 오류의 뜻과 고치는 방법
 
 ---
 

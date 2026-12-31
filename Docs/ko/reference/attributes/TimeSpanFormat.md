@@ -42,13 +42,6 @@ public sealed partial record BuffRecord(
 - 시트에는 텍스트로 입력합니다. Excel 의 시간 서식으로 입력한 셀은 추출이 실패합니다.
 - 같은 파라미터의 `[Range("min", "max")]` 경계와 이 컬럼을 조건 컬럼으로 쓰는 `[SwitchForeignKey]` 의 조건 값도 이 형식으로 적습니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0004`|`TimeSpan` 파라미터나 원소가 `TimeSpan` 인 컬렉션에 `[TimeSpanFormat]` 이 없을 때|
-|`SDP0016`|`TimeSpan` 이 아닌 단일 값이나 원소가 `TimeSpan` 이 아닌 `ImmutableArray`, `FrozenSet` 에 붙였을 때|
-
 ## 함께 읽을 것
 
 - [시트 작성의 "날짜와 시각 셀"](../../guide-data/01-sheet.md#날짜와-시각-셀)

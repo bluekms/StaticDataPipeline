@@ -5,7 +5,10 @@
 ## 선언
 
 ```csharp
-[StaticDataRecord(string excelFileName, string sheetName, string? startCell = null)]
+[StaticDataRecord(
+    string excelFileName,
+    string sheetName,
+    string? startCell = null)]
 ```
 
 레코드에 붙입니다.
@@ -37,24 +40,12 @@ public sealed partial record HeroRecord(
 ## 규칙
 
 - 레코드는 `sealed partial record` 로, 괄호 안에 파라미터를 적는 형태(primary 생성자)로 선언합니다.
-- 제네릭 레코드와 제네릭 타입 안에 선언한 레코드에는 붙일 수 없습니다.
+- 제네릭 레코드는 쓸 수 없습니다.
 - 다른 타입 안에 선언한 레코드라면 감싸는 타입도 모두 `partial` 이어야 합니다.
-- 테이블의 레코드에는 꼭 붙입니다. `StaticDataTable<레코드>` 의 레코드에 `[StaticDataRecord]` 가 없으면 프로젝트 빌드가 오류로 멈춥니다.
-- 다른 레코드의 파라미터 타입으로만 쓰는 중첩 레코드와 강타입 래퍼에는 붙이지 않아도 됩니다.
+- 시트를 읽는 레코드에만 붙입니다. `StaticDataTable<레코드>` 의 레코드에 `[StaticDataRecord]` 가 없으면 프로젝트 빌드가 오류로 멈춥니다.
 - Excel 파일 이름과 시트 이름은 대소문자까지 같아야 합니다.
-- `startCell` 을 적은 레코드는 `--start-cell` 과 상관없이 그 셀에서 읽습니다. 두 값이 다르면 추출기가 경고를 남기고 `startCell` 을 따릅니다.
+- `startCell` 을 명시한 레코드는 `--start-cell` 과 상관없이 그 셀에서 읽습니다. 두 값이 다르면 추출기가 경고를 남기고 `startCell` 을 따릅니다.
 - `startCell` 에 빈 문자열이나 공백만 적으면 추출이 실패합니다.
-
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0001`|레코드를 `partial` 로 선언하지 않았을 때|
-|`SDP0002`|레코드를 감싸는 타입이 `partial` 이 아닐 때|
-|`SDP0006`|레코드에 primary 생성자가 없을 때|
-|`SDP0012`|레코드가 제네릭이거나 제네릭 타입 안에 있을 때|
-|`SDP0035`|레코드를 `sealed` 로 선언하지 않았을 때|
-|`SDP0215`|테이블의 레코드에 `[StaticDataRecord]` 가 없을 때|
 
 ## 함께 읽을 것
 

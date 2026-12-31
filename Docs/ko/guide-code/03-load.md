@@ -29,7 +29,7 @@ public partial class GameStaticData(ILogger<GameStaticData> logger)
 - TableSet 의 테이블 파라미터에는 `?` 를 붙이지 않습니다. TableSet 에 적은 테이블은 언제나 모두 로드합니다.
 - TableSet 과 테이블은 `StaticDataManager` 를 상속한 타입과 같은 프로젝트에 선언합니다.
 
-생성자에 넘긴 `ILogger` 에는 로드에 걸린 시간이 남습니다. 남는 내용은 [로그](#로그) 에서 설명합니다.
+생성자에 넘긴 `ILogger` 에는 로드에 걸린 시간과 실패한 로드의 오류가 남습니다. 남는 내용은 [로그](#로그) 에서 설명합니다.
 
 ## LoadAsync
 

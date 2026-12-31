@@ -33,6 +33,7 @@ Unity 2021.3 과 Unity 6.3 의 컴파일러는 C# 9 까지 지원하고 런타�
 |클래스의 기본 생성자 `class GameStaticData(ILogger logger)`|생성자를 적지 않습니다. 로거를 넘길 때는 [로그 보기](#로그-보기) 처럼 일반 생성자를 적습니다|
 |본문 없는 클래스 `class ItemTable : StaticDataTable<ItemRecord>;`|빈 중괄호를 적은 클래스|
 |파일 범위 네임스페이스 `namespace MyGame;`|중괄호 네임스페이스|
+|`record struct` 로 선언한 [강타입 래퍼](../reference/types/strongly-typed-wrappers.md) `readonly record struct ItemId(int Value)`|`sealed record ItemId(int Value)`|
 |파라미터의 Attribute 안에서 같은 레코드의 파라미터를 가리키는 `nameof(Kind)`|문자열 `"Kind"`. Unity 2021.3 에서 확인한 제약입니다|
 |`DateOnly`, `TimeOnly`|`DateTime`. 앞의 두 타입은 .NET Standard 2.1 에 없습니다|
 
@@ -109,7 +110,7 @@ Sdp 는 읽기 델리게이트가 돌려준 `Task` 를 기다린 뒤 CSV 파싱�
 
 ## 로그 보기
 
-Sdp 는 로드에 걸린 시간을 `Microsoft.Extensions.Logging.ILogger` 에 남깁니다. 테이블마다 걸린 시간을 보려면 로거를 넘깁니다.
+Sdp 는 로드에 걸린 시간과 실패한 로드의 오류를 `Microsoft.Extensions.Logging.ILogger` 에 남깁니다. 테이블마다 걸린 시간을 보려면 로거를 넘깁니다.
 
 먼저 `GameStaticData` 에 `ILogger` 를 받는 생성자를 적습니다.
 

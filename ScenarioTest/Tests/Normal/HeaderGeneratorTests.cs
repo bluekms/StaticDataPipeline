@@ -7,14 +7,13 @@ namespace ScenarioTest.Tests.Normal;
 public class HeaderGeneratorTests(ExtractedCsvFixture fixture)
 {
     [Fact]
-    public void AllHeaders_MatchGolden_AndSkipIgnoredDraftRecord()
+    public void AllHeaders_MatchGolden_AndSkipIgnoredParameter()
     {
         ExtractionAssert.Succeeded(fixture.SchoolHeadersResult);
         ExtractionAssert.Succeeded(fixture.RpgHeadersResult);
         Golden.AssertEquals("School", "AllHeaders.md", fixture.SchoolHeadersPath);
         Golden.AssertEquals("Rpg", "AllHeaders.md", fixture.RpgHeadersPath);
         var text = File.ReadAllText(fixture.RpgHeadersPath);
-        Assert.DoesNotContain("DraftBuffRecord", text, StringComparison.Ordinal);
         Assert.DoesNotContain("SortCache", text, StringComparison.Ordinal);
     }
 

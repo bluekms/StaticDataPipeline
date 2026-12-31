@@ -199,7 +199,7 @@ public sealed partial record RewardRecord(
 
 ## 키가 enum 인 테이블을 가리킬 때
 
-키를 enum 으로 선언한 테이블은 같은 enum 타입의 컬럼뿐 아니라 숫자 컬럼과 `string` 컬럼으로도 가리킬 수 있습니다. 외래 키 컬럼의 셀은 가리키는 컬럼의 셀과 같은 규칙으로 읽습니다. 키 컬럼은 멤버 이름과 숫자를 받으므로 키를 가리키는 컬럼도 둘 다 받습니다.
+키를 enum 으로 선언한 테이블은 같은 enum 타입의 컬럼뿐 아니라 숫자 컬럼과 `string` 컬럼으로도 가리킬 수 있습니다. 외래 키 컬럼의 셀에 적을 수 있는 값은 가리키는 컬럼의 셀과 같습니다. 키 컬럼은 멤버 이름과 숫자를 받으므로 키를 가리키는 컬럼도 둘 다 받습니다.
 
 ```csharp
 public enum SkillId
@@ -223,9 +223,9 @@ public sealed partial record SkillBookRecord(
 
 |컬럼의 타입|셀에 적는 값|찾는 방법|
 |-|-|-|
-|`SkillId`|`Heal` 이나 `1002`|셀을 enum 키 셀과 같은 규칙으로 읽어 같은 enum 값을 찾습니다. `1003` 처럼 멤버로 선언하지 않은 숫자도 적을 수 있습니다|
+|`SkillId`|`Heal` 이나 `1002`|enum 키 셀처럼 멤버 이름이나 숫자를 enum 값으로 바꾼 뒤 같은 enum 값을 찾습니다. `1003` 처럼 멤버로 선언하지 않은 숫자도 적을 수 있습니다|
 |`int`|`1002`|숫자가 같은 enum 값을 찾습니다. 컬럼의 타입은 enum 의 기반 타입과 같아야 합니다. `enum SkillId : byte` 로 선언했다면 `byte` 컬럼으로 가리킵니다|
-|`string`|`Heal` 이나 `1002`|셀을 enum 키 셀과 같은 규칙으로 읽어 그 enum 값을 찾습니다. 멤버 이름은 대소문자까지 같아야 합니다. `string` 컬럼은 추출할 때 어떤 글자든 받고 값이 맞는지는 로드할 때 검사합니다|
+|`string`|`Heal` 이나 `1002`|enum 키 셀처럼 멤버 이름이나 숫자를 enum 값으로 바꾼 뒤 그 enum 값을 찾습니다. 멤버 이름은 대소문자까지 같아야 합니다. `string` 컬럼은 추출할 때 어떤 글자든 받고 값이 맞는지는 로드할 때 검사합니다|
 
 `SkillBooks` 시트의 `SkillName` 셀에 스킬 시트에 없는 `Meteor` 를 적었다면 다음처럼 나옵니다.
 
@@ -233,9 +233,9 @@ public sealed partial record SkillBookRecord(
 'GameItems' Excel 파일의 'SkillBooks' 시트: 'SkillBookRecord.SkillName'의 'Meteor' 값이 'SkillTable.Id'에 없습니다.
 ```
 
+- 키로 쓰는 enum 은 `Fireball = 1001` 처럼 멤버마다 값을 적어야 합니다. 값을 적지 않으면 멤버를 추가하거나 순서를 바꿀 때 숫자가 바뀌어 시트에 적은 숫자가 다른 멤버를 가리키게 됩니다. 값이 없는 멤버가 있으면 프로젝트 빌드가 `SDP0037` 오류로 멈춥니다.
 - `[SwitchForeignKey]` 에서는 줄마다 가리키는 키의 타입이 달라도 됩니다. `int TargetId` 한 컬럼이 키가 `int` 인 아이템 테이블과 키가 enum 인 스킬 테이블을 함께 가리킬 수 있습니다.
 - 키가 `SkillKey(SkillId Value)` 처럼 enum 을 감싼 강타입 래퍼인 테이블도 같습니다. `SkillKey` 컬럼, `SkillId` 컬럼, 숫자 컬럼, `string` 컬럼으로 가리킬 수 있고 셀에 적는 값도 위 표와 같습니다.
-- 키로 쓰는 enum 은 `Fireball = 1001` 처럼 멤버마다 값을 적어야 합니다. 값을 적지 않으면 멤버를 추가하거나 순서를 바꿀 때 숫자가 바뀌어 시트에 적은 숫자가 다른 멤버를 가리키게 됩니다. 값이 없는 멤버가 있으면 프로젝트 빌드가 `SDP0037` 오류로 멈춥니다.
 
 ### 키가 아닌 enum 컬럼을 가리킬 때
 

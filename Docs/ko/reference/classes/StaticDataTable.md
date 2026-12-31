@@ -96,18 +96,6 @@ var shield = tables.ItemTable.GetByName("Shield");
 - `BuildKeyIndex` 는 소스 제너레이터가 재정의하는 메서드입니다. 직접 재정의하지 않습니다.
 - 로드가 끝난 테이블은 바뀌지 않습니다. 여러 스레드에서 동시에 읽어도 됩니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0203`|테이블을 `partial` 로 선언하지 않았을 때|
-|`SDP0232`|테이블이 `StaticDataTable` 을 다른 타입을 거쳐 상속했을 때|
-|`SDP0215`|테이블의 레코드에 `[StaticDataRecord]` 가 없을 때|
-|`SDP0012`|테이블이 제네릭 타입이거나 제네릭 타입 안에 선언되었을 때|
-|`SDP0002`|테이블을 감싸는 타입이 `partial` 이 아닐 때|
-
-각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
-
 ## 함께 읽을 것
 
 - [레코드와 테이블 추가](../../guide-code/01-record-and-table.md#테이블-선언): 테이블 선언, [키로 찾기](../../guide-code/01-record-and-table.md#키로-찾기), [테이블에서 하는 추가 검증](../../guide-code/01-record-and-table.md#테이블에서-하는-추가-검증)
@@ -115,6 +103,7 @@ var shield = tables.ItemTable.GetByName("Shield");
 - [`[Key]`](../attributes/Key.md), [`[NoKeyIndex]`](../attributes/NoKeyIndex.md)
 - [`StaticDataManager`](./StaticDataManager.md): TableSet 과 로드
 - [소스 제너레이터](../source-generator.md): 테이블에 생성되는 코드
+- [진단 코드](../diagnostics.md): 프로젝트를 빌드할 때 나는 `SDP` 오류의 뜻과 고치는 방법
 
 ---
 

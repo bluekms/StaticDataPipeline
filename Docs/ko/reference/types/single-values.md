@@ -82,21 +82,12 @@ public sealed partial record ItemRecord(
 
 `DateOnly` 와 `TimeOnly` 는 .NET Standard 2.1 에 없어 유니티에서 쓸 수 없습니다. 유니티와 함께 쓰는 레코드는 `DateTime` 으로 선언합니다. [유니티에서 사용](../../guide-code/06-unity.md#3-c-9-에-맞춰-선언하기) 에서 설명합니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0004`|지원하지 않는 타입의 파라미터를 선언했을 때. 날짜와 시간 타입에 형식 Attribute 가 없을 때. nullable 파라미터에 `[NullString]` 이 없을 때|
-|`SDP0016`|파라미터의 타입에 붙일 수 없는 Attribute 를 붙였을 때. nullable 이 아닌 파라미터에 `[NullString]` 을 붙인 경우도 여기에 듭니다|
-|`SDP0020`|`[NullString]` 에 `null` 을 넘겼을 때|
-|`SDP0022`|`[Key]` 를 붙인 파라미터를 nullable 로 선언했을 때|
-
 ## 함께 읽을 것
 
 - 컬럼에 조건을 붙이는 방법은 [레코드와 테이블 추가](../../guide-code/01-record-and-table.md#컬럼에-조건-붙이기) 에서 설명합니다.
 - 데이터 작업자가 값이 없는 셀, enum, 날짜와 시각을 적는 방법은 [시트 작성](../../guide-data/01-sheet.md) 에서 설명합니다.
 - 강타입 래퍼와 enum 키는 [강타입 래퍼와 enum 키](./strongly-typed-wrappers.md) 에서 설명합니다.
-- 각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
+- 프로젝트를 빌드할 때 나는 `SDP` 오류의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
 
 ---
 

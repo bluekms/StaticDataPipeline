@@ -42,16 +42,7 @@ public sealed partial record ItemRecord(
 - 강타입 래퍼는 `ItemId?` 처럼 nullable 로 선언하고 `[NullString]` 을 붙일 수 있습니다. 강타입 래퍼가 아닌 중첩 레코드 파라미터는 nullable 로 선언할 수 없습니다.
 - 셀의 값이 표시와 글자 하나까지 같아야 합니다. 대소문자와 띄어쓰기를 구분합니다. 표시와 다른 값은 그 타입의 값으로 읽습니다. 그래서 표시가 `-` 인 숫자 컬럼의 셀을 비워 두면 추출과 로드가 실패합니다.
 - 값이 없는 셀에는 `[Range]`, `[RegularExpression]`, 두 컬럼을 비교하는 Attribute 의 검사를 하지 않습니다.
-- CSV 를 추출할 때와 데이터를 로드할 때 같은 규칙으로 읽습니다.
-
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0004`|nullable 파라미터나 원소가 nullable 인 컬렉션에 `[NullString]` 이 없을 때|
-|`SDP0016`|nullable 이 아닌 파라미터, 원소가 nullable 이 아닌 컬렉션, `FrozenDictionary` 에 붙였을 때|
-|`SDP0020`|인자에 `null` 을 적었을 때|
-|`SDP0021`|강타입 래퍼가 감싼 값을 nullable 로 선언했을 때. 래퍼 쪽을 nullable 로 선언하고 `[NullString]` 을 붙입니다|
+- 이 규칙은 CSV 를 추출할 때와 데이터를 로드할 때 같습니다.
 
 ## 함께 읽을 것
 

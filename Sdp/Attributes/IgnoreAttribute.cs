@@ -1,6 +1,6 @@
 namespace Sdp.Attributes;
 
-[AttributeUsage(AttributeTargets.Class | AttributeTargets.Parameter)]
+[AttributeUsage(AttributeTargets.Parameter)]
 public class IgnoreAttribute : Attribute
 {
 }

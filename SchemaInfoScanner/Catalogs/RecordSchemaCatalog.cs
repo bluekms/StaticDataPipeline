@@ -32,9 +32,7 @@ public sealed class RecordSchemaCatalog
             recordSchemata.Add(recordName, new(recordName, namedTypeSymbol, recordAttributes, recordParameterSchemata));
         }
 
-        recordSchemaDictionary = recordSchemata.Values
-            .Where(x => !x.HasAttribute<IgnoreAttribute>())
-            .ToDictionary(x => x.RecordName);
+        recordSchemaDictionary = recordSchemata;
 
         keyEnumTypes = recordSchemaDictionary.Values
             .SelectMany(x => x.ParameterSchemata)
