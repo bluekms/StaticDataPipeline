@@ -158,27 +158,12 @@ public sealed record Route(int Id, [Length(2)] ImmutableArray<int> Stops)
 
 `ImmutableArray`, `FrozenSet`, `FrozenDictionary` 는 유니티에 넣는 `System.Collections.Immutable.dll` 에 들어 있습니다. 넣는 방법은 유니티 버전에 따라 [Unity 6.0 이상에 Sdp 넣기](../../guide-code/06a-unity-setup-6.md#의존-dll-넣기) 나 [Unity 6.0 미만에 Sdp 넣기](../../guide-code/06b-unity-setup-before-6.md#의존-dll-넣기) 에서 설명합니다.
 
-## 관련 진단
-
-|코드|나오는 때|
-|-|-|
-|`SDP0004`|지원하지 않는 컬렉션 타입이나 원소 타입을 선언했을 때. nullable 원소에 `[NullString]` 이 없을 때|
-|`SDP0008`|컬렉션을 nullable 로 선언했을 때|
-|`SDP0009`|`FrozenDictionary` 에 `[SingleColumnCollection]` 을 붙였을 때|
-|`SDP0014`|`[Length]` 에 적은 개수(범위라면 최대 개수)가 1 보다 작을 때|
-|`SDP0015`|`[Length]` 의 최소 개수가 최대 개수보다 클 때|
-|`SDP0016`|컬렉션이 아닌 파라미터에 `[Length]` 나 `[SingleColumnCollection]` 을 붙였을 때. 원소의 타입에 붙일 수 없는 Attribute 를 붙였을 때|
-|`SDP0017`|`FrozenDictionary` 의 값 레코드에 `[Key]` 파라미터가 하나가 아닐 때|
-|`SDP0018`|`FrozenDictionary` 의 키 타입이 값 레코드의 `[Key]` 파라미터 타입과 다를 때|
-|`SDP0019`|`[Length]` 의 최소 개수가 0 보다 작을 때|
-|`SDP0034`|`[Length]` 의 최소 개수와 최대 개수가 같을 때|
-
 ## 함께 읽을 것
 
 - 데이터 작업자가 값을 여러 개 담는 컬럼을 적는 방법은 [시트 작성](../../guide-data/01-sheet.md#값을-여러-개-담는-컬럼) 에서 설명합니다.
 - 헤더를 만드는 규칙과 표준 헤더 생성기는 [표준 헤더 생성과 사용](../../guide-common/standard-header.md) 에서 설명합니다.
 - 원소로 쓰는 레코드는 [중첩 레코드](./nested-records.md) 에서 설명합니다.
-- 각 진단의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
+- 프로젝트를 빌드할 때 나는 `SDP` 오류의 뜻과 고치는 방법은 [진단 코드](../diagnostics.md) 에서 설명합니다.
 
 ---
 
