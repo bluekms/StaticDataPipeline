@@ -40,7 +40,7 @@ public sealed partial record HeroRecord(
 ## 규칙
 
 - 레코드는 `sealed partial record` 로, 괄호 안에 파라미터를 적는 형태(primary 생성자)로 선언합니다.
-- 제네릭 레코드와 제네릭 타입 안에 선언한 레코드에는 붙일 수 없습니다.
+- 제네릭 레코드는 쓸 수 없습니다.
 - 다른 타입 안에 선언한 레코드라면 감싸는 타입도 모두 `partial` 이어야 합니다.
 - 테이블의 레코드에는 꼭 붙입니다. `StaticDataTable<레코드>` 의 레코드에 `[StaticDataRecord]` 가 없으면 프로젝트 빌드가 오류로 멈춥니다.
 - 다른 레코드의 파라미터 타입으로만 쓰는 중첩 레코드와 강타입 래퍼에는 붙이지 않아도 됩니다.
